@@ -137,116 +137,126 @@ inline QQuickTableViewTapHandler::QQuickTableViewTapHandler(QQuickTableView *vie
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef bool (*CuteQQuickTableViewTapHandlerCall0)(const void *, const QPointerEvent *, const QEventPoint *, int *);
+typedef void (*CuteQQuickTableViewTapHandlerCall1)(const void *, QQuickPointerHandler *, int, QPointerEvent *, QEventPoint *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickTableViewTapHandlerCall1)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQuickTableViewTapHandlerCall2)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickTableViewTapHandlerCall2)(const void *, QPointerEvent *, int *);
-typedef void (*CuteQQuickTableViewTapHandlerCall3)(const void *, QPointerEvent *, int *);
-typedef void (*CuteQQuickTableViewTapHandlerCall4)(const void *, int *);
-typedef void (*CuteQQuickTableViewTapHandlerCall5)(const void *, int *);
+typedef void (*CuteQQuickTableViewTapHandlerCall3)(const void *, QPointerEvent *, QEventPoint *, int *);
+typedef bool (*CuteQQuickTableViewTapHandlerCall4)(const void *, QPointerEvent *, int *);
+typedef void (*CuteQQuickTableViewTapHandlerCall5)(const void *, QPointerEvent *, int *);
+typedef void (*CuteQQuickTableViewTapHandlerCall6)(const void *, int *);
+typedef void (*CuteQQuickTableViewTapHandlerCall7)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickTableViewTapHandlerCall6)(const void *, QEvent *, int *);
+typedef bool (*CuteQQuickTableViewTapHandlerCall8)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickTableViewTapHandlerCall7)(const void *, QQuickItem *, int *);
-typedef void (*CuteQQuickTableViewTapHandlerCall8)(const void *, int *);
-typedef bool (*CuteQQuickTableViewTapHandlerCall9)(const void *, QPointerEvent *, const QEventPoint *, int *);
-typedef bool (*CuteQQuickTableViewTapHandlerCall10)(const void *, QPointerEvent *, const QEventPoint *, QObject *, int *);
+typedef void (*CuteQQuickTableViewTapHandlerCall9)(const void *, QQuickItem *, int *);
+typedef void (*CuteQQuickTableViewTapHandlerCall10)(const void *, int *);
+typedef bool (*CuteQQuickTableViewTapHandlerCall11)(const void *, QPointerEvent *, const QEventPoint *, int *);
+typedef bool (*CuteQQuickTableViewTapHandlerCall12)(const void *, QPointerEvent *, const QEventPoint *, QObject *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickTableViewTapHandlerCall11)(const void *, QObject *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickTableViewTapHandlerCall12)(const void *, QChildEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickTableViewTapHandlerCall13)(const void *, QEvent *, int *);
+typedef bool (*CuteQQuickTableViewTapHandlerCall13)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickTableViewTapHandlerCall14)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickTableViewTapHandlerCall14)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickTableViewTapHandlerCall15)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickTableViewTapHandlerCall15)(const void *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickTableViewTapHandlerCall16)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickTableViewTapHandlerCall17)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQQuickTableViewTapHandler : public QQuickTableViewTapHandler {
 public:
   using QQuickTableViewTapHandler::QQuickTableViewTapHandler;
-  void *taken[16] = {};
+  void *taken[18] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QQuickPointerHandler15wantsEventPointEPK13QPointerEventRK11QEventPoint")) {
       taken[0] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN20QQuickPointerHandler13onGrabChangedEPS_N15QPointingDevice14GrabTransitionEP13QPointerEventR11QEventPoint")) {
       taken[1] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN20QQuickPointerHandler17wantsPointerEventEP13QPointerEvent")) {
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQuickPointerHandler22handlePointerEventImplEP13QPointerEvent")) {
+#endif  // !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN24QQuickSinglePointHandler16handleEventPointEP13QPointerEventR11QEventPoint")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQmlParserStatus10classBeginEv")) {
+    if (!std::strcmp(key, "_ZN20QQuickPointerHandler17wantsPointerEventEP13QPointerEvent")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQmlParserStatus17componentCompleteEv")) {
+    if (!std::strcmp(key, "_ZN20QQuickPointerHandler22handlePointerEventImplEP13QPointerEvent")) {
       taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QQmlParserStatus10classBeginEv")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QQmlParserStatus17componentCompleteEv")) {
+      taken[7] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[6] = call;
+      taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN20QQuickPointerHandler15onTargetChangedEP10QQuickItem")) {
-      taken[7] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN20QQuickPointerHandler15onActiveChangedEv")) {
-      taken[8] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN20QQuickPointerHandler7canGrabEP13QPointerEventRK11QEventPoint")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQuickPointerHandler21approveGrabTransitionEP13QPointerEventRK11QEventPointP7QObject")) {
+    if (!std::strcmp(key, "_ZN20QQuickPointerHandler15onActiveChangedEv")) {
       taken[10] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QQuickPointerHandler7canGrabEP13QPointerEventRK11QEventPoint")) {
+      taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QQuickPointerHandler21approveGrabTransitionEP13QPointerEventRK11QEventPointP7QObject")) {
+      taken[12] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[11] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[12] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[15] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[16] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -267,12 +277,29 @@ public:
     return QQuickTableViewTapHandler::wantsEventPoint(event, point);
   }
 
-#if !defined(QT_NO_QOBJECT)
-  //  void QQuickTapHandler::timerEvent(QTimerEvent *event)
-  void timerEvent(QTimerEvent *event) override {
+  //  void QQuickTapHandler::onGrabChanged(QQuickPointerHandler *grabber,
+  //      QPointingDevice::GrabTransition transition, QPointerEvent *ev,
+  //      QEventPoint &point)
+  void onGrabChanged(
+      QQuickPointerHandler *grabber,
+      QPointingDevice::GrabTransition transition,
+      QPointerEvent *ev,
+      QEventPoint &point) override {
     if (taken[1]) {
       int handled = 0;
       CuteQQuickTableViewTapHandlerCall1 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall1>(taken[1]);
+      call(this, grabber, static_cast<int>(transition), ev, &point, &handled);
+      if (handled) return;
+    }
+    QQuickTapHandler::onGrabChanged(grabber, transition, ev, point);
+  }
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QQuickTapHandler::timerEvent(QTimerEvent *event)
+  void timerEvent(QTimerEvent *event) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQQuickTableViewTapHandlerCall2 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall2>(taken[2]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -280,12 +307,24 @@ public:
   }
 #endif  // !defined(QT_NO_QOBJECT)
 
+  //  void QQuickTapHandler::handleEventPoint(QPointerEvent *event,
+  //      QEventPoint &point)
+  void handleEventPoint(QPointerEvent *event, QEventPoint &point) override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQQuickTableViewTapHandlerCall3 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall3>(taken[3]);
+      call(this, event, &point, &handled);
+      if (handled) return;
+    }
+    QQuickTapHandler::handleEventPoint(event, point);
+  }
+
   //  bool QQuickSinglePointHandler::wantsPointerEvent(QPointerEvent
   //      *event)
   bool wantsPointerEvent(QPointerEvent *event) override {
-    if (taken[2]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall2 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall2>(taken[2]);
+      CuteQQuickTableViewTapHandlerCall4 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall4>(taken[4]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -295,9 +334,9 @@ public:
   //  void QQuickSinglePointHandler::handlePointerEventImpl(QPointerEvent
   //      *event)
   void handlePointerEventImpl(QPointerEvent *event) override {
-    if (taken[3]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall3 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall3>(taken[3]);
+      CuteQQuickTableViewTapHandlerCall5 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall5>(taken[5]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -306,9 +345,9 @@ public:
 
   //  void QQuickPointerHandler::classBegin()
   void classBegin() override {
-    if (taken[4]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall4 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall4>(taken[4]);
+      CuteQQuickTableViewTapHandlerCall6 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall6>(taken[6]);
       call(this, &handled);
       if (handled) return;
     }
@@ -317,9 +356,9 @@ public:
 
   //  void QQuickPointerHandler::componentComplete()
   void componentComplete() override {
-    if (taken[5]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall5 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall5>(taken[5]);
+      CuteQQuickTableViewTapHandlerCall7 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall7>(taken[7]);
       call(this, &handled);
       if (handled) return;
     }
@@ -329,9 +368,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QQuickPointerHandler::event(QEvent *a0)
   bool event(QEvent *a0) override {
-    if (taken[6]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall6 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall6>(taken[6]);
+      CuteQQuickTableViewTapHandlerCall8 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall8>(taken[8]);
       bool given = call(this, a0, &handled);
       if (handled) return given;
     }
@@ -341,9 +380,9 @@ public:
 
   //  void QQuickPointerHandler::onTargetChanged(QQuickItem *oldTarget)
   void onTargetChanged(QQuickItem *oldTarget) override {
-    if (taken[7]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall7 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall7>(taken[7]);
+      CuteQQuickTableViewTapHandlerCall9 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall9>(taken[9]);
       call(this, oldTarget, &handled);
       if (handled) return;
     }
@@ -352,9 +391,9 @@ public:
 
   //  void QQuickPointerHandler::onActiveChanged()
   void onActiveChanged() override {
-    if (taken[8]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall8 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall8>(taken[8]);
+      CuteQQuickTableViewTapHandlerCall10 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall10>(taken[10]);
       call(this, &handled);
       if (handled) return;
     }
@@ -364,9 +403,9 @@ public:
   //  bool QQuickPointerHandler::canGrab(QPointerEvent *event, const
   //      QEventPoint &point)
   bool canGrab(QPointerEvent *event, const QEventPoint &point) override {
-    if (taken[9]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall9 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall9>(taken[9]);
+      CuteQQuickTableViewTapHandlerCall11 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall11>(taken[11]);
       bool given = call(this, event, &point, &handled);
       if (handled) return given;
     }
@@ -379,9 +418,9 @@ public:
       QPointerEvent *event,
       const QEventPoint &point,
       QObject *proposedGrabber) override {
-    if (taken[10]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall10 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall10>(taken[10]);
+      CuteQQuickTableViewTapHandlerCall12 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall12>(taken[12]);
       bool given = call(this, event, &point, proposedGrabber, &handled);
       if (handled) return given;
     }
@@ -391,9 +430,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[11]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall11 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall11>(taken[11]);
+      CuteQQuickTableViewTapHandlerCall13 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall13>(taken[13]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -404,9 +443,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[12]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall12 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall12>(taken[12]);
+      CuteQQuickTableViewTapHandlerCall14 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall14>(taken[14]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -417,9 +456,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[13]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall13 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall13>(taken[13]);
+      CuteQQuickTableViewTapHandlerCall15 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall15>(taken[15]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -430,9 +469,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall14 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall14>(taken[14]);
+      CuteQQuickTableViewTapHandlerCall16 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall16>(taken[16]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -443,9 +482,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[15]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQQuickTableViewTapHandlerCall15 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall15>(taken[15]);
+      CuteQQuickTableViewTapHandlerCall17 call = reinterpret_cast<CuteQQuickTableViewTapHandlerCall17>(taken[17]);
       call(this, &signal, &handled);
       if (handled) return;
     }

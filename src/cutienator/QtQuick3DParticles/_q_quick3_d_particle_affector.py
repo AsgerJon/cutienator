@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -901,6 +901,7 @@ class QQuick3DParticleAffector(QQuick3DNode):
 
   @overload(QQuick3DParticleData, QQuick3DParticleDataCurrent, float)
   @overload(QQuick3DParticleData, NoneType, float)
+  @abstract
   def affectParticle(
       self,
       sd: QQuick3DParticleData,
@@ -908,8 +909,11 @@ class QQuick3DParticleAffector(QQuick3DNode):
       time: float,
   ) -> None:
     """
-    Calls Qt's 'void QQuick3DParticleAffector::affectParticle(const
-    QQuick3DParticleData &sd, QQuick3DParticleDataCurrent *d, float time)'.
+    Qt's 'void QQuick3DParticleAffector::affectParticle(const
+    QQuick3DParticleData &sd, QQuick3DParticleDataCurrent *d, float time)',
+    an abstract method: a class built on QQuick3DParticleAffector writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquick3dparticleaffector.html#affectParticle
@@ -928,14 +932,6 @@ class QQuick3DParticleAffector(QQuick3DNode):
     time : float
       Passed on as it is.
     """
-    #  void QQuick3DParticleAffector::affectParticle(const
-    #      QQuick3DParticleData &sd, QQuick3DParticleDataCurrent *d, float
-    #      time)
-    self.uglySide.call(
-        'ritual_ZN24QQuick3DParticleAffector14affectParticleERK20QQuick3DPa'
-        'rticleDataP27QQuick3DParticleDataCurrentf',
-        self._valueOf(sd), self._addressOf(d), time,
-    )
 
   @staticmethod
   def particles(*__, **_) -> Never:

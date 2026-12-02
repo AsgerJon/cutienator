@@ -23,6 +23,9 @@
     ],
     "ritual_take_QWebEngineUrlRequestInterceptor": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN31QWebEngineUrlRequestInterceptorC1EP7QObject": [
+      "address", "address"
     ]
   }
 }

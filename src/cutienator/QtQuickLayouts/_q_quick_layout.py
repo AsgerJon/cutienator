@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -478,10 +478,13 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     return QMetaObject._cuteAt(address)
 
   @overload(Qt.SizeHint)
+  @abstract
   def sizeHint(self, whichSizeHint: Qt.SizeHint) -> QSizeF:
     """
-    Calls Qt's 'QSizeF QQuickLayout::sizeHint(Qt::SizeHint whichSizeHint)
-    const'.
+    Qt's 'QSizeF QQuickLayout::sizeHint(Qt::SizeHint whichSizeHint) const',
+    an abstract method: a class built on QQuickLayout writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquicklayout.html#sizeHint
 
@@ -497,18 +500,15 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
-    #  QSizeF QQuickLayout::sizeHint(Qt::SizeHint whichSizeHint) const
-    address = self.uglySide.call(
-        'ritual_ZNK12QQuickLayout8sizeHintEN2Qt8SizeHintE',
-        whichSizeHint.value,
-    )
-    from ..QtCore import QSizeF
-    return QSizeF._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def itemAt(self, index: int) -> Optional[QQuickItem]:
     """
-    Calls Qt's 'QQuickItem *QQuickLayout::itemAt(int index) const'.
+    Qt's 'QQuickItem *QQuickLayout::itemAt(int index) const', an abstract
+    method: a class built on QQuickLayout writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquicklayout.html#itemAt
 
@@ -525,18 +525,16 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQuickItem *QQuickLayout::itemAt(int index) const
-    address = self.uglySide.call('ritual_ZNK12QQuickLayout6itemAtEi', index)
-    return QQuickItem._cuteAt(address)
 
+  @abstract
   def itemCount(self) -> int:
     """
-    Calls Qt's 'int QQuickLayout::itemCount() const'.
+    Qt's 'int QQuickLayout::itemCount() const', an abstract method: a class
+    built on QQuickLayout writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquicklayout.html#itemCount
     """
-    #  int QQuickLayout::itemCount() const
-    return self.uglySide.call('ritual_ZNK12QQuickLayout9itemCountEv')
 
   @overload(QQuickItem)
   @overload(NoneType)
@@ -631,14 +629,17 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
 
   @overload(QQuickItem, Qt.Alignment)
   @overload(NoneType, Qt.Alignment)
+  @abstract
   def setAlignment(
       self,
       item: Optional[QQuickItem],
       align: Qt.Alignment,
   ) -> None:
     """
-    Calls Qt's 'void QQuickLayout::setAlignment(QQuickItem *item,
-    Qt::Alignment align)'.
+    Qt's 'void QQuickLayout::setAlignment(QQuickItem *item, Qt::Alignment
+    align)', an abstract method: a class built on QQuickLayout writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquicklayout.html#setAlignment
 
@@ -652,15 +653,10 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     align : Qt.Alignment
       Passed on as its number.
     """
-    #  void QQuickLayout::setAlignment(QQuickItem *item, Qt::Alignment align)
-    self.uglySide.call(
-        'ritual_ZN12QQuickLayout12setAlignmentEP10QQuickItem6QFlagsIN2Qt13A'
-        'lignmentFlagEE',
-        self._addressOf(item), align.value,
-    )
 
   @overload(QQuickItem, int, Qt.Orientation)
   @overload(NoneType, int, Qt.Orientation)
+  @abstract
   def setStretchFactor(
       self,
       item: Optional[QQuickItem],
@@ -668,8 +664,10 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
       orient: Qt.Orientation,
   ) -> None:
     """
-    Calls Qt's 'void QQuickLayout::setStretchFactor(QQuickItem *item, int
-    stretchFactor, Qt::Orientation orient)'.
+    Qt's 'void QQuickLayout::setStretchFactor(QQuickItem *item, int
+    stretchFactor, Qt::Orientation orient)', an abstract method: a class
+    built on QQuickLayout writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquicklayout.html#setStretchFactor
 
@@ -686,13 +684,6 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     orient : Qt.Orientation
       Passed on as its number.
     """
-    #  void QQuickLayout::setStretchFactor(QQuickItem *item, int
-    #      stretchFactor, Qt::Orientation orient)
-    self.uglySide.call(
-        'ritual_ZN12QQuickLayout16setStretchFactorEP10QQuickItemiN2Qt11Orie'
-        'ntationE',
-        self._addressOf(item), stretchFactor, orient.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -794,15 +785,17 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN12QQuickLayout10invalidateEP10QQuickItem'
     self.uglySide.call(ritual, self._addressOf(childItem))
 
+  @abstract
   def updateLayoutItems(self) -> None:
     """
-    Calls Qt's 'void QQuickLayout::updateLayoutItems()'.
+    Qt's 'void QQuickLayout::updateLayoutItems()', an abstract method: a
+    class built on QQuickLayout writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquicklayout.html#updateLayoutItems
     """
-    #  void QQuickLayout::updateLayoutItems()
-    self.uglySide.call('ritual_ZN12QQuickLayout17updateLayoutItemsEv')
 
   @overload()
   @overload(EnsureLayoutItemsUpdatedOptions)

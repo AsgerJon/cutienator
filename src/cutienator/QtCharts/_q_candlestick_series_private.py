@@ -903,10 +903,15 @@ class QCandlestickSeriesPrivate(QAbstractSeriesPrivate):
     """
     #  void QCandlestickSeriesPrivate::initializeAnimations(QChart::
     #      AnimationOptions options, int duration, QEasingCurve &curve)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN25QCandlestickSeriesPrivate20initializeAnimationsE6QFlags'
-        'IN6QChart15AnimationOptionEEiR12QEasingCurve',
-        options.value, duration, self._addressOf(curve),
+        'IN6QChart15AnimationOptionEEiR12QEasingCurve')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QCandlestickSeriesPrivate20initializeAnimationsE6'
+          'QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve')
+    self.uglySide.call(
+        ritual, options.value, duration, self._addressOf(curve),
     )
 
   @overload(QLegend)

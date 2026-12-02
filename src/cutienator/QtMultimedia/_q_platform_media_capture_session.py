@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -607,10 +607,14 @@ class QPlatformMediaCaptureSession(QObject):
 
   @overload(QPlatformAudioInput)
   @overload(NoneType)
+  @abstract
   def setAudioInput(self, input: Optional[QPlatformAudioInput]) -> None:
     """
-    Calls Qt's 'void
-    QPlatformMediaCaptureSession::setAudioInput(QPlatformAudioInput *input)'.
+    Qt's 'void
+    QPlatformMediaCaptureSession::setAudioInput(QPlatformAudioInput *input)',
+    an abstract method: a class built on QPlatformMediaCaptureSession writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediacapturesession.html#setAudioInput
@@ -622,13 +626,6 @@ class QPlatformMediaCaptureSession(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformMediaCaptureSession::setAudioInput(QPlatformAudioInput
-    #      *input)
-    self.uglySide.call(
-        'ritual_ZN28QPlatformMediaCaptureSession13setAudioInputEP19QPlatfor'
-        'mAudioInput',
-        self._addressOf(input),
-    )
 
   @overload(QPlatformAudioBufferInput)
   @overload(NoneType)
@@ -763,9 +760,13 @@ class QPlatformMediaCaptureSession(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def camera(self) -> Optional[int]:
     """
-    Calls Qt's 'QPlatformCamera *QPlatformMediaCaptureSession::camera()'.
+    Qt's 'QPlatformCamera *QPlatformMediaCaptureSession::camera()', an
+    abstract method: a class built on QPlatformMediaCaptureSession writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediacapturesession.html#camera
@@ -777,10 +778,6 @@ class QPlatformMediaCaptureSession(QObject):
       The address Qt gave back, a 'QPlatformCamera *', as a number; None when
       Qt gave back no address.
     """
-    #  QPlatformCamera *QPlatformMediaCaptureSession::camera()
-    return self.uglySide.call(
-        'ritual_ZN28QPlatformMediaCaptureSession6cameraEv',
-    )
 
   def screenCapture(self) -> Optional[QPlatformSurfaceCapture]:
     """
@@ -853,10 +850,14 @@ class QPlatformMediaCaptureSession(QObject):
     from . import QPlatformVideoFrameInput
     return QPlatformVideoFrameInput._cuteAt(address)
 
+  @abstract
   def imageCapture(self) -> Optional[int]:
     """
-    Calls Qt's 'QPlatformImageCapture
-    *QPlatformMediaCaptureSession::imageCapture()'.
+    Qt's 'QPlatformImageCapture
+    *QPlatformMediaCaptureSession::imageCapture()', an abstract method: a
+    class built on QPlatformMediaCaptureSession writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediacapturesession.html#imageCapture
@@ -868,15 +869,15 @@ class QPlatformMediaCaptureSession(QObject):
       The address Qt gave back, a 'QPlatformImageCapture *', as a number;
       None when Qt gave back no address.
     """
-    #  QPlatformImageCapture *QPlatformMediaCaptureSession::imageCapture()
-    return self.uglySide.call(
-        'ritual_ZN28QPlatformMediaCaptureSession12imageCaptureEv',
-    )
 
+  @abstract
   def mediaRecorder(self) -> Optional[QPlatformMediaRecorder]:
     """
-    Calls Qt's 'QPlatformMediaRecorder
-    *QPlatformMediaCaptureSession::mediaRecorder()'.
+    Qt's 'QPlatformMediaRecorder
+    *QPlatformMediaCaptureSession::mediaRecorder()', an abstract method: a
+    class built on QPlatformMediaCaptureSession writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediacapturesession.html#mediaRecorder
@@ -888,12 +889,6 @@ class QPlatformMediaCaptureSession(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlatformMediaRecorder *QPlatformMediaCaptureSession::mediaRecorder()
-    address = self.uglySide.call(
-        'ritual_ZN28QPlatformMediaCaptureSession13mediaRecorderEv',
-    )
-    from . import QPlatformMediaRecorder
-    return QPlatformMediaRecorder._cuteAt(address)
 
   def cameraChanged(self) -> None:
     """

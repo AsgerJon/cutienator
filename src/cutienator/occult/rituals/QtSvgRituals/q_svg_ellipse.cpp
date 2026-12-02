@@ -16,24 +16,54 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef bool (*CuteQSvgEllipseCall0)(const void *, const QPainter *, const QSvgExtraStates *, int *);
-typedef int (*CuteQSvgEllipseCall1)(const void *, int *);
-typedef bool (*CuteQSvgEllipseCall2)(const void *, int *);
+typedef void (*CuteQSvgEllipseCall1)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef int (*CuteQSvgEllipseCall2)(const void *, int *);
+typedef const QRectF * (*CuteQSvgEllipseCall3)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgEllipseCall4)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgEllipseCall5)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgEllipseCall6)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgEllipseCall7)(const void *, int *);
+typedef bool (*CuteQSvgEllipseCall8)(const void *, QPainter *, QSvgExtraStates *, int *);
 class CuteQSvgEllipse : public QSvgEllipse {
 public:
   using QSvgEllipse::QSvgEllipse;
-  void *taken[3] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
+    if (!std::strcmp(key, "_ZN8QSvgNode11drawCommandEP8QPainterR15QSvgExtraStates")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
       taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates")) {
+      taken[8] = call;
       return true;
     }
     return false;
@@ -53,26 +83,105 @@ public:
     return QSvgEllipse::separateFillStroke(a0, a1);
   }
 
-  //  Type QSvgEllipse::type() const
-  QSvgNode::Type type() const override {
+  //  void QSvgEllipse::drawCommand(QPainter *p, QSvgExtraStates &states)
+  void drawCommand(QPainter *p, QSvgExtraStates &states) override {
     if (taken[1]) {
       int handled = 0;
       CuteQSvgEllipseCall1 call = reinterpret_cast<CuteQSvgEllipseCall1>(taken[1]);
+      call(this, p, &states, &handled);
+      if (handled) return;
+    }
+    QSvgEllipse::drawCommand(p, states);
+  }
+
+  //  Type QSvgEllipse::type() const
+  QSvgNode::Type type() const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQSvgEllipseCall2 call = reinterpret_cast<CuteQSvgEllipseCall2>(taken[2]);
       int given = call(this, &handled);
       if (handled) return static_cast<QSvgNode::Type>(given);
     }
     return QSvgEllipse::type();
   }
 
+  //  QRectF QSvgEllipse::internalFastBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF internalFastBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQSvgEllipseCall3 call = reinterpret_cast<CuteQSvgEllipseCall3>(taken[3]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgEllipse::internalFastBounds(p, states);
+  }
+
+  //  QRectF QSvgEllipse::internalBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF internalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQSvgEllipseCall4 call = reinterpret_cast<CuteQSvgEllipseCall4>(taken[4]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgEllipse::internalBounds(p, states);
+  }
+
+  //  QRectF QSvgEllipse::decoratedInternalBounds(QPainter *p,
+  //      QSvgExtraStates &states) const
+  QRectF decoratedInternalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQSvgEllipseCall5 call = reinterpret_cast<CuteQSvgEllipseCall5>(taken[5]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgEllipse::decoratedInternalBounds(p, states);
+  }
+
+  //  QRectF QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF decoratedBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQSvgEllipseCall6 call = reinterpret_cast<CuteQSvgEllipseCall6>(taken[6]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgNode::decoratedBounds(p, states);
+  }
+
   //  bool QSvgNode::requiresGroupRendering() const
   bool requiresGroupRendering() const override {
-    if (taken[2]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQSvgEllipseCall2 call = reinterpret_cast<CuteQSvgEllipseCall2>(taken[2]);
+      CuteQSvgEllipseCall7 call = reinterpret_cast<CuteQSvgEllipseCall7>(taken[7]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
     return QSvgNode::requiresGroupRendering();
+  }
+
+  //  bool QSvgNode::shouldDrawNode(QPainter *p, QSvgExtraStates &states)
+  //      const
+  bool shouldDrawNode(QPainter *p, QSvgExtraStates &states) const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQSvgEllipseCall8 call = reinterpret_cast<CuteQSvgEllipseCall8>(taken[8]);
+      bool given = call(this, p, &states, &handled);
+      if (handled) return given;
+    }
+    return QSvgNode::shouldDrawNode(p, states);
   }
 };
 
@@ -193,4 +302,47 @@ void ritual_set_11QSvgEllipse8m_bounds(
     QSvgEllipse *self,
     const QRectF *value) {
   self->m_bounds = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QSvgEllipse::drawCommand(QPainter *p, QSvgExtraStates &states)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN11QSvgEllipse11drawCommandEP8QPainterR15QSvgExtraStates(
+    QSvgEllipse *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  self->QSvgEllipse::drawCommand(p, *states);
+}
+
+//  QRectF QSvgEllipse::internalFastBounds(QPainter *p, QSvgExtraStates
+//      &states) const
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_own_ZNK11QSvgEllipse18internalFastBoundsEP8QPainterR15QSvgExtraStates(
+    const QSvgEllipse *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  return new QRectF(self->QSvgEllipse::internalFastBounds(p, *states));
+}
+
+//  QRectF QSvgEllipse::internalBounds(QPainter *p, QSvgExtraStates &states)
+//      const
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_own_ZNK11QSvgEllipse14internalBoundsEP8QPainterR15QSvgExtraStates(
+    const QSvgEllipse *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  return new QRectF(self->QSvgEllipse::internalBounds(p, *states));
+}
+
+//  QRectF QSvgEllipse::decoratedInternalBounds(QPainter *p, QSvgExtraStates
+//      &states) const
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_own_ZNK11QSvgEllipse23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates(
+    const QSvgEllipse *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  return new QRectF(self->QSvgEllipse::decoratedInternalBounds(p, *states));
 }

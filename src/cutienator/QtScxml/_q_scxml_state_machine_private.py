@@ -1557,6 +1557,11 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   #  QScxmlStateMachinePrivate is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QMetaObject',)
 
+  #  A C++ QScxmlStateMachinePrivate Python makes is of a C++ class of ours,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QScxmlStateMachinePrivate'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -3124,16 +3129,14 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     """
     Qt's 'std::vector<int> QScxmlStateMachinePrivate::getChildStates(const
     StateTable::State &state) const': the compiler refuses its ritual as it
-    would be written here: use of undeclared identifier 'StateTable'; did you
-    mean 'QScxmlExecutableContent::StateTable'?.
+    would be written here: use of undeclared identifier 'StateTable'.
     """
     raise NotImplementedError(
         "'QScxmlStateMachinePrivate.getChildStates' has no cute function "
         "yet. Qt's 'std::vector<int> "
         "QScxmlStateMachinePrivate::getChildStates(const StateTable::State "
         "&state) const': the compiler refuses its ritual as it would be "
-        "written here: use of undeclared identifier 'StateTable'; did you "
-        "mean 'QScxmlExecutableContent::StateTable'?.")
+        "written here: use of undeclared identifier 'StateTable'.")
 
   @staticmethod
   def historyStates(*__, **_) -> Never:
@@ -3152,16 +3155,14 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     """
     Qt's 'bool QScxmlStateMachinePrivate::nameMatch(const StateTable::Array
     &patterns, QScxmlEvent *event) const': the compiler refuses its ritual as
-    it would be written here: use of undeclared identifier 'StateTable'; did
-    you mean 'QScxmlExecutableContent::StateTable'?.
+    it would be written here: use of undeclared identifier 'StateTable'.
     """
     raise NotImplementedError(
         "'QScxmlStateMachinePrivate.nameMatch' has no cute function yet. "
         "Qt's 'bool QScxmlStateMachinePrivate::nameMatch(const "
         "StateTable::Array &patterns, QScxmlEvent *event) const': the "
         "compiler refuses its ritual as it would be written here: use of "
-        "undeclared identifier 'StateTable'; did you mean "
-        "'QScxmlExecutableContent::StateTable'?.")
+        "undeclared identifier 'StateTable'.")
 
   @staticmethod
   def selectTransitions(*__, **_) -> Never:

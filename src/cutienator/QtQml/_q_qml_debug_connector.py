@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -340,23 +340,26 @@ class QQmlDebugConnector(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def blockingMode(self) -> bool:
     """
-    Calls Qt's 'bool QQmlDebugConnector::blockingMode() const'.
+    Qt's 'bool QQmlDebugConnector::blockingMode() const', an abstract method:
+    a class built on QQmlDebugConnector writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugconnector.html#blockingMode
     """
-    #  bool QQmlDebugConnector::blockingMode() const
-    return self.uglySide.call(
-        'ritual_ZNK18QQmlDebugConnector12blockingModeEv',
-    )
 
   @overload(str)
+  @abstract
   def service(self, name: str) -> Optional[QQmlDebugService]:
     """
-    Calls Qt's 'QQmlDebugService *QQmlDebugConnector::service(const QString
-    &name) const'.
+    Qt's 'QQmlDebugService *QQmlDebugConnector::service(const QString &name)
+    const', an abstract method: a class built on QQmlDebugConnector writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmldebugconnector.html#service
 
@@ -373,19 +376,16 @@ class QQmlDebugConnector(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQmlDebugService *QQmlDebugConnector::service(const QString &name)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK18QQmlDebugConnector7serviceERK7QString', name,
-    )
-    from . import QQmlDebugService
-    return QQmlDebugService._cuteAt(address)
 
   @overload(QJSEngine)
   @overload(NoneType)
+  @abstract
   def hasEngine(self, engine: Optional[QJSEngine]) -> bool:
     """
-    Calls Qt's 'bool QQmlDebugConnector::hasEngine(QJSEngine *engine) const'.
+    Qt's 'bool QQmlDebugConnector::hasEngine(QJSEngine *engine) const', an
+    abstract method: a class built on QQmlDebugConnector writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmldebugconnector.html#hasEngine
 
@@ -396,11 +396,6 @@ class QQmlDebugConnector(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlDebugConnector::hasEngine(QJSEngine *engine) const
-    return self.uglySide.call(
-        'ritual_ZNK18QQmlDebugConnector9hasEngineEP9QJSEngine',
-        self._addressOf(engine),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,9 +448,13 @@ class QQmlDebugConnector(QObject):
 
   @overload(QJSEngine)
   @overload(NoneType)
+  @abstract
   def addEngine(self, engine: Optional[QJSEngine]) -> None:
     """
-    Calls Qt's 'void QQmlDebugConnector::addEngine(QJSEngine *engine)'.
+    Qt's 'void QQmlDebugConnector::addEngine(QJSEngine *engine)', an abstract
+    method: a class built on QQmlDebugConnector writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmldebugconnector.html#addEngine
 
@@ -466,17 +465,16 @@ class QQmlDebugConnector(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlDebugConnector::addEngine(QJSEngine *engine)
-    self.uglySide.call(
-        'ritual_ZN18QQmlDebugConnector9addEngineEP9QJSEngine',
-        self._addressOf(engine),
-    )
 
   @overload(QJSEngine)
   @overload(NoneType)
+  @abstract
   def removeEngine(self, engine: Optional[QJSEngine]) -> None:
     """
-    Calls Qt's 'void QQmlDebugConnector::removeEngine(QJSEngine *engine)'.
+    Qt's 'void QQmlDebugConnector::removeEngine(QJSEngine *engine)', an
+    abstract method: a class built on QQmlDebugConnector writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugconnector.html#removeEngine
@@ -488,22 +486,20 @@ class QQmlDebugConnector(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlDebugConnector::removeEngine(QJSEngine *engine)
-    self.uglySide.call(
-        'ritual_ZN18QQmlDebugConnector12removeEngineEP9QJSEngine',
-        self._addressOf(engine),
-    )
 
   @overload(str, QQmlDebugService)
   @overload(str, NoneType)
+  @abstract
   def addService(
       self,
       name: str,
       service: Optional[QQmlDebugService],
   ) -> bool:
     """
-    Calls Qt's 'bool QQmlDebugConnector::addService(const QString &name,
-    QQmlDebugService *service)'.
+    Qt's 'bool QQmlDebugConnector::addService(const QString &name,
+    QQmlDebugService *service)', an abstract method: a class built on
+    QQmlDebugConnector writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmldebugconnector.html#addService
 
@@ -517,18 +513,15 @@ class QQmlDebugConnector(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlDebugConnector::addService(const QString &name,
-    #      QQmlDebugService *service)
-    return self.uglySide.call(
-        'ritual_ZN18QQmlDebugConnector10addServiceERK7QStringP16QQmlDebugSe'
-        'rvice',
-        name, self._addressOf(service),
-    )
 
   @overload(str)
+  @abstract
   def removeService(self, name: str) -> bool:
     """
-    Calls Qt's 'bool QQmlDebugConnector::removeService(const QString &name)'.
+    Qt's 'bool QQmlDebugConnector::removeService(const QString &name)', an
+    abstract method: a class built on QQmlDebugConnector writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugconnector.html#removeService
@@ -539,10 +532,6 @@ class QQmlDebugConnector(QObject):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QQmlDebugConnector::removeService(const QString &name)
-    return self.uglySide.call(
-        'ritual_ZN18QQmlDebugConnector13removeServiceERK7QString', name,
-    )
 
   @overload()
   @overload(QHash[str, QVariant])

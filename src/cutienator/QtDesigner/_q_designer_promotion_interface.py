@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -466,6 +466,7 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(str, str, QString)
   @overload(str, str, NoneType)
+  @abstract
   def setPromotedClassIncludeFile(
       self,
       className: str,
@@ -473,9 +474,11 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       errorMessage: Optional[QString],
   ) -> bool:
     """
-    Calls Qt's 'bool
-    QDesignerPromotionInterface::setPromotedClassIncludeFile(const QString
-    &className, const QString &includeFile, QString *errorMessage)'.
+    Qt's 'bool QDesignerPromotionInterface::setPromotedClassIncludeFile(const
+    QString &className, const QString &includeFile, QString *errorMessage)',
+    an abstract method: a class built on QDesignerPromotionInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpromotioninterface.html
@@ -493,14 +496,6 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QDesignerPromotionInterface::setPromotedClassIncludeFile(const
-    #      QString &className, const QString &includeFile, QString
-    #      *errorMessage)
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerPromotionInterface27setPromotedClassIncludeFil'
-        'eERK7QStringS2_PS0_',
-        className, includeFile, self._addressOf(errorMessage),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -549,6 +544,7 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(str, str, str, QString)
   @overload(str, str, str, NoneType)
+  @abstract
   def addPromotedClass(
       self,
       baseClass: str,
@@ -557,9 +553,12 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       errorMessage: Optional[QString],
   ) -> bool:
     """
-    Calls Qt's 'bool QDesignerPromotionInterface::addPromotedClass(const
-    QString &baseClass, const QString &className, const QString &includeFile,
-    QString *errorMessage)'.
+    Qt's 'bool QDesignerPromotionInterface::addPromotedClass(const QString
+    &baseClass, const QString &className, const QString &includeFile, QString
+    *errorMessage)', an abstract method: a class built on
+    QDesignerPromotionInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpromotioninterface.html#addPromotedClass
@@ -580,25 +579,21 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QDesignerPromotionInterface::addPromotedClass(const QString
-    #      &baseClass, const QString &className, const QString &includeFile,
-    #      QString *errorMessage)
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerPromotionInterface16addPromotedClassERK7QStrin'
-        'gS2_S2_PS0_',
-        baseClass, className, includeFile, self._addressOf(errorMessage),
-    )
 
   @overload(str, QString)
   @overload(str, NoneType)
+  @abstract
   def removePromotedClass(
       self,
       className: str,
       errorMessage: Optional[QString],
   ) -> bool:
     """
-    Calls Qt's 'bool QDesignerPromotionInterface::removePromotedClass(const
-    QString &className, QString *errorMessage)'.
+    Qt's 'bool QDesignerPromotionInterface::removePromotedClass(const QString
+    &className, QString *errorMessage)', an abstract method: a class built on
+    QDesignerPromotionInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpromotioninterface.html
@@ -613,16 +608,10 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QDesignerPromotionInterface::removePromotedClass(const QString
-    #      &className, QString *errorMessage)
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerPromotionInterface19removePromotedClassERK7QSt'
-        'ringPS0_',
-        className, self._addressOf(errorMessage),
-    )
 
   @overload(str, str, QString)
   @overload(str, str, NoneType)
+  @abstract
   def changePromotedClassName(
       self,
       oldClassName: str,
@@ -630,9 +619,12 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       errorMessage: Optional[QString],
   ) -> bool:
     """
-    Calls Qt's 'bool
-    QDesignerPromotionInterface::changePromotedClassName(const QString
-    &oldClassName, const QString &newClassName, QString *errorMessage)'.
+    Qt's 'bool QDesignerPromotionInterface::changePromotedClassName(const
+    QString &oldClassName, const QString &newClassName, QString
+    *errorMessage)', an abstract method: a class built on
+    QDesignerPromotionInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpromotioninterface.html
@@ -650,14 +642,6 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QDesignerPromotionInterface::changePromotedClassName(const
-    #      QString &oldClassName, const QString &newClassName, QString
-    #      *errorMessage)
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerPromotionInterface23changePromotedClassNameERK'
-        '7QStringS2_PS0_',
-        oldClassName, newClassName, self._addressOf(errorMessage),
-    )
 
   @staticmethod
   def promotedClasses(*__, **_) -> Never:

@@ -296,7 +296,7 @@ class QLottieFillEffect(QLottieBase):
       change: the change is seen in the object.
     """
     #  void QLottieFillEffect::render(QLottieRenderer &renderer) const
-    self.uglySide.call(
-        'ritual_ZNK17QLottieFillEffect6renderER15QLottieRenderer',
-        self._addressOf(renderer),
-    )
+    ritual = 'ritual_ZNK17QLottieFillEffect6renderER15QLottieRenderer'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QLottieFillEffect6renderER15QLottieRenderer'
+    self.uglySide.call(ritual, self._addressOf(renderer))

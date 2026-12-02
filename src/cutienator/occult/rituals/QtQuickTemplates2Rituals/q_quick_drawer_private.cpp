@@ -37,10 +37,13 @@ typedef void (*CuteQQuickDrawerPrivateCall16)(const void *, int *);
 typedef void (*CuteQQuickDrawerPrivateCall17)(const void *, QQuickItem *, int *);
 typedef const QPalette * (*CuteQQuickDrawerPrivateCall18)(const void *, int *);
 typedef void (*CuteQQuickDrawerPrivateCall19)(const void *, const QPalette *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickDrawerPrivateCall20)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickDrawerPrivate : public QQuickDrawerPrivate {
 public:
   using QQuickDrawerPrivate::QQuickDrawerPrivate;
-  void *taken[20] = {};
+  void *taken[21] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN18QQuickPopupPrivate13getPositionerEv")) {
@@ -125,6 +128,12 @@ public:
       taken[19] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[20] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -365,6 +374,19 @@ public:
     }
     QQuickPopupPrivate::updateChildrenPalettes(parentPalette);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[20]) {
+      int handled = 0;
+      CuteQQuickDrawerPrivateCall20 call = reinterpret_cast<CuteQQuickDrawerPrivateCall20>(taken[20]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickDrawer *QQuickDrawerPrivate::q_func()

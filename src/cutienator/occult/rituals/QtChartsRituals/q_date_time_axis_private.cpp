@@ -27,31 +27,32 @@ typedef qreal (*CuteQDateTimeAxisPrivateCall5)(const void *, int *);
 typedef qreal (*CuteQDateTimeAxisPrivateCall6)(const void *, int *);
 typedef void (*CuteQDateTimeAxisPrivateCall7)(const void *, qreal, qreal, int *);
 typedef void (*CuteQDateTimeAxisPrivateCall8)(const void *, ChartTheme *, bool, int *);
+typedef void (*CuteQDateTimeAxisPrivateCall9)(const void *, int, int, QEasingCurve *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQDateTimeAxisPrivateCall9)(const void *, QEvent *, int *);
+typedef bool (*CuteQDateTimeAxisPrivateCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQDateTimeAxisPrivateCall10)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQDateTimeAxisPrivateCall11)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDateTimeAxisPrivateCall11)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQDateTimeAxisPrivateCall12)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDateTimeAxisPrivateCall12)(const void *, QChildEvent *, int *);
+typedef void (*CuteQDateTimeAxisPrivateCall13)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDateTimeAxisPrivateCall13)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDateTimeAxisPrivateCall14)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQDateTimeAxisPrivateCall14)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQDateTimeAxisPrivateCall15)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQDateTimeAxisPrivateCall16)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQDateTimeAxisPrivate : public QDateTimeAxisPrivate {
 public:
   using QDateTimeAxisPrivate::QDateTimeAxisPrivate;
-  void *taken[16] = {};
+  void *taken[17] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate18initializeGraphicsEP13QGraphicsItem")) {
@@ -90,45 +91,49 @@ public:
       taken[8] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve")) {
       taken[9] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[15] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -236,12 +241,28 @@ public:
     QAbstractAxisPrivate::initializeTheme(theme, forced);
   }
 
-#if !defined(QT_NO_QOBJECT)
-  //  bool QObject::event(QEvent *event)
-  bool event(QEvent *event) override {
+  //  void
+  //      QAbstractAxisPrivate::initializeAnimations(QChart::AnimationOptio
+  //      ns options, int duration, QEasingCurve &curve)
+  void initializeAnimations(
+      QChart::AnimationOptions options,
+      int duration,
+      QEasingCurve &curve) override {
     if (taken[9]) {
       int handled = 0;
       CuteQDateTimeAxisPrivateCall9 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall9>(taken[9]);
+      call(this, static_cast<int>(options.toInt()), duration, &curve, &handled);
+      if (handled) return;
+    }
+    QAbstractAxisPrivate::initializeAnimations(options, duration, curve);
+  }
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::event(QEvent *event)
+  bool event(QEvent *event) override {
+    if (taken[10]) {
+      int handled = 0;
+      CuteQDateTimeAxisPrivateCall10 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall10>(taken[10]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -252,9 +273,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQDateTimeAxisPrivateCall10 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall10>(taken[10]);
+      CuteQDateTimeAxisPrivateCall11 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall11>(taken[11]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -265,9 +286,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQDateTimeAxisPrivateCall11 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall11>(taken[11]);
+      CuteQDateTimeAxisPrivateCall12 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -278,9 +299,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQDateTimeAxisPrivateCall12 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall12>(taken[12]);
+      CuteQDateTimeAxisPrivateCall13 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall13>(taken[13]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -291,9 +312,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQDateTimeAxisPrivateCall13 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall13>(taken[13]);
+      CuteQDateTimeAxisPrivateCall14 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall14>(taken[14]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -304,9 +325,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQDateTimeAxisPrivateCall14 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall14>(taken[14]);
+      CuteQDateTimeAxisPrivateCall15 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall15>(taken[15]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -317,9 +338,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQDateTimeAxisPrivateCall15 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall15>(taken[15]);
+      CuteQDateTimeAxisPrivateCall16 call = reinterpret_cast<CuteQDateTimeAxisPrivateCall16>(taken[16]);
       call(this, &signal, &handled);
       if (handled) return;
     }

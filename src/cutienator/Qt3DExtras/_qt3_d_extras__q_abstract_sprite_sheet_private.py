@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -186,18 +186,17 @@ class QAbstractSpriteSheetPrivate(Qt3DCore.QNodePrivate):
         'ex',
     )
 
+  @abstract
   def maxIndex(self) -> int:
     """
-    Calls Qt's 'int Qt3DExtras::QAbstractSpriteSheetPrivate::maxIndex()
-    const'.
+    Qt's 'int Qt3DExtras::QAbstractSpriteSheetPrivate::maxIndex() const', an
+    abstract method: a class built on QAbstractSpriteSheetPrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qabstractspritesheetprivate.html
     """
-    #  int Qt3DExtras::QAbstractSpriteSheetPrivate::maxIndex() const
-    return self.uglySide.call(
-        'ritual_ZNK10Qt3DExtras27QAbstractSpriteSheetPrivate8maxIndexEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,31 +366,29 @@ class QAbstractSpriteSheetPrivate(Qt3DCore.QNodePrivate):
         newIndex,
     )
 
+  @abstract
   def updateSizes(self) -> None:
     """
-    Calls Qt's 'void Qt3DExtras::QAbstractSpriteSheetPrivate::updateSizes()'.
+    Qt's 'void Qt3DExtras::QAbstractSpriteSheetPrivate::updateSizes()', an
+    abstract method: a class built on QAbstractSpriteSheetPrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qabstractspritesheetprivate.html
     """
-    #  void Qt3DExtras::QAbstractSpriteSheetPrivate::updateSizes()
-    self.uglySide.call(
-        'ritual_ZN10Qt3DExtras27QAbstractSpriteSheetPrivate11updateSizesEv',
-    )
 
+  @abstract
   def updateTransform(self) -> None:
     """
-    Calls Qt's 'void
-    Qt3DExtras::QAbstractSpriteSheetPrivate::updateTransform()'.
+    Qt's 'void Qt3DExtras::QAbstractSpriteSheetPrivate::updateTransform()',
+    an abstract method: a class built on QAbstractSpriteSheetPrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qabstractspritesheetprivate.html
     """
-    #  void Qt3DExtras::QAbstractSpriteSheetPrivate::updateTransform()
-    self.uglySide.call(
-        'ritual_ZN10Qt3DExtras27QAbstractSpriteSheetPrivate15updateTransfor'
-        'mEv',
-    )
 
   def q_func(self) -> Optional[Qt3DExtras.QAbstractSpriteSheet]:
     """

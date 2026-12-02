@@ -209,10 +209,13 @@ typedef void * (*CuteQSaveFilePrivateCall2)(const void *, int *);
 typedef bool (*CuteQSaveFilePrivateCall3)(const void *, char, int *);
 typedef qint64 (*CuteQSaveFilePrivateCall4)(const void *, char *, qint64, int *);
 typedef const QByteArray * (*CuteQSaveFilePrivateCall5)(const void *, qint64, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQSaveFilePrivateCall6)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQSaveFilePrivate : public QSaveFilePrivate {
 public:
   using QSaveFilePrivate::QSaveFilePrivate;
-  void *taken[6] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(temporaryfile)
@@ -243,6 +246,12 @@ public:
       taken[5] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[6] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -315,6 +324,19 @@ public:
     }
     return QIODevicePrivate::peek(maxSize);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQSaveFilePrivateCall6 call = reinterpret_cast<CuteQSaveFilePrivateCall6>(taken[6]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QSaveFile *QSaveFilePrivate::q_func()

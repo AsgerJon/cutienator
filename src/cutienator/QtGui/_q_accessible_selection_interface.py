@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList
@@ -166,19 +166,17 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def selectedItemCount(self) -> int:
     """
-    Calls Qt's 'int QAccessibleSelectionInterface::selectedItemCount()
-    const'.
+    Qt's 'int QAccessibleSelectionInterface::selectedItemCount() const', an
+    abstract method: a class built on QAccessibleSelectionInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html
     """
-    #  int QAccessibleSelectionInterface::selectedItemCount() const
-    return self._callAs(
-        'QAccessibleSelectionInterface',
-        'ritual_ZNK29QAccessibleSelectionInterface17selectedItemCountEv',
-    )
 
   def selectedItems(self) -> QList[QAccessibleInterface]:
     """
@@ -324,10 +322,14 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(QAccessibleInterface)
   @overload(NoneType)
+  @abstract
   def select(self, childItem: Optional[QAccessibleInterface]) -> bool:
     """
-    Calls Qt's 'bool
-    QAccessibleSelectionInterface::select(QAccessibleInterface *childItem)'.
+    Qt's 'bool QAccessibleSelectionInterface::select(QAccessibleInterface
+    *childItem)', an abstract method: a class built on
+    QAccessibleSelectionInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html#select
@@ -339,22 +341,17 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QAccessibleSelectionInterface::select(QAccessibleInterface
-    #      *childItem)
-    return self._callAs(
-        'QAccessibleSelectionInterface',
-        'ritual_ZN29QAccessibleSelectionInterface6selectEP20QAccessibleInte'
-        'rface',
-        self._addressOf(childItem, 'QAccessibleInterface'),
-    )
 
   @overload(QAccessibleInterface)
   @overload(NoneType)
+  @abstract
   def unselect(self, childItem: Optional[QAccessibleInterface]) -> bool:
     """
-    Calls Qt's 'bool
-    QAccessibleSelectionInterface::unselect(QAccessibleInterface
-    *childItem)'.
+    Qt's 'bool QAccessibleSelectionInterface::unselect(QAccessibleInterface
+    *childItem)', an abstract method: a class built on
+    QAccessibleSelectionInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html#unselect
@@ -366,37 +363,27 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QAccessibleSelectionInterface::unselect(QAccessibleInterface
-    #      *childItem)
-    return self._callAs(
-        'QAccessibleSelectionInterface',
-        'ritual_ZN29QAccessibleSelectionInterface8unselectEP20QAccessibleIn'
-        'terface',
-        self._addressOf(childItem, 'QAccessibleInterface'),
-    )
 
+  @abstract
   def selectAll(self) -> bool:
     """
-    Calls Qt's 'bool QAccessibleSelectionInterface::selectAll()'.
+    Qt's 'bool QAccessibleSelectionInterface::selectAll()', an abstract
+    method: a class built on QAccessibleSelectionInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html#selectAll
     """
-    #  bool QAccessibleSelectionInterface::selectAll()
-    return self._callAs(
-        'QAccessibleSelectionInterface',
-        'ritual_ZN29QAccessibleSelectionInterface9selectAllEv',
-    )
 
+  @abstract
   def clear(self) -> bool:
     """
-    Calls Qt's 'bool QAccessibleSelectionInterface::clear()'.
+    Qt's 'bool QAccessibleSelectionInterface::clear()', an abstract method: a
+    class built on QAccessibleSelectionInterface writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html#clear
     """
-    #  bool QAccessibleSelectionInterface::clear()
-    return self._callAs(
-        'QAccessibleSelectionInterface',
-        'ritual_ZN29QAccessibleSelectionInterface5clearEv',
-    )

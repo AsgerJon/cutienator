@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -713,6 +713,7 @@ class QBasicDrag(QPlatformDrag, QObject):
     self.uglySide.call(ritual)
 
   @overload(QPoint, Qt.MouseButtons, Qt.KeyboardModifiers)
+  @abstract
   def move(
       self,
       globalPos: QPoint,
@@ -720,8 +721,10 @@ class QBasicDrag(QPlatformDrag, QObject):
       mods: Qt.KeyboardModifiers,
   ) -> None:
     """
-    Calls Qt's 'void QBasicDrag::move(const QPoint &globalPos,
-    Qt::MouseButtons b, Qt::KeyboardModifiers mods)'.
+    Qt's 'void QBasicDrag::move(const QPoint &globalPos, Qt::MouseButtons b,
+    Qt::KeyboardModifiers mods)', an abstract method: a class built on
+    QBasicDrag writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qbasicdrag.html#move
 
@@ -738,15 +741,9 @@ class QBasicDrag(QPlatformDrag, QObject):
     mods : Qt.KeyboardModifiers
       Passed on as its number.
     """
-    #  void QBasicDrag::move(const QPoint &globalPos, Qt::MouseButtons b,
-    #      Qt::KeyboardModifiers mods)
-    self.uglySide.call(
-        'ritual_ZN10QBasicDrag4moveERK6QPoint6QFlagsIN2Qt11MouseButtonEES3_'
-        'INS4_16KeyboardModifierEE',
-        self._valueOf(globalPos), b.value, mods.value,
-    )
 
   @overload(QPoint, Qt.MouseButtons, Qt.KeyboardModifiers)
+  @abstract
   def drop(
       self,
       globalPos: QPoint,
@@ -754,8 +751,10 @@ class QBasicDrag(QPlatformDrag, QObject):
       mods: Qt.KeyboardModifiers,
   ) -> None:
     """
-    Calls Qt's 'void QBasicDrag::drop(const QPoint &globalPos,
-    Qt::MouseButtons b, Qt::KeyboardModifiers mods)'.
+    Qt's 'void QBasicDrag::drop(const QPoint &globalPos, Qt::MouseButtons b,
+    Qt::KeyboardModifiers mods)', an abstract method: a class built on
+    QBasicDrag writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qbasicdrag.html#drop
 
@@ -772,13 +771,6 @@ class QBasicDrag(QPlatformDrag, QObject):
     mods : Qt.KeyboardModifiers
       Passed on as its number.
     """
-    #  void QBasicDrag::drop(const QPoint &globalPos, Qt::MouseButtons b,
-    #      Qt::KeyboardModifiers mods)
-    self.uglySide.call(
-        'ritual_ZN10QBasicDrag4dropERK6QPoint6QFlagsIN2Qt11MouseButtonEES3_'
-        'INS4_16KeyboardModifierEE',
-        self._valueOf(globalPos), b.value, mods.value,
-    )
 
   def endDrag(self) -> None:
     """

@@ -126,17 +126,6 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
   __take_ritual__ = 'ritual_take_QQmlOpenMetaObject'
 
   #  The functions Qt calls itself that QQmlOpenMetaObject is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'propertyCreated': (
-          'void QQmlOpenMetaObject::propertyCreated(int, '
-          'QMetaPropertyBuilder &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QQmlOpenMetaObject is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -175,6 +164,15 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
            ('nothing', 'nothing', ''),
            (
                ('int', 'number', ''),
+           )),
+      ),
+      'propertyCreated': (
+          ('_ZN18QQmlOpenMetaObject15propertyCreatedEiR20QMetaPropertyBuild'
+           'er',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'address', 'QtCore:QMetaPropertyBuilder'),
            )),
       ),
   }
@@ -868,11 +866,14 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
     """
     #  void QQmlOpenMetaObject::propertyCreated(int a0, QMetaPropertyBuilder
     #      &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18QQmlOpenMetaObject15propertyCreatedEiR20QMetaPropertyBu'
-        'ilder',
-        a0, self._addressOf(a1),
-    )
+        'ilder')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QQmlOpenMetaObject15propertyCreatedEiR20QMetaProp'
+          'ertyBuilder')
+    self.uglySide.call(ritual, a0, self._addressOf(a1))
 
   @overload(int, QVariant, bool)
   def checkedSetValue(

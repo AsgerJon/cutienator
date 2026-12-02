@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -317,10 +317,14 @@ class QQuick3DParticleDirection(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQuick3DParticleData)
+  @abstract
   def sample(self, d: QQuick3DParticleData) -> QVector3D:
     """
-    Calls Qt's 'QVector3D QQuick3DParticleDirection::sample(const
-    QQuick3DParticleData &d)'.
+    Qt's 'QVector3D QQuick3DParticleDirection::sample(const
+    QQuick3DParticleData &d)', an abstract method: a class built on
+    QQuick3DParticleDirection writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquick3dparticledirection.html#sample
@@ -338,12 +342,3 @@ class QQuick3DParticleDirection(QObject):
     QVector3D
       A new cute QVector3D around the copy Qt gave back. Python owns it.
     """
-    #  QVector3D QQuick3DParticleDirection::sample(const QQuick3DParticleData
-    #      &d)
-    address = self.uglySide.call(
-        'ritual_ZN25QQuick3DParticleDirection6sampleERK20QQuick3DParticleDa'
-        'ta',
-        self._valueOf(d),
-    )
-    from ..QtGui import QVector3D
-    return QVector3D._cuteOwning(address)

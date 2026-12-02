@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -403,10 +403,13 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(Qt.Orientation)
+  @abstract
   def sizePolicy(self, orientation: Qt.Orientation) -> QLayoutPolicy.Policy:
     """
-    Calls Qt's 'QLayoutPolicy::Policy
-    QGridLayoutItem::sizePolicy(Qt::Orientation orientation) const'.
+    Qt's 'QLayoutPolicy::Policy QGridLayoutItem::sizePolicy(Qt::Orientation
+    orientation) const', an abstract method: a class built on QGridLayoutItem
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgridlayoutitem.html#sizePolicy
 
@@ -422,18 +425,15 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
     QLayoutPolicy.Policy
       The value standing for the combination Qt gave back.
     """
-    #  QLayoutPolicy::Policy QGridLayoutItem::sizePolicy(Qt::Orientation
-    #      orientation) const
-    return QLayoutPolicy.Policy(self.uglySide.call(
-        'ritual_ZNK15QGridLayoutItem10sizePolicyEN2Qt11OrientationE',
-        orientation.value,
-    ))
 
   @overload(Qt.SizeHint, QSizeF)
+  @abstract
   def sizeHint(self, which: Qt.SizeHint, constraint: QSizeF) -> QSizeF:
     """
-    Calls Qt's 'QSizeF QGridLayoutItem::sizeHint(Qt::SizeHint which, const
-    QSizeF &constraint) const'.
+    Qt's 'QSizeF QGridLayoutItem::sizeHint(Qt::SizeHint which, const QSizeF
+    &constraint) const', an abstract method: a class built on QGridLayoutItem
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgridlayoutitem.html#sizeHint
 
@@ -453,14 +453,6 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
-    #  QSizeF QGridLayoutItem::sizeHint(Qt::SizeHint which, const QSizeF
-    #      &constraint) const
-    address = self.uglySide.call(
-        'ritual_ZNK15QGridLayoutItem8sizeHintEN2Qt8SizeHintERK6QSizeF',
-        which.value, self._valueOf(constraint),
-    )
-    from ..QtCore import QSizeF
-    return QSizeF._cuteOwning(address)
 
   def isEmpty(self) -> bool:
     """
@@ -787,9 +779,13 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRectF)
+  @abstract
   def setGeometry(self, rect: QRectF) -> None:
     """
-    Calls Qt's 'void QGridLayoutItem::setGeometry(const QRectF &rect)'.
+    Qt's 'void QGridLayoutItem::setGeometry(const QRectF &rect)', an abstract
+    method: a class built on QGridLayoutItem writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgridlayoutitem.html#setGeometry
 
@@ -800,11 +796,6 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QGridLayoutItem::setGeometry(const QRectF &rect)
-    self.uglySide.call(
-        'ritual_ZN15QGridLayoutItem11setGeometryERK6QRectF',
-        self._valueOf(rect),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

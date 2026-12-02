@@ -374,10 +374,15 @@ class QQsbIODeviceCollection(QQsbCollection):
     """
     #  bool QQsbIODeviceCollection::extractEntry(Entry entry, EntryDesc
     #      &entryDesc)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN22QQsbIODeviceCollection12extractEntryEN14QQsbCollection5'
-        'EntryERNS0_9EntryDescE',
-        self._valueOf(entry), self._addressOf(entryDesc),
+        'EntryERNS0_9EntryDescE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN22QQsbIODeviceCollection12extractEntryEN14QQsbColle'
+          'ction5EntryERNS0_9EntryDescE')
+    return self.uglySide.call(
+        ritual, self._valueOf(entry), self._addressOf(entryDesc),
     )
 
   @overload()

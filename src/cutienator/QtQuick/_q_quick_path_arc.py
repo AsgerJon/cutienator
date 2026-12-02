@@ -533,11 +533,14 @@ class QQuickPathArc(QQuickCurve):
     """
     #  void QQuickPathArc::addToPath(QPainterPath &path, const QQuickPathData
     #      &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN13QQuickPathArc9addToPathER12QPainterPathRK14QQuickPathDa'
-        'ta',
-        self._addressOf(path), self._valueOf(data),
-    )
+        'ta')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QQuickPathArc9addToPathER12QPainterPathRK14QQuick'
+          'PathData')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(data))
 
   def radiusXChanged(self) -> None:
     """

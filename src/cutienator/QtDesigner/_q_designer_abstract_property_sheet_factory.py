@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -252,15 +252,19 @@ class QDesignerAbstractPropertySheetFactory(QExtensionFactory):
   @overload(QObject, NoneType)
   @overload(NoneType, QObject)
   @overload(NoneType, NoneType)
+  @abstract
   def createPropertySheet(
       self,
       qObject: Optional[QObject],
       parent: Optional[QObject],
   ) -> Optional[QObject]:
     """
-    Calls Qt's 'QObject
+    Qt's 'QObject
     *QDesignerAbstractPropertySheetFactory::createPropertySheet(QObject
-    *qObject, QObject *parent) const'.
+    *qObject, QObject *parent) const', an abstract method: a class built on
+    QDesignerAbstractPropertySheetFactory writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerabstractpropertysheetfactory.html
@@ -283,15 +287,6 @@ class QDesignerAbstractPropertySheetFactory(QExtensionFactory):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QObject *QDesignerAbstractPropertySheetFactory::createPropertySheet(
-    #      QObject *qObject, QObject *parent) const
-    address = self.uglySide.call(
-        'ritual_ZNK37QDesignerAbstractPropertySheetFactory19createPropertyS'
-        'heetEP7QObjectS1_',
-        self._addressOf(qObject, 'QObject'), self._addressOf(parent,
-        'QObject'),
-    )
-    return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

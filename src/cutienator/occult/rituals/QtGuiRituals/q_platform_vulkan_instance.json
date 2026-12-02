@@ -45,6 +45,12 @@
     ],
     "ritual_own_ZN23QPlatformVulkanInstance8endFrameEP7QWindow": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN23QPlatformVulkanInstance15setDebugFiltersERK5QListIPFbj26VkDebugReportObjectTypeEXTmmiPKcS3_EE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN23QPlatformVulkanInstance20setDebugUtilsFiltersERK5QListISt8functionIFb6QFlagsIN15QVulkanInstance24DebugMessageSeverityFlagEES2_INS3_20DebugMessageTypeFlagEEPKvEEE": [
+      "nothing", "address", "address"
     ]
   }
 }

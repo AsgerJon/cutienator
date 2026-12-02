@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -347,9 +347,13 @@ class QOpcUaNodeImpl(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def nodeId(self) -> str:
     """
-    Calls Qt's 'QString QOpcUaNodeImpl::nodeId() const'.
+    Qt's 'QString QOpcUaNodeImpl::nodeId() const', an abstract method: a
+    class built on QOpcUaNodeImpl writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuanodeimpl.html#nodeId
 
@@ -359,8 +363,6 @@ class QOpcUaNodeImpl(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QOpcUaNodeImpl::nodeId() const
-    return self.uglySide.call('ritual_ZNK14QOpcUaNodeImpl6nodeIdEv')
 
   def handle(self) -> int:
     """
@@ -486,14 +488,17 @@ class QOpcUaNodeImpl(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QOpcUa.NodeAttributes, str)
+  @abstract
   def readAttributes(
       self,
       attr: QOpcUa.NodeAttributes,
       indexRange: str,
   ) -> bool:
     """
-    Calls Qt's 'bool QOpcUaNodeImpl::readAttributes(QOpcUa::NodeAttributes
-    attr, const QString &indexRange)'.
+    Qt's 'bool QOpcUaNodeImpl::readAttributes(QOpcUa::NodeAttributes attr,
+    const QString &indexRange)', an abstract method: a class built on
+    QOpcUaNodeImpl writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuanodeimpl.html#readAttributes
 
@@ -506,23 +511,19 @@ class QOpcUaNodeImpl(QObject):
     indexRange : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QOpcUaNodeImpl::readAttributes(QOpcUa::NodeAttributes attr, const
-    #      QString &indexRange)
-    return self.uglySide.call(
-        'ritual_ZN14QOpcUaNodeImpl14readAttributesE6QFlagsIN6QOpcUa13NodeAt'
-        'tributeEERK7QString',
-        attr.value, indexRange,
-    )
 
   @overload(QOpcUa.NodeAttributes, QOpcUaMonitoringParameters)
+  @abstract
   def enableMonitoring(
       self,
       attr: QOpcUa.NodeAttributes,
       settings: QOpcUaMonitoringParameters,
   ) -> bool:
     """
-    Calls Qt's 'bool QOpcUaNodeImpl::enableMonitoring(QOpcUa::NodeAttributes
-    attr, const QOpcUaMonitoringParameters &settings)'.
+    Qt's 'bool QOpcUaNodeImpl::enableMonitoring(QOpcUa::NodeAttributes attr,
+    const QOpcUaMonitoringParameters &settings)', an abstract method: a class
+    built on QOpcUaNodeImpl writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuanodeimpl.html#enableMonitoring
@@ -537,19 +538,15 @@ class QOpcUaNodeImpl(QObject):
       Passed on as a value: Qt reads the C++ QOpcUaMonitoringParameters,
       which stays Python's own.
     """
-    #  bool QOpcUaNodeImpl::enableMonitoring(QOpcUa::NodeAttributes attr,
-    #      const QOpcUaMonitoringParameters &settings)
-    return self.uglySide.call(
-        'ritual_ZN14QOpcUaNodeImpl16enableMonitoringE6QFlagsIN6QOpcUa13Node'
-        'AttributeEERK26QOpcUaMonitoringParameters',
-        attr.value, self._valueOf(settings),
-    )
 
   @overload(QOpcUa.NodeAttributes)
+  @abstract
   def disableMonitoring(self, attr: QOpcUa.NodeAttributes) -> bool:
     """
-    Calls Qt's 'bool QOpcUaNodeImpl::disableMonitoring(QOpcUa::NodeAttributes
-    attr)'.
+    Qt's 'bool QOpcUaNodeImpl::disableMonitoring(QOpcUa::NodeAttributes
+    attr)', an abstract method: a class built on QOpcUaNodeImpl writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuanodeimpl.html#disableMonitoring
@@ -560,18 +557,15 @@ class QOpcUaNodeImpl(QObject):
     attr : QOpcUa.NodeAttributes
       Passed on as its number.
     """
-    #  bool QOpcUaNodeImpl::disableMonitoring(QOpcUa::NodeAttributes attr)
-    return self.uglySide.call(
-        'ritual_ZN14QOpcUaNodeImpl17disableMonitoringE6QFlagsIN6QOpcUa13Nod'
-        'eAttributeEE',
-        attr.value,
-    )
 
   @overload(QOpcUaBrowseRequest)
+  @abstract
   def browse(self, request: QOpcUaBrowseRequest) -> bool:
     """
-    Calls Qt's 'bool QOpcUaNodeImpl::browse(const QOpcUaBrowseRequest
-    &request)'.
+    Qt's 'bool QOpcUaNodeImpl::browse(const QOpcUaBrowseRequest &request)',
+    an abstract method: a class built on QOpcUaNodeImpl writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuanodeimpl.html#browse
 
@@ -582,13 +576,9 @@ class QOpcUaNodeImpl(QObject):
       Passed on as a value: Qt reads the C++ QOpcUaBrowseRequest, which stays
       Python's own.
     """
-    #  bool QOpcUaNodeImpl::browse(const QOpcUaBrowseRequest &request)
-    return self.uglySide.call(
-        'ritual_ZN14QOpcUaNodeImpl6browseERK19QOpcUaBrowseRequest',
-        self._valueOf(request),
-    )
 
   @overload(QOpcUa.NodeAttribute, QVariant, QOpcUa.Types, str)
+  @abstract
   def writeAttribute(
       self,
       attribute: QOpcUa.NodeAttribute,
@@ -597,9 +587,11 @@ class QOpcUaNodeImpl(QObject):
       indexRange: str,
   ) -> bool:
     """
-    Calls Qt's 'bool QOpcUaNodeImpl::writeAttribute(QOpcUa::NodeAttribute
+    Qt's 'bool QOpcUaNodeImpl::writeAttribute(QOpcUa::NodeAttribute
     attribute, const QVariant &value, QOpcUa::Types type, const QString
-    &indexRange)'.
+    &indexRange)', an abstract method: a class built on QOpcUaNodeImpl writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuanodeimpl.html#writeAttribute
 
@@ -619,18 +611,11 @@ class QOpcUaNodeImpl(QObject):
     indexRange : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QOpcUaNodeImpl::writeAttribute(QOpcUa::NodeAttribute attribute,
-    #      const QVariant &value, QOpcUa::Types type, const QString
-    #      &indexRange)
-    return self.uglySide.call(
-        'ritual_ZN14QOpcUaNodeImpl14writeAttributeEN6QOpcUa13NodeAttributeE'
-        'RK8QVariantNS0_5TypesERK7QString',
-        attribute.value, self._valueOf(value), type.value, indexRange,
-    )
 
   @overload(
       QOpcUa.NodeAttribute, QOpcUaMonitoringParameters.Parameter, QVariant,
   )
+  @abstract
   def modifyMonitoring(
       self,
       attr: QOpcUa.NodeAttribute,
@@ -638,9 +623,11 @@ class QOpcUaNodeImpl(QObject):
       value: QVariant,
   ) -> bool:
     """
-    Calls Qt's 'bool QOpcUaNodeImpl::modifyMonitoring(QOpcUa::NodeAttribute
-    attr, QOpcUaMonitoringParameters::Parameter item, const QVariant
-    &value)'.
+    Qt's 'bool QOpcUaNodeImpl::modifyMonitoring(QOpcUa::NodeAttribute attr,
+    QOpcUaMonitoringParameters::Parameter item, const QVariant &value)', an
+    abstract method: a class built on QOpcUaNodeImpl writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuanodeimpl.html#modifyMonitoring
@@ -658,15 +645,9 @@ class QOpcUaNodeImpl(QObject):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  bool QOpcUaNodeImpl::modifyMonitoring(QOpcUa::NodeAttribute attr,
-    #      QOpcUaMonitoringParameters::Parameter item, const QVariant &value)
-    return self.uglySide.call(
-        'ritual_ZN14QOpcUaNodeImpl16modifyMonitoringEN6QOpcUa13NodeAttribut'
-        'eEN26QOpcUaMonitoringParameters9ParameterERK8QVariant',
-        attr.value, item.value, self._valueOf(value),
-    )
 
   @overload(QDateTime, QDateTime, int, bool, QOpcUa.TimestampsToReturn)
+  @abstract
   def readHistoryRaw(
       self,
       startTime: QDateTime,
@@ -676,10 +657,12 @@ class QOpcUaNodeImpl(QObject):
       timestampsToReturn: QOpcUa.TimestampsToReturn,
   ) -> Optional[QOpcUaHistoryReadResponse]:
     """
-    Calls Qt's 'QOpcUaHistoryReadResponse
-    *QOpcUaNodeImpl::readHistoryRaw(const QDateTime &startTime, const
-    QDateTime &endTime, quint32 numValues, bool returnBounds,
-    QOpcUa::TimestampsToReturn timestampsToReturn)'.
+    Qt's 'QOpcUaHistoryReadResponse *QOpcUaNodeImpl::readHistoryRaw(const
+    QDateTime &startTime, const QDateTime &endTime, quint32 numValues, bool
+    returnBounds, QOpcUa::TimestampsToReturn timestampsToReturn)', an
+    abstract method: a class built on QOpcUaNodeImpl writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuanodeimpl.html#readHistoryRaw
 
@@ -710,21 +693,11 @@ class QOpcUaNodeImpl(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QOpcUaHistoryReadResponse *QOpcUaNodeImpl::readHistoryRaw(const
-    #      QDateTime &startTime, const QDateTime &endTime, quint32 numValues,
-    #      bool returnBounds, QOpcUa::TimestampsToReturn timestampsToReturn)
-    address = self.uglySide.call(
-        'ritual_ZN14QOpcUaNodeImpl14readHistoryRawERK9QDateTimeS2_jbN6QOpcU'
-        'a18TimestampsToReturnE',
-        self._valueOf(startTime), self._valueOf(endTime), numValues,
-        returnBounds, timestampsToReturn.value,
-    )
-    from . import QOpcUaHistoryReadResponse
-    return QOpcUaHistoryReadResponse._cuteAt(address)
 
   @overload(
       QDateTime, QDateTime, QOpcUaMonitoringParameters.EventFilter, int,
   )
+  @abstract
   def readHistoryEvents(
       self,
       startTime: QDateTime,
@@ -733,10 +706,12 @@ class QOpcUaNodeImpl(QObject):
       numValues: int,
   ) -> Optional[QOpcUaHistoryReadResponse]:
     """
-    Calls Qt's 'QOpcUaHistoryReadResponse
-    *QOpcUaNodeImpl::readHistoryEvents(const QDateTime &startTime, const
-    QDateTime &endTime, const QOpcUaMonitoringParameters::EventFilter
-    &filter, quint32 numValues)'.
+    Qt's 'QOpcUaHistoryReadResponse *QOpcUaNodeImpl::readHistoryEvents(const
+    QDateTime &startTime, const QDateTime &endTime, const
+    QOpcUaMonitoringParameters::EventFilter &filter, quint32 numValues)', an
+    abstract method: a class built on QOpcUaNodeImpl writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuanodeimpl.html#readHistoryEvents
@@ -766,18 +741,6 @@ class QOpcUaNodeImpl(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QOpcUaHistoryReadResponse *QOpcUaNodeImpl::readHistoryEvents(const
-    #      QDateTime &startTime, const QDateTime &endTime, const
-    #      QOpcUaMonitoringParameters::EventFilter &filter, quint32
-    #      numValues)
-    address = self.uglySide.call(
-        'ritual_ZN14QOpcUaNodeImpl17readHistoryEventsERK9QDateTimeS2_RKN26Q'
-        'OpcUaMonitoringParameters11EventFilterEj',
-        self._valueOf(startTime), self._valueOf(endTime),
-        self._valueOf(filter), numValues,
-    )
-    from . import QOpcUaHistoryReadResponse
-    return QOpcUaHistoryReadResponse._cuteAt(address)
 
   @overload(QList[QOpcUaRelativePathElement])
   def resolveBrowsePath(

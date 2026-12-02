@@ -76,6 +76,9 @@
     "ritual_ZN9Q3DCamera19maxZoomLevelChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_take_Q3DCamera": ["bool", "address", "chars", "address"]
+    "ritual_take_Q3DCamera": ["bool", "address", "chars", "address"],
+    "ritual_own_ZN9Q3DCamera14copyValuesFromERK9Q3DObject": [
+      "nothing", "address", "address"
+    ]
   }
 }

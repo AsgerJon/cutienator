@@ -136,6 +136,9 @@
     ],
     "ritual_drop_QVirtualKeyboardAbstractInputMethod__QList_QVirtualKeyboardInputEngine_PatternRecognitionMode": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN35QVirtualKeyboardAbstractInputMethod8reselectEiRK6QFlagsIN27QVirtualKeyboardInputEngine12ReselectFlagEE": [
+      "bool", "address", "int", "address"
     ]
   }
 }

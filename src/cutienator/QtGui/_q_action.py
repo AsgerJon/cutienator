@@ -4,7 +4,9 @@ QAction binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qaction.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'associatedGraphicsWidgets',
+#  'associatedWidgets', 'menu', 'setMenu', 'parentWidget', written by hand on
+#  2026-12-01 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1364,56 +1366,63 @@ class QAction(QObject):
     #  void QAction::toggled(bool a0)
     self.uglySide.call('ritual_ZN7QAction7toggledEb', a0)
 
-  @staticmethod
-  def associatedGraphicsWidgets(*__, **_) -> Never:
+  def associatedGraphicsWidgets(self) -> List[QObject]:
     """
-    Qt's 'QAction::associatedGraphicsWidgets': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QAction.associatedGraphicsWidgets' has no cute function yet. Qt's "
-        "'QAction::associatedGraphicsWidgets': a template: a pattern and no "
-        "single function.")
+    Gives the graphics widgets the action is added to, as Qt's template
+    'QList<QGraphicsWidget *> QAction::associatedGraphicsWidgets() const'.
+    Written by hand: Qt's template keeps those of 'associatedObjects' that
+    are a 'QGraphicsWidget', and so does this.
 
-  @staticmethod
-  def associatedWidgets(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaction.html#associatedGraphicsWidgets
     """
-    Qt's 'QAction::associatedWidgets': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QAction.associatedWidgets' has no cute function yet. Qt's "
-        "'QAction::associatedWidgets': a template: a pattern and no single "
-        "function.")
+    return [one for one in self.associatedObjects()
+            if one.inherits('QGraphicsWidget')]
 
-  @staticmethod
-  def menu(*__, **_) -> Never:
+  def associatedWidgets(self) -> List[QObject]:
     """
-    Qt's 'QAction::menu': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QAction.menu' has no cute function yet. Qt's 'QAction::menu': a "
-        "template: a pattern and no single function.")
+    Gives the widgets the action is added to, as Qt's template
+    'QList<QWidget *> QAction::associatedWidgets() const'. Written by hand:
+    Qt's template keeps those of 'associatedObjects' that are a widget, and
+    so does this.
 
-  @staticmethod
-  def parentWidget(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qaction.html#associatedWidgets
     """
-    Qt's 'QAction::parentWidget': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QAction.parentWidget' has no cute function yet. Qt's "
-        "'QAction::parentWidget': a template: a pattern and no single "
-        "function.")
+    return [one for one in self.associatedObjects() if one.isWidgetType()]
 
-  @staticmethod
-  def setMenu(*__, **_) -> Never:
+  def menu(self) -> Optional[QObject]:
     """
-    Qt's 'QAction::setMenu': a template: a pattern and no single function.
+    Gives the menu of the action, or None, as Qt's template 'T
+    QAction::menu() const', 'menu<QMenu *>()'. Written by hand: Qt's
+    template casts 'menuObject', and a cute object is of its own class
+    already.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaction.html#menu
     """
-    raise NotImplementedError(
-        "'QAction.setMenu' has no cute function yet. Qt's "
-        "'QAction::setMenu': a template: a pattern and no single function.")
+    return self.menuObject()
+
+  def parentWidget(self) -> Optional[QObject]:
+    """
+    Gives the parent of the action where it is a widget, else None, as Qt's
+    template 'T QAction::parentWidget() const'. Written by hand: Qt's
+    template casts 'parent'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaction.html#parentWidget
+    """
+    parent = self.parent()
+    if parent is None or not parent.isWidgetType():
+      return None
+    return parent
+
+  def setMenu(self, menu: Optional[QObject]) -> None:
+    """
+    Sets the menu of the action, as Qt's template 'void QAction::setMenu(T
+    menu)'. Written by hand: Qt's template hands the menu to
+    'setMenuObject', and so does this.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaction.html#setMenu
+    """
+    self.setMenuObject(menu)
 
 
 #  Qt's 'QList<QAction *>': the list of QAction, which 'QList[QAction]'

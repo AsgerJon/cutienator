@@ -11,7 +11,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
@@ -1386,9 +1386,13 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
         'QGraphicsItem', 'ritual_ZNK13QGraphicsItem6zValueEv',
     )
 
+  @abstract
   def boundingRect(self) -> QRectF:
     """
-    Calls Qt's 'QRectF QGraphicsItem::boundingRect() const'.
+    Qt's 'QRectF QGraphicsItem::boundingRect() const', an abstract method: a
+    class built on QGraphicsItem writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicsitem.html#boundingRect
 
@@ -1398,12 +1402,6 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
-    #  QRectF QGraphicsItem::boundingRect() const
-    address = self._callAs(
-        'QGraphicsItem', 'ritual_ZNK13QGraphicsItem12boundingRectEv',
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
 
   def childrenBoundingRect(self) -> QRectF:
     """
@@ -4857,10 +4855,6 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
         self._addressOf(sibling, 'QGraphicsItem'),
     )
 
-  @overload(QPainter, QStyleOptionGraphicsItem)
-  @overload(QPainter, NoneType)
-  @overload(NoneType, QStyleOptionGraphicsItem)
-  @overload(NoneType, NoneType)
   @overload(QPainter, QStyleOptionGraphicsItem, QWidget)
   @overload(QPainter, QStyleOptionGraphicsItem, NoneType)
   @overload(QPainter, NoneType, QWidget)
@@ -4869,15 +4863,19 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QStyleOptionGraphicsItem, NoneType)
   @overload(NoneType, NoneType, QWidget)
   @overload(NoneType, NoneType, NoneType)
+  @abstract
   def paint(
       self,
       painter: Optional[QPainter],
       option: Optional[QStyleOptionGraphicsItem],
-      widget: Optional[QWidget] = None,
+      widget: Optional[QWidget],
   ) -> None:
     """
-    Calls Qt's 'void QGraphicsItem::paint(QPainter *painter, const
-    QStyleOptionGraphicsItem *option, QWidget *widget)'.
+    Qt's 'void QGraphicsItem::paint(QPainter *painter, const
+    QStyleOptionGraphicsItem *option, QWidget *widget)', an abstract method:
+    a class built on QGraphicsItem writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicsitem.html#paint
 
@@ -4894,17 +4892,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
     """
-    #  void QGraphicsItem::paint(QPainter *painter, const
-    #      QStyleOptionGraphicsItem *option, QWidget *widget)
-    self._callAs(
-        'QGraphicsItem',
-        'ritual_ZN13QGraphicsItem5paintEP8QPainterPK24QStyleOptionGraphicsI'
-        'temP7QWidget',
-        self._addressOf(painter), self._addressOf(option),
-        self._addressOf(widget),
-    )
 
   @overload()
   @overload(QRectF)

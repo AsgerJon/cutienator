@@ -92,33 +92,36 @@ typedef QV4::ReturnedValue (*CuteQQmlDMListAccessorDataCall0)(const void *, int 
 typedef void (*CuteQQmlDMListAccessorDataCall1)(const void *, const QString *, const QVariant *, int *);
 #endif  // QT_CONFIG(qml_delegate_model)
 #if QT_CONFIG(qml_delegate_model)
-typedef void (*CuteQQmlDMListAccessorDataCall2)(const void *, int, int, int, bool, int *);
+typedef bool (*CuteQQmlDMListAccessorDataCall2)(const void *, const QQmlAdaptorModel *, int, int *);
+#endif  // QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+typedef void (*CuteQQmlDMListAccessorDataCall3)(const void *, int, int, int, bool, int *);
 #endif  // QT_CONFIG(qml_delegate_model)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQmlDMListAccessorDataCall3)(const void *, QEvent *, int *);
+typedef bool (*CuteQQmlDMListAccessorDataCall4)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQmlDMListAccessorDataCall4)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQmlDMListAccessorDataCall5)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlDMListAccessorDataCall5)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQmlDMListAccessorDataCall6)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlDMListAccessorDataCall6)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQmlDMListAccessorDataCall7)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlDMListAccessorDataCall7)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlDMListAccessorDataCall8)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQmlDMListAccessorDataCall8)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQmlDMListAccessorDataCall9)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQmlDMListAccessorDataCall10)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQmlDMListAccessorData : public QQmlDMListAccessorData {
 public:
   using QQmlDMListAccessorData::QQmlDMListAccessorData;
-  void *taken[10] = {};
+  void *taken[11] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(qml_delegate_model)
@@ -134,50 +137,56 @@ public:
     }
 #endif  // QT_CONFIG(qml_delegate_model)
 #if QT_CONFIG(qml_delegate_model)
-    if (!std::strcmp(key, "_ZN21QQmlDelegateModelItem13setModelIndexEiiib")) {
+    if (!std::strcmp(key, "_ZN21QQmlDelegateModelItem12resolveIndexERK16QQmlAdaptorModeli")) {
       taken[2] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+    if (!std::strcmp(key, "_ZN21QQmlDelegateModelItem13setModelIndexEiiib")) {
+      taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_delegate_model)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[3] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[9] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -212,6 +221,20 @@ public:
 #endif  // QT_CONFIG(qml_delegate_model)
 
 #if QT_CONFIG(qml_delegate_model)
+  //  bool QQmlDMListAccessorData::resolveIndex(const QQmlAdaptorModel
+  //      &model, int idx)
+  bool resolveIndex(const QQmlAdaptorModel &model, int idx) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQQmlDMListAccessorDataCall2 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall2>(taken[2]);
+      bool given = call(this, &model, idx, &handled);
+      if (handled) return given;
+    }
+    return QQmlDMListAccessorData::resolveIndex(model, idx);
+  }
+#endif  // QT_CONFIG(qml_delegate_model)
+
+#if QT_CONFIG(qml_delegate_model)
   //  void QQmlDelegateModelItem::setModelIndex(int idx, int newRow, int
   //      newColumn, bool alwaysEmit)
   void setModelIndex(
@@ -219,9 +242,9 @@ public:
       int newRow,
       int newColumn,
       bool alwaysEmit) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQQmlDMListAccessorDataCall2 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall2>(taken[2]);
+      CuteQQmlDMListAccessorDataCall3 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall3>(taken[3]);
       call(this, idx, newRow, newColumn, alwaysEmit, &handled);
       if (handled) return;
     }
@@ -232,9 +255,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQQmlDMListAccessorDataCall3 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall3>(taken[3]);
+      CuteQQmlDMListAccessorDataCall4 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall4>(taken[4]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -245,9 +268,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQQmlDMListAccessorDataCall4 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall4>(taken[4]);
+      CuteQQmlDMListAccessorDataCall5 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall5>(taken[5]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -258,9 +281,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQQmlDMListAccessorDataCall5 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall5>(taken[5]);
+      CuteQQmlDMListAccessorDataCall6 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall6>(taken[6]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -271,9 +294,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQQmlDMListAccessorDataCall6 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall6>(taken[6]);
+      CuteQQmlDMListAccessorDataCall7 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall7>(taken[7]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -284,9 +307,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQQmlDMListAccessorDataCall7 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall7>(taken[7]);
+      CuteQQmlDMListAccessorDataCall8 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall8>(taken[8]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -297,9 +320,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQQmlDMListAccessorDataCall8 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall8>(taken[8]);
+      CuteQQmlDMListAccessorDataCall9 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall9>(taken[9]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -310,9 +333,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQQmlDMListAccessorDataCall9 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall9>(taken[9]);
+      CuteQQmlDMListAccessorDataCall10 call = reinterpret_cast<CuteQQmlDMListAccessorDataCall10>(taken[10]);
       call(this, &signal, &handled);
       if (handled) return;
     }

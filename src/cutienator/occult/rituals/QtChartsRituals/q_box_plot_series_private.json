@@ -148,6 +148,9 @@
     "ritual_get_21QBoxPlotSeriesPrivate10m_boxWidth": ["double", "address"],
     "ritual_set_21QBoxPlotSeriesPrivate10m_boxWidth": [
       "nothing", "address", "double"
+    ],
+    "ritual_own_ZN21QBoxPlotSeriesPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve": [
+      "nothing", "address", "int", "int", "address"
     ]
   }
 }

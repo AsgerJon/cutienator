@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -226,11 +226,6 @@ class QNetworkReply(QIODevice):
   #  of a program that writes one of them anew is refused, since Qt would
   #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'sslConfigurationImplementation': (
-          'void '
-          'QNetworkReply::sslConfigurationImplementation(QSslConfiguration '
-          '&) const',
-      ),
       'ignoreSslErrorsImplementation': (
           'void QNetworkReply::ignoreSslErrorsImplementation(const '
           'QList<QSslError> &)',
@@ -258,6 +253,14 @@ class QNetworkReply(QIODevice):
           ('_ZN13QNetworkReply15ignoreSslErrorsEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'sslConfigurationImplementation': (
+          ('_ZNK13QNetworkReply30sslConfigurationImplementationER17QSslConf'
+           'iguration',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtNetwork:QSslConfiguration'),
+           )),
       ),
       'setSslConfigurationImplementation': (
           ('_ZN13QNetworkReply33setSslConfigurationImplementationERK17QSslC'
@@ -1038,14 +1041,15 @@ class QNetworkReply(QIODevice):
       ritual = 'ritual_own_ZN13QNetworkReply15ignoreSslErrorsEv'
     self.uglySide.call(ritual)
 
+  @abstract
   def abort(self) -> None:
     """
-    Calls Qt's 'void QNetworkReply::abort()'.
+    Qt's 'void QNetworkReply::abort()', an abstract method: a class built on
+    QNetworkReply writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qnetworkreply.html#abort
     """
-    #  void QNetworkReply::abort()
-    self.uglySide.call('ritual_ZN13QNetworkReply5abortEv')
 
   def socketStartedConnecting(self) -> None:
     """
@@ -1277,11 +1281,14 @@ class QNetworkReply(QIODevice):
     """
     #  void QNetworkReply::sslConfigurationImplementation(QSslConfiguration
     #      &a0) const
-    self.uglySide.call(
+    ritual = (
         'ritual_ZNK13QNetworkReply30sslConfigurationImplementationER17QSslC'
-        'onfiguration',
-        self._addressOf(a0),
-    )
+        'onfiguration')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK13QNetworkReply30sslConfigurationImplementationER1'
+          '7QSslConfiguration')
+    self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(QList[QSslError])
   def ignoreSslErrorsImplementation(self, a0: QList[QSslError]) -> None:

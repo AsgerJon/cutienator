@@ -237,18 +237,6 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   __take_ritual__ = 'ritual_take_qdesigner_internal_ConnectionEdit'
 
   #  The functions Qt calls itself that qdesigner_internal::ConnectionEdit is
-  #  the first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'createContextMenu': (
-          'void '
-          'qdesigner_internal::ConnectionEdit::createContextMenu(QMenu &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that qdesigner_internal::ConnectionEdit is
   #  the first to declare. A class of a program built on it can write one
   #  anew, and Qt then calls that. For each name: the key C++ knows the
   #  function by, what it gives, and what it takes.
@@ -331,6 +319,14 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
            ('address', 'address', 'QtWidgets:QWidget'),
            (
                ('address', 'value', 'QtCore:QPoint'),
+           )),
+      ),
+      'createContextMenu': (
+          ('_ZN18qdesigner_internal14ConnectionEdit17createContextMenuER5QM'
+           'enu',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtWidgets:QMenu'),
            )),
       ),
       'endConnection': (
@@ -1848,11 +1844,14 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     """
     #  void qdesigner_internal::ConnectionEdit::createContextMenu(QMenu
     #      &menu)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18qdesigner_internal14ConnectionEdit17createContextMenuER'
-        '5QMenu',
-        self._addressOf(menu),
-    )
+        '5QMenu')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18qdesigner_internal14ConnectionEdit17createContext'
+          'MenuER5QMenu')
+    self.uglySide.call(ritual, self._addressOf(menu))
 
   @overload(WAIT['qdesigner_internal.Connection'])
   @overload(NoneType)

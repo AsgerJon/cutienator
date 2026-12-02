@@ -62,5 +62,5 @@ class EnumExpert(TypeExpert):
 
   def handBack(self, written: str, giving: Record) -> Optional[HandedBack]:
     """The number Python gives is made the enum again."""
-    given = 'static_cast<%s>(given)' % written
+    given = 'static_cast<%s>(cuteGiven)' % written
     return 'int', ('int', 'enum', written), given

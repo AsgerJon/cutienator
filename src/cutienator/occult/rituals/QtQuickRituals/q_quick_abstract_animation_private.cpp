@@ -19,19 +19,22 @@
 #if QT_CONFIG(qml_animation)
 typedef void (*CuteQQuickAbstractAnimationPrivateCall0)(const void *, QAbstractAnimationJob *, int *);
 #endif  // QT_CONFIG(qml_animation)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickAbstractAnimationPrivateCall1)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 #if QT_CONFIG(qml_animation)
-typedef void (*CuteQQuickAbstractAnimationPrivateCall1)(const void *, QAbstractAnimationJob *, int, int, int *);
+typedef void (*CuteQQuickAbstractAnimationPrivateCall2)(const void *, QAbstractAnimationJob *, int, int, int *);
 #endif  // QT_CONFIG(qml_animation)
 #if QT_CONFIG(qml_animation)
-typedef void (*CuteQQuickAbstractAnimationPrivateCall2)(const void *, QAbstractAnimationJob *, int *);
+typedef void (*CuteQQuickAbstractAnimationPrivateCall3)(const void *, QAbstractAnimationJob *, int *);
 #endif  // QT_CONFIG(qml_animation)
 #if QT_CONFIG(qml_animation)
-typedef void (*CuteQQuickAbstractAnimationPrivateCall3)(const void *, QAbstractAnimationJob *, int, int *);
+typedef void (*CuteQQuickAbstractAnimationPrivateCall4)(const void *, QAbstractAnimationJob *, int, int *);
 #endif  // QT_CONFIG(qml_animation)
 class CuteQQuickAbstractAnimationPrivate : public QQuickAbstractAnimationPrivate {
 public:
   using QQuickAbstractAnimationPrivate::QQuickAbstractAnimationPrivate;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(qml_animation)
@@ -40,21 +43,27 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(qml_animation)
-#if QT_CONFIG(qml_animation)
-    if (!std::strcmp(key, "_ZN27QAnimationJobChangeListener21animationStateChangedEP21QAbstractAnimationJobNS0_5StateES2_")) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
       taken[1] = call;
       return true;
     }
-#endif  // QT_CONFIG(qml_animation)
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 #if QT_CONFIG(qml_animation)
-    if (!std::strcmp(key, "_ZN27QAnimationJobChangeListener27animationCurrentLoopChangedEP21QAbstractAnimationJob")) {
+    if (!std::strcmp(key, "_ZN27QAnimationJobChangeListener21animationStateChangedEP21QAbstractAnimationJobNS0_5StateES2_")) {
       taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_animation)
 #if QT_CONFIG(qml_animation)
-    if (!std::strcmp(key, "_ZN27QAnimationJobChangeListener27animationCurrentTimeChangedEP21QAbstractAnimationJobi")) {
+    if (!std::strcmp(key, "_ZN27QAnimationJobChangeListener27animationCurrentLoopChangedEP21QAbstractAnimationJob")) {
       taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(qml_animation)
+#if QT_CONFIG(qml_animation)
+    if (!std::strcmp(key, "_ZN27QAnimationJobChangeListener27animationCurrentTimeChangedEP21QAbstractAnimationJobi")) {
+      taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_animation)
@@ -75,6 +84,19 @@ public:
   }
 #endif  // QT_CONFIG(qml_animation)
 
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQQuickAbstractAnimationPrivateCall1 call = reinterpret_cast<CuteQQuickAbstractAnimationPrivateCall1>(taken[1]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+
 #if QT_CONFIG(qml_animation)
   //  void QAnimationJobChangeListener::animationStateChanged(QAbstractAnim
   //      ationJob *a0, QAbstractAnimationJob::State a1,
@@ -83,9 +105,9 @@ public:
       QAbstractAnimationJob *a0,
       QAbstractAnimationJob::State a1,
       QAbstractAnimationJob::State a2) override {
-    if (taken[1]) {
+    if (taken[2]) {
       int handled = 0;
-      CuteQQuickAbstractAnimationPrivateCall1 call = reinterpret_cast<CuteQQuickAbstractAnimationPrivateCall1>(taken[1]);
+      CuteQQuickAbstractAnimationPrivateCall2 call = reinterpret_cast<CuteQQuickAbstractAnimationPrivateCall2>(taken[2]);
       call(this, a0, static_cast<int>(a1), static_cast<int>(a2), &handled);
       if (handled) return;
     }
@@ -97,9 +119,9 @@ public:
   //  void QAnimationJobChangeListener::animationCurrentLoopChanged(QAbstra
   //      ctAnimationJob *a0)
   void animationCurrentLoopChanged(QAbstractAnimationJob *a0) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQQuickAbstractAnimationPrivateCall2 call = reinterpret_cast<CuteQQuickAbstractAnimationPrivateCall2>(taken[2]);
+      CuteQQuickAbstractAnimationPrivateCall3 call = reinterpret_cast<CuteQQuickAbstractAnimationPrivateCall3>(taken[3]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -113,9 +135,9 @@ public:
   void animationCurrentTimeChanged(
       QAbstractAnimationJob *a0,
       int a1) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQQuickAbstractAnimationPrivateCall3 call = reinterpret_cast<CuteQQuickAbstractAnimationPrivateCall3>(taken[3]);
+      CuteQQuickAbstractAnimationPrivateCall4 call = reinterpret_cast<CuteQQuickAbstractAnimationPrivateCall4>(taken[4]);
       call(this, a0, a1, &handled);
       if (handled) return;
     }

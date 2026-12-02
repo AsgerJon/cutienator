@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
@@ -296,6 +296,7 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QObject, NoneType)
   @overload(NoneType, NoneType, QEvent)
   @overload(NoneType, NoneType, NoneType)
+  @abstract
   def recognize(
       self,
       state: Optional[QGesture],
@@ -303,8 +304,10 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
       event: Optional[QEvent],
   ) -> Result:
     """
-    Calls Qt's 'Result QGestureRecognizer::recognize(QGesture *state, QObject
-    *watched, QEvent *event)'.
+    Qt's 'Result QGestureRecognizer::recognize(QGesture *state, QObject
+    *watched, QEvent *event)', an abstract method: a class built on
+    QGestureRecognizer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgesturerecognizer.html#recognize
 
@@ -329,15 +332,6 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
     Result
       The value standing for the combination Qt gave back.
     """
-    #  Result QGestureRecognizer::recognize(QGesture *state, QObject
-    #      *watched, QEvent *event)
-    return QGestureRecognizer.Result(self._callAs(
-        'QGestureRecognizer',
-        'ritual_ZN18QGestureRecognizer9recognizeEP8QGestureP7QObjectP6QEven'
-        't',
-        self._addressOf(state), self._addressOf(watched, 'QObject'),
-        self._addressOf(event),
-    ))
 
   @overload(QGesture)
   @overload(NoneType)

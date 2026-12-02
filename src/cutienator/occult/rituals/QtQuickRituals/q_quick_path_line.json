@@ -19,6 +19,9 @@
     "ritual_ZN14QQuickPathLine9addToPathER12QPainterPathRK14QQuickPathData": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_take_QQuickPathLine": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickPathLine": ["bool", "address", "chars", "address"],
+    "ritual_own_ZN14QQuickPathLine9addToPathER12QPainterPathRK14QQuickPathData": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -174,11 +174,6 @@ class QAbstractSeriesPrivate(QObject):
   #  it. A class of a program that writes one of them anew is refused, since
   #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'initializeAnimations': (
-          'void '
-          'QAbstractSeriesPrivate::initializeAnimations(QChart::AnimationOp'
-          'tions, int, QEasingCurve &)',
-      ),
       'createLegendMarkers': (
           'QList<QLegendMarker *> '
           'QAbstractSeriesPrivate::createLegendMarkers(QLegend *)',
@@ -215,6 +210,16 @@ class QAbstractSeriesPrivate(QObject):
            ('nothing', 'nothing', ''),
            (
                ('address', 'address', 'QtWidgets:QGraphicsItem'),
+           )),
+      ),
+      'initializeAnimations': (
+          ('_ZN22QAbstractSeriesPrivate20initializeAnimationsE6QFlagsIN6QCh'
+           'art15AnimationOptionEEiR12QEasingCurve',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'flags', 'QtCharts:QChart.AnimationOption'),
+               ('int', 'number', ''),
+               ('address', 'address', 'QtCore:QEasingCurve'),
            )),
       ),
       'defaultAxisType': (
@@ -396,13 +401,17 @@ class QAbstractSeriesPrivate(QObject):
     return QMetaObject._cuteAt(address)
 
   @overload(Qt.Orientation)
+  @abstract
   def defaultAxisType(
       self,
       orientation: Qt.Orientation,
   ) -> QAbstractAxis.AxisType:
     """
-    Calls Qt's 'QAbstractAxis::AxisType
-    QAbstractSeriesPrivate::defaultAxisType(Qt::Orientation a0) const'.
+    Qt's 'QAbstractAxis::AxisType
+    QAbstractSeriesPrivate::defaultAxisType(Qt::Orientation a0) const', an
+    abstract method: a class built on QAbstractSeriesPrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractseriesprivate.html#defaultAxisType
@@ -421,22 +430,19 @@ class QAbstractSeriesPrivate(QObject):
       no name it is the member without a name that
       'QAbstractAxis.AxisType(number)' gives.
     """
-    #  QAbstractAxis::AxisType
-    #      QAbstractSeriesPrivate::defaultAxisType(Qt::Orientation a0) const
-    return QAbstractAxis.AxisType(self.uglySide.call(
-        'ritual_ZNK22QAbstractSeriesPrivate15defaultAxisTypeEN2Qt11Orientat'
-        'ionE',
-        orientation.value,
-    ))
 
   @overload(Qt.Orientation)
+  @abstract
   def createDefaultAxis(
       self,
       orientation: Qt.Orientation,
   ) -> Optional[QAbstractAxis]:
     """
-    Calls Qt's 'QAbstractAxis
-    *QAbstractSeriesPrivate::createDefaultAxis(Qt::Orientation a0) const'.
+    Qt's 'QAbstractAxis
+    *QAbstractSeriesPrivate::createDefaultAxis(Qt::Orientation a0) const', an
+    abstract method: a class built on QAbstractSeriesPrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractseriesprivate.html#createDefaultAxis
@@ -454,15 +460,6 @@ class QAbstractSeriesPrivate(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAbstractAxis
-    #      *QAbstractSeriesPrivate::createDefaultAxis(Qt::Orientation a0)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK22QAbstractSeriesPrivate17createDefaultAxisEN2Qt11Orient'
-        'ationE',
-        orientation.value,
-    )
-    return QAbstractAxis._cuteAt(address)
 
   def presenter(self) -> Optional[ChartPresenter]:
     """
@@ -730,41 +727,44 @@ class QAbstractSeriesPrivate(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def initializeDomain(self) -> None:
     """
-    Calls Qt's 'void QAbstractSeriesPrivate::initializeDomain()'.
+    Qt's 'void QAbstractSeriesPrivate::initializeDomain()', an abstract
+    method: a class built on QAbstractSeriesPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractseriesprivate.html#initializeDomain
     """
-    #  void QAbstractSeriesPrivate::initializeDomain()
-    self.uglySide.call(
-        'ritual_ZN22QAbstractSeriesPrivate16initializeDomainEv',
-    )
 
+  @abstract
   def initializeAxes(self) -> None:
     """
-    Calls Qt's 'void QAbstractSeriesPrivate::initializeAxes()'.
+    Qt's 'void QAbstractSeriesPrivate::initializeAxes()', an abstract method:
+    a class built on QAbstractSeriesPrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractseriesprivate.html#initializeAxes
     """
-    #  void QAbstractSeriesPrivate::initializeAxes()
-    self.uglySide.call('ritual_ZN22QAbstractSeriesPrivate14initializeAxesEv')
 
-  @overload(int, ChartTheme)
-  @overload(int, NoneType)
   @overload(int, ChartTheme, bool)
   @overload(int, NoneType, bool)
+  @abstract
   def initializeTheme(
       self,
       index: int,
       theme: Optional[ChartTheme],
-      forced: bool = False,
+      forced: bool,
   ) -> None:
     """
-    Calls Qt's 'void QAbstractSeriesPrivate::initializeTheme(int index,
-    ChartTheme *theme, bool forced)'.
+    Qt's 'void QAbstractSeriesPrivate::initializeTheme(int index, ChartTheme
+    *theme, bool forced)', an abstract method: a class built on
+    QAbstractSeriesPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractseriesprivate.html#initializeTheme
@@ -780,21 +780,18 @@ class QAbstractSeriesPrivate(QObject):
       object.
 
     forced : bool
-      Passed on as it is. May be left out, as in Qt: it is then False.
+      Passed on as it is.
     """
-    #  void QAbstractSeriesPrivate::initializeTheme(int index, ChartTheme
-    #      *theme, bool forced)
-    self.uglySide.call(
-        'ritual_ZN22QAbstractSeriesPrivate15initializeThemeEiP10ChartThemeb',
-        index, self._addressOf(theme), forced,
-    )
 
   @overload(QGraphicsItem)
   @overload(NoneType)
+  @abstract
   def initializeGraphics(self, parent: Optional[QGraphicsItem]) -> None:
     """
-    Calls Qt's 'void QAbstractSeriesPrivate::initializeGraphics(QGraphicsItem
-    *parent)'.
+    Qt's 'void QAbstractSeriesPrivate::initializeGraphics(QGraphicsItem
+    *parent)', an abstract method: a class built on QAbstractSeriesPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractseriesprivate.html#initializeGraphics
@@ -806,14 +803,9 @@ class QAbstractSeriesPrivate(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstractSeriesPrivate::initializeGraphics(QGraphicsItem *parent)
-    self.uglySide.call(
-        'ritual_ZN22QAbstractSeriesPrivate18initializeGraphicsEP13QGraphics'
-        'Item',
-        self._addressOf(parent, 'QGraphicsItem'),
-    )
 
   @overload(QChart.AnimationOptions, int, QEasingCurve)
+  @abstract
   def initializeAnimations(
       self,
       options: QChart.AnimationOptions,
@@ -821,9 +813,12 @@ class QAbstractSeriesPrivate(QObject):
       curve: QEasingCurve,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QAbstractSeriesPrivate::initializeAnimations(QChart::AnimationOptions
-    options, int duration, QEasingCurve &curve)'.
+    options, int duration, QEasingCurve &curve)', an abstract method: a class
+    built on QAbstractSeriesPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractseriesprivate.html#initializeAnimations
@@ -841,13 +836,6 @@ class QAbstractSeriesPrivate(QObject):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QAbstractSeriesPrivate::initializeAnimations(QChart::
-    #      AnimationOptions options, int duration, QEasingCurve &curve)
-    self.uglySide.call(
-        'ritual_ZN22QAbstractSeriesPrivate20initializeAnimationsE6QFlagsIN6'
-        'QChart15AnimationOptionEEiR12QEasingCurve',
-        options.value, duration, self._addressOf(curve),
-    )
 
   @overload(QLegend)
   @overload(NoneType)

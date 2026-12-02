@@ -438,6 +438,96 @@ inline void QQuickMenuItemIconLabelPrivate::syncShortcutLabel()
     shortcutLabel->setText(shortcut().toString(QKeySequence::NativeText));
 #endif
 }
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickiconlabel.cpp, line 323, as _ZN22QQuickIconLabelPrivate14unwatchChangesEP10QQuickItem
+inline void QQuickIconLabelPrivate::unwatchChanges(QQuickItem* item)
+{
+    QQuickItemPrivate *itemPrivate = QQuickItemPrivate::get(item);
+    itemPrivate->removeItemChangeListener(this, itemChangeTypes);
+}
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickiconlabel.cpp, line 329, as _ZN22QQuickIconLabelPrivate24itemImplicitWidthChangedEP10QQuickItem
+inline void QQuickIconLabelPrivate::itemImplicitWidthChanged(QQuickItem *)
+{
+    updateImplicitSize();
+    layout();
+}
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickiconlabel.cpp, line 335, as _ZN22QQuickIconLabelPrivate25itemImplicitHeightChangedEP10QQuickItem
+inline void QQuickIconLabelPrivate::itemImplicitHeightChanged(QQuickItem *)
+{
+    updateImplicitSize();
+    layout();
+}
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickmenuitemiconlabel.cpp, line 16, as _ZN30QQuickMenuItemIconLabelPrivateD2Ev
+inline QQuickMenuItemIconLabelPrivate::~QQuickMenuItemIconLabelPrivate() = default;
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickiconlabel.cpp, line 30, as _ZN22QQuickIconLabelPrivateD1Ev
+inline QQuickIconLabelPrivate::~QQuickIconLabelPrivate() = default;
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickiconlabel.cpp, line 172, as _ZN22QQuickIconLabelPrivate18updateImplicitSizeEv
+inline void QQuickIconLabelPrivate::updateImplicitSize()
+{
+    Q_Q(QQuickIconLabel);
+    const bool showIcon = image && hasIcon();
+    const bool showText = label && hasText();
+    const qreal horizontalPadding = leftPadding + rightPadding;
+    const qreal verticalPadding = topPadding + bottomPadding;
+    const qreal iconImplicitWidth = showIcon ? image->implicitWidth() : 0;
+    const qreal iconImplicitHeight = showIcon ? image->implicitHeight() : 0;
+    const qreal textImplicitWidth = showText ? label->implicitWidth() : 0;
+    const qreal textImplicitHeight = showText ? label->implicitHeight() : 0;
+    const qreal effectiveSpacing = showText && showIcon && image->implicitWidth() > 0 ? spacing : 0;
+    const qreal implicitWidth = display == QQuickIconLabel::TextBesideIcon ? iconImplicitWidth + textImplicitWidth + effectiveSpacing
+                                                                           : qMax(iconImplicitWidth, textImplicitWidth);
+    const qreal implicitHeight = display == QQuickIconLabel::TextUnderIcon ? iconImplicitHeight + textImplicitHeight + effectiveSpacing
+                                                                           : qMax(iconImplicitHeight, textImplicitHeight);
+    q->setImplicitSize(implicitWidth + horizontalPadding, implicitHeight + verticalPadding);
+}
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickiconlabel.cpp, line 350, as _ZN22QQuickIconLabelPrivate10textChangeEv
+inline void QQuickIconLabelPrivate::textChange()
+{
+}
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickiconlabel.cpp, line 354, as _ZN22QQuickIconLabelPrivate13displayChangeEv
+inline void QQuickIconLabelPrivate::displayChange()
+{
+}
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickmenuitemiconlabel.cpp, line 253, as _ZN30QQuickMenuItemIconLabelPrivate19updateShortcutLabelEv
+inline bool QQuickMenuItemIconLabelPrivate::updateShortcutLabel()
+{
+    if (!hasShortcut())
+        return destroyShortcutLabel();
+    return createShortcutLabel();
+}
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickmenuitemiconlabel.cpp, line 61, as _ZN30QQuickMenuItemIconLabelPrivate20destroyShortcutLabelEv
+inline bool QQuickMenuItemIconLabelPrivate::destroyShortcutLabel()
+{
+    if (!shortcutLabel)
+        return false;
+
+    unwatchChanges(shortcutLabel);
+    delete shortcutLabel;
+    shortcutLabel = nullptr;
+    return true;
+}
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickmenuitemiconlabel.cpp, line 72, as _ZN30QQuickMenuItemIconLabelPrivate25updateOrSyncShortcutLabelEv
+inline void QQuickMenuItemIconLabelPrivate::updateOrSyncShortcutLabel()
+{
+    if (updateShortcutLabel()) {
+        if (componentComplete) {
+            updateImplicitSize();
+            layout();
+        }
+    } else {
+        syncShortcutLabel();
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickMenuItemIconLabelPrivate that Python can take functions over in. Every QQuickMenuItemIconLabelPrivate
@@ -472,10 +562,13 @@ typedef void * (*CuteQQuickMenuItemIconLabelPrivateCall21)(const void *, int *);
 typedef void (*CuteQQuickMenuItemIconLabelPrivateCall22)(const void *, int *);
 typedef void (*CuteQQuickMenuItemIconLabelPrivateCall23)(const void *, int *);
 typedef void (*CuteQQuickMenuItemIconLabelPrivateCall24)(const void *, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickMenuItemIconLabelPrivateCall25)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickMenuItemIconLabelPrivate : public QQuickMenuItemIconLabelPrivate {
 public:
   using QQuickMenuItemIconLabelPrivate::QQuickMenuItemIconLabelPrivate;
-  void *taken[25] = {};
+  void *taken[26] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN22QQuickIconLabelPrivate18updateImplicitSizeEv")) {
@@ -582,6 +675,12 @@ public:
       taken[24] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[25] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -871,6 +970,19 @@ public:
     }
     QQuickItemPrivate::dumpItemTree(indent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[25]) {
+      int handled = 0;
+      CuteQQuickMenuItemIconLabelPrivateCall25 call = reinterpret_cast<CuteQQuickMenuItemIconLabelPrivateCall25>(taken[25]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickMenuItemIconLabel *QQuickMenuItemIconLabelPrivate::q_func()
@@ -1030,3 +1142,41 @@ void ritual_set_30QQuickMenuItemIconLabelPrivate13shortcutLabel(
     QQuickText *value) {
   self->shortcutLabel = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(shortcut)
+//  QQuickMenuItemIconLabelPrivate::QQuickMenuItemIconLabelPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickMenuItemIconLabelPrivate *ritual_ZN30QQuickMenuItemIconLabelPrivateC1Ev() {
+  return new CuteQQuickMenuItemIconLabelPrivate();
+}
+#endif  // QT_CONFIG(shortcut)
+
+//  void QQuickMenuItemIconLabelPrivate::itemDestroyed(QQuickItem *item)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN30QQuickMenuItemIconLabelPrivate13itemDestroyedEP10QQuickItem(
+    QQuickMenuItemIconLabelPrivate *self,
+    QQuickItem *item) {
+  self->QQuickMenuItemIconLabelPrivate::itemDestroyed(item);
+}
+
+#if QT_CONFIG(shortcut)
+//  void QQuickMenuItemIconLabelPrivate::textChange()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN30QQuickMenuItemIconLabelPrivate10textChangeEv(
+    QQuickMenuItemIconLabelPrivate *self) {
+  self->QQuickMenuItemIconLabelPrivate::textChange();
+}
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
+//  void QQuickMenuItemIconLabelPrivate::displayChange()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN30QQuickMenuItemIconLabelPrivate13displayChangeEv(
+    QQuickMenuItemIconLabelPrivate *self) {
+  self->QQuickMenuItemIconLabelPrivate::displayChange();
+}
+#endif  // QT_CONFIG(shortcut)

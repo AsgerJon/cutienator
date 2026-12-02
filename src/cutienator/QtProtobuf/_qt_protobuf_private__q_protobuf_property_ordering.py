@@ -802,6 +802,29 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
         'ntEv',
     )
 
+  @overload()
+  def char_data(self) -> Optional[str]:
+    """
+    Calls Qt's 'const char
+    *QtProtobufPrivate::QProtobufPropertyOrdering::char_data() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprotobufprivate-qprotobufpropertyordering.html
+
+    Returns
+    -------
+
+    Optional[str]
+      The text Qt gave back. None when Qt gave back no text.
+    """
+    #  const char *QtProtobufPrivate::QProtobufPropertyOrdering::char_data()
+    #      const
+    chars = self.uglySide.call(
+        'ritual_ZNK17QtProtobufPrivate25QProtobufPropertyOrdering9char_data'
+        'Ev',
+    )
+    return None if not chars else ctypes.string_at(chars).decode()
+
   @overload(NonConstTag)
   def char_data(self, a0: NonConstTag) -> Optional[int]:
     """
@@ -834,29 +857,6 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
         'ENS0_11NonConstTagE',
         self._valueOf(a0),
     )
-
-  @overload()
-  def char_data(self) -> Optional[str]:
-    """
-    Calls Qt's 'const char
-    *QtProtobufPrivate::QProtobufPropertyOrdering::char_data() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtprotobufprivate-qprotobufpropertyordering.html
-
-    Returns
-    -------
-
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
-    """
-    #  const char *QtProtobufPrivate::QProtobufPropertyOrdering::char_data()
-    #      const
-    chars = self.uglySide.call(
-        'ritual_ZNK17QtProtobufPrivate25QProtobufPropertyOrdering9char_data'
-        'Ev',
-    )
-    return None if not chars else ctypes.string_at(chars).decode()
 
   def uint_data(self) -> Optional[int]:
     """

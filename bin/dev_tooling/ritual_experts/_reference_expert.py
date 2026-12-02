@@ -12,6 +12,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, Optional, Tuple
 
   Record = Dict[str, Any]
+  Handed = Tuple[str, str, Tuple[str, str, str]]
   Taken = Tuple[str, str, Tuple[str, ...]]
   Given = Tuple[str, str, str, Tuple[str, ...]]
 
@@ -52,3 +53,26 @@ class ReferenceExpert(TypeExpert):
   def writeGiven(self, given: str, giving: Record) -> Given:
     """The address of the object Qt gives is what goes back."""
     return '%s *' % given[:-2].strip(), 'return &(', '));', ()
+
+  def handOver(
+      self,
+      name: str,
+      written: str,
+      passing: Record,
+  ) -> Optional[Handed]:
+    """
+    Says how a function Python takes over in a cute class hands Python
+    what Qt gives it to change where it is, by its address (a number,
+    as 'int &', is 'NumberAddressExpert''s):
+
+    - Qt's text, 'QString &': Python is given the letters, and gives
+      back what the text is to hold, which is written into Qt's text;
+      see 'CuteMixin._writeReferences'.
+    - An object of a class, as 'QDataStream &': Python is given the cute
+      object standing for Qt's own, and what it does to it is done to
+      Qt's; nothing goes back.
+    """
+    target = written.strip()[:-1].strip()
+    if self.getGenerator()._followAliases(target) == 'QString':
+      return 'QString *', '&%s' % name, ('address', 'text reference', '')
+    return '%s *' % target, '&%s' % name, ('address', 'address', target)

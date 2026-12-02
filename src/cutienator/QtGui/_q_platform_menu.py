@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -375,10 +375,13 @@ class QPlatformMenu(QObject):
     return self.uglySide.call(ritual)
 
   @overload(int)
+  @abstract
   def menuItemAt(self, position: int) -> Optional[QPlatformMenuItem]:
     """
-    Calls Qt's 'QPlatformMenuItem *QPlatformMenu::menuItemAt(int position)
-    const'.
+    Qt's 'QPlatformMenuItem *QPlatformMenu::menuItemAt(int position) const',
+    an abstract method: a class built on QPlatformMenu writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenu.html#menuItemAt
 
@@ -395,18 +398,15 @@ class QPlatformMenu(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlatformMenuItem *QPlatformMenu::menuItemAt(int position) const
-    address = self.uglySide.call(
-        'ritual_ZNK13QPlatformMenu10menuItemAtEi', position,
-    )
-    from . import QPlatformMenuItem
-    return QPlatformMenuItem._cuteAt(address)
 
   @overload(int)
+  @abstract
   def menuItemForTag(self, tag: int) -> Optional[QPlatformMenuItem]:
     """
-    Calls Qt's 'QPlatformMenuItem *QPlatformMenu::menuItemForTag(quintptr
-    tag) const'.
+    Qt's 'QPlatformMenuItem *QPlatformMenu::menuItemForTag(quintptr tag)
+    const', an abstract method: a class built on QPlatformMenu writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenu.html#menuItemForTag
 
@@ -423,12 +423,6 @@ class QPlatformMenu(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlatformMenuItem *QPlatformMenu::menuItemForTag(quintptr tag) const
-    address = self.uglySide.call(
-        'ritual_ZNK13QPlatformMenu14menuItemForTagEy', tag,
-    )
-    from . import QPlatformMenuItem
-    return QPlatformMenuItem._cuteAt(address)
 
   def createMenuItem(self) -> Optional[QPlatformMenuItem]:
     """
@@ -506,9 +500,13 @@ class QPlatformMenu(QObject):
     self.uglySide.call(ritual, tag)
 
   @overload(str)
+  @abstract
   def setText(self, text: str) -> None:
     """
-    Calls Qt's 'void QPlatformMenu::setText(const QString &text)'.
+    Qt's 'void QPlatformMenu::setText(const QString &text)', an abstract
+    method: a class built on QPlatformMenu writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenu.html#setText
 
@@ -518,13 +516,15 @@ class QPlatformMenu(QObject):
     text : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QPlatformMenu::setText(const QString &text)
-    self.uglySide.call('ritual_ZN13QPlatformMenu7setTextERK7QString', text)
 
   @overload(QIcon)
+  @abstract
   def setIcon(self, icon: QIcon) -> None:
     """
-    Calls Qt's 'void QPlatformMenu::setIcon(const QIcon &icon)'.
+    Qt's 'void QPlatformMenu::setIcon(const QIcon &icon)', an abstract
+    method: a class built on QPlatformMenu writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenu.html#setIcon
 
@@ -534,15 +534,15 @@ class QPlatformMenu(QObject):
     icon : QIcon
       Passed on as a value: Qt reads the C++ QIcon, which stays Python's own.
     """
-    #  void QPlatformMenu::setIcon(const QIcon &icon)
-    self.uglySide.call(
-        'ritual_ZN13QPlatformMenu7setIconERK5QIcon', self._valueOf(icon),
-    )
 
   @overload(bool)
+  @abstract
   def setEnabled(self, enabled: bool) -> None:
     """
-    Calls Qt's 'void QPlatformMenu::setEnabled(bool enabled)'.
+    Qt's 'void QPlatformMenu::setEnabled(bool enabled)', an abstract method:
+    a class built on QPlatformMenu writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenu.html#setEnabled
 
@@ -552,13 +552,15 @@ class QPlatformMenu(QObject):
     enabled : bool
       Passed on as it is.
     """
-    #  void QPlatformMenu::setEnabled(bool enabled)
-    self.uglySide.call('ritual_ZN13QPlatformMenu10setEnabledEb', enabled)
 
   @overload(bool)
+  @abstract
   def setVisible(self, visible: bool) -> None:
     """
-    Calls Qt's 'void QPlatformMenu::setVisible(bool visible)'.
+    Qt's 'void QPlatformMenu::setVisible(bool visible)', an abstract method:
+    a class built on QPlatformMenu writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenu.html#setVisible
 
@@ -568,8 +570,6 @@ class QPlatformMenu(QObject):
     visible : bool
       Passed on as it is.
     """
-    #  void QPlatformMenu::setVisible(bool visible)
-    self.uglySide.call('ritual_ZN13QPlatformMenu10setVisibleEb', visible)
 
   @overload(int)
   def setMinimumWidth(self, width: int) -> None:
@@ -677,14 +677,17 @@ class QPlatformMenu(QObject):
   @overload(QPlatformMenuItem, NoneType)
   @overload(NoneType, QPlatformMenuItem)
   @overload(NoneType, NoneType)
+  @abstract
   def insertMenuItem(
       self,
       menuItem: Optional[QPlatformMenuItem],
       before: Optional[QPlatformMenuItem],
   ) -> None:
     """
-    Calls Qt's 'void QPlatformMenu::insertMenuItem(QPlatformMenuItem
-    *menuItem, QPlatformMenuItem *before)'.
+    Qt's 'void QPlatformMenu::insertMenuItem(QPlatformMenuItem *menuItem,
+    QPlatformMenuItem *before)', an abstract method: a class built on
+    QPlatformMenu writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenu.html#insertMenuItem
 
@@ -699,19 +702,16 @@ class QPlatformMenu(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformMenu::insertMenuItem(QPlatformMenuItem *menuItem,
-    #      QPlatformMenuItem *before)
-    self.uglySide.call(
-        'ritual_ZN13QPlatformMenu14insertMenuItemEP17QPlatformMenuItemS1_',
-        self._addressOf(menuItem), self._addressOf(before),
-    )
 
   @overload(QPlatformMenuItem)
   @overload(NoneType)
+  @abstract
   def removeMenuItem(self, menuItem: Optional[QPlatformMenuItem]) -> None:
     """
-    Calls Qt's 'void QPlatformMenu::removeMenuItem(QPlatformMenuItem
-    *menuItem)'.
+    Qt's 'void QPlatformMenu::removeMenuItem(QPlatformMenuItem *menuItem)',
+    an abstract method: a class built on QPlatformMenu writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenu.html#removeMenuItem
 
@@ -722,18 +722,16 @@ class QPlatformMenu(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformMenu::removeMenuItem(QPlatformMenuItem *menuItem)
-    self.uglySide.call(
-        'ritual_ZN13QPlatformMenu14removeMenuItemEP17QPlatformMenuItem',
-        self._addressOf(menuItem),
-    )
 
   @overload(QPlatformMenuItem)
   @overload(NoneType)
+  @abstract
   def syncMenuItem(self, menuItem: Optional[QPlatformMenuItem]) -> None:
     """
-    Calls Qt's 'void QPlatformMenu::syncMenuItem(QPlatformMenuItem
-    *menuItem)'.
+    Qt's 'void QPlatformMenu::syncMenuItem(QPlatformMenuItem *menuItem)', an
+    abstract method: a class built on QPlatformMenu writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenu.html#syncMenuItem
 
@@ -744,16 +742,15 @@ class QPlatformMenu(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformMenu::syncMenuItem(QPlatformMenuItem *menuItem)
-    self.uglySide.call(
-        'ritual_ZN13QPlatformMenu12syncMenuItemEP17QPlatformMenuItem',
-        self._addressOf(menuItem),
-    )
 
   @overload(bool)
+  @abstract
   def syncSeparatorsCollapsible(self, enable: bool) -> None:
     """
-    Calls Qt's 'void QPlatformMenu::syncSeparatorsCollapsible(bool enable)'.
+    Qt's 'void QPlatformMenu::syncSeparatorsCollapsible(bool enable)', an
+    abstract method: a class built on QPlatformMenu writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmenu.html#syncSeparatorsCollapsible
@@ -764,10 +761,6 @@ class QPlatformMenu(QObject):
     enable : bool
       Passed on as it is.
     """
-    #  void QPlatformMenu::syncSeparatorsCollapsible(bool enable)
-    self.uglySide.call(
-        'ritual_ZN13QPlatformMenu25syncSeparatorsCollapsibleEb', enable,
-    )
 
   @overload(QWindow, QRect, QPlatformMenuItem)
   @overload(QWindow, QRect, NoneType)

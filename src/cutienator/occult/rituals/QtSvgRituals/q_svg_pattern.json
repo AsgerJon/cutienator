@@ -49,6 +49,12 @@
     "ritual_get_11QSvgPattern11m_transform": ["address", "address"],
     "ritual_set_11QSvgPattern11m_transform": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN11QSvgPattern11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZNK11QSvgPattern14shouldDrawNodeEP8QPainterR15QSvgExtraStates": [
+      "bool", "address", "address", "address"
     ]
   }
 }

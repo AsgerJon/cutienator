@@ -15,10 +15,11 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQCanvasBrushPrivateCall0)(const void *, int *);
 typedef const QCPaint * (*CuteQCanvasBrushPrivateCall1)(const void *, QCanvasPainter *, int *);
+typedef bool (*CuteQCanvasBrushPrivateCall2)(const void *, const QCanvasBrushPrivate *, int *);
 class CuteQCanvasBrushPrivate : public QCanvasBrushPrivate {
 public:
   using QCanvasBrushPrivate::QCanvasBrushPrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN19QCanvasBrushPrivate5cloneEv")) {
@@ -27,6 +28,10 @@ public:
     }
     if (!std::strcmp(key, "_ZNK19QCanvasBrushPrivate11createPaintEP14QCanvasPainter")) {
       taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK19QCanvasBrushPrivate6equalsERKS_")) {
+      taken[2] = call;
       return true;
     }
     return false;
@@ -40,7 +45,7 @@ public:
       void * given = call(this, &handled);
       if (handled) return static_cast<QCanvasBrushPrivate *>(given);
     }
-    return {};
+    return nullptr;
   }
 
   //  QCPaint QCanvasBrushPrivate::createPaint(QCanvasPainter *painter)
@@ -52,7 +57,19 @@ public:
       const QCPaint * given = call(this, painter, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QCPaint();
+  }
+
+  //  bool QCanvasBrushPrivate::equals(const QCanvasBrushPrivate &other)
+  //      const
+  bool equals(const QCanvasBrushPrivate &other) const noexcept override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQCanvasBrushPrivateCall2 call = reinterpret_cast<CuteQCanvasBrushPrivateCall2>(taken[2]);
+      bool given = call(this, &other, &handled);
+      if (handled) return given;
+    }
+    return bool();
   }
 };
 
@@ -133,4 +150,15 @@ void ritual_set_19QCanvasBrushPrivate4type(
     QCanvasBrushPrivate *self,
     QCanvasBrush::BrushType value) {
   self->type = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QCanvasBrushPrivate::QCanvasBrushPrivate(QCanvasBrush::BrushType t)
+extern "C" Q_DECL_EXPORT
+QCanvasBrushPrivate *ritual_ZN19QCanvasBrushPrivateC1EN12QCanvasBrush9BrushTypeE(
+    QCanvasBrush::BrushType t) {
+  return new CuteQCanvasBrushPrivate(t);
 }

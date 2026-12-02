@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList
@@ -129,14 +129,18 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
 
   @overload(str, QString)
   @overload(str, NoneType)
+  @abstract
   def createDevice(
       self,
       interfaceName: str,
       errorMessage: Optional[QString],
   ) -> Optional[QCanBusDevice]:
     """
-    Calls Qt's 'QCanBusDevice *QCanBusFactory::createDevice(const QString
-    &interfaceName, QString *errorMessage) const'.
+    Qt's 'QCanBusDevice *QCanBusFactory::createDevice(const QString
+    &interfaceName, QString *errorMessage) const', an abstract method: a
+    class built on QCanBusFactory writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanbusfactory.html#createDevice
 
@@ -157,14 +161,6 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QCanBusDevice *QCanBusFactory::createDevice(const QString
-    #      &interfaceName, QString *errorMessage) const
-    address = self.uglySide.call(
-        'ritual_ZNK14QCanBusFactory12createDeviceERK7QStringPS0_',
-        interfaceName, self._addressOf(errorMessage),
-    )
-    from . import QCanBusDevice
-    return QCanBusDevice._cuteAt(address)
 
   @overload(QString)
   @overload(NoneType)

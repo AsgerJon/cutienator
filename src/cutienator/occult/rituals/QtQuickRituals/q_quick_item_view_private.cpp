@@ -1102,41 +1102,45 @@ typedef void (*CuteQQuickItemViewPrivateCall47)(const void *, int *);
 #if QT_CONFIG(quick_itemview)
 typedef void (*CuteQQuickItemViewPrivateCall48)(const void *, QQuickItem *, const QQuickGeometryChange *, const QRectF *, int *);
 #endif  // QT_CONFIG(quick_itemview)
-typedef void (*CuteQQuickItemViewPrivateCall49)(const void *, QQuickPointerHandler *, int *);
-typedef bool (*CuteQQuickItemViewPrivateCall50)(const void *, const QPointerEvent *, int *);
-typedef void (*CuteQQuickItemViewPrivateCall51)(const void *, QQuickPointerHandler *, int *);
-typedef void * (*CuteQQuickItemViewPrivateCall52)(const void *, const QMetaObject *, int *);
-typedef void (*CuteQQuickItemViewPrivateCall53)(const void *, QQuickItem *, bool, int *);
-typedef bool (*CuteQQuickItemViewPrivateCall54)(const void *, int, int *);
-typedef qreal (*CuteQQuickItemViewPrivateCall55)(const void *, int *);
+typedef void (*CuteQQuickItemViewPrivateCall49)(const void *, QQuickFlickablePrivate::AxisData *, qreal, qreal, int *);
+typedef void (*CuteQQuickItemViewPrivateCall50)(const void *, QQuickPointerHandler *, int *);
+typedef bool (*CuteQQuickItemViewPrivateCall51)(const void *, const QPointerEvent *, int *);
+typedef void (*CuteQQuickItemViewPrivateCall52)(const void *, QQuickPointerHandler *, int *);
+typedef void * (*CuteQQuickItemViewPrivateCall53)(const void *, const QMetaObject *, int *);
+typedef void (*CuteQQuickItemViewPrivateCall54)(const void *, QQuickItem *, bool, int *);
+typedef bool (*CuteQQuickItemViewPrivateCall55)(const void *, int, int *);
 typedef qreal (*CuteQQuickItemViewPrivateCall56)(const void *, int *);
-typedef void (*CuteQQuickItemViewPrivateCall57)(const void *, int *);
+typedef qreal (*CuteQQuickItemViewPrivateCall57)(const void *, int *);
 typedef void (*CuteQQuickItemViewPrivateCall58)(const void *, int *);
+typedef void (*CuteQQuickItemViewPrivateCall59)(const void *, int *);
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQQuickItemViewPrivateCall59)(const void *, int *);
+typedef int (*CuteQQuickItemViewPrivateCall60)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
-typedef bool (*CuteQQuickItemViewPrivateCall60)(const void *, QQuickItem *, int *);
-typedef bool (*CuteQQuickItemViewPrivateCall61)(const void *, QPointerEvent *, bool, int *);
+typedef bool (*CuteQQuickItemViewPrivateCall61)(const void *, QQuickItem *, int *);
+typedef bool (*CuteQQuickItemViewPrivateCall62)(const void *, QPointerEvent *, bool, int *);
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-typedef bool (*CuteQQuickItemViewPrivateCall62)(const void *, QContextMenuEvent *, int *);
+typedef bool (*CuteQQuickItemViewPrivateCall63)(const void *, QContextMenuEvent *, int *);
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-typedef void (*CuteQQuickItemViewPrivateCall63)(const void *, bool, int *);
-typedef void * (*CuteQQuickItemViewPrivateCall64)(const void *, int *);
-typedef void (*CuteQQuickItemViewPrivateCall65)(const void *, int *);
-typedef void (*CuteQQuickItemViewPrivateCall66)(const void *, int, int *);
+typedef void (*CuteQQuickItemViewPrivateCall64)(const void *, bool, int *);
+typedef void * (*CuteQQuickItemViewPrivateCall65)(const void *, int *);
+typedef void (*CuteQQuickItemViewPrivateCall66)(const void *, int *);
+typedef void (*CuteQQuickItemViewPrivateCall67)(const void *, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickItemViewPrivateCall68)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 #if QT_CONFIG(qml_animation)
-typedef void (*CuteQQuickItemViewPrivateCall67)(const void *, QAbstractAnimationJob *, int, int, int *);
+typedef void (*CuteQQuickItemViewPrivateCall69)(const void *, QAbstractAnimationJob *, int, int, int *);
 #endif  // QT_CONFIG(qml_animation)
 #if QT_CONFIG(qml_animation)
-typedef void (*CuteQQuickItemViewPrivateCall68)(const void *, QAbstractAnimationJob *, int *);
+typedef void (*CuteQQuickItemViewPrivateCall70)(const void *, QAbstractAnimationJob *, int *);
 #endif  // QT_CONFIG(qml_animation)
 #if QT_CONFIG(qml_animation)
-typedef void (*CuteQQuickItemViewPrivateCall69)(const void *, QAbstractAnimationJob *, int, int *);
+typedef void (*CuteQQuickItemViewPrivateCall71)(const void *, QAbstractAnimationJob *, int, int *);
 #endif  // QT_CONFIG(qml_animation)
 class CuteQQuickItemViewPrivate : public QQuickItemViewPrivate {
 public:
   using QQuickItemViewPrivate::QQuickItemViewPrivate;
-  void *taken[70] = {};
+  void *taken[72] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(quick_itemview)
@@ -1439,97 +1443,107 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(quick_itemview)
-    if (!std::strcmp(key, "_ZN17QQuickItemPrivate17addPointerHandlerEP20QQuickPointerHandler")) {
+    if (!std::strcmp(key, "_ZN22QQuickFlickablePrivate5fixupERNS_8AxisDataEdd")) {
       taken[49] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickFlickablePrivate17wantsPointerEventEPK13QPointerEvent")) {
+    if (!std::strcmp(key, "_ZN17QQuickItemPrivate17addPointerHandlerEP20QQuickPointerHandler")) {
       taken[50] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQuickItemPrivate20removePointerHandlerEP20QQuickPointerHandler")) {
+    if (!std::strcmp(key, "_ZN22QQuickFlickablePrivate17wantsPointerEventEPK13QPointerEvent")) {
       taken[51] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQuickItemPrivate33attachedPropertyPropagator_parentEPK11QMetaObject")) {
+    if (!std::strcmp(key, "_ZN17QQuickItemPrivate20removePointerHandlerEP20QQuickPointerHandler")) {
       taken[52] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQuickItemPrivate25registerAsContainmentMaskEP10QQuickItemb")) {
+    if (!std::strcmp(key, "_ZN17QQuickItemPrivate33attachedPropertyPropagator_parentEPK11QMetaObject")) {
       taken[53] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQuickItemPrivate24setLastFocusChangeReasonEN2Qt11FocusReasonE")) {
+    if (!std::strcmp(key, "_ZN17QQuickItemPrivate25registerAsContainmentMaskEP10QQuickItemb")) {
       taken[54] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK17QQuickItemPrivate16getImplicitWidthEv")) {
+    if (!std::strcmp(key, "_ZN17QQuickItemPrivate24setLastFocusChangeReasonEN2Qt11FocusReasonE")) {
       taken[55] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK17QQuickItemPrivate17getImplicitHeightEv")) {
+    if (!std::strcmp(key, "_ZNK17QQuickItemPrivate16getImplicitWidthEv")) {
       taken[56] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQuickItemPrivate20implicitWidthChangedEv")) {
+    if (!std::strcmp(key, "_ZNK17QQuickItemPrivate17getImplicitHeightEv")) {
       taken[57] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQuickItemPrivate21implicitHeightChangedEv")) {
+    if (!std::strcmp(key, "_ZN17QQuickItemPrivate20implicitWidthChangedEv")) {
       taken[58] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN17QQuickItemPrivate21implicitHeightChangedEv")) {
+      taken[59] = call;
       return true;
     }
 #if QT_CONFIG(accessibility)
     if (!std::strcmp(key, "_ZNK17QQuickItemPrivate14accessibleRoleEv")) {
-      taken[59] = call;
+      taken[60] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
     if (!std::strcmp(key, "_ZN17QQuickItemPrivate16transformChangedEP10QQuickItem")) {
-      taken[60] = call;
+      taken[61] = call;
       return true;
     }
     if (!std::strcmp(key, "_ZN17QQuickItemPrivate18handlePointerEventEP13QPointerEventb")) {
-      taken[61] = call;
+      taken[62] = call;
       return true;
     }
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
     if (!std::strcmp(key, "_ZN17QQuickItemPrivate22handleContextMenuEventEP17QContextMenuEvent")) {
-      taken[62] = call;
+      taken[63] = call;
       return true;
     }
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
     if (!std::strcmp(key, "_ZN17QQuickItemPrivate10setVisibleEb")) {
-      taken[63] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN17QQuickItemPrivate19createTransformNodeEv")) {
       taken[64] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQuickItemPrivate12updatePolishEv")) {
+    if (!std::strcmp(key, "_ZN17QQuickItemPrivate19createTransformNodeEv")) {
       taken[65] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK17QQuickItemPrivate12dumpItemTreeEi")) {
+    if (!std::strcmp(key, "_ZN17QQuickItemPrivate12updatePolishEv")) {
       taken[66] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZNK17QQuickItemPrivate12dumpItemTreeEi")) {
+      taken[67] = call;
+      return true;
+    }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[68] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 #if QT_CONFIG(qml_animation)
     if (!std::strcmp(key, "_ZN27QAnimationJobChangeListener21animationStateChangedEP21QAbstractAnimationJobNS0_5StateES2_")) {
-      taken[67] = call;
+      taken[69] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_animation)
 #if QT_CONFIG(qml_animation)
     if (!std::strcmp(key, "_ZN27QAnimationJobChangeListener27animationCurrentLoopChangedEP21QAbstractAnimationJob")) {
-      taken[68] = call;
+      taken[70] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_animation)
 #if QT_CONFIG(qml_animation)
     if (!std::strcmp(key, "_ZN27QAnimationJobChangeListener27animationCurrentTimeChangedEP21QAbstractAnimationJobi")) {
-      taken[69] = call;
+      taken[71] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_animation)
@@ -1706,7 +1720,7 @@ public:
       int given = call(this, &handled);
       if (handled) return static_cast<Qt::Orientation>(given);
     }
-    return {};
+    return Qt::Orientation();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -1719,7 +1733,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -1732,7 +1746,7 @@ public:
       qreal given = call(this, index, &handled);
       if (handled) return given;
     }
-    return {};
+    return qreal();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -1745,7 +1759,7 @@ public:
       qreal given = call(this, index, &handled);
       if (handled) return given;
     }
-    return {};
+    return qreal();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -1758,7 +1772,7 @@ public:
       qreal given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return qreal();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -1771,7 +1785,7 @@ public:
       qreal given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return qreal();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -1784,7 +1798,7 @@ public:
       qreal given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return qreal();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -1797,7 +1811,7 @@ public:
       qreal given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return qreal();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -1810,7 +1824,7 @@ public:
       bool given = call(this, index, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -1823,7 +1837,7 @@ public:
       bool given = call(this, index, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -1965,7 +1979,7 @@ public:
       bool given = call(this, fillFrom, fillTo, bufferFrom, bufferTo, doBuffer, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -1979,7 +1993,7 @@ public:
       bool given = call(this, bufferFrom, bufferTo, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -2006,7 +2020,7 @@ public:
       void * given = call(this, index, item, &handled);
       if (handled) return static_cast<FxViewItem *>(given);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -2106,7 +2120,7 @@ public:
       bool given = call(this, &insert, changeResult, newItems, movingIntoView, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(quick_itemview)
 
@@ -2212,12 +2226,27 @@ public:
   }
 #endif  // QT_CONFIG(quick_itemview)
 
-  //  void QQuickFlickablePrivate::addPointerHandler(QQuickPointerHandler
-  //      *h)
-  void addPointerHandler(QQuickPointerHandler *h) override {
+  //  void QQuickFlickablePrivate::fixup(AxisData &data, qreal minExtent,
+  //      qreal maxExtent)
+  void fixup(
+      QQuickFlickablePrivate::AxisData &data,
+      qreal minExtent,
+      qreal maxExtent) override {
     if (taken[49]) {
       int handled = 0;
       CuteQQuickItemViewPrivateCall49 call = reinterpret_cast<CuteQQuickItemViewPrivateCall49>(taken[49]);
+      call(this, &data, minExtent, maxExtent, &handled);
+      if (handled) return;
+    }
+    QQuickFlickablePrivate::fixup(data, minExtent, maxExtent);
+  }
+
+  //  void QQuickFlickablePrivate::addPointerHandler(QQuickPointerHandler
+  //      *h)
+  void addPointerHandler(QQuickPointerHandler *h) override {
+    if (taken[50]) {
+      int handled = 0;
+      CuteQQuickItemViewPrivateCall50 call = reinterpret_cast<CuteQQuickItemViewPrivateCall50>(taken[50]);
       call(this, h, &handled);
       if (handled) return;
     }
@@ -2227,9 +2256,9 @@ public:
   //  bool QQuickFlickablePrivate::wantsPointerEvent(const QPointerEvent
   //      *a0)
   bool wantsPointerEvent(const QPointerEvent *a0) override {
-    if (taken[50]) {
+    if (taken[51]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall50 call = reinterpret_cast<CuteQQuickItemViewPrivateCall50>(taken[50]);
+      CuteQQuickItemViewPrivateCall51 call = reinterpret_cast<CuteQQuickItemViewPrivateCall51>(taken[51]);
       bool given = call(this, a0, &handled);
       if (handled) return given;
     }
@@ -2238,9 +2267,9 @@ public:
 
   //  void QQuickItemPrivate::removePointerHandler(QQuickPointerHandler *h)
   void removePointerHandler(QQuickPointerHandler *h) override {
-    if (taken[51]) {
+    if (taken[52]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall51 call = reinterpret_cast<CuteQQuickItemViewPrivateCall51>(taken[51]);
+      CuteQQuickItemViewPrivateCall52 call = reinterpret_cast<CuteQQuickItemViewPrivateCall52>(taken[52]);
       call(this, h, &handled);
       if (handled) return;
     }
@@ -2252,9 +2281,9 @@ public:
   //      QMetaObject *attachedType)
   QtPrivate::QQuickAttachedPropertyPropagator *attachedPropertyPropagator_parent(
       const QMetaObject *attachedType) override {
-    if (taken[52]) {
+    if (taken[53]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall52 call = reinterpret_cast<CuteQQuickItemViewPrivateCall52>(taken[52]);
+      CuteQQuickItemViewPrivateCall53 call = reinterpret_cast<CuteQQuickItemViewPrivateCall53>(taken[53]);
       void * given = call(this, attachedType, &handled);
       if (handled) return static_cast<QtPrivate::QQuickAttachedPropertyPropagator *>(given);
     }
@@ -2264,9 +2293,9 @@ public:
   //  void QQuickItemPrivate::registerAsContainmentMask(QQuickItem *a0,
   //      bool a1)
   void registerAsContainmentMask(QQuickItem *a0, bool a1) override {
-    if (taken[53]) {
+    if (taken[54]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall53 call = reinterpret_cast<CuteQQuickItemViewPrivateCall53>(taken[53]);
+      CuteQQuickItemViewPrivateCall54 call = reinterpret_cast<CuteQQuickItemViewPrivateCall54>(taken[54]);
       call(this, a0, a1, &handled);
       if (handled) return;
     }
@@ -2276,9 +2305,9 @@ public:
   //  bool QQuickItemPrivate::setLastFocusChangeReason(Qt::FocusReason
   //      reason)
   bool setLastFocusChangeReason(Qt::FocusReason reason) override {
-    if (taken[54]) {
+    if (taken[55]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall54 call = reinterpret_cast<CuteQQuickItemViewPrivateCall54>(taken[54]);
+      CuteQQuickItemViewPrivateCall55 call = reinterpret_cast<CuteQQuickItemViewPrivateCall55>(taken[55]);
       bool given = call(this, static_cast<int>(reason), &handled);
       if (handled) return given;
     }
@@ -2287,9 +2316,9 @@ public:
 
   //  qreal QQuickItemPrivate::getImplicitWidth() const
   qreal getImplicitWidth() const override {
-    if (taken[55]) {
+    if (taken[56]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall55 call = reinterpret_cast<CuteQQuickItemViewPrivateCall55>(taken[55]);
+      CuteQQuickItemViewPrivateCall56 call = reinterpret_cast<CuteQQuickItemViewPrivateCall56>(taken[56]);
       qreal given = call(this, &handled);
       if (handled) return given;
     }
@@ -2298,9 +2327,9 @@ public:
 
   //  qreal QQuickItemPrivate::getImplicitHeight() const
   qreal getImplicitHeight() const override {
-    if (taken[56]) {
+    if (taken[57]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall56 call = reinterpret_cast<CuteQQuickItemViewPrivateCall56>(taken[56]);
+      CuteQQuickItemViewPrivateCall57 call = reinterpret_cast<CuteQQuickItemViewPrivateCall57>(taken[57]);
       qreal given = call(this, &handled);
       if (handled) return given;
     }
@@ -2309,9 +2338,9 @@ public:
 
   //  void QQuickItemPrivate::implicitWidthChanged()
   void implicitWidthChanged() override {
-    if (taken[57]) {
+    if (taken[58]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall57 call = reinterpret_cast<CuteQQuickItemViewPrivateCall57>(taken[57]);
+      CuteQQuickItemViewPrivateCall58 call = reinterpret_cast<CuteQQuickItemViewPrivateCall58>(taken[58]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2320,9 +2349,9 @@ public:
 
   //  void QQuickItemPrivate::implicitHeightChanged()
   void implicitHeightChanged() override {
-    if (taken[58]) {
+    if (taken[59]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall58 call = reinterpret_cast<CuteQQuickItemViewPrivateCall58>(taken[58]);
+      CuteQQuickItemViewPrivateCall59 call = reinterpret_cast<CuteQQuickItemViewPrivateCall59>(taken[59]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2332,9 +2361,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QAccessible::Role QQuickItemPrivate::accessibleRole() const
   QAccessible::Role accessibleRole() const override {
-    if (taken[59]) {
+    if (taken[60]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall59 call = reinterpret_cast<CuteQQuickItemViewPrivateCall59>(taken[59]);
+      CuteQQuickItemViewPrivateCall60 call = reinterpret_cast<CuteQQuickItemViewPrivateCall60>(taken[60]);
       int given = call(this, &handled);
       if (handled) return static_cast<QAccessible::Role>(given);
     }
@@ -2344,9 +2373,9 @@ public:
 
   //  bool QQuickItemPrivate::transformChanged(QQuickItem *transformedItem)
   bool transformChanged(QQuickItem *transformedItem) override {
-    if (taken[60]) {
+    if (taken[61]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall60 call = reinterpret_cast<CuteQQuickItemViewPrivateCall60>(taken[60]);
+      CuteQQuickItemViewPrivateCall61 call = reinterpret_cast<CuteQQuickItemViewPrivateCall61>(taken[61]);
       bool given = call(this, transformedItem, &handled);
       if (handled) return given;
     }
@@ -2356,9 +2385,9 @@ public:
   //  bool QQuickItemPrivate::handlePointerEvent(QPointerEvent *a0, bool
   //      avoidGrabbers)
   bool handlePointerEvent(QPointerEvent *a0, bool avoidGrabbers) override {
-    if (taken[61]) {
+    if (taken[62]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall61 call = reinterpret_cast<CuteQQuickItemViewPrivateCall61>(taken[61]);
+      CuteQQuickItemViewPrivateCall62 call = reinterpret_cast<CuteQQuickItemViewPrivateCall62>(taken[62]);
       bool given = call(this, a0, avoidGrabbers, &handled);
       if (handled) return given;
     }
@@ -2369,9 +2398,9 @@ public:
   //  bool QQuickItemPrivate::handleContextMenuEvent(QContextMenuEvent
   //      *event)
   bool handleContextMenuEvent(QContextMenuEvent *event) override {
-    if (taken[62]) {
+    if (taken[63]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall62 call = reinterpret_cast<CuteQQuickItemViewPrivateCall62>(taken[62]);
+      CuteQQuickItemViewPrivateCall63 call = reinterpret_cast<CuteQQuickItemViewPrivateCall63>(taken[63]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -2381,9 +2410,9 @@ public:
 
   //  void QQuickItemPrivate::setVisible(bool visible)
   void setVisible(bool visible) override {
-    if (taken[63]) {
+    if (taken[64]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall63 call = reinterpret_cast<CuteQQuickItemViewPrivateCall63>(taken[63]);
+      CuteQQuickItemViewPrivateCall64 call = reinterpret_cast<CuteQQuickItemViewPrivateCall64>(taken[64]);
       call(this, visible, &handled);
       if (handled) return;
     }
@@ -2392,9 +2421,9 @@ public:
 
   //  QSGTransformNode *QQuickItemPrivate::createTransformNode()
   QSGTransformNode *createTransformNode() override {
-    if (taken[64]) {
+    if (taken[65]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall64 call = reinterpret_cast<CuteQQuickItemViewPrivateCall64>(taken[64]);
+      CuteQQuickItemViewPrivateCall65 call = reinterpret_cast<CuteQQuickItemViewPrivateCall65>(taken[65]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QSGTransformNode *>(given);
     }
@@ -2403,9 +2432,9 @@ public:
 
   //  void QQuickItemPrivate::updatePolish()
   void updatePolish() override {
-    if (taken[65]) {
+    if (taken[66]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall65 call = reinterpret_cast<CuteQQuickItemViewPrivateCall65>(taken[65]);
+      CuteQQuickItemViewPrivateCall66 call = reinterpret_cast<CuteQQuickItemViewPrivateCall66>(taken[66]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2414,14 +2443,27 @@ public:
 
   //  void QQuickItemPrivate::dumpItemTree(int indent) const
   void dumpItemTree(int indent) const override {
-    if (taken[66]) {
+    if (taken[67]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall66 call = reinterpret_cast<CuteQQuickItemViewPrivateCall66>(taken[66]);
+      CuteQQuickItemViewPrivateCall67 call = reinterpret_cast<CuteQQuickItemViewPrivateCall67>(taken[67]);
       call(this, indent, &handled);
       if (handled) return;
     }
     QQuickItemPrivate::dumpItemTree(indent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[68]) {
+      int handled = 0;
+      CuteQQuickItemViewPrivateCall68 call = reinterpret_cast<CuteQQuickItemViewPrivateCall68>(taken[68]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 
 #if QT_CONFIG(qml_animation)
   //  void QAnimationJobChangeListener::animationStateChanged(QAbstractAnim
@@ -2431,9 +2473,9 @@ public:
       QAbstractAnimationJob *a0,
       QAbstractAnimationJob::State a1,
       QAbstractAnimationJob::State a2) override {
-    if (taken[67]) {
+    if (taken[69]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall67 call = reinterpret_cast<CuteQQuickItemViewPrivateCall67>(taken[67]);
+      CuteQQuickItemViewPrivateCall69 call = reinterpret_cast<CuteQQuickItemViewPrivateCall69>(taken[69]);
       call(this, a0, static_cast<int>(a1), static_cast<int>(a2), &handled);
       if (handled) return;
     }
@@ -2445,9 +2487,9 @@ public:
   //  void QAnimationJobChangeListener::animationCurrentLoopChanged(QAbstra
   //      ctAnimationJob *a0)
   void animationCurrentLoopChanged(QAbstractAnimationJob *a0) override {
-    if (taken[68]) {
+    if (taken[70]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall68 call = reinterpret_cast<CuteQQuickItemViewPrivateCall68>(taken[68]);
+      CuteQQuickItemViewPrivateCall70 call = reinterpret_cast<CuteQQuickItemViewPrivateCall70>(taken[70]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -2461,9 +2503,9 @@ public:
   void animationCurrentTimeChanged(
       QAbstractAnimationJob *a0,
       int a1) override {
-    if (taken[69]) {
+    if (taken[71]) {
       int handled = 0;
-      CuteQQuickItemViewPrivateCall69 call = reinterpret_cast<CuteQQuickItemViewPrivateCall69>(taken[69]);
+      CuteQQuickItemViewPrivateCall71 call = reinterpret_cast<CuteQQuickItemViewPrivateCall71>(taken[71]);
       call(this, a0, a1, &handled);
       if (handled) return;
     }

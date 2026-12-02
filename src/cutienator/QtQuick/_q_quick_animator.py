@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -309,9 +309,13 @@ class QQuickAnimator(QQuickAbstractAnimation):
       ritual = 'ritual_own_ZNK14QQuickAnimator14threadingModelEv'
     return QQuickAbstractAnimation.ThreadingModel(self.uglySide.call(ritual))
 
+  @abstract
   def createJob(self) -> Optional[QQuickAnimatorJob]:
     """
-    Calls Qt's 'QQuickAnimatorJob *QQuickAnimator::createJob() const'.
+    Qt's 'QQuickAnimatorJob *QQuickAnimator::createJob() const', an abstract
+    method: a class built on QQuickAnimator writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickanimator.html#createJob
 
@@ -322,14 +326,14 @@ class QQuickAnimator(QQuickAbstractAnimation):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQuickAnimatorJob *QQuickAnimator::createJob() const
-    address = self.uglySide.call('ritual_ZNK14QQuickAnimator9createJobEv')
-    from . import QQuickAnimatorJob
-    return QQuickAnimatorJob._cuteAt(address)
 
+  @abstract
   def propertyName(self) -> str:
     """
-    Calls Qt's 'QString QQuickAnimator::propertyName() const'.
+    Qt's 'QString QQuickAnimator::propertyName() const', an abstract method:
+    a class built on QQuickAnimator writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickanimator.html#propertyName
 
@@ -339,8 +343,6 @@ class QQuickAnimator(QQuickAbstractAnimation):
     str
       The text Qt gave back.
     """
-    #  QString QQuickAnimator::propertyName() const
-    return self.uglySide.call('ritual_ZNK14QQuickAnimator12propertyNameEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

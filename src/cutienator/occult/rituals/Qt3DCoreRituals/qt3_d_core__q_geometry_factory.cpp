@@ -11,29 +11,46 @@
 //  A Qt3DCore::QGeometryFactory that Python can take functions over in. Every Qt3DCore::QGeometryFactory
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef qintptr (*CuteQt3DCore_QGeometryFactoryCall0)(const void *, int *);
+typedef bool (*CuteQt3DCore_QGeometryFactoryCall0)(const void *, const Qt3DCore::QGeometryFactory *, int *);
+typedef qintptr (*CuteQt3DCore_QGeometryFactoryCall1)(const void *, int *);
 class CuteQt3DCore_QGeometryFactory : public Qt3DCore::QGeometryFactory {
 public:
   using Qt3DCore::QGeometryFactory::QGeometryFactory;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK8Qt3DCore16QAbstractFunctor2idEv")) {
+    if (!std::strcmp(key, "_ZNK8Qt3DCore16QGeometryFactory6equalsERKS0_")) {
       taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8Qt3DCore16QAbstractFunctor2idEv")) {
+      taken[1] = call;
       return true;
     }
     return false;
   }
 
-  //  qintptr Qt3DCore::QAbstractFunctor::id() const
-  qintptr id() const override {
+  //  bool Qt3DCore::QGeometryFactory::equals(const QGeometryFactory
+  //      &other) const
+  bool equals(const Qt3DCore::QGeometryFactory &other) const override {
     if (taken[0]) {
       int handled = 0;
       CuteQt3DCore_QGeometryFactoryCall0 call = reinterpret_cast<CuteQt3DCore_QGeometryFactoryCall0>(taken[0]);
+      bool given = call(this, &other, &handled);
+      if (handled) return given;
+    }
+    return bool();
+  }
+
+  //  qintptr Qt3DCore::QAbstractFunctor::id() const
+  qintptr id() const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQt3DCore_QGeometryFactoryCall1 call = reinterpret_cast<CuteQt3DCore_QGeometryFactoryCall1>(taken[1]);
       qintptr given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return qintptr();
   }
 };
 

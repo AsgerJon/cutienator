@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -260,14 +260,14 @@ class QSGDynamicTexture(QSGTexture):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def updateTexture(self) -> bool:
     """
-    Calls Qt's 'bool QSGDynamicTexture::updateTexture()'.
+    Qt's 'bool QSGDynamicTexture::updateTexture()', an abstract method: a
+    class built on QSGDynamicTexture writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgdynamictexture.html#updateTexture
     """
-    #  bool QSGDynamicTexture::updateTexture()
-    return self.uglySide.call(
-        'ritual_ZN17QSGDynamicTexture13updateTextureEv',
-    )

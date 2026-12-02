@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from . import QSensorFilter
@@ -157,10 +157,13 @@ class QAmbientLightFilter(QSensorFilter):
 
   @overload(QAmbientLightReading)
   @overload(NoneType)
+  @abstract
   def filter(self, reading: Optional[QAmbientLightReading]) -> bool:
     """
-    Calls Qt's 'bool QAmbientLightFilter::filter(QAmbientLightReading
-    *reading)'.
+    Qt's 'bool QAmbientLightFilter::filter(QAmbientLightReading *reading)',
+    an abstract method: a class built on QAmbientLightFilter writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qambientlightfilter.html#filter
 
@@ -171,11 +174,6 @@ class QAmbientLightFilter(QSensorFilter):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QAmbientLightFilter::filter(QAmbientLightReading *reading)
-    return self.uglySide.call(
-        'ritual_ZN19QAmbientLightFilter6filterEP20QAmbientLightReading',
-        self._addressOf(reading),
-    )
 
   @overload(QSensorReading)
   def filter(self, reading: Optional[QSensorReading]) -> bool:

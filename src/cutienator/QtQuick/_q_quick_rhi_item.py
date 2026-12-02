@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -690,9 +690,13 @@ class QQuickRhiItem(QQuickItem):
         'ritual_ZN13QQuickRhiItem31effectiveColorBufferSizeChangedEv',
     )
 
+  @abstract
   def createRenderer(self) -> Optional[QQuickRhiItemRenderer]:
     """
-    Calls Qt's 'QQuickRhiItemRenderer *QQuickRhiItem::createRenderer()'.
+    Qt's 'QQuickRhiItemRenderer *QQuickRhiItem::createRenderer()', an
+    abstract method: a class built on QQuickRhiItem writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickrhiitem.html#createRenderer
 
@@ -703,12 +707,6 @@ class QQuickRhiItem(QQuickItem):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQuickRhiItemRenderer *QQuickRhiItem::createRenderer()
-    address = self.uglySide.call(
-        'ritual_ZN13QQuickRhiItem14createRendererEv',
-    )
-    from . import QQuickRhiItemRenderer
-    return QQuickRhiItemRenderer._cuteAt(address)
 
   @overload(QSGNode, QQuickItem.UpdatePaintNodeData)
   @overload(QSGNode, NoneType)

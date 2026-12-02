@@ -16,7 +16,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -452,9 +452,13 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK19QQmlAbstractBinding10expressionEv'
     return self._callAs('QQmlAbstractBinding', ritual)
 
+  @abstract
   def kind(self) -> Kind:
     """
-    Calls Qt's 'Kind QQmlAbstractBinding::kind() const'.
+    Qt's 'Kind QQmlAbstractBinding::kind() const', an abstract method: a
+    class built on QQmlAbstractBinding writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlabstractbinding.html#kind
 
@@ -465,10 +469,6 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Kind(number)' gives.
     """
-    #  Kind QQmlAbstractBinding::kind() const
-    return QQmlAbstractBinding.Kind(self._callAs(
-        'QQmlAbstractBinding', 'ritual_ZNK19QQmlAbstractBinding4kindEv',
-    ))
 
   def targetPropertyIndex(self) -> QQmlPropertyIndex:
     """
@@ -759,17 +759,14 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
         valueTypeIndex,
     )
 
-  @overload(bool)
   @overload(bool, QQmlPropertyData.WriteFlags)
-  def setEnabled(
-      self,
-      e: bool,
-      f: QQmlPropertyData.WriteFlags = (
-          QQmlPropertyData.WriteFlags.DontRemoveBinding),
-  ) -> None:
+  @abstract
+  def setEnabled(self, e: bool, f: QQmlPropertyData.WriteFlags) -> None:
     """
-    Calls Qt's 'void QQmlAbstractBinding::setEnabled(bool e,
-    QQmlPropertyData::WriteFlags f)'.
+    Qt's 'void QQmlAbstractBinding::setEnabled(bool e,
+    QQmlPropertyData::WriteFlags f)', an abstract method: a class built on
+    QQmlAbstractBinding writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlabstractbinding.html#setEnabled
@@ -781,17 +778,8 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
 
     f : QQmlPropertyData.WriteFlags
-      Passed on as its number. May be left out, as in Qt: it is then
-      QQmlPropertyData.WriteFlags.DontRemoveBinding.
+      Passed on as its number.
     """
-    #  void QQmlAbstractBinding::setEnabled(bool e,
-    #      QQmlPropertyData::WriteFlags f)
-    self._callAs(
-        'QQmlAbstractBinding',
-        'ritual_ZN19QQmlAbstractBinding10setEnabledEb6QFlagsIN16QQmlPropert'
-        'yData9WriteFlagEE',
-        e, f.value,
-    )
 
   @overload(bool)
   def setCanUseAccessor(self, canUseAccessor: bool) -> None:

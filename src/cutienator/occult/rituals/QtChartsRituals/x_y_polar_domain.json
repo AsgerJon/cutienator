@@ -53,6 +53,12 @@
     ],
     "ritual_own_ZNK13XYPolarDomain20calculateDomainPointERK7QPointF": [
       "address", "address", "address"
+    ],
+    "ritual_own_ZNK13XYPolarDomain19toAngularCoordinateEdRb": [
+      "double", "address", "double", "address"
+    ],
+    "ritual_own_ZNK13XYPolarDomain18toRadialCoordinateEdRb": [
+      "double", "address", "double", "address"
     ]
   }
 }

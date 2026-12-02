@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
@@ -312,14 +312,15 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
+  @abstract
   def canRead(self) -> bool:
     """
-    Calls Qt's 'bool QImageIOHandler::canRead() const'.
+    Qt's 'bool QImageIOHandler::canRead() const', an abstract method: a class
+    built on QImageIOHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qimageiohandler.html#canRead
     """
-    #  bool QImageIOHandler::canRead() const
-    return self.uglySide.call('ritual_ZNK15QImageIOHandler7canReadEv')
 
   @overload(ImageOption)
   def option(self, option: ImageOption) -> QVariant:
@@ -579,9 +580,13 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
 
   @overload(QImage)
   @overload(NoneType)
+  @abstract
   def read(self, image: Optional[QImage]) -> bool:
     """
-    Calls Qt's 'bool QImageIOHandler::read(QImage *image)'.
+    Qt's 'bool QImageIOHandler::read(QImage *image)', an abstract method: a
+    class built on QImageIOHandler writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qimageiohandler.html#read
 
@@ -592,10 +597,6 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QImageIOHandler::read(QImage *image)
-    return self.uglySide.call(
-        'ritual_ZN15QImageIOHandler4readEP6QImage', self._addressOf(image),
-    )
 
   @overload(QImage)
   def write(self, image: QImage) -> bool:

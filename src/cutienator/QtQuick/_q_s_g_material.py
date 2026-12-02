@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -170,9 +170,13 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
     #  reads the data member void * QSGMaterial::m_reserved
     return self.uglySide.call('ritual_get_11QSGMaterial10m_reserved')
 
+  @abstract
   def type(self) -> Optional[QSGMaterialType]:
     """
-    Calls Qt's 'QSGMaterialType *QSGMaterial::type() const'.
+    Qt's 'QSGMaterialType *QSGMaterial::type() const', an abstract method: a
+    class built on QSGMaterial writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgmaterial.html#type
 
@@ -183,20 +187,19 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGMaterialType *QSGMaterial::type() const
-    address = self.uglySide.call('ritual_ZNK11QSGMaterial4typeEv')
-    from . import QSGMaterialType
-    return QSGMaterialType._cuteAt(address)
 
   @overload(QSGRendererInterface.RenderMode)
+  @abstract
   def createShader(
       self,
       renderMode: QSGRendererInterface.RenderMode,
   ) -> Optional[QSGMaterialShader]:
     """
-    Calls Qt's 'QSGMaterialShader
+    Qt's 'QSGMaterialShader
     *QSGMaterial::createShader(QSGRendererInterface::RenderMode renderMode)
-    const'.
+    const', an abstract method: a class built on QSGMaterial writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgmaterial.html#createShader
 
@@ -213,16 +216,6 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGMaterialShader
-    #      *QSGMaterial::createShader(QSGRendererInterface::RenderMode
-    #      renderMode) const
-    address = self.uglySide.call(
-        'ritual_ZNK11QSGMaterial12createShaderEN20QSGRendererInterface10Ren'
-        'derModeE',
-        renderMode.value,
-    )
-    from . import QSGMaterialShader
-    return QSGMaterialShader._cuteAt(address)
 
   @overload(THIS)
   @overload(NoneType)

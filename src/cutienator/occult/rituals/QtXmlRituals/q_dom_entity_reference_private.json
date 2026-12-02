@@ -18,6 +18,19 @@
     ],
     "ritual_own_ZNK26QDomEntityReferencePrivate8nodeTypeEv": [
       "int", "address"
+    ],
+    "ritual_ZN26QDomEntityReferencePrivateC1EP19QDomDocumentPrivateP15QDomNodePrivateRK7QString": [
+      "address", "address", "address", "text"
+    ],
+    "ritual_ZN26QDomEntityReferencePrivateC1EP15QDomNodePrivateb": [
+      "address", "address", "bool"
+    ],
+    "ritual_ZN26QDomEntityReferencePrivateC1ERKS_": ["address", "address"],
+    "ritual_own_ZN26QDomEntityReferencePrivate9cloneNodeEb": [
+      "address", "address", "bool"
+    ],
+    "ritual_own_ZNK26QDomEntityReferencePrivate4saveER11QTextStreamii": [
+      "nothing", "address", "address", "int", "int"
     ]
   }
 }

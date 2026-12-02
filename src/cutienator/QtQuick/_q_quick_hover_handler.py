@@ -484,11 +484,14 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
     """
     #  void QQuickHoverHandler::handleEventPoint(QPointerEvent *ev,
     #      QEventPoint &point)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18QQuickHoverHandler16handleEventPointEP13QPointerEventR1'
-        '1QEventPoint',
-        self._addressOf(ev), self._addressOf(point),
-    )
+        '1QEventPoint')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QQuickHoverHandler16handleEventPointEP13QPointerE'
+          'ventR11QEventPoint')
+    self.uglySide.call(ritual, self._addressOf(ev), self._addressOf(point))
 
   def d_func(self) -> Optional[int]:
     """

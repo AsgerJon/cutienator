@@ -839,6 +839,182 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
           self._addressOf(other),
       )
 
+    def __copy__(self) -> FromBase64Result:
+      """
+      Gives a new QByteArray::FromBase64Result made by Qt's copy constructor:
+      a C++ QByteArray::FromBase64Result of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QByteArray.FromBase64Result(self)
+
+    def __deepcopy__(self, memo: dict) -> FromBase64Result:
+      """As '__copy__': C++ copies a QByteArray::FromBase64Result whole."""
+      return QByteArray.FromBase64Result(self)
+
+    def __bool__(self) -> bool:
+      """
+      Calls Qt's 'bool QByteArray::FromBase64Result::operator bool() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html#operator bool
+      """
+      #  bool QByteArray::FromBase64Result::operator bool() const
+      return self.uglySide.call(
+          'ritual_ZNK10QByteArray16FromBase64ResultcvbEv',
+      )
+
+    @overload(THIS)
+    def __eq__(self, rhs: QByteArray.FromBase64Result) -> bool:
+      """
+      Calls Qt's 'bool operator==(const QByteArray::FromBase64Result &lhs,
+      const QByteArray::FromBase64Result &rhs)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html#operator==
+
+      Parameters
+      ----------
+
+      rhs : QByteArray.FromBase64Result
+        Passed on as a value: Qt reads the C++ QByteArray::FromBase64Result,
+        which stays Python's own.
+      """
+      #  bool operator==(const QByteArray::FromBase64Result &lhs, const
+      #      QByteArray::FromBase64Result &rhs)
+      return Rituals.call(
+          'ritual_ZeqRKN10QByteArray16FromBase64ResultES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ne__(self, rhs: QByteArray.FromBase64Result) -> bool:
+      """
+      Calls Qt's 'bool operator!=(const QByteArray::FromBase64Result &lhs,
+      const QByteArray::FromBase64Result &rhs)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html#operator!=
+
+      Parameters
+      ----------
+
+      rhs : QByteArray.FromBase64Result
+        Passed on as a value: Qt reads the C++ QByteArray::FromBase64Result,
+        which stays Python's own.
+      """
+      #  bool operator!=(const QByteArray::FromBase64Result &lhs, const
+      #      QByteArray::FromBase64Result &rhs)
+      return Rituals.call(
+          'ritual_ZneRKN10QByteArray16FromBase64ResultES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
+
+    @overload.fallback
+    def __ne__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QByteArray::FromBase64Result::FromBase64Result()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html
+      """
+      #  QByteArray::FromBase64Result::FromBase64Result()
+      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
+          'ritual_ZN10QByteArray16FromBase64ResultC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QByteArray.FromBase64Result) -> None:
+      """
+      Notes what was given, for Qt's
+      'QByteArray::FromBase64Result::FromBase64Result(const
+      QByteArray::FromBase64Result &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html
+
+      Parameters
+      ----------
+
+      other : QByteArray.FromBase64Result
+        Passed on as a value: Qt reads the C++ QByteArray::FromBase64Result,
+        which stays Python's own.
+      """
+      #  QByteArray::FromBase64Result::FromBase64Result(const
+      #      QByteArray::FromBase64Result &other)
+      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
+          'ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(THIS)
+    def swap(self, other: QByteArray.FromBase64Result) -> None:
+      """
+      Calls Qt's 'void
+      QByteArray::FromBase64Result::swap(QByteArray::FromBase64Result
+      &other)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html#swap
+
+      Parameters
+      ----------
+
+      other : QByteArray.FromBase64Result
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+      """
+      #  void QByteArray::FromBase64Result::swap(QByteArray::FromBase64Result
+      #      &other)
+      self.uglySide.call(
+          'ritual_ZN10QByteArray16FromBase64Result4swapERS0_',
+          self._addressOf(other),
+      )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

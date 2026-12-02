@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -753,38 +753,38 @@ class QAbstract3DAxisPrivate(QObjectPrivate):
       ritual = 'ritual_own_ZN22QAbstract3DAxisPrivate12updateLabelsEv'
     self.uglySide.call(ritual)
 
+  @abstract
   def allowZero(self) -> bool:
     """
-    Calls Qt's 'bool QAbstract3DAxisPrivate::allowZero()'.
+    Qt's 'bool QAbstract3DAxisPrivate::allowZero()', an abstract method: a
+    class built on QAbstract3DAxisPrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstract3daxisprivate.html#allowZero
     """
-    #  bool QAbstract3DAxisPrivate::allowZero()
-    return self.uglySide.call(
-        'ritual_ZN22QAbstract3DAxisPrivate9allowZeroEv',
-    )
 
+  @abstract
   def allowNegatives(self) -> bool:
     """
-    Calls Qt's 'bool QAbstract3DAxisPrivate::allowNegatives()'.
+    Qt's 'bool QAbstract3DAxisPrivate::allowNegatives()', an abstract method:
+    a class built on QAbstract3DAxisPrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstract3daxisprivate.html#allowNegatives
     """
-    #  bool QAbstract3DAxisPrivate::allowNegatives()
-    return self.uglySide.call(
-        'ritual_ZN22QAbstract3DAxisPrivate14allowNegativesEv',
-    )
 
+  @abstract
   def allowMinMaxSame(self) -> bool:
     """
-    Calls Qt's 'bool QAbstract3DAxisPrivate::allowMinMaxSame()'.
+    Qt's 'bool QAbstract3DAxisPrivate::allowMinMaxSame()', an abstract
+    method: a class built on QAbstract3DAxisPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstract3daxisprivate.html#allowMinMaxSame
     """
-    #  bool QAbstract3DAxisPrivate::allowMinMaxSame()
-    return self.uglySide.call(
-        'ritual_ZN22QAbstract3DAxisPrivate15allowMinMaxSameEv',
-    )

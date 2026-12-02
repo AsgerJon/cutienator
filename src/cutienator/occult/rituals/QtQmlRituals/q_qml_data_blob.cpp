@@ -20,6 +20,8 @@
 struct OwnQQmlDataBlob : QQmlDataBlob {
   using QQmlDataBlob::done;
   using QQmlDataBlob::networkError;
+  using QQmlDataBlob::dependencyError;
+  using QQmlDataBlob::dependencyComplete;
   using QQmlDataBlob::allDependenciesDone;
   using QQmlDataBlob::downloadProgressChanged;
   using QQmlDataBlob::completed;
@@ -34,13 +36,15 @@ typedef void (*CuteQQmlDataBlobCall2)(const void *, int *);
 #if QT_CONFIG(qml_network)
 typedef void (*CuteQQmlDataBlobCall3)(const void *, int, int *);
 #endif  // QT_CONFIG(qml_network)
-typedef void (*CuteQQmlDataBlobCall4)(const void *, int *);
-typedef void (*CuteQQmlDataBlobCall5)(const void *, qreal, int *);
+typedef void (*CuteQQmlDataBlobCall4)(const void *, const QQmlDataBlob::Ptr *, int *);
+typedef void (*CuteQQmlDataBlobCall5)(const void *, const QQmlDataBlob::Ptr *, int *);
 typedef void (*CuteQQmlDataBlobCall6)(const void *, int *);
+typedef void (*CuteQQmlDataBlobCall7)(const void *, qreal, int *);
+typedef void (*CuteQQmlDataBlobCall8)(const void *, int *);
 class CuteQQmlDataBlob : public QQmlDataBlob {
 public:
   using QQmlDataBlob::QQmlDataBlob;
-  void *taken[7] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN12QQmlDataBlob12dataReceivedERKNS_14SourceCodeDataE")) {
@@ -61,16 +65,24 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(qml_network)
-    if (!std::strcmp(key, "_ZN12QQmlDataBlob19allDependenciesDoneEv")) {
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob15dependencyErrorERK14QQmlRefPointerIS_E")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QQmlDataBlob23downloadProgressChangedEd")) {
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob18dependencyCompleteERK14QQmlRefPointerIS_E")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QQmlDataBlob9completedEv")) {
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob19allDependenciesDoneEv")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob23downloadProgressChangedEd")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob9completedEv")) {
+      taken[8] = call;
       return true;
     }
     return false;
@@ -122,11 +134,33 @@ public:
   }
 #endif  // QT_CONFIG(qml_network)
 
-  //  void QQmlDataBlob::allDependenciesDone()
-  void allDependenciesDone() override {
+  //  void QQmlDataBlob::dependencyError(const QQmlDataBlob::Ptr &a0)
+  void dependencyError(const QQmlDataBlob::Ptr &a0) override {
     if (taken[4]) {
       int handled = 0;
       CuteQQmlDataBlobCall4 call = reinterpret_cast<CuteQQmlDataBlobCall4>(taken[4]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QQmlDataBlob::dependencyError(a0);
+  }
+
+  //  void QQmlDataBlob::dependencyComplete(const QQmlDataBlob::Ptr &a0)
+  void dependencyComplete(const QQmlDataBlob::Ptr &a0) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQQmlDataBlobCall5 call = reinterpret_cast<CuteQQmlDataBlobCall5>(taken[5]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QQmlDataBlob::dependencyComplete(a0);
+  }
+
+  //  void QQmlDataBlob::allDependenciesDone()
+  void allDependenciesDone() override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQQmlDataBlobCall6 call = reinterpret_cast<CuteQQmlDataBlobCall6>(taken[6]);
       call(this, &handled);
       if (handled) return;
     }
@@ -135,9 +169,9 @@ public:
 
   //  void QQmlDataBlob::downloadProgressChanged(qreal a0)
   void downloadProgressChanged(qreal a0) override {
-    if (taken[5]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQQmlDataBlobCall5 call = reinterpret_cast<CuteQQmlDataBlobCall5>(taken[5]);
+      CuteQQmlDataBlobCall7 call = reinterpret_cast<CuteQQmlDataBlobCall7>(taken[7]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -146,9 +180,9 @@ public:
 
   //  void QQmlDataBlob::completed()
   void completed() override {
-    if (taken[6]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQQmlDataBlobCall6 call = reinterpret_cast<CuteQQmlDataBlobCall6>(taken[6]);
+      CuteQQmlDataBlobCall8 call = reinterpret_cast<CuteQQmlDataBlobCall8>(taken[8]);
       call(this, &handled);
       if (handled) return;
     }
@@ -678,4 +712,26 @@ QQmlDataBlob *ritual_list_at_QQmlDataBlob_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQmlDataBlob_ptr(QList<QQmlDataBlob *> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQmlDataBlob::dependencyError(const QQmlDataBlob::Ptr &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN12QQmlDataBlob15dependencyErrorERK14QQmlRefPointerIS_E(
+    QQmlDataBlob *self,
+    const QQmlDataBlob::Ptr *a0) {
+  static_cast<OwnQQmlDataBlob *>(self)->OwnQQmlDataBlob::dependencyError(
+      *a0);
+}
+
+//  void QQmlDataBlob::dependencyComplete(const QQmlDataBlob::Ptr &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN12QQmlDataBlob18dependencyCompleteERK14QQmlRefPointerIS_E(
+    QQmlDataBlob *self,
+    const QQmlDataBlob::Ptr *a0) {
+  static_cast<OwnQQmlDataBlob *>(self)->OwnQQmlDataBlob::dependencyComplete(
+      *a0);
 }

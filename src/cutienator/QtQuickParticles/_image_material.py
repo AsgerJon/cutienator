@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..occult import Rituals
 from ..QtQuick import QSGMaterial
@@ -139,9 +139,13 @@ class ImageMaterial(QSGMaterial):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def state(self) -> Optional[int]:
     """
-    Calls Qt's 'ImageMaterialData *ImageMaterial::state()'.
+    Qt's 'ImageMaterialData *ImageMaterial::state()', an abstract method: a
+    class built on ImageMaterial writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/imagematerial.html#state
 
@@ -152,5 +156,3 @@ class ImageMaterial(QSGMaterial):
       The address Qt gave back, a 'ImageMaterialData *', as a number; None
       when Qt gave back no address.
     """
-    #  ImageMaterialData *ImageMaterial::state()
-    return self.uglySide.call('ritual_ZN13ImageMaterial5stateEv')

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -200,9 +200,13 @@ class QSGNinePatchNode(QSGGeometryNode):
 
   @overload(QSGTexture)
   @overload(NoneType)
+  @abstract
   def setTexture(self, texture: Optional[QSGTexture]) -> None:
     """
-    Calls Qt's 'void QSGNinePatchNode::setTexture(QSGTexture *texture)'.
+    Qt's 'void QSGNinePatchNode::setTexture(QSGTexture *texture)', an
+    abstract method: a class built on QSGNinePatchNode writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgninepatchnode.html#setTexture
 
@@ -213,16 +217,15 @@ class QSGNinePatchNode(QSGGeometryNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGNinePatchNode::setTexture(QSGTexture *texture)
-    self.uglySide.call(
-        'ritual_ZN16QSGNinePatchNode10setTextureEP10QSGTexture',
-        self._addressOf(texture),
-    )
 
   @overload(QRectF)
+  @abstract
   def setBounds(self, bounds: QRectF) -> None:
     """
-    Calls Qt's 'void QSGNinePatchNode::setBounds(const QRectF &bounds)'.
+    Qt's 'void QSGNinePatchNode::setBounds(const QRectF &bounds)', an
+    abstract method: a class built on QSGNinePatchNode writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgninepatchnode.html#setBounds
 
@@ -233,16 +236,15 @@ class QSGNinePatchNode(QSGGeometryNode):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QSGNinePatchNode::setBounds(const QRectF &bounds)
-    self.uglySide.call(
-        'ritual_ZN16QSGNinePatchNode9setBoundsERK6QRectF',
-        self._valueOf(bounds),
-    )
 
   @overload(float)
+  @abstract
   def setDevicePixelRatio(self, ratio: float) -> None:
     """
-    Calls Qt's 'void QSGNinePatchNode::setDevicePixelRatio(qreal ratio)'.
+    Qt's 'void QSGNinePatchNode::setDevicePixelRatio(qreal ratio)', an
+    abstract method: a class built on QSGNinePatchNode writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgninepatchnode.html#setDevicePixelRatio
@@ -253,12 +255,9 @@ class QSGNinePatchNode(QSGGeometryNode):
     ratio : float
       Passed on as it is.
     """
-    #  void QSGNinePatchNode::setDevicePixelRatio(qreal ratio)
-    self.uglySide.call(
-        'ritual_ZN16QSGNinePatchNode19setDevicePixelRatioEd', ratio,
-    )
 
   @overload(float, float, float, float)
+  @abstract
   def setPadding(
       self,
       left: float,
@@ -267,8 +266,10 @@ class QSGNinePatchNode(QSGGeometryNode):
       bottom: float,
   ) -> None:
     """
-    Calls Qt's 'void QSGNinePatchNode::setPadding(qreal left, qreal top,
-    qreal right, qreal bottom)'.
+    Qt's 'void QSGNinePatchNode::setPadding(qreal left, qreal top, qreal
+    right, qreal bottom)', an abstract method: a class built on
+    QSGNinePatchNode writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgninepatchnode.html#setPadding
 
@@ -287,12 +288,6 @@ class QSGNinePatchNode(QSGGeometryNode):
     bottom : float
       Passed on as it is.
     """
-    #  void QSGNinePatchNode::setPadding(qreal left, qreal top, qreal right,
-    #      qreal bottom)
-    self.uglySide.call(
-        'ritual_ZN16QSGNinePatchNode10setPaddingEdddd',
-        left, top, right, bottom,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,11 +335,12 @@ class QSGNinePatchNode(QSGGeometryNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def update(self) -> None:
     """
-    Calls Qt's 'void QSGNinePatchNode::update()'.
+    Qt's 'void QSGNinePatchNode::update()', an abstract method: a class built
+    on QSGNinePatchNode writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgninepatchnode.html#update
     """
-    #  void QSGNinePatchNode::update()
-    self.uglySide.call('ritual_ZN16QSGNinePatchNode6updateEv')

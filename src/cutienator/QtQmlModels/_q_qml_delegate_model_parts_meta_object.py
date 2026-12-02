@@ -203,11 +203,14 @@ class QQmlDelegateModelPartsMetaObject(QQmlOpenMetaObject):
     """
     #  void QQmlDelegateModelPartsMetaObject::propertyCreated(int a0,
     #      QMetaPropertyBuilder &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN32QQmlDelegateModelPartsMetaObject15propertyCreatedEiR20Q'
-        'MetaPropertyBuilder',
-        a0, self._addressOf(prop),
-    )
+        'MetaPropertyBuilder')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN32QQmlDelegateModelPartsMetaObject15propertyCreated'
+          'EiR20QMetaPropertyBuilder')
+    self.uglySide.call(ritual, a0, self._addressOf(prop))
 
   @overload(int)
   def initialValue(self, id: int) -> QVariant:

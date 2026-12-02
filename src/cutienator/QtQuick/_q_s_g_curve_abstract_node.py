@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -153,9 +153,13 @@ class QSGCurveAbstractNode(QSGGeometryNode):
     )
 
   @overload(QColor)
+  @abstract
   def setColor(self, col: QColor) -> None:
     """
-    Calls Qt's 'void QSGCurveAbstractNode::setColor(QColor col)'.
+    Qt's 'void QSGCurveAbstractNode::setColor(QColor col)', an abstract
+    method: a class built on QSGCurveAbstractNode writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgcurveabstractnode.html#setColor
 
@@ -166,18 +170,15 @@ class QSGCurveAbstractNode(QSGGeometryNode):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QSGCurveAbstractNode::setColor(QColor col)
-    self._callAs(
-        'QSGCurveAbstractNode',
-        'ritual_ZN20QSGCurveAbstractNode8setColorE6QColor',
-        self._valueOf(col),
-    )
 
   @overload(bool)
+  @abstract
   def setUseStandardDerivatives(self, useStandardDerivatives: bool) -> None:
     """
-    Calls Qt's 'void QSGCurveAbstractNode::setUseStandardDerivatives(bool
-    useStandardDerivatives)'.
+    Qt's 'void QSGCurveAbstractNode::setUseStandardDerivatives(bool
+    useStandardDerivatives)', an abstract method: a class built on
+    QSGCurveAbstractNode writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcurveabstractnode.html
@@ -188,13 +189,6 @@ class QSGCurveAbstractNode(QSGGeometryNode):
     useStandardDerivatives : bool
       Passed on as it is.
     """
-    #  void QSGCurveAbstractNode::setUseStandardDerivatives(bool
-    #      useStandardDerivatives)
-    self._callAs(
-        'QSGCurveAbstractNode',
-        'ritual_ZN20QSGCurveAbstractNode25setUseStandardDerivativesEb',
-        useStandardDerivatives,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,15 +237,14 @@ class QSGCurveAbstractNode(QSGGeometryNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def cookGeometry(self) -> None:
     """
-    Calls Qt's 'void QSGCurveAbstractNode::cookGeometry()'.
+    Qt's 'void QSGCurveAbstractNode::cookGeometry()', an abstract method: a
+    class built on QSGCurveAbstractNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcurveabstractnode.html#cookGeometry
     """
-    #  void QSGCurveAbstractNode::cookGeometry()
-    self._callAs(
-        'QSGCurveAbstractNode',
-        'ritual_ZN20QSGCurveAbstractNode12cookGeometryEv',
-    )

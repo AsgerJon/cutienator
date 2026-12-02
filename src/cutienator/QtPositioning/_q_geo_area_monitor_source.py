@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -441,9 +441,13 @@ class QGeoAreaMonitorSource(QObject):
         'ritual_ZNK21QGeoAreaMonitorSource10sourceNameEv',
     )
 
+  @abstract
   def error(self) -> Error:
     """
-    Calls Qt's 'Error QGeoAreaMonitorSource::error() const'.
+    Qt's 'Error QGeoAreaMonitorSource::error() const', an abstract method: a
+    class built on QGeoAreaMonitorSource writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoareamonitorsource.html#error
 
@@ -454,15 +458,15 @@ class QGeoAreaMonitorSource(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Error(number)' gives.
     """
-    #  Error QGeoAreaMonitorSource::error() const
-    return QGeoAreaMonitorSource.Error(self.uglySide.call(
-        'ritual_ZNK21QGeoAreaMonitorSource5errorEv',
-    ))
 
+  @abstract
   def supportedAreaMonitorFeatures(self) -> AreaMonitorFeatures:
     """
-    Calls Qt's 'AreaMonitorFeatures
-    QGeoAreaMonitorSource::supportedAreaMonitorFeatures() const'.
+    Qt's 'AreaMonitorFeatures
+    QGeoAreaMonitorSource::supportedAreaMonitorFeatures() const', an abstract
+    method: a class built on QGeoAreaMonitorSource writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html
@@ -473,11 +477,6 @@ class QGeoAreaMonitorSource(QObject):
     AreaMonitorFeatures
       The value standing for the combination Qt gave back.
     """
-    #  AreaMonitorFeatures
-    #      QGeoAreaMonitorSource::supportedAreaMonitorFeatures() const
-    return QGeoAreaMonitorSource.AreaMonitorFeatures(self.uglySide.call(
-        'ritual_ZNK21QGeoAreaMonitorSource28supportedAreaMonitorFeaturesEv',
-    ))
 
   @overload()
   def activeMonitors(self) -> QList[QGeoAreaMonitorInfo]:
@@ -681,10 +680,13 @@ class QGeoAreaMonitorSource(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QGeoAreaMonitorInfo)
+  @abstract
   def startMonitoring(self, monitor: QGeoAreaMonitorInfo) -> bool:
     """
-    Calls Qt's 'bool QGeoAreaMonitorSource::startMonitoring(const
-    QGeoAreaMonitorInfo &monitor)'.
+    Qt's 'bool QGeoAreaMonitorSource::startMonitoring(const
+    QGeoAreaMonitorInfo &monitor)', an abstract method: a class built on
+    QGeoAreaMonitorSource writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html#startMonitoring
@@ -696,19 +698,15 @@ class QGeoAreaMonitorSource(QObject):
       Passed on as a value: Qt reads the C++ QGeoAreaMonitorInfo, which stays
       Python's own.
     """
-    #  bool QGeoAreaMonitorSource::startMonitoring(const QGeoAreaMonitorInfo
-    #      &monitor)
-    return self.uglySide.call(
-        'ritual_ZN21QGeoAreaMonitorSource15startMonitoringERK19QGeoAreaMoni'
-        'torInfo',
-        self._valueOf(monitor),
-    )
 
   @overload(QGeoAreaMonitorInfo)
+  @abstract
   def stopMonitoring(self, monitor: QGeoAreaMonitorInfo) -> bool:
     """
-    Calls Qt's 'bool QGeoAreaMonitorSource::stopMonitoring(const
-    QGeoAreaMonitorInfo &monitor)'.
+    Qt's 'bool QGeoAreaMonitorSource::stopMonitoring(const
+    QGeoAreaMonitorInfo &monitor)', an abstract method: a class built on
+    QGeoAreaMonitorSource writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html#stopMonitoring
@@ -720,13 +718,6 @@ class QGeoAreaMonitorSource(QObject):
       Passed on as a value: Qt reads the C++ QGeoAreaMonitorInfo, which stays
       Python's own.
     """
-    #  bool QGeoAreaMonitorSource::stopMonitoring(const QGeoAreaMonitorInfo
-    #      &monitor)
-    return self.uglySide.call(
-        'ritual_ZN21QGeoAreaMonitorSource14stopMonitoringERK19QGeoAreaMonit'
-        'orInfo',
-        self._valueOf(monitor),
-    )
 
   @overload(QGeoAreaMonitorInfo, str)
   @overload(QGeoAreaMonitorInfo, NoneType)

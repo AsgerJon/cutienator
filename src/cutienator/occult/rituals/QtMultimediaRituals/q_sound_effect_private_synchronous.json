@@ -221,6 +221,9 @@
     ],
     "ritual_set_30QSoundEffectPrivateSynchronous13m_sampleReady": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN30QSoundEffectPrivateSynchronous9setSourceE4QUrlR12QSampleCache": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

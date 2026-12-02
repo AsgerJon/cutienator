@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -609,10 +609,14 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def doAction(self, actionName: str) -> None:
     """
-    Calls Qt's 'void QAccessibleActionInterface::doAction(const QString
-    &actionName)'.
+    Qt's 'void QAccessibleActionInterface::doAction(const QString
+    &actionName)', an abstract method: a class built on
+    QAccessibleActionInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleactioninterface.html#doAction
@@ -623,9 +627,3 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     actionName : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QAccessibleActionInterface::doAction(const QString &actionName)
-    self._callAs(
-        'QAccessibleActionInterface',
-        'ritual_ZN26QAccessibleActionInterface8doActionERK7QString',
-        actionName,
-    )

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -1326,14 +1326,17 @@ class QAbstract3DSeriesPrivate(QObjectPrivate):
 
   @overload(QQuickGraphsItem)
   @overload(NoneType)
+  @abstract
   def connectGraphAndProxy(
       self,
       newGraph: Optional[QQuickGraphsItem],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QAbstract3DSeriesPrivate::connectGraphAndProxy(QQuickGraphsItem
-    *newGraph)'.
+    *newGraph)', an abstract method: a class built on
+    QAbstract3DSeriesPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstract3dseriesprivate.html#connectGraphAndProxy
@@ -1345,25 +1348,18 @@ class QAbstract3DSeriesPrivate(QObjectPrivate):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstract3DSeriesPrivate::connectGraphAndProxy(QQuickGraphsItem
-    #      *newGraph)
-    self.uglySide.call(
-        'ritual_ZN24QAbstract3DSeriesPrivate20connectGraphAndProxyEP16QQuic'
-        'kGraphsItem',
-        self._addressOf(newGraph),
-    )
 
+  @abstract
   def createItemLabel(self) -> None:
     """
-    Calls Qt's 'void QAbstract3DSeriesPrivate::createItemLabel()'.
+    Qt's 'void QAbstract3DSeriesPrivate::createItemLabel()', an abstract
+    method: a class built on QAbstract3DSeriesPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstract3dseriesprivate.html#createItemLabel
     """
-    #  void QAbstract3DSeriesPrivate::createItemLabel()
-    self.uglySide.call(
-        'ritual_ZN24QAbstract3DSeriesPrivate15createItemLabelEv',
-    )
 
   @overload(QGraphsTheme, int, bool)
   def resetToTheme(

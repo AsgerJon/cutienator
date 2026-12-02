@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -152,9 +152,13 @@ class QVideoFrameTextures(CuteMixin, metaclass=MetaCute):
     return QVideoFrame._cuteInside(address, self)
 
   @overload(int)
+  @abstract
   def texture(self, plane: int) -> Optional[QRhiTexture]:
     """
-    Calls Qt's 'QRhiTexture *QVideoFrameTextures::texture(uint plane) const'.
+    Qt's 'QRhiTexture *QVideoFrameTextures::texture(uint plane) const', an
+    abstract method: a class built on QVideoFrameTextures writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qvideoframetextures.html#texture
 
@@ -171,12 +175,6 @@ class QVideoFrameTextures(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiTexture *QVideoFrameTextures::texture(uint plane) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QVideoFrameTextures7textureEj', plane,
-    )
-    from ..QtGui import QRhiTexture
-    return QRhiTexture._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -277,10 +277,13 @@ typedef bool (*CuteQSctpSocketPrivateCall10)(const void *, int *);
 typedef bool (*CuteQSctpSocketPrivateCall11)(const void *, char, int *);
 typedef qint64 (*CuteQSctpSocketPrivateCall12)(const void *, char *, qint64, int *);
 typedef const QByteArray * (*CuteQSctpSocketPrivateCall13)(const void *, qint64, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQSctpSocketPrivateCall14)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQSctpSocketPrivate : public QSctpSocketPrivate {
 public:
   using QSctpSocketPrivate::QSctpSocketPrivate;
-  void *taken[14] = {};
+  void *taken[15] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_SCTP)
@@ -347,6 +350,12 @@ public:
       taken[13] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[14] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -520,6 +529,19 @@ public:
     }
     return QIODevicePrivate::peek(maxSize);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[14]) {
+      int handled = 0;
+      CuteQSctpSocketPrivateCall14 call = reinterpret_cast<CuteQSctpSocketPrivateCall14>(taken[14]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QSctpSocket *QSctpSocketPrivate::q_func()

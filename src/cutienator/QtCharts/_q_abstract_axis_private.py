@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -178,18 +178,6 @@ class QAbstractAxisPrivate(QObject):
   __take_ritual__ = 'ritual_take_QAbstractAxisPrivate'
 
   #  The functions Qt calls itself that QAbstractAxisPrivate is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'initializeAnimations': (
-          'void '
-          'QAbstractAxisPrivate::initializeAnimations(QChart::AnimationOpti'
-          'ons, int, QEasingCurve &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QAbstractAxisPrivate is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -214,6 +202,16 @@ class QAbstractAxisPrivate(QObject):
            (
                ('address', 'address', 'QtCharts:ChartTheme'),
                ('bool', 'number', ''),
+           )),
+      ),
+      'initializeAnimations': (
+          ('_ZN20QAbstractAxisPrivate20initializeAnimationsE6QFlagsIN6QChar'
+           't15AnimationOptionEEiR12QEasingCurve',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'flags', 'QtCharts:QChart.AnimationOption'),
+               ('int', 'number', ''),
+               ('address', 'address', 'QtCore:QEasingCurve'),
            )),
       ),
       'setMin': (
@@ -1173,9 +1171,13 @@ class QAbstractAxisPrivate(QObject):
     )
 
   @overload(QVariant)
+  @abstract
   def setMin(self, min: QVariant) -> None:
     """
-    Calls Qt's 'void QAbstractAxisPrivate::setMin(const QVariant &min)'.
+    Qt's 'void QAbstractAxisPrivate::setMin(const QVariant &min)', an
+    abstract method: a class built on QAbstractAxisPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractaxisprivate.html#setMin
 
@@ -1186,16 +1188,15 @@ class QAbstractAxisPrivate(QObject):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QAbstractAxisPrivate::setMin(const QVariant &min)
-    self.uglySide.call(
-        'ritual_ZN20QAbstractAxisPrivate6setMinERK8QVariant',
-        self._valueOf(min),
-    )
 
   @overload(QVariant)
+  @abstract
   def setMax(self, max: QVariant) -> None:
     """
-    Calls Qt's 'void QAbstractAxisPrivate::setMax(const QVariant &max)'.
+    Qt's 'void QAbstractAxisPrivate::setMax(const QVariant &max)', an
+    abstract method: a class built on QAbstractAxisPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractaxisprivate.html#setMax
 
@@ -1206,17 +1207,15 @@ class QAbstractAxisPrivate(QObject):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QAbstractAxisPrivate::setMax(const QVariant &max)
-    self.uglySide.call(
-        'ritual_ZN20QAbstractAxisPrivate6setMaxERK8QVariant',
-        self._valueOf(max),
-    )
 
   @overload(QVariant, QVariant)
+  @abstract
   def setRange(self, min: QVariant, max: QVariant) -> None:
     """
-    Calls Qt's 'void QAbstractAxisPrivate::setRange(const QVariant &min,
-    const QVariant &max)'.
+    Qt's 'void QAbstractAxisPrivate::setRange(const QVariant &min, const
+    QVariant &max)', an abstract method: a class built on
+    QAbstractAxisPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractaxisprivate.html#setRange
 
@@ -1231,17 +1230,15 @@ class QAbstractAxisPrivate(QObject):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QAbstractAxisPrivate::setRange(const QVariant &min, const
-    #      QVariant &max)
-    self.uglySide.call(
-        'ritual_ZN20QAbstractAxisPrivate8setRangeERK8QVariantS2_',
-        self._valueOf(min), self._valueOf(max),
-    )
 
   @overload(float, float)
+  @abstract
   def setRange(self, min: float, max: float) -> None:
     """
-    Calls Qt's 'void QAbstractAxisPrivate::setRange(qreal min, qreal max)'.
+    Qt's 'void QAbstractAxisPrivate::setRange(qreal min, qreal max)', an
+    abstract method: a class built on QAbstractAxisPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractaxisprivate.html#setRange
 
@@ -1254,10 +1251,6 @@ class QAbstractAxisPrivate(QObject):
     max : float
       Passed on as it is.
     """
-    #  void QAbstractAxisPrivate::setRange(qreal min, qreal max)
-    self.uglySide.call(
-        'ritual_ZN20QAbstractAxisPrivate8setRangeEdd', min, max,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1317,10 +1310,13 @@ class QAbstractAxisPrivate(QObject):
 
   @overload(AbstractDomain)
   @overload(NoneType)
+  @abstract
   def initializeDomain(self, domain: Optional[AbstractDomain]) -> None:
     """
-    Calls Qt's 'void QAbstractAxisPrivate::initializeDomain(AbstractDomain
-    *domain)'.
+    Qt's 'void QAbstractAxisPrivate::initializeDomain(AbstractDomain
+    *domain)', an abstract method: a class built on QAbstractAxisPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractaxisprivate.html#initializeDomain
@@ -1332,19 +1328,16 @@ class QAbstractAxisPrivate(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstractAxisPrivate::initializeDomain(AbstractDomain *domain)
-    self.uglySide.call(
-        'ritual_ZN20QAbstractAxisPrivate16initializeDomainEP14AbstractDomai'
-        'n',
-        self._addressOf(domain),
-    )
 
   @overload(QGraphicsItem)
   @overload(NoneType)
+  @abstract
   def initializeGraphics(self, parent: Optional[QGraphicsItem]) -> None:
     """
-    Calls Qt's 'void QAbstractAxisPrivate::initializeGraphics(QGraphicsItem
-    *parent)'.
+    Qt's 'void QAbstractAxisPrivate::initializeGraphics(QGraphicsItem
+    *parent)', an abstract method: a class built on QAbstractAxisPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractaxisprivate.html#initializeGraphics
@@ -1356,12 +1349,6 @@ class QAbstractAxisPrivate(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstractAxisPrivate::initializeGraphics(QGraphicsItem *parent)
-    self.uglySide.call(
-        'ritual_ZN20QAbstractAxisPrivate18initializeGraphicsEP13QGraphicsIt'
-        'em',
-        self._addressOf(parent, 'QGraphicsItem'),
-    )
 
   @overload(ChartTheme)
   @overload(NoneType)
@@ -1429,29 +1416,38 @@ class QAbstractAxisPrivate(QObject):
     """
     #  void QAbstractAxisPrivate::initializeAnimations(QChart::
     #      AnimationOptions options, int duration, QEasingCurve &curve)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN20QAbstractAxisPrivate20initializeAnimationsE6QFlagsIN6QC'
-        'hart15AnimationOptionEEiR12QEasingCurve',
-        options.value, duration, self._addressOf(curve),
+        'hart15AnimationOptionEEiR12QEasingCurve')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QAbstractAxisPrivate20initializeAnimationsE6QFlag'
+          'sIN6QChart15AnimationOptionEEiR12QEasingCurve')
+    self.uglySide.call(
+        ritual, options.value, duration, self._addressOf(curve),
     )
 
+  @abstract
   def min(self) -> float:
     """
-    Calls Qt's 'qreal QAbstractAxisPrivate::min()'.
+    Qt's 'qreal QAbstractAxisPrivate::min()', an abstract method: a class
+    built on QAbstractAxisPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractaxisprivate.html#min
     """
-    #  qreal QAbstractAxisPrivate::min()
-    return self.uglySide.call('ritual_ZN20QAbstractAxisPrivate3minEv')
 
+  @abstract
   def max(self) -> float:
     """
-    Calls Qt's 'qreal QAbstractAxisPrivate::max()'.
+    Qt's 'qreal QAbstractAxisPrivate::max()', an abstract method: a class
+    built on QAbstractAxisPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractaxisprivate.html#max
     """
-    #  qreal QAbstractAxisPrivate::max()
-    return self.uglySide.call('ritual_ZN20QAbstractAxisPrivate3maxEv')
 
   def axisItem(self) -> Optional[ChartAxisElement]:
     """

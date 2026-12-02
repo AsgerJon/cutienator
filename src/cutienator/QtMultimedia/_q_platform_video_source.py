@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -229,18 +229,24 @@ class QPlatformVideoSource(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def isActive(self) -> bool:
     """
-    Calls Qt's 'bool QPlatformVideoSource::isActive() const'.
+    Qt's 'bool QPlatformVideoSource::isActive() const', an abstract method: a
+    class built on QPlatformVideoSource writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformvideosource.html#isActive
     """
-    #  bool QPlatformVideoSource::isActive() const
-    return self.uglySide.call('ritual_ZNK20QPlatformVideoSource8isActiveEv')
 
+  @abstract
   def frameFormat(self) -> QVideoFrameFormat:
     """
-    Calls Qt's 'QVideoFrameFormat QPlatformVideoSource::frameFormat() const'.
+    Qt's 'QVideoFrameFormat QPlatformVideoSource::frameFormat() const', an
+    abstract method: a class built on QPlatformVideoSource writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformvideosource.html#frameFormat
@@ -252,12 +258,6 @@ class QPlatformVideoSource(QObject):
       A new cute QVideoFrameFormat around the copy Qt gave back. Python owns
       it.
     """
-    #  QVideoFrameFormat QPlatformVideoSource::frameFormat() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QPlatformVideoSource11frameFormatEv',
-    )
-    from . import QVideoFrameFormat
-    return QVideoFrameFormat._cuteOwning(address)
 
   def ffmpegHWPixelFormat(self) -> Optional[int]:
     """
@@ -282,9 +282,13 @@ class QPlatformVideoSource(QObject):
     found = ctypes.c_longlong.from_address(address).value
     return found
 
+  @abstract
   def errorString(self) -> str:
     """
-    Calls Qt's 'QString QPlatformVideoSource::errorString() const'.
+    Qt's 'QString QPlatformVideoSource::errorString() const', an abstract
+    method: a class built on QPlatformVideoSource writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformvideosource.html#errorString
@@ -295,10 +299,6 @@ class QPlatformVideoSource(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QPlatformVideoSource::errorString() const
-    return self.uglySide.call(
-        'ritual_ZNK20QPlatformVideoSource11errorStringEv',
-    )
 
   def hasError(self) -> bool:
     """
@@ -314,9 +314,13 @@ class QPlatformVideoSource(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
+  @abstract
   def setActive(self, active: bool) -> None:
     """
-    Calls Qt's 'void QPlatformVideoSource::setActive(bool active)'.
+    Qt's 'void QPlatformVideoSource::setActive(bool active)', an abstract
+    method: a class built on QPlatformVideoSource writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformvideosource.html#setActive
@@ -327,8 +331,6 @@ class QPlatformVideoSource(QObject):
     active : bool
       Passed on as it is.
     """
-    #  void QPlatformVideoSource::setActive(bool active)
-    self.uglySide.call('ritual_ZN20QPlatformVideoSource9setActiveEb', active)
 
   @overload(QPlatformMediaCaptureSession)
   @overload(NoneType)

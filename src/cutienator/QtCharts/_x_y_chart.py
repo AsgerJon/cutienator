@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -647,14 +647,15 @@ class XYChart(ChartItem):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def updateGeometry(self) -> None:
     """
-    Calls Qt's 'void XYChart::updateGeometry()'.
+    Qt's 'void XYChart::updateGeometry()', an abstract method: a class built
+    on XYChart writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/xychart.html#updateGeometry
     """
-    #  void XYChart::updateGeometry()
-    self.uglySide.call('ritual_ZN7XYChart14updateGeometryEv')
 
   def offGridStatusVector(self) -> QList['bool']:
     """

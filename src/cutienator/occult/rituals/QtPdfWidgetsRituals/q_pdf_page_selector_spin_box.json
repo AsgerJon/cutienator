@@ -45,6 +45,9 @@
     ],
     "ritual_set_23QPdfPageSelectorSpinBox33m_documentStatusChangedConnection": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK23QPdfPageSelectorSpinBox8validateER7QStringRi": [
+      "int", "address", "address", "address"
     ]
   }
 }

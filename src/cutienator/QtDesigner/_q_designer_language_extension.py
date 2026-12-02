@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -188,9 +188,13 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QDesignerLanguageExtension::name() const'.
+    Qt's 'QString QDesignerLanguageExtension::name() const', an abstract
+    method: a class built on QDesignerLanguageExtension writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html#name
@@ -201,16 +205,16 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerLanguageExtension::name() const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerLanguageExtension4nameEv',
-    )
 
   @overload(str)
+  @abstract
   def isLanguageResource(self, path: str) -> bool:
     """
-    Calls Qt's 'bool QDesignerLanguageExtension::isLanguageResource(const
-    QString &path) const'.
+    Qt's 'bool QDesignerLanguageExtension::isLanguageResource(const QString
+    &path) const', an abstract method: a class built on
+    QDesignerLanguageExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html#isLanguageResource
@@ -221,20 +225,16 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     path : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QDesignerLanguageExtension::isLanguageResource(const QString
-    #      &path) const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerLanguageExtension18isLanguageResourceERK7QStr'
-        'ing',
-        path,
-    )
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def classNameOf(self, object: Optional[QObject]) -> str:
     """
-    Calls Qt's 'QString QDesignerLanguageExtension::classNameOf(QObject
-    *object) const'.
+    Qt's 'QString QDesignerLanguageExtension::classNameOf(QObject *object)
+    const', an abstract method: a class built on QDesignerLanguageExtension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html#classNameOf
@@ -252,17 +252,16 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerLanguageExtension::classNameOf(QObject *object) const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerLanguageExtension11classNameOfEP7QObject',
-        self._addressOf(object, 'QObject'),
-    )
 
   @overload(str, str)
+  @abstract
   def signalMatchesSlot(self, signal: str, slot: str) -> bool:
     """
-    Calls Qt's 'bool QDesignerLanguageExtension::signalMatchesSlot(const
-    QString &signal, const QString &slot) const'.
+    Qt's 'bool QDesignerLanguageExtension::signalMatchesSlot(const QString
+    &signal, const QString &slot) const', an abstract method: a class built
+    on QDesignerLanguageExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html#signalMatchesSlot
@@ -276,18 +275,14 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     slot : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QDesignerLanguageExtension::signalMatchesSlot(const QString
-    #      &signal, const QString &slot) const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerLanguageExtension17signalMatchesSlotERK7QStri'
-        'ngS2_',
-        signal, slot,
-    )
 
+  @abstract
   def widgetBoxContents(self) -> str:
     """
-    Calls Qt's 'QString QDesignerLanguageExtension::widgetBoxContents()
-    const'.
+    Qt's 'QString QDesignerLanguageExtension::widgetBoxContents() const', an
+    abstract method: a class built on QDesignerLanguageExtension writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html#widgetBoxContents
@@ -298,14 +293,14 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerLanguageExtension::widgetBoxContents() const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerLanguageExtension17widgetBoxContentsEv',
-    )
 
+  @abstract
   def uiExtension(self) -> str:
     """
-    Calls Qt's 'QString QDesignerLanguageExtension::uiExtension() const'.
+    Qt's 'QString QDesignerLanguageExtension::uiExtension() const', an
+    abstract method: a class built on QDesignerLanguageExtension writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html#uiExtension
@@ -316,10 +311,6 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerLanguageExtension::uiExtension() const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerLanguageExtension11uiExtensionEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,15 +367,19 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
   @overload(QDesignerFormWindowInterface, NoneType)
   @overload(NoneType, QWidget)
   @overload(NoneType, NoneType)
+  @abstract
   def createFormWindowSettingsDialog(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
       parentWidget: Optional[QWidget],
   ) -> Optional[QDialog]:
     """
-    Calls Qt's 'QDialog
+    Qt's 'QDialog
     *QDesignerLanguageExtension::createFormWindowSettingsDialog(
-    QDesignerFormWindowInterface *formWindow, QWidget *parentWidget)'.
+    QDesignerFormWindowInterface *formWindow, QWidget *parentWidget)', an
+    abstract method: a class built on QDesignerLanguageExtension writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html
@@ -407,26 +402,21 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QDialog *QDesignerLanguageExtension::createFormWindowSettingsDialog(
-    #      QDesignerFormWindowInterface *formWindow, QWidget *parentWidget)
-    address = self.uglySide.call(
-        'ritual_ZN26QDesignerLanguageExtension30createFormWindowSettingsDia'
-        'logEP28QDesignerFormWindowInterfaceP7QWidget',
-        self._addressOf(formWindow), self._addressOf(parentWidget),
-    )
-    from ..QtWidgets import QDialog
-    return QDialog._cuteAt(address)
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def createResourceBrowser(
       self,
       parentWidget: Optional[QWidget],
   ) -> Optional[QDesignerResourceBrowserInterface]:
     """
-    Calls Qt's 'QDesignerResourceBrowserInterface
+    Qt's 'QDesignerResourceBrowserInterface
     *QDesignerLanguageExtension::createResourceBrowser(QWidget
-    *parentWidget)'.
+    *parentWidget)', an abstract method: a class built on
+    QDesignerLanguageExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html
@@ -445,31 +435,23 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QDesignerResourceBrowserInterface
-    #      *QDesignerLanguageExtension::createResourceBrowser(QWidget
-    #      *parentWidget)
-    address = self.uglySide.call(
-        'ritual_ZN26QDesignerLanguageExtension21createResourceBrowserEP7QWi'
-        'dget',
-        self._addressOf(parentWidget),
-    )
-    from . import QDesignerResourceBrowserInterface
-    return QDesignerResourceBrowserInterface._cuteAt(address)
 
-  @overload(QDesignerFormEditorInterface)
-  @overload(NoneType)
   @overload(QDesignerFormEditorInterface, QWidget)
   @overload(QDesignerFormEditorInterface, NoneType)
   @overload(NoneType, QWidget)
   @overload(NoneType, NoneType)
+  @abstract
   def createPromotionDialog(
       self,
       formEditor: Optional[QDesignerFormEditorInterface],
-      parentWidget: Optional[QWidget] = None,
+      parentWidget: Optional[QWidget],
   ) -> Optional[QDialog]:
     """
-    Calls Qt's 'QDialog *QDesignerLanguageExtension::createPromotionDialog(
-    QDesignerFormEditorInterface *formEditor, QWidget *parentWidget)'.
+    Qt's 'QDialog *QDesignerLanguageExtension::createPromotionDialog(
+    QDesignerFormEditorInterface *formEditor, QWidget *parentWidget)', an
+    abstract method: a class built on QDesignerLanguageExtension writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html
@@ -483,7 +465,7 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
 
     parentWidget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     Returns
     -------
@@ -492,20 +474,7 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QDialog *QDesignerLanguageExtension::createPromotionDialog(
-    #      QDesignerFormEditorInterface *formEditor, QWidget *parentWidget)
-    address = self.uglySide.call(
-        'ritual_ZN26QDesignerLanguageExtension21createPromotionDialogEP28QD'
-        'esignerFormEditorInterfaceP7QWidget',
-        self._addressOf(formEditor), self._addressOf(parentWidget),
-    )
-    from ..QtWidgets import QDialog
-    return QDialog._cuteAt(address)
 
-  @overload(QDesignerFormEditorInterface, str, QString)
-  @overload(QDesignerFormEditorInterface, str, NoneType)
-  @overload(NoneType, str, QString)
-  @overload(NoneType, str, NoneType)
   @overload(QDesignerFormEditorInterface, str, QString, QWidget)
   @overload(QDesignerFormEditorInterface, str, QString, NoneType)
   @overload(QDesignerFormEditorInterface, str, NoneType, QWidget)
@@ -514,18 +483,22 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, str, QString, NoneType)
   @overload(NoneType, str, NoneType, QWidget)
   @overload(NoneType, str, NoneType, NoneType)
+  @abstract
   def createPromotionDialog(
       self,
       formEditor: Optional[QDesignerFormEditorInterface],
       promotableWidgetClassName: str,
       promoteToClassName: Optional[QString],
-      parentWidget: Optional[QWidget] = None,
+      parentWidget: Optional[QWidget],
   ) -> Optional[QDialog]:
     """
-    Calls Qt's 'QDialog *QDesignerLanguageExtension::createPromotionDialog(
+    Qt's 'QDialog *QDesignerLanguageExtension::createPromotionDialog(
     QDesignerFormEditorInterface *formEditor, const QString
     &promotableWidgetClassName, QString *promoteToClassName, QWidget
-    *parentWidget)'.
+    *parentWidget)', an abstract method: a class built on
+    QDesignerLanguageExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html
@@ -546,7 +519,7 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
 
     parentWidget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     Returns
     -------
@@ -555,15 +528,3 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QDialog *QDesignerLanguageExtension::createPromotionDialog(
-    #      QDesignerFormEditorInterface *formEditor, const QString
-    #      &promotableWidgetClassName, QString *promoteToClassName, QWidget
-    #      *parentWidget)
-    address = self.uglySide.call(
-        'ritual_ZN26QDesignerLanguageExtension21createPromotionDialogEP28QD'
-        'esignerFormEditorInterfaceRK7QStringPS2_P7QWidget',
-        self._addressOf(formEditor), promotableWidgetClassName,
-        self._addressOf(promoteToClassName), self._addressOf(parentWidget),
-    )
-    from ..QtWidgets import QDialog
-    return QDialog._cuteAt(address)

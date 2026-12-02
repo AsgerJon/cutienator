@@ -132,6 +132,11 @@ class QPieSlicePrivate(QObjectPrivate):
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
 
+  #  A C++ QPieSlicePrivate Python makes is of a C++ class of ours, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QPieSlicePrivate'
+
   #  Fallback Variables
 
   #  Private Variables

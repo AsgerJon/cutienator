@@ -17,6 +17,7 @@ struct OwnQQmlOpenMetaObject : QQmlOpenMetaObject {
   using QQmlOpenMetaObject::propertyWrite;
   using QQmlOpenMetaObject::propertyWriteValue;
   using QQmlOpenMetaObject::propertyWritten;
+  using QQmlOpenMetaObject::propertyCreated;
 };
 
 //  A QQmlOpenMetaObject that Python can take functions over in. Every QQmlOpenMetaObject
@@ -27,15 +28,16 @@ typedef void (*CuteQQmlOpenMetaObjectCall1)(const void *, int, int *);
 typedef void (*CuteQQmlOpenMetaObjectCall2)(const void *, int, int *);
 typedef const QVariant * (*CuteQQmlOpenMetaObjectCall3)(const void *, int, const QVariant *, int *);
 typedef void (*CuteQQmlOpenMetaObjectCall4)(const void *, int, int *);
+typedef void (*CuteQQmlOpenMetaObjectCall5)(const void *, int, QMetaPropertyBuilder *, int *);
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
-typedef void * (*CuteQQmlOpenMetaObjectCall5)(const void *, QObject *, int *);
+typedef void * (*CuteQQmlOpenMetaObjectCall6)(const void *, QObject *, int *);
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
-typedef void (*CuteQQmlOpenMetaObjectCall6)(const void *, QObject *, int *);
+typedef void (*CuteQQmlOpenMetaObjectCall7)(const void *, QObject *, int *);
 class CuteQQmlOpenMetaObject : public QQmlOpenMetaObject {
 public:
   using QQmlOpenMetaObject::QQmlOpenMetaObject;
   CuteQQmlOpenMetaObject(const QQmlOpenMetaObject & other) : QQmlOpenMetaObject(other) {}
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN18QQmlOpenMetaObject12initialValueEi")) {
@@ -58,14 +60,18 @@ public:
       taken[4] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN18QQmlOpenMetaObject15propertyCreatedEiR20QMetaPropertyBuilder")) {
+      taken[5] = call;
+      return true;
+    }
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
     if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData19toDynamicMetaObjectEP7QObject")) {
-      taken[5] = call;
+      taken[6] = call;
       return true;
     }
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
     if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject")) {
-      taken[6] = call;
+      taken[7] = call;
       return true;
     }
     return false;
@@ -127,13 +133,25 @@ public:
     QQmlOpenMetaObject::propertyWritten(a0);
   }
 
+  //  void QQmlOpenMetaObject::propertyCreated(int a0, QMetaPropertyBuilder
+  //      &a1)
+  void propertyCreated(int a0, QMetaPropertyBuilder &a1) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQQmlOpenMetaObjectCall5 call = reinterpret_cast<CuteQQmlOpenMetaObjectCall5>(taken[5]);
+      call(this, a0, &a1, &handled);
+      if (handled) return;
+    }
+    QQmlOpenMetaObject::propertyCreated(a0, a1);
+  }
+
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
   //  QMetaObject *QAbstractDynamicMetaObject::toDynamicMetaObject(QObject
   //      *a0)
   QMetaObject *toDynamicMetaObject(QObject *a0) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQQmlOpenMetaObjectCall5 call = reinterpret_cast<CuteQQmlOpenMetaObjectCall5>(taken[5]);
+      CuteQQmlOpenMetaObjectCall6 call = reinterpret_cast<CuteQQmlOpenMetaObjectCall6>(taken[6]);
       void * given = call(this, a0, &handled);
       if (handled) return static_cast<QMetaObject *>(given);
     }
@@ -143,9 +161,9 @@ public:
 
   //  void QDynamicMetaObjectData::objectDestroyed(QObject *a0)
   void objectDestroyed(QObject *a0) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQQmlOpenMetaObjectCall6 call = reinterpret_cast<CuteQQmlOpenMetaObjectCall6>(taken[6]);
+      CuteQQmlOpenMetaObjectCall7 call = reinterpret_cast<CuteQQmlOpenMetaObjectCall7>(taken[7]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -478,4 +496,20 @@ void ritual_set_18QQmlOpenMetaObject1d(
     QQmlOpenMetaObject *self,
     QQmlOpenMetaObjectPrivate *value) {
   self->d = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQmlOpenMetaObject::propertyCreated(int a0, QMetaPropertyBuilder
+//      &a1)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN18QQmlOpenMetaObject15propertyCreatedEiR20QMetaPropertyBuilder(
+    QQmlOpenMetaObject *self,
+    int a0,
+    QMetaPropertyBuilder *a1) {
+  static_cast<OwnQQmlOpenMetaObject *>(self)->OwnQQmlOpenMetaObject::propertyCreated(
+      a0,
+      *a1);
 }

@@ -28,36 +28,37 @@ typedef int (*CuteQtVirtualKeyboard_InputMethodCall3)(const void *, int, int *);
 typedef const QVariant * (*CuteQtVirtualKeyboard_InputMethodCall4)(const void *, int, int, int, int *);
 typedef void (*CuteQtVirtualKeyboard_InputMethodCall5)(const void *, int, int, int *);
 typedef bool (*CuteQtVirtualKeyboard_InputMethodCall6)(const void *, QVirtualKeyboardTrace *, int *);
-typedef bool (*CuteQtVirtualKeyboard_InputMethodCall7)(const void *, int, int *);
-typedef void (*CuteQtVirtualKeyboard_InputMethodCall8)(const void *, int *);
+typedef bool (*CuteQtVirtualKeyboard_InputMethodCall7)(const void *, int, const QVirtualKeyboardInputEngine::ReselectFlags *, int *);
+typedef bool (*CuteQtVirtualKeyboard_InputMethodCall8)(const void *, int, int *);
 typedef void (*CuteQtVirtualKeyboard_InputMethodCall9)(const void *, int *);
 typedef void (*CuteQtVirtualKeyboard_InputMethodCall10)(const void *, int *);
-typedef bool (*CuteQtVirtualKeyboard_InputMethodCall11)(const void *, int, int, int *);
+typedef void (*CuteQtVirtualKeyboard_InputMethodCall11)(const void *, int *);
+typedef bool (*CuteQtVirtualKeyboard_InputMethodCall12)(const void *, int, int, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQtVirtualKeyboard_InputMethodCall12)(const void *, QEvent *, int *);
+typedef bool (*CuteQtVirtualKeyboard_InputMethodCall13)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQtVirtualKeyboard_InputMethodCall13)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQtVirtualKeyboard_InputMethodCall14)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQtVirtualKeyboard_InputMethodCall14)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQtVirtualKeyboard_InputMethodCall15)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQtVirtualKeyboard_InputMethodCall15)(const void *, QChildEvent *, int *);
+typedef void (*CuteQtVirtualKeyboard_InputMethodCall16)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQtVirtualKeyboard_InputMethodCall16)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQtVirtualKeyboard_InputMethodCall17)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQtVirtualKeyboard_InputMethodCall17)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQtVirtualKeyboard_InputMethodCall18)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQtVirtualKeyboard_InputMethodCall19)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQtVirtualKeyboard_InputMethod : public QtVirtualKeyboard::InputMethod {
 public:
   using QtVirtualKeyboard::InputMethod::InputMethod;
-  void *taken[19] = {};
+  void *taken[20] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN35QVirtualKeyboardAbstractInputMethod12setInputModeERK7QStringN27QVirtualKeyboardInputEngine9InputModeE")) {
@@ -88,65 +89,69 @@ public:
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN35QVirtualKeyboardAbstractInputMethod16clickPreeditTextEi")) {
+    if (!std::strcmp(key, "_ZN35QVirtualKeyboardAbstractInputMethod8reselectEiRK6QFlagsIN27QVirtualKeyboardInputEngine12ReselectFlagEE")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN35QVirtualKeyboardAbstractInputMethod5resetEv")) {
+    if (!std::strcmp(key, "_ZN35QVirtualKeyboardAbstractInputMethod16clickPreeditTextEi")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN35QVirtualKeyboardAbstractInputMethod6updateEv")) {
+    if (!std::strcmp(key, "_ZN35QVirtualKeyboardAbstractInputMethod5resetEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN35QVirtualKeyboardAbstractInputMethod14clearInputModeEv")) {
+    if (!std::strcmp(key, "_ZN35QVirtualKeyboardAbstractInputMethod6updateEv")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN35QVirtualKeyboardAbstractInputMethod23selectionListRemoveItemEN34QVirtualKeyboardSelectionListModel4TypeEi")) {
+    if (!std::strcmp(key, "_ZN35QVirtualKeyboardAbstractInputMethod14clearInputModeEv")) {
       taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN35QVirtualKeyboardAbstractInputMethod23selectionListRemoveItemEN34QVirtualKeyboardSelectionListModel4TypeEi")) {
+      taken[12] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[12] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[18] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -249,12 +254,26 @@ public:
     return QtVirtualKeyboard::InputMethod::traceEnd(trace);
   }
 
-  //  bool QtVirtualKeyboard::InputMethod::clickPreeditText(int
-  //      cursorPosition)
-  bool clickPreeditText(int cursorPosition) override {
+  //  bool QtVirtualKeyboard::InputMethod::reselect(int cursorPosition,
+  //      const QVirtualKeyboardInputEngine::ReselectFlags &reselectFlags)
+  bool reselect(
+      int cursorPosition,
+      const QVirtualKeyboardInputEngine::ReselectFlags &reselectFlags) override {
     if (taken[7]) {
       int handled = 0;
       CuteQtVirtualKeyboard_InputMethodCall7 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall7>(taken[7]);
+      bool given = call(this, cursorPosition, &reselectFlags, &handled);
+      if (handled) return given;
+    }
+    return QtVirtualKeyboard::InputMethod::reselect(cursorPosition, reselectFlags);
+  }
+
+  //  bool QtVirtualKeyboard::InputMethod::clickPreeditText(int
+  //      cursorPosition)
+  bool clickPreeditText(int cursorPosition) override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQtVirtualKeyboard_InputMethodCall8 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall8>(taken[8]);
       bool given = call(this, cursorPosition, &handled);
       if (handled) return given;
     }
@@ -263,9 +282,9 @@ public:
 
   //  void QtVirtualKeyboard::InputMethod::reset()
   void reset() override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQtVirtualKeyboard_InputMethodCall8 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall8>(taken[8]);
+      CuteQtVirtualKeyboard_InputMethodCall9 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall9>(taken[9]);
       call(this, &handled);
       if (handled) return;
     }
@@ -274,9 +293,9 @@ public:
 
   //  void QtVirtualKeyboard::InputMethod::update()
   void update() override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQtVirtualKeyboard_InputMethodCall9 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall9>(taken[9]);
+      CuteQtVirtualKeyboard_InputMethodCall10 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall10>(taken[10]);
       call(this, &handled);
       if (handled) return;
     }
@@ -285,9 +304,9 @@ public:
 
   //  void QtVirtualKeyboard::InputMethod::clearInputMode()
   void clearInputMode() override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQtVirtualKeyboard_InputMethodCall10 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall10>(taken[10]);
+      CuteQtVirtualKeyboard_InputMethodCall11 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall11>(taken[11]);
       call(this, &handled);
       if (handled) return;
     }
@@ -299,9 +318,9 @@ public:
   bool selectionListRemoveItem(
       QVirtualKeyboardSelectionListModel::Type type,
       int index) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQtVirtualKeyboard_InputMethodCall11 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall11>(taken[11]);
+      CuteQtVirtualKeyboard_InputMethodCall12 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall12>(taken[12]);
       bool given = call(this, static_cast<int>(type), index, &handled);
       if (handled) return given;
     }
@@ -311,9 +330,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQtVirtualKeyboard_InputMethodCall12 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall12>(taken[12]);
+      CuteQtVirtualKeyboard_InputMethodCall13 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall13>(taken[13]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -324,9 +343,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQtVirtualKeyboard_InputMethodCall13 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall13>(taken[13]);
+      CuteQtVirtualKeyboard_InputMethodCall14 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall14>(taken[14]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -337,9 +356,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQtVirtualKeyboard_InputMethodCall14 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall14>(taken[14]);
+      CuteQtVirtualKeyboard_InputMethodCall15 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall15>(taken[15]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -350,9 +369,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQtVirtualKeyboard_InputMethodCall15 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall15>(taken[15]);
+      CuteQtVirtualKeyboard_InputMethodCall16 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall16>(taken[16]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -363,9 +382,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[16]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQtVirtualKeyboard_InputMethodCall16 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall16>(taken[16]);
+      CuteQtVirtualKeyboard_InputMethodCall17 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall17>(taken[17]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -376,9 +395,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[17]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQtVirtualKeyboard_InputMethodCall17 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall17>(taken[17]);
+      CuteQtVirtualKeyboard_InputMethodCall18 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall18>(taken[18]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -389,9 +408,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[18]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQtVirtualKeyboard_InputMethodCall18 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall18>(taken[18]);
+      CuteQtVirtualKeyboard_InputMethodCall19 call = reinterpret_cast<CuteQtVirtualKeyboard_InputMethodCall19>(taken[19]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -766,4 +785,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QtVirtualKeyboard_InputMethod__QList_QVirtualKeyboardInputEngine_PatternRecognitionMode(
     QList<QVirtualKeyboardInputEngine::PatternRecognitionMode> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QtVirtualKeyboard::InputMethod::reselect(int cursorPosition, const
+//      QVirtualKeyboardInputEngine::ReselectFlags &reselectFlags)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN17QtVirtualKeyboard11InputMethod8reselectEiRK6QFlagsIN27QVirtualKeyboardInputEngine12ReselectFlagEE(
+    QtVirtualKeyboard::InputMethod *self,
+    int cursorPosition,
+    const QVirtualKeyboardInputEngine::ReselectFlags *reselectFlags) {
+  return self->QtVirtualKeyboard::InputMethod::reselect(
+      cursorPosition,
+      *reselectFlags);
 }

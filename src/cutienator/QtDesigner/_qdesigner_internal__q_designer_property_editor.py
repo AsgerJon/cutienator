@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -457,35 +457,31 @@ class QDesignerPropertyEditor(QDesignerPropertyEditorInterface):
         'edEv',
     )
 
+  @abstract
   def updatePropertySheet(self) -> None:
     """
-    Calls Qt's 'void
-    qdesigner_internal::QDesignerPropertyEditor::updatePropertySheet()'.
+    Qt's 'void
+    qdesigner_internal::QDesignerPropertyEditor::updatePropertySheet()', an
+    abstract method: a class built on QDesignerPropertyEditor writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qdesignerpropertyeditor.html
     """
-    #  void
-    #      qdesigner_internal::QDesignerPropertyEditor::updatePropertySheet()
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal23QDesignerPropertyEditor19updateProp'
-        'ertySheetEv',
-    )
 
+  @abstract
   def reloadResourceProperties(self) -> None:
     """
-    Calls Qt's 'void
-    qdesigner_internal::QDesignerPropertyEditor::reloadResourceProperties()'.
+    Qt's 'void
+    qdesigner_internal::QDesignerPropertyEditor::reloadResourceProperties()',
+    an abstract method: a class built on QDesignerPropertyEditor writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qdesignerpropertyeditor.html
     """
-    #  void qdesigner_internal::QDesignerPropertyEditor::
-    #      reloadResourceProperties()
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal23QDesignerPropertyEditor24reloadReso'
-        'urcePropertiesEv',
-    )
 
   @overload(str, QVariant)
   def slotPropertyChanged(self, name: str, value: QVariant) -> None:

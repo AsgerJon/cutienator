@@ -115,6 +115,9 @@
     "ritual_take_QAbstractOAuth": ["bool", "address", "chars", "address"],
     "ritual_drop_QAbstractOAuth__QAbstractOAuth_ModifyParametersFunction": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN14QAbstractOAuth26resourceOwnerAuthorizationERK4QUrlRK9QMultiMapI7QString8QVariantE": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

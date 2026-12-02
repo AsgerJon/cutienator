@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qvalidator.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qvalidator.h, Qt 6.12.0. Changes made here are lost, save what
+//  was added by hand on 2026-12-02 (see bin/dev_tooling/by_hand.txt):
+//  CuteQValidator's 'validate' and 'fixup', which hand Python the text,
+//  and the place of the cursor, by their addresses to change, and the
+//  constructor making a CuteQValidator.
 #include <QtGui/qtguiglobal.h>
 #if !defined(QT_NO_VALIDATOR)
 #include <QtGui/qvalidator.h>
@@ -32,10 +36,14 @@ typedef void (*CuteQValidatorCall5)(const void *, const QMetaMethod *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQValidatorCall6)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  'validate' and 'fixup' take what Qt hands them to change by the
+//  address of each; Python writes back what it gives.
+typedef int (*CuteQValidatorCall7)(const void *, QString *, int *, int *);
+typedef void (*CuteQValidatorCall8)(const void *, QString *, int *);
 class CuteQValidator : public QValidator {
 public:
   using QValidator::QValidator;
-  void *taken[7] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_QOBJECT)
@@ -80,7 +88,40 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZNK10QValidator8validateER7QStringRi")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK10QValidator5fixupER7QString")) {
+      taken[8] = call;
+      return true;
+    }
     return false;
+  }
+
+  //  State QValidator::validate(QString &input, int &pos) const, Qt's
+  //  abstract method: Python's 'validate' always stands here, as worktoy
+  //  makes no object of a class built on QValidator without it; a call
+  //  Python did not take is Invalid.
+  State validate(QString &input, int &pos) const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQValidatorCall7 call = reinterpret_cast<CuteQValidatorCall7>(taken[7]);
+      int given = call(this, &input, &pos, &handled);
+      if (handled) return State(given);
+    }
+    return Invalid;
+  }
+
+  //  void QValidator::fixup(QString &input) const
+  void fixup(QString &input) const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQValidatorCall8 call = reinterpret_cast<CuteQValidatorCall8>(taken[8]);
+      call(this, &input, &handled);
+      if (handled) return;
+    }
+    QValidator::fixup(input);
   }
 
 #if !defined(QT_NO_QOBJECT)
@@ -174,6 +215,13 @@ public:
   }
 #endif  // !defined(QT_NO_QOBJECT)
 };
+
+//  QValidator::QValidator(QObject *parent), as a CuteQValidator, which
+//  fills in Qt's abstract method 'validate' by Python's.
+extern "C" Q_DECL_EXPORT
+QValidator *ritual_ZN10QValidatorC1EP7QObject(QObject *parent) {
+  return new CuteQValidator(parent);
+}
 
 //  const QMetaObject *QValidator::metaObject() const
 extern "C" Q_DECL_EXPORT

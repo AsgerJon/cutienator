@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -177,9 +177,13 @@ class QSGTextureProvider(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def texture(self) -> Optional[QSGTexture]:
     """
-    Calls Qt's 'QSGTexture *QSGTextureProvider::texture() const'.
+    Qt's 'QSGTexture *QSGTextureProvider::texture() const', an abstract
+    method: a class built on QSGTextureProvider writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextureprovider.html#texture
 
@@ -190,10 +194,6 @@ class QSGTextureProvider(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGTexture *QSGTextureProvider::texture() const
-    address = self.uglySide.call('ritual_ZNK18QSGTextureProvider7textureEv')
-    from . import QSGTexture
-    return QSGTexture._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

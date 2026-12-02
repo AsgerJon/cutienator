@@ -16,6 +16,7 @@
     ],
     "ritual_take_QSSGRenderTextureProviderExtension": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN34QSSGRenderTextureProviderExtensionC1Ev": ["address"]
   }
 }

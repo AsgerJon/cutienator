@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -250,9 +250,12 @@ class Scroller(CuteMixin, metaclass=MetaCute):
     #  reads the data member qreal Scroller::m_treshold
     return self._callAs('Scroller', 'ritual_get_8Scroller10m_treshold')
 
+  @abstract
   def offset(self) -> QPointF:
     """
-    Calls Qt's 'QPointF Scroller::offset() const'.
+    Qt's 'QPointF Scroller::offset() const', an abstract method: a class
+    built on Scroller writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/scroller.html#offset
 
@@ -262,10 +265,6 @@ class Scroller(CuteMixin, metaclass=MetaCute):
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
     """
-    #  QPointF Scroller::offset() const
-    address = self._callAs('Scroller', 'ritual_ZNK8Scroller6offsetEv')
-    from ..QtCore import QPointF
-    return QPointF._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,9 +394,13 @@ class Scroller(CuteMixin, metaclass=MetaCute):
     self._callAs('Scroller', 'ritual_set_8Scroller10m_treshold', value)
 
   @overload(QPointF)
+  @abstract
   def setOffset(self, point: QPointF) -> None:
     """
-    Calls Qt's 'void Scroller::setOffset(const QPointF &point)'.
+    Qt's 'void Scroller::setOffset(const QPointF &point)', an abstract
+    method: a class built on Scroller writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/scroller.html#setOffset
 
@@ -408,11 +411,6 @@ class Scroller(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
     """
-    #  void Scroller::setOffset(const QPointF &point)
-    self._callAs(
-        'Scroller', 'ritual_ZN8Scroller9setOffsetERK7QPointF',
-        self._valueOf(point, 'QPointF'),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

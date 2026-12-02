@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -138,14 +138,14 @@ class QSensorChangesInterface(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def sensorsChanged(self) -> None:
     """
-    Calls Qt's 'void QSensorChangesInterface::sensorsChanged()'.
+    Qt's 'void QSensorChangesInterface::sensorsChanged()', an abstract
+    method: a class built on QSensorChangesInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsensorchangesinterface.html#sensorsChanged
     """
-    #  void QSensorChangesInterface::sensorsChanged()
-    self.uglySide.call(
-        'ritual_ZN23QSensorChangesInterface14sensorsChangedEv',
-    )

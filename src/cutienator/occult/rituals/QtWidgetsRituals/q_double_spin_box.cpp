@@ -15,232 +15,250 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if QT_CONFIG(spinbox)
-typedef double (*CuteQDoubleSpinBoxCall0)(const void *, const QString *, int *);
+typedef int (*CuteQDoubleSpinBoxCall0)(const void *, QString *, int *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef QString * (*CuteQDoubleSpinBoxCall1)(const void *, double, int *);
+typedef double (*CuteQDoubleSpinBoxCall1)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef const QSize * (*CuteQDoubleSpinBoxCall2)(const void *, int *);
+typedef QString * (*CuteQDoubleSpinBoxCall2)(const void *, double, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef const QSize * (*CuteQDoubleSpinBoxCall3)(const void *, int *);
+typedef void (*CuteQDoubleSpinBoxCall3)(const void *, QString *, int *);
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+typedef const QSize * (*CuteQDoubleSpinBoxCall4)(const void *, int *);
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+typedef const QSize * (*CuteQDoubleSpinBoxCall5)(const void *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
-typedef bool (*CuteQDoubleSpinBoxCall4)(const void *, QEvent *, int *);
+typedef bool (*CuteQDoubleSpinBoxCall6)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
-typedef const QVariant * (*CuteQDoubleSpinBoxCall5)(const void *, int, int *);
+typedef const QVariant * (*CuteQDoubleSpinBoxCall7)(const void *, int, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall6)(const void *, int, int *);
+typedef void (*CuteQDoubleSpinBoxCall8)(const void *, int, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall7)(const void *, int *);
+typedef void (*CuteQDoubleSpinBoxCall9)(const void *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall8)(const void *, QResizeEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall10)(const void *, QResizeEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall9)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall11)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall10)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall12)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(wheelevent)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall11)(const void *, QWheelEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall13)(const void *, QWheelEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(wheelevent)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall12)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall14)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall13)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall15)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(spinbox)
 #if QT_CONFIG(contextmenu)
-typedef void (*CuteQDoubleSpinBoxCall14)(const void *, QContextMenuEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall16)(const void *, QContextMenuEvent *, int *);
 #endif  // QT_CONFIG(contextmenu)
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall15)(const void *, QEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall17)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall16)(const void *, QCloseEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall18)(const void *, QCloseEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall17)(const void *, QHideEvent *, int *);
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall18)(const void *, QMouseEvent *, int *);
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall19)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall19)(const void *, QHideEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
 typedef void (*CuteQDoubleSpinBoxCall20)(const void *, QMouseEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+typedef void (*CuteQDoubleSpinBoxCall21)(const void *, QMouseEvent *, int *);
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+typedef void (*CuteQDoubleSpinBoxCall22)(const void *, QMouseEvent *, int *);
+#endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall21)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall23)(const void *, QTimerEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall22)(const void *, QPaintEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall24)(const void *, QPaintEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall23)(const void *, QShowEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall25)(const void *, QShowEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDoubleSpinBoxCall24)(const void *, QStyleOptionSpinBox *, int *);
+typedef void (*CuteQDoubleSpinBoxCall26)(const void *, QStyleOptionSpinBox *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef int (*CuteQDoubleSpinBoxCall25)(const void *, int *);
+typedef int (*CuteQDoubleSpinBoxCall27)(const void *, int *);
 #endif  // QT_CONFIG(spinbox)
-typedef int (*CuteQDoubleSpinBoxCall26)(const void *, int *);
-typedef void (*CuteQDoubleSpinBoxCall27)(const void *, bool, int *);
-typedef int (*CuteQDoubleSpinBoxCall28)(const void *, int, int *);
-typedef bool (*CuteQDoubleSpinBoxCall29)(const void *, int *);
-typedef void * (*CuteQDoubleSpinBoxCall30)(const void *, int *);
-typedef void (*CuteQDoubleSpinBoxCall31)(const void *, QMouseEvent *, int *);
-typedef void (*CuteQDoubleSpinBoxCall32)(const void *, QEnterEvent *, int *);
-typedef void (*CuteQDoubleSpinBoxCall33)(const void *, QEvent *, int *);
-typedef void (*CuteQDoubleSpinBoxCall34)(const void *, QMoveEvent *, int *);
+typedef int (*CuteQDoubleSpinBoxCall28)(const void *, int *);
+typedef void (*CuteQDoubleSpinBoxCall29)(const void *, bool, int *);
+typedef int (*CuteQDoubleSpinBoxCall30)(const void *, int, int *);
+typedef bool (*CuteQDoubleSpinBoxCall31)(const void *, int *);
+typedef void * (*CuteQDoubleSpinBoxCall32)(const void *, int *);
+typedef void (*CuteQDoubleSpinBoxCall33)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall34)(const void *, QEnterEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall35)(const void *, QEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall36)(const void *, QMoveEvent *, int *);
 #if QT_CONFIG(tabletevent)
-typedef void (*CuteQDoubleSpinBoxCall35)(const void *, QTabletEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall37)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
-typedef void (*CuteQDoubleSpinBoxCall36)(const void *, QActionEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall38)(const void *, QActionEvent *, int *);
 #endif  // !defined(QT_NO_ACTION)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDoubleSpinBoxCall37)(const void *, QDragEnterEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall39)(const void *, QDragEnterEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDoubleSpinBoxCall38)(const void *, QDragMoveEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall40)(const void *, QDragMoveEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDoubleSpinBoxCall39)(const void *, QDragLeaveEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall41)(const void *, QDragLeaveEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDoubleSpinBoxCall40)(const void *, QDropEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall42)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
-typedef int (*CuteQDoubleSpinBoxCall41)(const void *, int, int *);
-typedef void (*CuteQDoubleSpinBoxCall42)(const void *, QPainter *, int *);
-typedef void * (*CuteQDoubleSpinBoxCall43)(const void *, QPoint *, int *);
-typedef void * (*CuteQDoubleSpinBoxCall44)(const void *, int *);
-typedef void (*CuteQDoubleSpinBoxCall45)(const void *, QInputMethodEvent *, int *);
-typedef bool (*CuteQDoubleSpinBoxCall46)(const void *, bool, int *);
+typedef int (*CuteQDoubleSpinBoxCall43)(const void *, int, int *);
+typedef void (*CuteQDoubleSpinBoxCall44)(const void *, QPainter *, int *);
+typedef void * (*CuteQDoubleSpinBoxCall45)(const void *, QPoint *, int *);
+typedef void * (*CuteQDoubleSpinBoxCall46)(const void *, int *);
+typedef void (*CuteQDoubleSpinBoxCall47)(const void *, QInputMethodEvent *, int *);
+typedef bool (*CuteQDoubleSpinBoxCall48)(const void *, bool, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQDoubleSpinBoxCall47)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQDoubleSpinBoxCall49)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDoubleSpinBoxCall48)(const void *, QChildEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall50)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDoubleSpinBoxCall49)(const void *, QEvent *, int *);
+typedef void (*CuteQDoubleSpinBoxCall51)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDoubleSpinBoxCall50)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQDoubleSpinBoxCall52)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDoubleSpinBoxCall51)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQDoubleSpinBoxCall53)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQDoubleSpinBox : public QDoubleSpinBox {
 public:
   using QDoubleSpinBox::QDoubleSpinBox;
-  void *taken[52] = {};
+  void *taken[54] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK14QDoubleSpinBox13valueFromTextERK7QString")) {
+    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox8validateER7QStringRi")) {
       taken[0] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK14QDoubleSpinBox13textFromValueEd")) {
+    if (!std::strcmp(key, "_ZNK14QDoubleSpinBox13valueFromTextERK7QString")) {
       taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK7QWidget8sizeHintEv")) {
+    if (!std::strcmp(key, "_ZNK14QDoubleSpinBox13textFromValueEd")) {
       taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK7QWidget15minimumSizeHintEv")) {
+    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox5fixupER7QString")) {
       taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZNK7QWidget8sizeHintEv")) {
+      taken[4] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZNK7QWidget15minimumSizeHintEv")) {
+      taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[4] = call;
+      taken[6] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
-      taken[5] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN16QAbstractSpinBox6stepByEi")) {
-      taken[6] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN16QAbstractSpinBox5clearEv")) {
       taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget11resizeEventEP12QResizeEvent")) {
+    if (!std::strcmp(key, "_ZN16QAbstractSpinBox6stepByEi")) {
       taken[8] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget13keyPressEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN16QAbstractSpinBox5clearEv")) {
       taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget11resizeEventEP12QResizeEvent")) {
       taken[10] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN7QWidget13keyPressEventEP9QKeyEvent")) {
+      taken[11] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
+      taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(wheelevent)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QWidget10wheelEventEP11QWheelEvent")) {
-      taken[11] = call;
+      taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(wheelevent)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QWidget12focusInEventEP11QFocusEvent")) {
-      taken[12] = call;
+      taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QWidget13focusOutEventEP11QFocusEvent")) {
-      taken[13] = call;
+      taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
@@ -248,7 +266,7 @@ public:
 #if QT_CONFIG(spinbox)
 #if QT_CONFIG(contextmenu)
     if (!std::strcmp(key, "_ZN7QWidget16contextMenuEventEP17QContextMenuEvent")) {
-      taken[14] = call;
+      taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(contextmenu)
@@ -256,195 +274,195 @@ public:
 #endif  // !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
-      taken[15] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
-      taken[16] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget15mousePressEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget17mouseReleaseEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget14mouseMoveEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget15mousePressEventEP11QMouseEvent")) {
       taken[20] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN7QWidget17mouseReleaseEventEP11QMouseEvent")) {
+      taken[21] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN7QWidget14mouseMoveEventEP11QMouseEvent")) {
+      taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[21] = call;
+      taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QWidget10paintEventEP11QPaintEvent")) {
-      taken[22] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget9showEventEP10QShowEvent")) {
-      taken[23] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox15initStyleOptionEP19QStyleOptionSpinBox")) {
       taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox11stepEnabledEv")) {
+    if (!std::strcmp(key, "_ZN7QWidget9showEventEP10QShowEvent")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox15initStyleOptionEP19QStyleOptionSpinBox")) {
       taken[26] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox11stepEnabledEv")) {
       taken[27] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
+#endif  // QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
       taken[28] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
+    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
       taken[29] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
       taken[30] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
       taken[31] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
       taken[34] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
+      taken[35] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
+      taken[36] = call;
       return true;
     }
 #if QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWidget11tabletEventEP12QTabletEvent")) {
-      taken[35] = call;
+      taken[37] = call;
       return true;
     }
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
     if (!std::strcmp(key, "_ZN7QWidget11actionEventEP12QActionEvent")) {
-      taken[36] = call;
+      taken[38] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ACTION)
 #if QT_CONFIG(draganddrop)
     if (!std::strcmp(key, "_ZN7QWidget14dragEnterEventEP15QDragEnterEvent")) {
-      taken[37] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(draganddrop)
-#if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget13dragMoveEventEP14QDragMoveEvent")) {
-      taken[38] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(draganddrop)
-#if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget14dragLeaveEventEP15QDragLeaveEvent")) {
       taken[39] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget9dropEventEP10QDropEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget13dragMoveEventEP14QDragMoveEvent")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+#if QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN7QWidget14dragLeaveEventEP15QDragLeaveEvent")) {
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+#endif  // QT_CONFIG(draganddrop)
+#if QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN7QWidget9dropEventEP10QDropEvent")) {
       taken[42] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+#endif  // QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[43] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[44] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[45] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
       taken[46] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+      taken[47] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+      taken[48] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[47] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[48] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[49] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[50] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[51] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[52] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[53] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -452,11 +470,25 @@ public:
   }
 
 #if QT_CONFIG(spinbox)
-  //  double QDoubleSpinBox::valueFromText(const QString &text) const
-  double valueFromText(const QString &text) const override {
+  //  QValidator::State QDoubleSpinBox::validate(QString &input, int &pos)
+  //      const
+  QValidator::State validate(QString &input, int &pos) const override {
     if (taken[0]) {
       int handled = 0;
       CuteQDoubleSpinBoxCall0 call = reinterpret_cast<CuteQDoubleSpinBoxCall0>(taken[0]);
+      int given = call(this, &input, &pos, &handled);
+      if (handled) return static_cast<QValidator::State>(given);
+    }
+    return QDoubleSpinBox::validate(input, pos);
+  }
+#endif  // QT_CONFIG(spinbox)
+
+#if QT_CONFIG(spinbox)
+  //  double QDoubleSpinBox::valueFromText(const QString &text) const
+  double valueFromText(const QString &text) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQDoubleSpinBoxCall1 call = reinterpret_cast<CuteQDoubleSpinBoxCall1>(taken[1]);
       double given = call(this, &text, &handled);
       if (handled) return given;
     }
@@ -467,9 +499,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  QString QDoubleSpinBox::textFromValue(double val) const
   QString textFromValue(double val) const override {
-    if (taken[1]) {
+    if (taken[2]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall1 call = reinterpret_cast<CuteQDoubleSpinBoxCall1>(taken[1]);
+      CuteQDoubleSpinBoxCall2 call = reinterpret_cast<CuteQDoubleSpinBoxCall2>(taken[2]);
       QString * given = call(this, val, &handled);
       if (handled && given) {
         QString back(*given);
@@ -482,11 +514,24 @@ public:
 #endif  // QT_CONFIG(spinbox)
 
 #if QT_CONFIG(spinbox)
+  //  void QDoubleSpinBox::fixup(QString &str) const
+  void fixup(QString &str) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQDoubleSpinBoxCall3 call = reinterpret_cast<CuteQDoubleSpinBoxCall3>(taken[3]);
+      call(this, &str, &handled);
+      if (handled) return;
+    }
+    QDoubleSpinBox::fixup(str);
+  }
+#endif  // QT_CONFIG(spinbox)
+
+#if QT_CONFIG(spinbox)
   //  QSize QAbstractSpinBox::sizeHint() const
   QSize sizeHint() const override {
-    if (taken[2]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall2 call = reinterpret_cast<CuteQDoubleSpinBoxCall2>(taken[2]);
+      CuteQDoubleSpinBoxCall4 call = reinterpret_cast<CuteQDoubleSpinBoxCall4>(taken[4]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -497,9 +542,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  QSize QAbstractSpinBox::minimumSizeHint() const
   QSize minimumSizeHint() const override {
-    if (taken[3]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall3 call = reinterpret_cast<CuteQDoubleSpinBoxCall3>(taken[3]);
+      CuteQDoubleSpinBoxCall5 call = reinterpret_cast<CuteQDoubleSpinBoxCall5>(taken[5]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -511,9 +556,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  bool QAbstractSpinBox::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[4]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall4 call = reinterpret_cast<CuteQDoubleSpinBoxCall4>(taken[4]);
+      CuteQDoubleSpinBoxCall6 call = reinterpret_cast<CuteQDoubleSpinBoxCall6>(taken[6]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -526,9 +571,9 @@ public:
   //  QVariant QAbstractSpinBox::inputMethodQuery(Qt::InputMethodQuery a0)
   //      const
   QVariant inputMethodQuery(Qt::InputMethodQuery a0) const override {
-    if (taken[5]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall5 call = reinterpret_cast<CuteQDoubleSpinBoxCall5>(taken[5]);
+      CuteQDoubleSpinBoxCall7 call = reinterpret_cast<CuteQDoubleSpinBoxCall7>(taken[7]);
       const QVariant * given = call(this, static_cast<int>(a0), &handled);
       if (handled && given) return *given;
     }
@@ -539,9 +584,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::stepBy(int steps)
   void stepBy(int steps) override {
-    if (taken[6]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall6 call = reinterpret_cast<CuteQDoubleSpinBoxCall6>(taken[6]);
+      CuteQDoubleSpinBoxCall8 call = reinterpret_cast<CuteQDoubleSpinBoxCall8>(taken[8]);
       call(this, steps, &handled);
       if (handled) return;
     }
@@ -552,9 +597,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::clear()
   void clear() override {
-    if (taken[7]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall7 call = reinterpret_cast<CuteQDoubleSpinBoxCall7>(taken[7]);
+      CuteQDoubleSpinBoxCall9 call = reinterpret_cast<CuteQDoubleSpinBoxCall9>(taken[9]);
       call(this, &handled);
       if (handled) return;
     }
@@ -565,9 +610,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::resizeEvent(QResizeEvent *event)
   void resizeEvent(QResizeEvent *event) override {
-    if (taken[8]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall8 call = reinterpret_cast<CuteQDoubleSpinBoxCall8>(taken[8]);
+      CuteQDoubleSpinBoxCall10 call = reinterpret_cast<CuteQDoubleSpinBoxCall10>(taken[10]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -578,9 +623,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
-    if (taken[9]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall9 call = reinterpret_cast<CuteQDoubleSpinBoxCall9>(taken[9]);
+      CuteQDoubleSpinBoxCall11 call = reinterpret_cast<CuteQDoubleSpinBoxCall11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -591,9 +636,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[10]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall10 call = reinterpret_cast<CuteQDoubleSpinBoxCall10>(taken[10]);
+      CuteQDoubleSpinBoxCall12 call = reinterpret_cast<CuteQDoubleSpinBoxCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -605,9 +650,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
-    if (taken[11]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall11 call = reinterpret_cast<CuteQDoubleSpinBoxCall11>(taken[11]);
+      CuteQDoubleSpinBoxCall13 call = reinterpret_cast<CuteQDoubleSpinBoxCall13>(taken[13]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -619,9 +664,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
-    if (taken[12]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall12 call = reinterpret_cast<CuteQDoubleSpinBoxCall12>(taken[12]);
+      CuteQDoubleSpinBoxCall14 call = reinterpret_cast<CuteQDoubleSpinBoxCall14>(taken[14]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -632,9 +677,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
-    if (taken[13]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall13 call = reinterpret_cast<CuteQDoubleSpinBoxCall13>(taken[13]);
+      CuteQDoubleSpinBoxCall15 call = reinterpret_cast<CuteQDoubleSpinBoxCall15>(taken[15]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -647,9 +692,9 @@ public:
 #if QT_CONFIG(contextmenu)
   //  void QAbstractSpinBox::contextMenuEvent(QContextMenuEvent *event)
   void contextMenuEvent(QContextMenuEvent *event) override {
-    if (taken[14]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall14 call = reinterpret_cast<CuteQDoubleSpinBoxCall14>(taken[14]);
+      CuteQDoubleSpinBoxCall16 call = reinterpret_cast<CuteQDoubleSpinBoxCall16>(taken[16]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -662,9 +707,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::changeEvent(QEvent *event)
   void changeEvent(QEvent *event) override {
-    if (taken[15]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall15 call = reinterpret_cast<CuteQDoubleSpinBoxCall15>(taken[15]);
+      CuteQDoubleSpinBoxCall17 call = reinterpret_cast<CuteQDoubleSpinBoxCall17>(taken[17]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -675,9 +720,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
-    if (taken[16]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall16 call = reinterpret_cast<CuteQDoubleSpinBoxCall16>(taken[16]);
+      CuteQDoubleSpinBoxCall18 call = reinterpret_cast<CuteQDoubleSpinBoxCall18>(taken[18]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -688,9 +733,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
-    if (taken[17]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall17 call = reinterpret_cast<CuteQDoubleSpinBoxCall17>(taken[17]);
+      CuteQDoubleSpinBoxCall19 call = reinterpret_cast<CuteQDoubleSpinBoxCall19>(taken[19]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -701,9 +746,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
-    if (taken[18]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall18 call = reinterpret_cast<CuteQDoubleSpinBoxCall18>(taken[18]);
+      CuteQDoubleSpinBoxCall20 call = reinterpret_cast<CuteQDoubleSpinBoxCall20>(taken[20]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -714,9 +759,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
-    if (taken[19]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall19 call = reinterpret_cast<CuteQDoubleSpinBoxCall19>(taken[19]);
+      CuteQDoubleSpinBoxCall21 call = reinterpret_cast<CuteQDoubleSpinBoxCall21>(taken[21]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -727,9 +772,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
-    if (taken[20]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall20 call = reinterpret_cast<CuteQDoubleSpinBoxCall20>(taken[20]);
+      CuteQDoubleSpinBoxCall22 call = reinterpret_cast<CuteQDoubleSpinBoxCall22>(taken[22]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -741,9 +786,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[21]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall21 call = reinterpret_cast<CuteQDoubleSpinBoxCall21>(taken[21]);
+      CuteQDoubleSpinBoxCall23 call = reinterpret_cast<CuteQDoubleSpinBoxCall23>(taken[23]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -755,9 +800,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::paintEvent(QPaintEvent *event)
   void paintEvent(QPaintEvent *event) override {
-    if (taken[22]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall22 call = reinterpret_cast<CuteQDoubleSpinBoxCall22>(taken[22]);
+      CuteQDoubleSpinBoxCall24 call = reinterpret_cast<CuteQDoubleSpinBoxCall24>(taken[24]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -768,9 +813,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
-    if (taken[23]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall23 call = reinterpret_cast<CuteQDoubleSpinBoxCall23>(taken[23]);
+      CuteQDoubleSpinBoxCall25 call = reinterpret_cast<CuteQDoubleSpinBoxCall25>(taken[25]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -782,9 +827,9 @@ public:
   //  void QAbstractSpinBox::initStyleOption(QStyleOptionSpinBox *option)
   //      const
   void initStyleOption(QStyleOptionSpinBox *option) const override {
-    if (taken[24]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall24 call = reinterpret_cast<CuteQDoubleSpinBoxCall24>(taken[24]);
+      CuteQDoubleSpinBoxCall26 call = reinterpret_cast<CuteQDoubleSpinBoxCall26>(taken[26]);
       call(this, option, &handled);
       if (handled) return;
     }
@@ -795,9 +840,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  StepEnabled QAbstractSpinBox::stepEnabled() const
   QAbstractSpinBox::StepEnabled stepEnabled() const override {
-    if (taken[25]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall25 call = reinterpret_cast<CuteQDoubleSpinBoxCall25>(taken[25]);
+      CuteQDoubleSpinBoxCall27 call = reinterpret_cast<CuteQDoubleSpinBoxCall27>(taken[27]);
       int given = call(this, &handled);
       if (handled) return QFlags<QAbstractSpinBox::StepEnabledFlag>::fromInt(given);
     }
@@ -807,9 +852,9 @@ public:
 
   //  int QWidget::devType() const
   int devType() const override {
-    if (taken[26]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall26 call = reinterpret_cast<CuteQDoubleSpinBoxCall26>(taken[26]);
+      CuteQDoubleSpinBoxCall28 call = reinterpret_cast<CuteQDoubleSpinBoxCall28>(taken[28]);
       int given = call(this, &handled);
       if (handled) return given;
     }
@@ -818,9 +863,9 @@ public:
 
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
-    if (taken[27]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall27 call = reinterpret_cast<CuteQDoubleSpinBoxCall27>(taken[27]);
+      CuteQDoubleSpinBoxCall29 call = reinterpret_cast<CuteQDoubleSpinBoxCall29>(taken[29]);
       call(this, visible, &handled);
       if (handled) return;
     }
@@ -829,9 +874,9 @@ public:
 
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
-    if (taken[28]) {
+    if (taken[30]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall28 call = reinterpret_cast<CuteQDoubleSpinBoxCall28>(taken[28]);
+      CuteQDoubleSpinBoxCall30 call = reinterpret_cast<CuteQDoubleSpinBoxCall30>(taken[30]);
       int given = call(this, a0, &handled);
       if (handled) return given;
     }
@@ -840,9 +885,9 @@ public:
 
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
-    if (taken[29]) {
+    if (taken[31]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall29 call = reinterpret_cast<CuteQDoubleSpinBoxCall29>(taken[29]);
+      CuteQDoubleSpinBoxCall31 call = reinterpret_cast<CuteQDoubleSpinBoxCall31>(taken[31]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -851,9 +896,9 @@ public:
 
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
-    if (taken[30]) {
+    if (taken[32]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall30 call = reinterpret_cast<CuteQDoubleSpinBoxCall30>(taken[30]);
+      CuteQDoubleSpinBoxCall32 call = reinterpret_cast<CuteQDoubleSpinBoxCall32>(taken[32]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPaintEngine *>(given);
     }
@@ -862,9 +907,9 @@ public:
 
   //  void QWidget::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
-    if (taken[31]) {
+    if (taken[33]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall31 call = reinterpret_cast<CuteQDoubleSpinBoxCall31>(taken[31]);
+      CuteQDoubleSpinBoxCall33 call = reinterpret_cast<CuteQDoubleSpinBoxCall33>(taken[33]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -873,9 +918,9 @@ public:
 
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
-    if (taken[32]) {
+    if (taken[34]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall32 call = reinterpret_cast<CuteQDoubleSpinBoxCall32>(taken[32]);
+      CuteQDoubleSpinBoxCall34 call = reinterpret_cast<CuteQDoubleSpinBoxCall34>(taken[34]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -884,9 +929,9 @@ public:
 
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
-    if (taken[33]) {
+    if (taken[35]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall33 call = reinterpret_cast<CuteQDoubleSpinBoxCall33>(taken[33]);
+      CuteQDoubleSpinBoxCall35 call = reinterpret_cast<CuteQDoubleSpinBoxCall35>(taken[35]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -895,9 +940,9 @@ public:
 
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
-    if (taken[34]) {
+    if (taken[36]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall34 call = reinterpret_cast<CuteQDoubleSpinBoxCall34>(taken[34]);
+      CuteQDoubleSpinBoxCall36 call = reinterpret_cast<CuteQDoubleSpinBoxCall36>(taken[36]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -907,9 +952,9 @@ public:
 #if QT_CONFIG(tabletevent)
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
-    if (taken[35]) {
+    if (taken[37]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall35 call = reinterpret_cast<CuteQDoubleSpinBoxCall35>(taken[35]);
+      CuteQDoubleSpinBoxCall37 call = reinterpret_cast<CuteQDoubleSpinBoxCall37>(taken[37]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -920,9 +965,9 @@ public:
 #if !defined(QT_NO_ACTION)
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
-    if (taken[36]) {
+    if (taken[38]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall36 call = reinterpret_cast<CuteQDoubleSpinBoxCall36>(taken[36]);
+      CuteQDoubleSpinBoxCall38 call = reinterpret_cast<CuteQDoubleSpinBoxCall38>(taken[38]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -933,9 +978,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
-    if (taken[37]) {
+    if (taken[39]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall37 call = reinterpret_cast<CuteQDoubleSpinBoxCall37>(taken[37]);
+      CuteQDoubleSpinBoxCall39 call = reinterpret_cast<CuteQDoubleSpinBoxCall39>(taken[39]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -946,9 +991,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
-    if (taken[38]) {
+    if (taken[40]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall38 call = reinterpret_cast<CuteQDoubleSpinBoxCall38>(taken[38]);
+      CuteQDoubleSpinBoxCall40 call = reinterpret_cast<CuteQDoubleSpinBoxCall40>(taken[40]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -959,9 +1004,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
-    if (taken[39]) {
+    if (taken[41]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall39 call = reinterpret_cast<CuteQDoubleSpinBoxCall39>(taken[39]);
+      CuteQDoubleSpinBoxCall41 call = reinterpret_cast<CuteQDoubleSpinBoxCall41>(taken[41]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -972,9 +1017,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
-    if (taken[40]) {
+    if (taken[42]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall40 call = reinterpret_cast<CuteQDoubleSpinBoxCall40>(taken[40]);
+      CuteQDoubleSpinBoxCall42 call = reinterpret_cast<CuteQDoubleSpinBoxCall42>(taken[42]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -984,9 +1029,9 @@ public:
 
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[41]) {
+    if (taken[43]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall41 call = reinterpret_cast<CuteQDoubleSpinBoxCall41>(taken[41]);
+      CuteQDoubleSpinBoxCall43 call = reinterpret_cast<CuteQDoubleSpinBoxCall43>(taken[43]);
       int given = call(this, static_cast<int>(a0), &handled);
       if (handled) return given;
     }
@@ -995,9 +1040,9 @@ public:
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[42]) {
+    if (taken[44]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall42 call = reinterpret_cast<CuteQDoubleSpinBoxCall42>(taken[42]);
+      CuteQDoubleSpinBoxCall44 call = reinterpret_cast<CuteQDoubleSpinBoxCall44>(taken[44]);
       call(this, painter, &handled);
       if (handled) return;
     }
@@ -1006,9 +1051,9 @@ public:
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[43]) {
+    if (taken[45]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall43 call = reinterpret_cast<CuteQDoubleSpinBoxCall43>(taken[43]);
+      CuteQDoubleSpinBoxCall45 call = reinterpret_cast<CuteQDoubleSpinBoxCall45>(taken[45]);
       void * given = call(this, offset, &handled);
       if (handled) return static_cast<QPaintDevice *>(given);
     }
@@ -1017,9 +1062,9 @@ public:
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[44]) {
+    if (taken[46]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall44 call = reinterpret_cast<CuteQDoubleSpinBoxCall44>(taken[44]);
+      CuteQDoubleSpinBoxCall46 call = reinterpret_cast<CuteQDoubleSpinBoxCall46>(taken[46]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPainter *>(given);
     }
@@ -1028,9 +1073,9 @@ public:
 
   //  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[45]) {
+    if (taken[47]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall45 call = reinterpret_cast<CuteQDoubleSpinBoxCall45>(taken[45]);
+      CuteQDoubleSpinBoxCall47 call = reinterpret_cast<CuteQDoubleSpinBoxCall47>(taken[47]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -1039,9 +1084,9 @@ public:
 
   //  bool QWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[46]) {
+    if (taken[48]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall46 call = reinterpret_cast<CuteQDoubleSpinBoxCall46>(taken[46]);
+      CuteQDoubleSpinBoxCall48 call = reinterpret_cast<CuteQDoubleSpinBoxCall48>(taken[48]);
       bool given = call(this, next, &handled);
       if (handled) return given;
     }
@@ -1051,9 +1096,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[47]) {
+    if (taken[49]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall47 call = reinterpret_cast<CuteQDoubleSpinBoxCall47>(taken[47]);
+      CuteQDoubleSpinBoxCall49 call = reinterpret_cast<CuteQDoubleSpinBoxCall49>(taken[49]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -1064,9 +1109,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[48]) {
+    if (taken[50]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall48 call = reinterpret_cast<CuteQDoubleSpinBoxCall48>(taken[48]);
+      CuteQDoubleSpinBoxCall50 call = reinterpret_cast<CuteQDoubleSpinBoxCall50>(taken[50]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1077,9 +1122,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[49]) {
+    if (taken[51]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall49 call = reinterpret_cast<CuteQDoubleSpinBoxCall49>(taken[49]);
+      CuteQDoubleSpinBoxCall51 call = reinterpret_cast<CuteQDoubleSpinBoxCall51>(taken[51]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1090,9 +1135,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[50]) {
+    if (taken[52]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall50 call = reinterpret_cast<CuteQDoubleSpinBoxCall50>(taken[50]);
+      CuteQDoubleSpinBoxCall52 call = reinterpret_cast<CuteQDoubleSpinBoxCall52>(taken[52]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1103,9 +1148,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[51]) {
+    if (taken[53]) {
       int handled = 0;
-      CuteQDoubleSpinBoxCall51 call = reinterpret_cast<CuteQDoubleSpinBoxCall51>(taken[51]);
+      CuteQDoubleSpinBoxCall53 call = reinterpret_cast<CuteQDoubleSpinBoxCall53>(taken[53]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1374,6 +1419,34 @@ QString *ritual_own_ZNK14QDoubleSpinBox13textFromValueEd(
     const QDoubleSpinBox *self,
     double val) {
   return new QString(self->QDoubleSpinBox::textFromValue(val));
+}
+
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(spinbox)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+
+//  QValidator::State QDoubleSpinBox::validate(QString &input, int &pos)
+//      const
+extern "C" Q_DECL_EXPORT
+QValidator::State ritual_own_ZNK14QDoubleSpinBox8validateER7QStringRi(
+    const QDoubleSpinBox *self,
+    QString *input,
+    int *pos) {
+  return self->QDoubleSpinBox::validate(*input, *pos);
+}
+
+//  void QDoubleSpinBox::fixup(QString &str) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK14QDoubleSpinBox5fixupER7QString(
+    const QDoubleSpinBox *self,
+    QString *str) {
+  self->QDoubleSpinBox::fixup(*str);
 }
 
 #endif  // QT_CONFIG(spinbox)

@@ -77,6 +77,9 @@
     ],
     "ritual_own_ZN28QOAuth2AuthorizationCodeFlow5grantEv": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN28QOAuth2AuthorizationCodeFlow26resourceOwnerAuthorizationERK4QUrlRK9QMultiMapI7QString8QVariantE": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -132,10 +132,14 @@ class QDesignerActionProviderExtension(CuteMixin, metaclass=MetaCute):
 
   @overload(QAction)
   @overload(NoneType)
+  @abstract
   def actionGeometry(self, action: Optional[QAction]) -> QRect:
     """
-    Calls Qt's 'QRect
-    QDesignerActionProviderExtension::actionGeometry(QAction *action) const'.
+    Qt's 'QRect QDesignerActionProviderExtension::actionGeometry(QAction
+    *action) const', an abstract method: a class built on
+    QDesignerActionProviderExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneractionproviderextension.html
@@ -153,21 +157,16 @@ class QDesignerActionProviderExtension(CuteMixin, metaclass=MetaCute):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect QDesignerActionProviderExtension::actionGeometry(QAction
-    #      *action) const
-    address = self.uglySide.call(
-        'ritual_ZNK32QDesignerActionProviderExtension14actionGeometryEP7QAc'
-        'tion',
-        self._addressOf(action),
-    )
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
   @overload(QPoint)
+  @abstract
   def actionAt(self, pos: QPoint) -> Optional[QAction]:
     """
-    Calls Qt's 'QAction *QDesignerActionProviderExtension::actionAt(const
-    QPoint &pos) const'.
+    Qt's 'QAction *QDesignerActionProviderExtension::actionAt(const QPoint
+    &pos) const', an abstract method: a class built on
+    QDesignerActionProviderExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneractionproviderextension.html#actionAt
@@ -186,14 +185,6 @@ class QDesignerActionProviderExtension(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAction *QDesignerActionProviderExtension::actionAt(const QPoint &pos)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK32QDesignerActionProviderExtension8actionAtERK6QPoint',
-        self._valueOf(pos),
-    )
-    from ..QtGui import QAction
-    return QAction._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,10 +239,14 @@ class QDesignerActionProviderExtension(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPoint)
+  @abstract
   def adjustIndicator(self, pos: QPoint) -> None:
     """
-    Calls Qt's 'void QDesignerActionProviderExtension::adjustIndicator(const
-    QPoint &pos)'.
+    Qt's 'void QDesignerActionProviderExtension::adjustIndicator(const QPoint
+    &pos)', an abstract method: a class built on
+    QDesignerActionProviderExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneractionproviderextension.html
@@ -263,10 +258,3 @@ class QDesignerActionProviderExtension(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
-    #  void QDesignerActionProviderExtension::adjustIndicator(const QPoint
-    #      &pos)
-    self.uglySide.call(
-        'ritual_ZN32QDesignerActionProviderExtension15adjustIndicatorERK6QP'
-        'oint',
-        self._valueOf(pos),
-    )

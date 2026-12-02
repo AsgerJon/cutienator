@@ -1020,9 +1020,16 @@ class QQuickTapHandler(QQuickSinglePointHandler):
     #  void QQuickTapHandler::onGrabChanged(QQuickPointerHandler *grabber,
     #      QPointingDevice::GrabTransition transition, QPointerEvent *ev,
     #      QEventPoint &point)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN16QQuickTapHandler13onGrabChangedEP20QQuickPointerHandler'
-        'N15QPointingDevice14GrabTransitionEP13QPointerEventR11QEventPoint',
+        'N15QPointingDevice14GrabTransitionEP13QPointerEventR11QEventPoint')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN16QQuickTapHandler13onGrabChangedEP20QQuickPointerH'
+          'andlerN15QPointingDevice14GrabTransitionEP13QPointerEventR11QEve'
+          'ntPoint')
+    self.uglySide.call(
+        ritual,
         self._addressOf(grabber), transition.value, self._addressOf(ev),
         self._addressOf(point),
     )
@@ -1113,10 +1120,15 @@ class QQuickTapHandler(QQuickSinglePointHandler):
     """
     #  void QQuickTapHandler::handleEventPoint(QPointerEvent *event,
     #      QEventPoint &point)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN16QQuickTapHandler16handleEventPointEP13QPointerEventR11Q'
-        'EventPoint',
-        self._addressOf(event), self._addressOf(point),
+        'EventPoint')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN16QQuickTapHandler16handleEventPointEP13QPointerEve'
+          'ntR11QEventPoint')
+    self.uglySide.call(
+        ritual, self._addressOf(event), self._addressOf(point),
     )
 
   @overload()

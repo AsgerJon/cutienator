@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -297,9 +297,13 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def format(self) -> QVideoFrameFormat:
     """
-    Calls Qt's 'QVideoFrameFormat QAbstractVideoBuffer::format() const'.
+    Qt's 'QVideoFrameFormat QAbstractVideoBuffer::format() const', an
+    abstract method: a class built on QAbstractVideoBuffer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractvideobuffer.html#format
 
@@ -310,10 +314,6 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
       A new cute QVideoFrameFormat around the copy Qt gave back. Python owns
       it.
     """
-    #  QVideoFrameFormat QAbstractVideoBuffer::format() const
-    address = self.uglySide.call('ritual_ZNK20QAbstractVideoBuffer6formatEv')
-    from . import QVideoFrameFormat
-    return QVideoFrameFormat._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,10 +367,13 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVideoFrame.MapMode)
+  @abstract
   def map(self, mode: QVideoFrame.MapMode) -> MapData:
     """
-    Calls Qt's 'MapData QAbstractVideoBuffer::map(QVideoFrame::MapMode
-    mode)'.
+    Qt's 'MapData QAbstractVideoBuffer::map(QVideoFrame::MapMode mode)', an
+    abstract method: a class built on QAbstractVideoBuffer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractvideobuffer.html#map
 
@@ -387,12 +390,6 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
       A new cute QAbstractVideoBuffer::MapData around the copy Qt gave back.
       Python owns it.
     """
-    #  MapData QAbstractVideoBuffer::map(QVideoFrame::MapMode mode)
-    address = self.uglySide.call(
-        'ritual_ZN20QAbstractVideoBuffer3mapEN11QVideoFrame7MapModeE',
-        mode.value,
-    )
-    return QAbstractVideoBuffer.MapData._cuteOwning(address)
 
   def unmap(self) -> None:
     """

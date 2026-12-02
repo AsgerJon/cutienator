@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -1607,10 +1607,13 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
 
   @overload(QSizeF)
   @overload(NoneType)
+  @abstract
   def doPositioning(self, contentSize: Optional[QSizeF]) -> None:
     """
-    Calls Qt's 'void QQuickBasePositioner::doPositioning(QSizeF
-    *contentSize)'.
+    Qt's 'void QQuickBasePositioner::doPositioning(QSizeF *contentSize)', an
+    abstract method: a class built on QQuickBasePositioner writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickbasepositioner.html#doPositioning
@@ -1622,23 +1625,18 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickBasePositioner::doPositioning(QSizeF *contentSize)
-    self.uglySide.call(
-        'ritual_ZN20QQuickBasePositioner13doPositioningEP6QSizeF',
-        self._addressOf(contentSize),
-    )
 
+  @abstract
   def reportConflictingAnchors(self) -> None:
     """
-    Calls Qt's 'void QQuickBasePositioner::reportConflictingAnchors()'.
+    Qt's 'void QQuickBasePositioner::reportConflictingAnchors()', an abstract
+    method: a class built on QQuickBasePositioner writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickbasepositioner.html#reportConflictingAnchors
     """
-    #  void QQuickBasePositioner::reportConflictingAnchors()
-    self.uglySide.call(
-        'ritual_ZN20QQuickBasePositioner24reportConflictingAnchorsEv',
-    )
 
   @overload(float, float, PositionedItem)
   @overload(float, float, NoneType)

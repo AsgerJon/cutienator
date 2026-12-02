@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -130,22 +130,25 @@ class QDesignerFormEditorPluginInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def isInitialized(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerFormEditorPluginInterface::isInitialized()
-    const'.
+    Qt's 'bool QDesignerFormEditorPluginInterface::isInitialized() const', an
+    abstract method: a class built on QDesignerFormEditorPluginInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformeditorplugininterface.html
     """
-    #  bool QDesignerFormEditorPluginInterface::isInitialized() const
-    return self.uglySide.call(
-        'ritual_ZNK34QDesignerFormEditorPluginInterface13isInitializedEv',
-    )
 
+  @abstract
   def action(self) -> Optional[QAction]:
     """
-    Calls Qt's 'QAction *QDesignerFormEditorPluginInterface::action() const'.
+    Qt's 'QAction *QDesignerFormEditorPluginInterface::action() const', an
+    abstract method: a class built on QDesignerFormEditorPluginInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformeditorplugininterface.html#action
@@ -157,17 +160,15 @@ class QDesignerFormEditorPluginInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAction *QDesignerFormEditorPluginInterface::action() const
-    address = self.uglySide.call(
-        'ritual_ZNK34QDesignerFormEditorPluginInterface6actionEv',
-    )
-    from ..QtGui import QAction
-    return QAction._cuteAt(address)
 
+  @abstract
   def core(self) -> Optional[QDesignerFormEditorInterface]:
     """
-    Calls Qt's 'QDesignerFormEditorInterface
-    *QDesignerFormEditorPluginInterface::core() const'.
+    Qt's 'QDesignerFormEditorInterface
+    *QDesignerFormEditorPluginInterface::core() const', an abstract method: a
+    class built on QDesignerFormEditorPluginInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformeditorplugininterface.html#core
@@ -179,13 +180,6 @@ class QDesignerFormEditorPluginInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QDesignerFormEditorInterface
-    #      *QDesignerFormEditorPluginInterface::core() const
-    address = self.uglySide.call(
-        'ritual_ZNK34QDesignerFormEditorPluginInterface4coreEv',
-    )
-    from . import QDesignerFormEditorInterface
-    return QDesignerFormEditorInterface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,10 +236,14 @@ class QDesignerFormEditorPluginInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(QDesignerFormEditorInterface)
   @overload(NoneType)
+  @abstract
   def initialize(self, core: Optional[QDesignerFormEditorInterface]) -> None:
     """
-    Calls Qt's 'void QDesignerFormEditorPluginInterface::initialize(
-    QDesignerFormEditorInterface *core)'.
+    Qt's 'void QDesignerFormEditorPluginInterface::initialize(
+    QDesignerFormEditorInterface *core)', an abstract method: a class built
+    on QDesignerFormEditorPluginInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformeditorplugininterface.html#initialize
@@ -257,10 +255,3 @@ class QDesignerFormEditorPluginInterface(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerFormEditorPluginInterface::initialize(
-    #      QDesignerFormEditorInterface *core)
-    self.uglySide.call(
-        'ritual_ZN34QDesignerFormEditorPluginInterface10initializeEP28QDesi'
-        'gnerFormEditorInterface',
-        self._addressOf(core),
-    )

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -242,14 +242,17 @@ class QAccessiblePlugin(QObject):
 
   @overload(str, QObject)
   @overload(str, NoneType)
+  @abstract
   def create(
       self,
       key: str,
       object: Optional[QObject],
   ) -> Optional[QAccessibleInterface]:
     """
-    Calls Qt's 'QAccessibleInterface *QAccessiblePlugin::create(const QString
-    &key, QObject *object)'.
+    Qt's 'QAccessibleInterface *QAccessiblePlugin::create(const QString &key,
+    QObject *object)', an abstract method: a class built on QAccessiblePlugin
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleplugin.html#create
 
@@ -270,11 +273,3 @@ class QAccessiblePlugin(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAccessibleInterface *QAccessiblePlugin::create(const QString &key,
-    #      QObject *object)
-    address = self.uglySide.call(
-        'ritual_ZN17QAccessiblePlugin6createERK7QStringP7QObject',
-        key, self._addressOf(object, 'QObject'),
-    )
-    from . import QAccessibleInterface
-    return QAccessibleInterface._cuteAt(address)

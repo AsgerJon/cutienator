@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -129,14 +129,18 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject, str)
   @overload(NoneType, str)
+  @abstract
   def extension(
       self,
       object: Optional[QObject],
       iid: str,
   ) -> Optional[QObject]:
     """
-    Calls Qt's 'QObject *QAbstractExtensionManager::extension(QObject
-    *object, const QString &iid) const'.
+    Qt's 'QObject *QAbstractExtensionManager::extension(QObject *object,
+    const QString &iid) const', an abstract method: a class built on
+    QAbstractExtensionManager writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractextensionmanager.html#extension
@@ -158,16 +162,6 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QObject *QAbstractExtensionManager::extension(QObject *object, const
-    #      QString &iid) const
-    address = self._callAs(
-        'QAbstractExtensionManager',
-        'ritual_ZNK25QAbstractExtensionManager9extensionEP7QObjectRK7QStrin'
-        'g',
-        self._addressOf(object, 'QObject'), iid,
-    )
-    from ..QtCore import QObject
-    return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,15 +216,19 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
 
   @overload(QAbstractExtensionFactory, str)
   @overload(NoneType, str)
+  @abstract
   def registerExtensions(
       self,
       factory: Optional[QAbstractExtensionFactory],
       iid: str,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QAbstractExtensionManager::registerExtensions(QAbstractExtensionFactory
-    *factory, const QString &iid)'.
+    *factory, const QString &iid)', an abstract method: a class built on
+    QAbstractExtensionManager writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractextensionmanager.html#registerExtensions
@@ -245,26 +243,22 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
     iid : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QAbstractExtensionManager::registerExtensions(
-    #      QAbstractExtensionFactory *factory, const QString &iid)
-    self._callAs(
-        'QAbstractExtensionManager',
-        'ritual_ZN25QAbstractExtensionManager18registerExtensionsEP25QAbstr'
-        'actExtensionFactoryRK7QString',
-        self._addressOf(factory, 'QAbstractExtensionFactory'), iid,
-    )
 
   @overload(QAbstractExtensionFactory, str)
   @overload(NoneType, str)
+  @abstract
   def unregisterExtensions(
       self,
       factory: Optional[QAbstractExtensionFactory],
       iid: str,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QAbstractExtensionManager::unregisterExtensions(QAbstractExtensionFactory
-    *factory, const QString &iid)'.
+    *factory, const QString &iid)', an abstract method: a class built on
+    QAbstractExtensionManager writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractextensionmanager.html
@@ -279,11 +273,3 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
     iid : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QAbstractExtensionManager::unregisterExtensions(
-    #      QAbstractExtensionFactory *factory, const QString &iid)
-    self._callAs(
-        'QAbstractExtensionManager',
-        'ritual_ZN25QAbstractExtensionManager20unregisterExtensionsEP25QAbs'
-        'tractExtensionFactoryRK7QString',
-        self._addressOf(factory, 'QAbstractExtensionFactory'), iid,
-    )

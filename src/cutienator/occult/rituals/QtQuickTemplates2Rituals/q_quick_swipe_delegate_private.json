@@ -38,6 +38,12 @@
     ],
     "ritual_set_26QQuickSwipeDelegatePrivate11pressedItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN26QQuickSwipeDelegatePrivateC1EP19QQuickSwipeDelegate": [
+      "address", "address"
+    ],
+    "ritual_own_ZN26QQuickSwipeDelegatePrivate13resizeContentEv": [
+      "nothing", "address"
     ]
   }
 }

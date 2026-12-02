@@ -219,9 +219,12 @@ class QRegularExpressionValidator(QValidator):
     #      &input, int &pos) const
     input = Rituals.holdText(input)
     pos = ctypes.c_int(pos)
+    ritual = 'ritual_ZNK27QRegularExpressionValidator8validateER7QStringRi'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK27QRegularExpressionValidator8validateER7QStringRi')
     given = QValidator.State(self.uglySide.call(
-        'ritual_ZNK27QRegularExpressionValidator8validateER7QStringRi',
-        input, ctypes.addressof(pos),
+        ritual, input, ctypes.addressof(pos),
     ))
     return given, Rituals.releaseText(input), pos.value
 

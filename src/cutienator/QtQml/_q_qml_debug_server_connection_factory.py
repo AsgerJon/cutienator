@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -244,10 +244,14 @@ class QQmlDebugServerConnectionFactory(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def create(self, key: str) -> Optional[QQmlDebugServerConnection]:
     """
-    Calls Qt's 'QQmlDebugServerConnection
-    *QQmlDebugServerConnectionFactory::create(const QString &key)'.
+    Qt's 'QQmlDebugServerConnection
+    *QQmlDebugServerConnectionFactory::create(const QString &key)', an
+    abstract method: a class built on QQmlDebugServerConnectionFactory writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugserverconnectionfactory.html#create
@@ -265,10 +269,3 @@ class QQmlDebugServerConnectionFactory(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQmlDebugServerConnection
-    #      *QQmlDebugServerConnectionFactory::create(const QString &key)
-    address = self.uglySide.call(
-        'ritual_ZN32QQmlDebugServerConnectionFactory6createERK7QString', key,
-    )
-    from . import QQmlDebugServerConnection
-    return QQmlDebugServerConnection._cuteAt(address)

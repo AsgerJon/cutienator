@@ -487,10 +487,10 @@ class QLottieStroke(QLottieShape):
       change: the change is seen in the object.
     """
     #  void QLottieStroke::render(QLottieRenderer &renderer) const
-    self.uglySide.call(
-        'ritual_ZNK13QLottieStroke6renderER15QLottieRenderer',
-        self._addressOf(renderer),
-    )
+    ritual = 'ritual_ZNK13QLottieStroke6renderER15QLottieRenderer'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK13QLottieStroke6renderER15QLottieRenderer'
+    self.uglySide.call(ritual, self._addressOf(renderer))
 
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:

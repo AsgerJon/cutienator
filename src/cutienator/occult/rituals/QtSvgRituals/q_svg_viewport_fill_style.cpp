@@ -12,31 +12,68 @@
 //  A QSvgViewportFillStyle that Python can take functions over in. Every QSvgViewportFillStyle
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef int (*CuteQSvgViewportFillStyleCall0)(const void *, int *);
-typedef bool (*CuteQSvgViewportFillStyleCall1)(const void *, int *);
+typedef void (*CuteQSvgViewportFillStyleCall0)(const void *, QPainter *, const QSvgNode *, QSvgExtraStates *, int *);
+typedef void (*CuteQSvgViewportFillStyleCall1)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef int (*CuteQSvgViewportFillStyleCall2)(const void *, int *);
+typedef bool (*CuteQSvgViewportFillStyleCall3)(const void *, int *);
 class CuteQSvgViewportFillStyle : public QSvgViewportFillStyle {
 public:
   using QSvgViewportFillStyle::QSvgViewportFillStyle;
   CuteQSvgViewportFillStyle(const QSvgViewportFillStyle & other) : QSvgViewportFillStyle(other) {}
-  void *taken[2] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK17QSvgStyleProperty4typeEv")) {
+    if (!std::strcmp(key, "_ZN17QSvgStyleProperty5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK17QSvgStyleProperty9isDefaultEv")) {
+    if (!std::strcmp(key, "_ZN17QSvgStyleProperty6revertEP8QPainterR15QSvgExtraStates")) {
       taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK17QSvgStyleProperty4typeEv")) {
+      taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK17QSvgStyleProperty9isDefaultEv")) {
+      taken[3] = call;
       return true;
     }
     return false;
   }
 
-  //  Type QSvgViewportFillStyle::type() const
-  QSvgStyleProperty::Type type() const override {
+  //  void QSvgViewportFillStyle::apply(QPainter *p, const QSvgNode *node,
+  //      QSvgExtraStates &states)
+  void apply(
+      QPainter *p,
+      const QSvgNode *node,
+      QSvgExtraStates &states) override {
     if (taken[0]) {
       int handled = 0;
       CuteQSvgViewportFillStyleCall0 call = reinterpret_cast<CuteQSvgViewportFillStyleCall0>(taken[0]);
+      call(this, p, node, &states, &handled);
+      if (handled) return;
+    }
+    QSvgViewportFillStyle::apply(p, node, states);
+  }
+
+  //  void QSvgViewportFillStyle::revert(QPainter *p, QSvgExtraStates
+  //      &states)
+  void revert(QPainter *p, QSvgExtraStates &states) override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQSvgViewportFillStyleCall1 call = reinterpret_cast<CuteQSvgViewportFillStyleCall1>(taken[1]);
+      call(this, p, &states, &handled);
+      if (handled) return;
+    }
+    QSvgViewportFillStyle::revert(p, states);
+  }
+
+  //  Type QSvgViewportFillStyle::type() const
+  QSvgStyleProperty::Type type() const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQSvgViewportFillStyleCall2 call = reinterpret_cast<CuteQSvgViewportFillStyleCall2>(taken[2]);
       int given = call(this, &handled);
       if (handled) return static_cast<QSvgStyleProperty::Type>(given);
     }
@@ -45,9 +82,9 @@ public:
 
   //  bool QSvgStyleProperty::isDefault() const
   bool isDefault() const override {
-    if (taken[1]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQSvgViewportFillStyleCall1 call = reinterpret_cast<CuteQSvgViewportFillStyleCall1>(taken[1]);
+      CuteQSvgViewportFillStyleCall3 call = reinterpret_cast<CuteQSvgViewportFillStyleCall3>(taken[3]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -159,4 +196,28 @@ void ritual_set_21QSvgViewportFillStyle9m_oldFill(
     QSvgViewportFillStyle *self,
     const QBrush *value) {
   self->m_oldFill = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QSvgViewportFillStyle::apply(QPainter *p, const QSvgNode *node,
+//      QSvgExtraStates &states)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN21QSvgViewportFillStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates(
+    QSvgViewportFillStyle *self,
+    QPainter *p,
+    const QSvgNode *node,
+    QSvgExtraStates *states) {
+  self->QSvgViewportFillStyle::apply(p, node, *states);
+}
+
+//  void QSvgViewportFillStyle::revert(QPainter *p, QSvgExtraStates &states)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN21QSvgViewportFillStyle6revertEP8QPainterR15QSvgExtraStates(
+    QSvgViewportFillStyle *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  self->QSvgViewportFillStyle::revert(p, *states);
 }

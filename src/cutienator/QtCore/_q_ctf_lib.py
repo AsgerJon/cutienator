@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -269,10 +269,13 @@ class QCtfLib(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QCtfTracePointEvent)
+  @abstract
   def tracepointEnabled(self, point: QCtfTracePointEvent) -> bool:
     """
-    Calls Qt's 'bool QCtfLib::tracepointEnabled(const QCtfTracePointEvent
-    &point)'.
+    Qt's 'bool QCtfLib::tracepointEnabled(const QCtfTracePointEvent &point)',
+    an abstract method: a class built on QCtfLib writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qctflib.html#tracepointEnabled
 
@@ -283,21 +286,19 @@ class QCtfLib(QObject):
       Passed on as a value: Qt reads the C++ QCtfTracePointEvent, which stays
       Python's own.
     """
-    #  bool QCtfLib::tracepointEnabled(const QCtfTracePointEvent &point)
-    return self.uglySide.call(
-        'ritual_ZN7QCtfLib17tracepointEnabledERK19QCtfTracePointEvent',
-        self._valueOf(point),
-    )
 
   @overload(QCtfTracePointEvent, QByteArray)
+  @abstract
   def doTracepoint(
       self,
       point: QCtfTracePointEvent,
       arr: QByteArray,
   ) -> None:
     """
-    Calls Qt's 'void QCtfLib::doTracepoint(const QCtfTracePointEvent &point,
-    const QByteArray &arr)'.
+    Qt's 'void QCtfLib::doTracepoint(const QCtfTracePointEvent &point, const
+    QByteArray &arr)', an abstract method: a class built on QCtfLib writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qctflib.html#doTracepoint
 
@@ -312,31 +313,28 @@ class QCtfLib(QObject):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
-    #  void QCtfLib::doTracepoint(const QCtfTracePointEvent &point, const
-    #      QByteArray &arr)
-    self.uglySide.call(
-        'ritual_ZN7QCtfLib12doTracepointERK19QCtfTracePointEventRK10QByteAr'
-        'ray',
-        self._valueOf(point), self._valueOf(arr),
-    )
 
+  @abstract
   def sessionEnabled(self) -> bool:
     """
-    Calls Qt's 'bool QCtfLib::sessionEnabled()'.
+    Qt's 'bool QCtfLib::sessionEnabled()', an abstract method: a class built
+    on QCtfLib writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qctflib.html#sessionEnabled
     """
-    #  bool QCtfLib::sessionEnabled()
-    return self.uglySide.call('ritual_ZN7QCtfLib14sessionEnabledEv')
 
   @overload(QCtfTracePointEvent)
+  @abstract
   def initializeTracepoint(
       self,
       point: QCtfTracePointEvent,
   ) -> Optional[int]:
     """
-    Calls Qt's 'QCtfTracePointPrivate *QCtfLib::initializeTracepoint(const
-    QCtfTracePointEvent &point)'.
+    Qt's 'QCtfTracePointPrivate *QCtfLib::initializeTracepoint(const
+    QCtfTracePointEvent &point)', an abstract method: a class built on
+    QCtfLib writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qctflib.html#initializeTracepoint
 
@@ -354,12 +352,6 @@ class QCtfLib(QObject):
       The address Qt gave back, a 'QCtfTracePointPrivate *', as a number;
       None when Qt gave back no address.
     """
-    #  QCtfTracePointPrivate *QCtfLib::initializeTracepoint(const
-    #      QCtfTracePointEvent &point)
-    return self.uglySide.call(
-        'ritual_ZN7QCtfLib20initializeTracepointERK19QCtfTracePointEvent',
-        self._valueOf(point),
-    )
 
   def shutdown(self) -> bool:
     """

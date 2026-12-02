@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -606,20 +606,22 @@ class QModbusDevice(QObject):
         'ritual_ZN13QModbusDevice12stateChangedENS_5StateE', state.value,
     )
 
+  @abstract
   def open(self) -> bool:
     """
-    Calls Qt's 'bool QModbusDevice::open()'.
+    Qt's 'bool QModbusDevice::open()', an abstract method: a class built on
+    QModbusDevice writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbusdevice.html#open
     """
-    #  bool QModbusDevice::open()
-    return self.uglySide.call('ritual_ZN13QModbusDevice4openEv')
 
+  @abstract
   def close(self) -> None:
     """
-    Calls Qt's 'void QModbusDevice::close()'.
+    Qt's 'void QModbusDevice::close()', an abstract method: a class built on
+    QModbusDevice writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbusdevice.html#close
     """
-    #  void QModbusDevice::close()
-    self.uglySide.call('ritual_ZN13QModbusDevice5closeEv')

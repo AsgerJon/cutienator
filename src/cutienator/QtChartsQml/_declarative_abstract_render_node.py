@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..QtCore import QList
@@ -169,9 +169,13 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def textureSize(self) -> QSize:
     """
-    Calls Qt's 'QSize DeclarativeAbstractRenderNode::textureSize() const'.
+    Qt's 'QSize DeclarativeAbstractRenderNode::textureSize() const', an
+    abstract method: a class built on DeclarativeAbstractRenderNode writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/declarativeabstractrendernode.html#textureSize
@@ -182,23 +186,20 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize DeclarativeAbstractRenderNode::textureSize() const
-    address = self._callAs(
-        'DeclarativeAbstractRenderNode',
-        'ritual_ZNK29DeclarativeAbstractRenderNode11textureSizeEv',
-    )
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QSize)
+  @abstract
   def setTextureSize(self, textureSize: QSize) -> None:
     """
-    Calls Qt's 'void DeclarativeAbstractRenderNode::setTextureSize(const
-    QSize &textureSize)'.
+    Qt's 'void DeclarativeAbstractRenderNode::setTextureSize(const QSize
+    &textureSize)', an abstract method: a class built on
+    DeclarativeAbstractRenderNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/declarativeabstractrendernode.html#setTextureSize
@@ -209,19 +210,15 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
     textureSize : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
-    #  void DeclarativeAbstractRenderNode::setTextureSize(const QSize
-    #      &textureSize)
-    self._callAs(
-        'DeclarativeAbstractRenderNode',
-        'ritual_ZN29DeclarativeAbstractRenderNode14setTextureSizeERK5QSize',
-        self._valueOf(textureSize),
-    )
 
   @overload(QRectF)
+  @abstract
   def setRect(self, rect: QRectF) -> None:
     """
-    Calls Qt's 'void DeclarativeAbstractRenderNode::setRect(const QRectF
-    &rect)'.
+    Qt's 'void DeclarativeAbstractRenderNode::setRect(const QRectF &rect)',
+    an abstract method: a class built on DeclarativeAbstractRenderNode writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/declarativeabstractrendernode.html#setRect
@@ -233,18 +230,15 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void DeclarativeAbstractRenderNode::setRect(const QRectF &rect)
-    self._callAs(
-        'DeclarativeAbstractRenderNode',
-        'ritual_ZN29DeclarativeAbstractRenderNode7setRectERK6QRectF',
-        self._valueOf(rect),
-    )
 
   @overload(bool)
+  @abstract
   def setAntialiasing(self, enable: bool) -> None:
     """
-    Calls Qt's 'void DeclarativeAbstractRenderNode::setAntialiasing(bool
-    enable)'.
+    Qt's 'void DeclarativeAbstractRenderNode::setAntialiasing(bool enable)',
+    an abstract method: a class built on DeclarativeAbstractRenderNode writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/declarativeabstractrendernode.html#setAntialiasing
@@ -255,12 +249,6 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
     enable : bool
       Passed on as it is.
     """
-    #  void DeclarativeAbstractRenderNode::setAntialiasing(bool enable)
-    self._callAs(
-        'DeclarativeAbstractRenderNode',
-        'ritual_ZN29DeclarativeAbstractRenderNode15setAntialiasingEb',
-        enable,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

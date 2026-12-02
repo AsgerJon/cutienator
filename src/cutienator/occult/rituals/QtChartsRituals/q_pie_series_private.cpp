@@ -24,36 +24,37 @@
 typedef void (*CuteQPieSeriesPrivateCall0)(const void *, int *);
 typedef void (*CuteQPieSeriesPrivateCall1)(const void *, int *);
 typedef void (*CuteQPieSeriesPrivateCall2)(const void *, QGraphicsItem *, int *);
-typedef void (*CuteQPieSeriesPrivateCall3)(const void *, int, ChartTheme *, bool, int *);
-typedef int (*CuteQPieSeriesPrivateCall4)(const void *, int, int *);
-typedef void * (*CuteQPieSeriesPrivateCall5)(const void *, int, int *);
-typedef void (*CuteQPieSeriesPrivateCall6)(const void *, AbstractDomain *, int *);
-typedef void (*CuteQPieSeriesPrivateCall7)(const void *, ChartPresenter *, int *);
+typedef void (*CuteQPieSeriesPrivateCall3)(const void *, int, int, QEasingCurve *, int *);
+typedef void (*CuteQPieSeriesPrivateCall4)(const void *, int, ChartTheme *, bool, int *);
+typedef int (*CuteQPieSeriesPrivateCall5)(const void *, int, int *);
+typedef void * (*CuteQPieSeriesPrivateCall6)(const void *, int, int *);
+typedef void (*CuteQPieSeriesPrivateCall7)(const void *, AbstractDomain *, int *);
+typedef void (*CuteQPieSeriesPrivateCall8)(const void *, ChartPresenter *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPieSeriesPrivateCall8)(const void *, QEvent *, int *);
+typedef bool (*CuteQPieSeriesPrivateCall9)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPieSeriesPrivateCall9)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQPieSeriesPrivateCall10)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPieSeriesPrivateCall10)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQPieSeriesPrivateCall11)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPieSeriesPrivateCall11)(const void *, QChildEvent *, int *);
+typedef void (*CuteQPieSeriesPrivateCall12)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPieSeriesPrivateCall12)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPieSeriesPrivateCall13)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPieSeriesPrivateCall13)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQPieSeriesPrivateCall14)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQPieSeriesPrivateCall15)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQPieSeriesPrivate : public QPieSeriesPrivate {
 public:
   using QPieSeriesPrivate::QPieSeriesPrivate;
-  void *taken[15] = {};
+  void *taken[16] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate16initializeDomainEv")) {
@@ -68,65 +69,69 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate15initializeThemeEiP10ChartThemeb")) {
+    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK22QAbstractSeriesPrivate15defaultAxisTypeEN2Qt11OrientationE")) {
+    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate15initializeThemeEiP10ChartThemeb")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK22QAbstractSeriesPrivate17createDefaultAxisEN2Qt11OrientationE")) {
+    if (!std::strcmp(key, "_ZNK22QAbstractSeriesPrivate15defaultAxisTypeEN2Qt11OrientationE")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate9setDomainEP14AbstractDomain")) {
+    if (!std::strcmp(key, "_ZNK22QAbstractSeriesPrivate17createDefaultAxisEN2Qt11OrientationE")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate12setPresenterEP14ChartPresenter")) {
+    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate9setDomainEP14AbstractDomain")) {
       taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate12setPresenterEP14ChartPresenter")) {
+      taken[8] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[8] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[14] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -166,12 +171,27 @@ public:
     QPieSeriesPrivate::initializeGraphics(parent);
   }
 
-  //  void QPieSeriesPrivate::initializeTheme(int index, ChartTheme *theme,
-  //      bool forced)
-  void initializeTheme(int index, ChartTheme *theme, bool forced) override {
+  //  void QPieSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+  //      options, int duration, QEasingCurve &curve)
+  void initializeAnimations(
+      QChart::AnimationOptions options,
+      int duration,
+      QEasingCurve &curve) override {
     if (taken[3]) {
       int handled = 0;
       CuteQPieSeriesPrivateCall3 call = reinterpret_cast<CuteQPieSeriesPrivateCall3>(taken[3]);
+      call(this, static_cast<int>(options.toInt()), duration, &curve, &handled);
+      if (handled) return;
+    }
+    QPieSeriesPrivate::initializeAnimations(options, duration, curve);
+  }
+
+  //  void QPieSeriesPrivate::initializeTheme(int index, ChartTheme *theme,
+  //      bool forced)
+  void initializeTheme(int index, ChartTheme *theme, bool forced) override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQPieSeriesPrivateCall4 call = reinterpret_cast<CuteQPieSeriesPrivateCall4>(taken[4]);
       call(this, index, theme, forced, &handled);
       if (handled) return;
     }
@@ -183,9 +203,9 @@ public:
   //      const
   QAbstractAxis::AxisType defaultAxisType(
       Qt::Orientation orientation) const override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQPieSeriesPrivateCall4 call = reinterpret_cast<CuteQPieSeriesPrivateCall4>(taken[4]);
+      CuteQPieSeriesPrivateCall5 call = reinterpret_cast<CuteQPieSeriesPrivateCall5>(taken[5]);
       int given = call(this, static_cast<int>(orientation), &handled);
       if (handled) return static_cast<QAbstractAxis::AxisType>(given);
     }
@@ -196,9 +216,9 @@ public:
   //      orientation) const
   QAbstractAxis *createDefaultAxis(
       Qt::Orientation orientation) const override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQPieSeriesPrivateCall5 call = reinterpret_cast<CuteQPieSeriesPrivateCall5>(taken[5]);
+      CuteQPieSeriesPrivateCall6 call = reinterpret_cast<CuteQPieSeriesPrivateCall6>(taken[6]);
       void * given = call(this, static_cast<int>(orientation), &handled);
       if (handled) return static_cast<QAbstractAxis *>(given);
     }
@@ -207,9 +227,9 @@ public:
 
   //  void QAbstractSeriesPrivate::setDomain(AbstractDomain *domain)
   void setDomain(AbstractDomain *domain) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQPieSeriesPrivateCall6 call = reinterpret_cast<CuteQPieSeriesPrivateCall6>(taken[6]);
+      CuteQPieSeriesPrivateCall7 call = reinterpret_cast<CuteQPieSeriesPrivateCall7>(taken[7]);
       call(this, domain, &handled);
       if (handled) return;
     }
@@ -218,9 +238,9 @@ public:
 
   //  void QAbstractSeriesPrivate::setPresenter(ChartPresenter *presenter)
   void setPresenter(ChartPresenter *presenter) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQPieSeriesPrivateCall7 call = reinterpret_cast<CuteQPieSeriesPrivateCall7>(taken[7]);
+      CuteQPieSeriesPrivateCall8 call = reinterpret_cast<CuteQPieSeriesPrivateCall8>(taken[8]);
       call(this, presenter, &handled);
       if (handled) return;
     }
@@ -230,9 +250,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQPieSeriesPrivateCall8 call = reinterpret_cast<CuteQPieSeriesPrivateCall8>(taken[8]);
+      CuteQPieSeriesPrivateCall9 call = reinterpret_cast<CuteQPieSeriesPrivateCall9>(taken[9]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -243,9 +263,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQPieSeriesPrivateCall9 call = reinterpret_cast<CuteQPieSeriesPrivateCall9>(taken[9]);
+      CuteQPieSeriesPrivateCall10 call = reinterpret_cast<CuteQPieSeriesPrivateCall10>(taken[10]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -256,9 +276,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQPieSeriesPrivateCall10 call = reinterpret_cast<CuteQPieSeriesPrivateCall10>(taken[10]);
+      CuteQPieSeriesPrivateCall11 call = reinterpret_cast<CuteQPieSeriesPrivateCall11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -269,9 +289,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQPieSeriesPrivateCall11 call = reinterpret_cast<CuteQPieSeriesPrivateCall11>(taken[11]);
+      CuteQPieSeriesPrivateCall12 call = reinterpret_cast<CuteQPieSeriesPrivateCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -282,9 +302,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQPieSeriesPrivateCall12 call = reinterpret_cast<CuteQPieSeriesPrivateCall12>(taken[12]);
+      CuteQPieSeriesPrivateCall13 call = reinterpret_cast<CuteQPieSeriesPrivateCall13>(taken[13]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -295,9 +315,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQPieSeriesPrivateCall13 call = reinterpret_cast<CuteQPieSeriesPrivateCall13>(taken[13]);
+      CuteQPieSeriesPrivateCall14 call = reinterpret_cast<CuteQPieSeriesPrivateCall14>(taken[14]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -308,9 +328,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQPieSeriesPrivateCall14 call = reinterpret_cast<CuteQPieSeriesPrivateCall14>(taken[14]);
+      CuteQPieSeriesPrivateCall15 call = reinterpret_cast<CuteQPieSeriesPrivateCall15>(taken[15]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -746,6 +766,28 @@ void ritual_set_17QPieSeriesPrivate18m_holeRelativeSize(
     QPieSeriesPrivate *self,
     qreal value) {
   self->m_holeRelativeSize = value;
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(charts_pie_chart)
+
+//  void QPieSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+//      options, int duration, QEasingCurve &curve)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN17QPieSeriesPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve(
+    QPieSeriesPrivate *self,
+    int options,
+    int duration,
+    QEasingCurve *curve) {
+  self->QPieSeriesPrivate::initializeAnimations(
+      QFlags<QChart::AnimationOption>::fromInt(options),
+      duration,
+      *curve);
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)

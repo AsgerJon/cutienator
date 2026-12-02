@@ -36,10 +36,13 @@ typedef void (*CuteQRhiWidgetPrivateCall14)(const void *, int *);
 typedef void (*CuteQRhiWidgetPrivateCall15)(const void *, int *);
 typedef bool (*CuteQRhiWidgetPrivateCall16)(const void *, int *);
 typedef bool (*CuteQRhiWidgetPrivateCall17)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQRhiWidgetPrivateCall18)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQRhiWidgetPrivate : public QRhiWidgetPrivate {
 public:
   using QRhiWidgetPrivate::QRhiWidgetPrivate;
-  void *taken[18] = {};
+  void *taken[19] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK14QWidgetPrivate7textureEv")) {
@@ -114,6 +117,12 @@ public:
       taken[17] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[18] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -314,6 +323,19 @@ public:
     }
     return QWidgetPrivate::toggleStereoTargetBuffer();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[18]) {
+      int handled = 0;
+      CuteQRhiWidgetPrivateCall18 call = reinterpret_cast<CuteQRhiWidgetPrivateCall18>(taken[18]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QRhiWidget *QRhiWidgetPrivate::q_func()

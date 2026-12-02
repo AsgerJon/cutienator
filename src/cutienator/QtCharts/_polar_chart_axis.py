@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -331,10 +331,13 @@ class PolarChartAxis(ChartAxisElement):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QSizeF)
+  @abstract
   def preferredAxisRadius(self, maxSize: QSizeF) -> float:
     """
-    Calls Qt's 'qreal PolarChartAxis::preferredAxisRadius(const QSizeF
-    &maxSize)'.
+    Qt's 'qreal PolarChartAxis::preferredAxisRadius(const QSizeF &maxSize)',
+    an abstract method: a class built on PolarChartAxis writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/polarchartaxis.html#preferredAxisRadius
@@ -346,11 +349,6 @@ class PolarChartAxis(ChartAxisElement):
       Passed on as a value: Qt reads the C++ QSizeF, which stays Python's
       own.
     """
-    #  qreal PolarChartAxis::preferredAxisRadius(const QSizeF &maxSize)
-    return self.uglySide.call(
-        'ritual_ZN14PolarChartAxis19preferredAxisRadiusERK6QSizeF',
-        self._valueOf(maxSize),
-    )
 
   def tickWidth(self) -> int:
     """
@@ -384,9 +382,13 @@ class PolarChartAxis(ChartAxisElement):
     )
 
   @overload(int)
+  @abstract
   def createItems(self, count: int) -> None:
     """
-    Calls Qt's 'void PolarChartAxis::createItems(int count)'.
+    Qt's 'void PolarChartAxis::createItems(int count)', an abstract method: a
+    class built on PolarChartAxis writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/polarchartaxis.html#createItems
 
@@ -396,8 +398,6 @@ class PolarChartAxis(ChartAxisElement):
     count : int
       Passed on as it is.
     """
-    #  void PolarChartAxis::createItems(int count)
-    self.uglySide.call('ritual_ZN14PolarChartAxis11createItemsEi', count)
 
   @overload(QList[float])
   def createAxisLabels(self, layout: QList[float]) -> None:
@@ -422,15 +422,17 @@ class PolarChartAxis(ChartAxisElement):
         self._valueOf(layout),
     )
 
+  @abstract
   def updateMinorTickItems(self) -> None:
     """
-    Calls Qt's 'void PolarChartAxis::updateMinorTickItems()'.
+    Qt's 'void PolarChartAxis::updateMinorTickItems()', an abstract method: a
+    class built on PolarChartAxis writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/polarchartaxis.html#updateMinorTickItems
     """
-    #  void PolarChartAxis::updateMinorTickItems()
-    self.uglySide.call('ritual_ZN14PolarChartAxis20updateMinorTickItemsEv')
 
   @overload(QBrush)
   def handleShadesBrushChanged(self, brush: QBrush) -> None:

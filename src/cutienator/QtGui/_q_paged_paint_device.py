@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -438,16 +438,16 @@ class QPagedPaintDevice(QPaintDevice):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def newPage(self) -> bool:
     """
-    Calls Qt's 'bool QPagedPaintDevice::newPage()'.
+    Qt's 'bool QPagedPaintDevice::newPage()', an abstract method: a class
+    built on QPagedPaintDevice writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpagedpaintdevice.html#newPage
     """
-    #  bool QPagedPaintDevice::newPage()
-    return self._callAs(
-        'QPagedPaintDevice', 'ritual_ZN17QPagedPaintDevice7newPageEv',
-    )
 
   def dd(self) -> Optional[QPagedPaintDevicePrivate]:
     """

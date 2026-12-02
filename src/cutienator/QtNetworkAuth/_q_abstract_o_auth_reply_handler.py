@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -212,9 +212,13 @@ class QAbstractOAuthReplyHandler(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def callback(self) -> str:
     """
-    Calls Qt's 'QString QAbstractOAuthReplyHandler::callback() const'.
+    Qt's 'QString QAbstractOAuthReplyHandler::callback() const', an abstract
+    method: a class built on QAbstractOAuthReplyHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractoauthreplyhandler.html#callback
@@ -225,10 +229,6 @@ class QAbstractOAuthReplyHandler(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QAbstractOAuthReplyHandler::callback() const
-    return self.uglySide.call(
-        'ritual_ZNK26QAbstractOAuthReplyHandler8callbackEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,10 +329,13 @@ class QAbstractOAuthReplyHandler(QObject):
 
   @overload(QNetworkReply)
   @overload(NoneType)
+  @abstract
   def networkReplyFinished(self, reply: Optional[QNetworkReply]) -> None:
     """
-    Calls Qt's 'void
-    QAbstractOAuthReplyHandler::networkReplyFinished(QNetworkReply *reply)'.
+    Qt's 'void QAbstractOAuthReplyHandler::networkReplyFinished(QNetworkReply
+    *reply)', an abstract method: a class built on QAbstractOAuthReplyHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractoauthreplyhandler.html
@@ -344,13 +347,6 @@ class QAbstractOAuthReplyHandler(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstractOAuthReplyHandler::networkReplyFinished(QNetworkReply
-    #      *reply)
-    self.uglySide.call(
-        'ritual_ZN26QAbstractOAuthReplyHandler20networkReplyFinishedEP13QNe'
-        'tworkReply',
-        self._addressOf(reply),
-    )
 
   @overload(QMap[str, QVariant])
   def callbackReceived(self, values: QMap[str, QVariant]) -> None:

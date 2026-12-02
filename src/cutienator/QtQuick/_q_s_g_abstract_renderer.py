@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
@@ -774,15 +774,17 @@ class QSGAbstractRenderer(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def renderScene(self) -> None:
     """
-    Calls Qt's 'void QSGAbstractRenderer::renderScene()'.
+    Qt's 'void QSGAbstractRenderer::renderScene()', an abstract method: a
+    class built on QSGAbstractRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgabstractrenderer.html#renderScene
     """
-    #  void QSGAbstractRenderer::renderScene()
-    self.uglySide.call('ritual_ZN19QSGAbstractRenderer11renderSceneEv')
 
   def prepareSceneInline(self) -> None:
     """
@@ -822,14 +824,17 @@ class QSGAbstractRenderer(QObject):
 
   @overload(QSGNode, QSGNode.DirtyState)
   @overload(NoneType, QSGNode.DirtyState)
+  @abstract
   def nodeChanged(
       self,
       node: Optional[QSGNode],
       state: QSGNode.DirtyState,
   ) -> None:
     """
-    Calls Qt's 'void QSGAbstractRenderer::nodeChanged(QSGNode *node,
-    QSGNode::DirtyState state)'.
+    Qt's 'void QSGAbstractRenderer::nodeChanged(QSGNode *node,
+    QSGNode::DirtyState state)', an abstract method: a class built on
+    QSGAbstractRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgabstractrenderer.html#nodeChanged
@@ -844,13 +849,6 @@ class QSGAbstractRenderer(QObject):
     state : QSGNode.DirtyState
       Passed on as its number.
     """
-    #  void QSGAbstractRenderer::nodeChanged(QSGNode *node,
-    #      QSGNode::DirtyState state)
-    self.uglySide.call(
-        'ritual_ZN19QSGAbstractRenderer11nodeChangedEP7QSGNode6QFlagsINS0_1'
-        '3DirtyStateBitEE',
-        self._addressOf(node, 'QSGNode'), state.value,
-    )
 
   def d_func(self) -> Optional[QSGAbstractRendererPrivate]:
     """

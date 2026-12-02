@@ -11,7 +11,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -488,16 +488,14 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK19QGraphicsLayoutItem13ownedByLayoutEv',
     )
 
-  @overload(Qt.SizeHint)
   @overload(Qt.SizeHint, QSizeF)
-  def sizeHint(
-      self,
-      which: Qt.SizeHint,
-      constraint: Optional[QSizeF] = None,
-  ) -> QSizeF:
+  @abstract
+  def sizeHint(self, which: Qt.SizeHint, constraint: QSizeF) -> QSizeF:
     """
-    Calls Qt's 'QSizeF QGraphicsLayoutItem::sizeHint(Qt::SizeHint which,
-    const QSizeF &constraint) const'.
+    Qt's 'QSizeF QGraphicsLayoutItem::sizeHint(Qt::SizeHint which, const
+    QSizeF &constraint) const', an abstract method: a class built on
+    QGraphicsLayoutItem writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicslayoutitem.html#sizeHint
 
@@ -507,9 +505,9 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     which : Qt.SizeHint
       Passed on as its number.
 
-    constraint : Optional[QSizeF]
+    constraint : QSizeF
       Passed on as a value: Qt reads the C++ QSizeF, which stays Python's
-      own. May be left out, as in Qt: a new 'QSizeF()' is then passed on.
+      own.
 
     Returns
     -------
@@ -517,18 +515,6 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
-    #  QSizeF QGraphicsLayoutItem::sizeHint(Qt::SizeHint which, const QSizeF
-    #      &constraint) const
-    if constraint is None:
-      from ..QtCore import QSizeF
-      constraint = QSizeF()
-    address = self._callAs(
-        'QGraphicsLayoutItem',
-        'ritual_ZNK19QGraphicsLayoutItem8sizeHintEN2Qt8SizeHintERK6QSizeF',
-        which.value, self._valueOf(constraint),
-    )
-    from ..QtCore import QSizeF
-    return QSizeF._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -228,6 +228,11 @@ class QInputDevicePrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QInputDevicePrivate'
 
+  #  A C++ QInputDevicePrivate Python makes is of a C++ class of ours, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QInputDevicePrivate'
+
   #  Fallback Variables
 
   #  Private Variables

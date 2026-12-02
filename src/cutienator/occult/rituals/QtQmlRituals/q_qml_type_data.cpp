@@ -49,6 +49,84 @@
 #include <QtQml/private/qqmlengine_p.h>
 #include <QtQml/private/qqmlpropertyresolver_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQml/private/qqmlcomponentandaliasresolver_p.h>
+#include <QtQml/private/qqmlengine_p.h>
+#include <QtQml/private/qqmlirbuilder_p.h>
+#include <QtQml/private/qqmlirloader_p.h>
+#include <QtQml/private/qqmlpropertycachecreator_p.h>
+#include <QtQml/private/qqmlpropertyvalidator_p.h>
+#include <QtQml/private/qqmlscriptblob_p.h>
+#include <QtQml/private/qqmlscriptdata_p.h>
+#include <QtQml/private/qqmltypecompiler_p.h>
+#include <QtQml/private/qqmltypedata_p.h>
+#include <QtQml/private/qqmltypeloaderqmldircontent_p.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtCore/qcryptographichash.h>
+#include <memory>
+#include <QtQml/private/qqmlimport_p.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qdir.h>
+#include <QtQml/qqmlfile.h>
+#include <QtCore/qfileinfo.h>
+#include <QtCore/qpluginloader.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtQml/qqmlextensioninterface.h>
+#include <QtQml/qqmlextensionplugin.h>
+#include <QtQml/private/qqmlextensionplugin_p.h>
+#include <QtQml/private/qqmlglobal_p.h>
+#include <QtQml/private/qqmltypenamecache_p.h>
+#include <QtQml/private/qqmlengine_p.h>
+#include <QtQml/private/qqmltypemodule_p.h>
+#include <QtQml/private/qqmltypeloaderqmldircontent_p.h>
+#include <QtQml/private/qqmlpluginimporter_p.h>
+#include <QtCore/qjsonobject.h>
+#include <QtCore/qjsonarray.h>
+#include <QtQml/private/qqmltype_p_p.h>
+#include <QtQml/private/qqmlimportresolver_p.h>
+#include <algorithm>
+#include <functional>
+#include <QtCore/qloggingcategory.h>
+#include <QtQml/private/qqmltypeloader_p.h>
+#include <QtQml/private/qqmldirdata_p.h>
+#include <QtQml/private/qqmlprofiler_p.h>
+#include <QtQml/private/qqmlscriptblob_p.h>
+#include <QtQml/private/qqmlscriptdata_p.h>
+#include <QtQml/private/qqmlsourcecoordinate_p.h>
+#include <QtQml/private/qqmltypedata_p.h>
+#include <QtQml/private/qqmltypeloaderqmldircontent_p.h>
+#include <QtQml/private/qqmltypeloaderthread_p.h>
+#include <QtQml/private/qv4compiler_p.h>
+#include <QtQml/private/qv4compilercontext_p.h>
+#include <QtQml/private/qv4runtimecodegen_p.h>
+#include <QtQml/qqmlabstracturlinterceptor.h>
+#include <QtQml/qqmlengine.h>
+#include <QtQml/qqmlextensioninterface.h>
+#include <QtQml/qqmlfile.h>
+#include <QtQml/qqmlnetworkaccessmanagerfactory.h>
+#include <QtCore/qdir.h>
+#include <QtCore/qdirlisting.h>
+#include <QtCore/qfile.h>
+#include <QtCore/qlibraryinfo.h>
+#include <QtCore/qthread.h>
+#include <functional>
+#include <QtQml/private/qqmldatablob_p.h>
+#include <QtQml/private/qqmlglobal_p.h>
+#include <QtQml/private/qqmlprofiler_p.h>
+#include <QtQml/private/qqmlsourcecoordinate_p.h>
+#include <QtQml/private/qqmltypedata_p.h>
+#include <QtQml/private/qqmltypeloader_p.h>
+#include <QtQml/private/qqmltypeloaderthread_p.h>
+#include <QtQml/qqmlengine.h>
+#include <QtCore/qcryptographichash.h>
+#include <QtQml/private/qv4resolvedtypereference_p.h>
+#include <QtQml/private/qqmlengine_p.h>
+#include <QtQml/qqmlpropertymap.h>
+#include <QtCore/qcryptographichash.h>
+#include <QtQml/private/qqmlpropertycachecreator_p.h>
+#include <QtQml/private/qqmlengine_p.h>
+#include <QtQml/private/qqmlpropertyresolver_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
 //  Qt's source, because Qt's library carries it under no name.
@@ -58,6 +136,8 @@
 //      GPL-3.0-only
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
+
+using namespace Qt::Literals::StringLiterals;
 
 //  from ../qtdeclarative/src/qml/jsruntime/qv4resolvedtypereference.cpp, line 15, as local:qv4resolvedtypereference.cpp:qtTypeInherits
 namespace QV4 {
@@ -717,11 +797,458 @@ inline void QQmlTypeData::createQQmlType()
         m_typeClassName = QByteArray(m_qmlType.typeId().name()).chopped(1);
     }
 }
+
+//  from ../qtdeclarative/src/qml/qml/qqmlimport.cpp, line 35, as local:qqmlimport.cpp:QmlImportCategoryHolder
+DEFINE_BOOL_CONFIG_OPTION(qmlImportTrace, QML_IMPORT_TRACE)
+
+class QmlImportCategoryHolder
+{
+    Q_DISABLE_COPY_MOVE(QmlImportCategoryHolder);
+public:
+
+    QmlImportCategoryHolder() : m_category("qt.qml.import")
+    {
+        // We have to explicitly setEnabled() here because for categories that start with
+        // "qt." it won't accept QtDebugMsg as argument. Debug messages are off by default
+        // for all Qt logging categories.
+        if (qmlImportTrace())
+            m_category.setEnabled(QtDebugMsg, true);
+    }
+
+    ~QmlImportCategoryHolder() = default;
+
+    const QLoggingCategory &category() const { return m_category; }
+
+private:
+    QLoggingCategory m_category;
+};
+
+//  from ../qtdeclarative/src/qml/qml/qqmltypedata.cpp, line 409, as local:qqmltypedata.cpp:setupICs
+namespace {
+inline template<typename ObjectContainer>
+void setupICs(
+        const ObjectContainer &container, QHash<QString, InlineComponentData> *icData,
+        const QUrl &baseUrl,
+        const QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit) {
+    Q_ASSERT(icData->empty());
+    for (int i = 0; i != container->objectCount(); ++i) {
+        auto root = container->objectAt(i);
+        for (auto it = root->inlineComponentsBegin(); it != root->inlineComponentsEnd(); ++it) {
+            // We cannot re-use a previously finalized inline component type here. We need our own.
+            // We can and should re-use speculative type references, though.
+            InlineComponentData icDatum(
+                    QQmlMetaType::findOrCreateFactualInlineComponentType(
+                            baseUrl, container->stringAt(it->nameIndex), compilationUnit),
+                int(it->objectIndex), int(it->nameIndex));
+
+            icData->insert(container->stringAt(it->nameIndex), icDatum);
+        }
+    }
+};
+}  // namespace
+
+//  from ../qtdeclarative/src/qml/qml/qqmlimport.cpp, line 59, as _Z11lcQmlImportv
+inline const QLoggingCategory &lcQmlImport()
+{
+    static const QmlImportCategoryHolder holder;
+    return holder.category();
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmltypeloader.cpp, line 706, as _ZN14QQmlTypeLoader4Blob13PendingImportC1ERK14QQmlRefPointerIS0_EPKN3QV412CompiledData6ImportE6QFlagsIN11QQmlImports10ImportFlagEE
+inline QQmlTypeLoader::Blob::PendingImport::PendingImport(
+        const QQmlRefPointer<Blob> &blob, const QV4::CompiledData::Import *import,
+        QQmlImports::ImportFlags flags)
+    : uri(blob->stringAt(import->uriIndex))
+    , qualifier(blob->stringAt(import->qualifierIndex))
+    , type(static_cast<QV4::CompiledData::Import::ImportType>(quint32(import->type)))
+    , location(import->location)
+    , flags(flags)
+    , version(import->version)
+{
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmldatablob.cpp, line 635, as _ZNK12QQmlDataBlob14SourceCodeData15sourceTimeStampEv
+inline QDateTime QQmlDataBlob::SourceCodeData::sourceTimeStamp() const
+{
+    if (hasInlineSourceCode)
+        return QDateTime();
+
+    // If the file is from the resource file system we're never
+    // interested in the timestamp. Either it's content-hashed anyway
+    // (if we're checking against a .qmlc file), or we use the
+    // application timestamp because we don't trust qrc timestamps.
+    // So don't query the file system here.
+    if (QQmlTypeLoader::isResource(fileInfo.path()))
+        return QDateTime();
+
+    return fileInfo.lastModified();
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmldatablob.cpp, line 651, as _ZNK12QQmlDataBlob14SourceCodeData8checksumEv
+inline QByteArray QQmlDataBlob::SourceCodeData::checksum() const
+{
+    QCryptographicHash hash(QCryptographicHash::Md5);
+    if (hasInlineSourceCode) {
+        hash.addData(inlineSourceCode.toUtf8());
+        return hash.result();
+    }
+
+    QFile f(fileInfo.filePath());
+    if (!f.open(QIODevice::ReadOnly))
+        return QByteArray();
+    if (!hash.addData(&f))
+        return QByteArray();
+    return hash.result();
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmldatablob.cpp, line 607, as _ZNK12QQmlDataBlob14SourceCodeData7readAllEP7QString
+inline QString QQmlDataBlob::SourceCodeData::readAll(QString *error) const
+{
+    error->clear();
+    if (hasInlineSourceCode)
+        return inlineSourceCode;
+
+    QFile f(fileInfo.filePath());
+    if (!f.open(QIODevice::ReadOnly)) {
+        *error = f.errorString();
+        return QString();
+    }
+
+    const qint64 fileSize = f.size();
+
+    if (uchar *mappedData = f.map(0, fileSize)) {
+        QString source = QString::fromUtf8(reinterpret_cast<const char *>(mappedData), fileSize);
+        f.unmap(mappedData);
+        return source;
+    }
+
+    QByteArray data(fileSize, Qt::Uninitialized);
+    if (f.read(data.data(), data.size()) != data.size()) {
+        *error = f.errorString();
+        return QString();
+    }
+    return QString::fromUtf8(data);
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmltypedata.cpp, line 24, as _Z7lcCyclev
+inline const QLoggingCategory &lcCycle()
+{
+    static const QLoggingCategory category("qt.qml.typeresolution.cycle", QtWarningMsg);
+    return category;
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmltypedata.cpp, line 91, as _ZN12QQmlTypeData17loadFromDiskCacheERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEE
+inline bool QQmlTypeData::loadFromDiskCache(const QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)
+{
+    assertTypeLoaderThread();
+
+    m_compiledData = unit;
+
+    QList<QV4::CompiledData::InlineComponent> ics;
+    for (int i = 0, count = m_compiledData->objectCount(); i < count; ++i) {
+        auto object = m_compiledData->objectAt(i);
+        m_typeReferences.collectFromObject(object);
+        const auto inlineComponentTable = object->inlineComponentTable();
+        for (auto i = 0; i != object->nInlineComponents; ++i) {
+            ics.push_back(inlineComponentTable[i]);
+        }
+    }
+
+    m_importCache->setBaseUrl(finalUrl(), finalUrlString());
+
+    // For remote URLs, we don't delay the loading of the implicit import
+    // because the loading probably requires an asynchronous fetch of the
+    // qmldir (so we can't load it just in time).
+    if (!finalUrl().scheme().isEmpty()) {
+        QUrl qmldirUrl = finalUrl().resolved(QUrl(QLatin1String("qmldir")));
+        if (!QQmlImports::isLocal(qmldirUrl)) {
+            if (!loadImplicitImport())
+                return false;
+
+            // find the implicit import
+            for (quint32 i = 0, count = m_compiledData->importCount(); i < count; ++i) {
+                const QV4::CompiledData::Import *import = m_compiledData->importAt(i);
+                if (m_compiledData->stringAt(import->uriIndex) == QLatin1String(".")
+                    && import->qualifierIndex == 0
+                    && !import->version.hasMajorVersion()
+                    && !import->version.hasMinorVersion()) {
+                    QList<QQmlError> errors;
+                    auto pendingImport = std::make_shared<PendingImport>(
+                                this, import, QQmlImports::ImportNoFlag);
+                    pendingImport->precedence = QQmlImportInstance::Implicit;
+                    if (!fetchQmldir(qmldirUrl, std::move(pendingImport), 1, &errors)) {
+                        setError(errors);
+                        return false;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    for (int i = 0, count = m_compiledData->importCount(); i < count; ++i) {
+        const QV4::CompiledData::Import *import = m_compiledData->importAt(i);
+        QList<QQmlError> errors;
+        if (!addImport(import, {}, &errors)) {
+            Q_ASSERT(errors.size());
+            QQmlError error(errors.takeFirst());
+            error.setUrl(m_importCache->baseUrl());
+            error.setLine(qmlConvertSourceCoordinate<quint32, int>(import->location.line()));
+            error.setColumn(qmlConvertSourceCoordinate<quint32, int>(import->location.column()));
+            errors.prepend(error); // put it back on the list after filling out information.
+            setError(errors);
+            return false;
+        }
+    }
+
+    for (auto&& ic: ics) {
+        QString const nameString = m_compiledData->stringAt(ic.nameIndex);
+        auto importUrl = finalUrl();
+        importUrl.setFragment(nameString);
+        auto import = new QQmlImportInstance();
+        m_importCache->addInlineComponentImport(import, nameString, importUrl);
+    }
+
+    return true;
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmltypedata.cpp, line 848, as _ZN12QQmlTypeData9restoreIRERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEE
+inline void QQmlTypeData::restoreIR(const QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)
+{
+    assertTypeLoaderThread();
+
+    m_document.reset(
+            new QmlIR::Document(urlString(), finalUrlString(), m_typeLoader->isDebugging()));
+    QQmlIRLoader loader(unit->unitData(), m_document.data());
+    loader.load();
+    m_document->javaScriptCompilationUnit = unit;
+    continueLoadFromIR();
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmltypedata.cpp, line 1133, as _ZNK12QQmlTypeData25buildTypeResolutionCachesEP14QQmlRefPointerI17QQmlTypeNameCacheEPN3QV412CompiledData24ResolvedTypeReferenceMapE
+inline QQmlError QQmlTypeData::buildTypeResolutionCaches(
+        QQmlRefPointer<QQmlTypeNameCache> *typeNameCache,
+        QV4::CompiledData::ResolvedTypeReferenceMap *resolvedTypeCache) const
+{
+    assertTypeLoaderThread();
+
+    typeNameCache->adopt(new QQmlTypeNameCache(m_importCache));
+
+    for (const QString &ns: m_namespaces)
+        (*typeNameCache)->add(ns);
+
+    // Add any Composite Singletons that were used to the import cache
+    for (const QQmlTypeData::TypeReference &singleton: m_compositeSingletons)
+        (*typeNameCache)->add(singleton.type.qmlTypeName(), singleton.type.sourceUrl(), singleton.prefix);
+
+    m_importCache->populateCache(typeNameCache->data());
+
+    for (auto resolvedType = m_resolvedTypes.constBegin(), end = m_resolvedTypes.constEnd(); resolvedType != end; ++resolvedType) {
+        auto ref = std::make_unique<QV4::ResolvedTypeReference>();
+        QQmlType qmlType = resolvedType->type;
+        ref->setType(qmlType);
+        ref->setIsSelfReference(resolvedType->selfReference);
+        if (resolvedType->typeData) {
+            if (resolvedType->needsCreation && qmlType.isCompositeSingleton()) {
+                return qQmlCompileError(resolvedType->location, tr("Composite Singleton Type %1 is not creatable.").arg(qmlType.qmlTypeName()));
+            }
+            const auto compilationUnit = resolvedType->typeData->compilationUnit();
+            if (qmlType.isInlineComponentType()) {
+                // Inline component which is part of an already resolved type
+                QString icName = qmlType.elementName();
+                Q_ASSERT(!icName.isEmpty());
+
+                ref->setTypePropertyCache(compilationUnit->propertyCaches.at(
+                    compilationUnit->inlineComponentId(icName)));
+                Q_ASSERT(ref->type().isInlineComponentType());
+            } else {
+                ref->setTypePropertyCache(compilationUnit->rootPropertyCache());
+            }
+            if (!resolvedType->selfReference)
+                ref->setCompilationUnit(compilationUnit);
+        } else if (qmlType.isInlineComponentType()) {
+            // Inline component.
+            // If it's from a different file we have a typeData and can't get here.
+            // If it's defined in the same file we're currently compiling, we don't want to use it.
+            // We're going to fill in the property caches later after all.
+            Q_ASSERT(resolvedType->selfReference);
+            Q_ASSERT(ref->isSelfReference());
+        } else if (qmlType.isValid() && !resolvedType->selfReference) {
+            Q_ASSERT(ref->type().isValid());
+
+            if (resolvedType->needsCreation && !qmlType.isCreatable()) {
+                QString reason = qmlType.noCreationReason();
+                if (reason.isEmpty())
+                    reason = tr("Element is not creatable.");
+                return qQmlCompileError(resolvedType->location, reason);
+            }
+
+            if (qmlType.containsRevisionedAttributes()) {
+                // It can only have (revisioned) properties or methods if it has a metaobject
+                Q_ASSERT(qmlType.metaObject());
+                ref->setTypePropertyCache(
+                    QQmlMetaType::propertyCache(qmlType, resolvedType->version));
+            }
+        }
+        ref->setVersion(resolvedType->version);
+        ref->doDynamicTypeCheck();
+        resolvedTypeCache->insert(resolvedType.key(), ref.release());
+    }
+    QQmlError noError;
+    return noError;
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmltypedata.cpp, line 1205, as _ZN12QQmlTypeData11resolveTypeERK7QStringR13QTypeRevisionRNS_13TypeReferenceEiibN8QQmlType16RegistrationTypeEPb
+inline bool QQmlTypeData::resolveType(const QString &typeName, QTypeRevision &version,
+                               TypeReference &ref, int lineNumber, int columnNumber,
+                               bool reportErrors, QQmlType::RegistrationType registrationType,
+                               bool *typeRecursionDetected)
+{
+    assertTypeLoaderThread();
+
+    QQmlImportNamespace *typeNamespace = nullptr;
+    QList<QQmlError> errors;
+
+    bool typeFound = m_importCache->resolveType(
+            typeLoader(), typeName, &ref.type, &version, &typeNamespace, &errors, registrationType,
+            typeRecursionDetected);
+    if (!typeNamespace && !typeFound && !m_implicitImportLoaded) {
+        // Lazy loading of implicit import
+        if (loadImplicitImport()) {
+            // Try again to find the type
+            errors.clear();
+            typeFound = m_importCache->resolveType(
+                    typeLoader(), typeName, &ref.type, &version, &typeNamespace, &errors,
+                    registrationType, typeRecursionDetected);
+        } else {
+            return false; //loadImplicitImport() hit an error, and called setError already
+        }
+    }
+
+    if ((!typeFound || typeNamespace) && reportErrors) {
+        // Known to not be a type:
+        //  - known to be a namespace (Namespace {})
+        //  - type with unknown namespace (UnknownNamespace.SomeType {})
+        QQmlError error;
+        if (typeNamespace) {
+            error.setDescription(QQmlTypeLoader::tr("Namespace %1 cannot be used as a type").arg(typeName));
+        } else {
+            if (errors.size()) {
+                error = errors.takeFirst();
+            } else {
+                // this should not be possible!
+                // Description should come from error provided by addImport() function.
+                error.setDescription(QQmlTypeLoader::tr("Unreported error adding script import to import database"));
+            }
+            error.setUrl(m_importCache->baseUrl());
+            error.setDescription(QQmlTypeLoader::tr("%1 %2").arg(typeName, error.description()));
+        }
+
+        if (lineNumber != -1)
+            error.setLine(lineNumber);
+        if (columnNumber != -1)
+            error.setColumn(columnNumber);
+
+        errors.prepend(error);
+        setError(errors);
+        return false;
+    }
+
+    return true;
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmltypedata.cpp, line 732, as _ZN12QQmlTypeData18loadImplicitImportEv
+inline bool QQmlTypeData::loadImplicitImport()
+{
+    assertTypeLoaderThread();
+
+    m_implicitImportLoaded = true; // Even if we hit an error, count as loaded (we'd just keep hitting the error)
+
+    m_importCache->setBaseUrl(finalUrl(), finalUrlString());
+
+    // For local urls, add an implicit import "." as most overridden lookup.
+    // This will also trigger the loading of the qmldir and the import of any native
+    // types from available plugins.
+    QList<QQmlError> implicitImportErrors;
+    QString localQmldir;
+    m_importCache->addImplicitImport(typeLoader(), &localQmldir, &implicitImportErrors);
+
+    // When loading with QQmlImports::ImportImplicit, the imports are _appended_ to the namespace
+    // in the order they are loaded. Therefore, the addImplicitImport above gets the highest
+    // precedence. This is in contrast to normal priority imports. Those are _prepended_ in the
+    // order they are loaded.
+    if (!localQmldir.isEmpty()) {
+        const QQmlTypeLoaderQmldirContent qmldir = typeLoader()->qmldirContent(localQmldir);
+        const QList<QQmlDirParser::Import> moduleImports
+                = QQmlMetaType::moduleImports(qmldir.typeNamespace(), QTypeRevision())
+                + qmldir.imports();
+        loadDependentImports(moduleImports, QString(), QTypeRevision(),
+                             QQmlImportInstance::Implicit + 1, QQmlImports::ImportNoFlag,
+                             &implicitImportErrors);
+    }
+
+    if (!implicitImportErrors.isEmpty()) {
+        setError(implicitImportErrors);
+        return false;
+    }
+
+    return true;
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmltypedata.cpp, line 524, as _ZN12QQmlTypeData17rebuildFromSourceEv
+inline bool QQmlTypeData::rebuildFromSource()
+{
+    // Clear and re-build everything.
+
+    m_typeReferences.clear();
+    m_scripts.clear();
+    m_namespaces.clear();
+    m_compositeSingletons.clear();
+
+    m_resolvedTypes.clear();
+    m_typesResolved = false;
+
+    m_qmlType = QQmlType();
+    m_typeClassName.clear();
+
+    m_inlineComponentData.clear();
+    m_compiledData.reset();
+
+    m_implicitImportLoaded = false;
+
+    m_importCache.adopt(new QQmlImports);
+    m_unresolvedImports.clear();
+
+    if (!loadFromSource())
+        return false;
+
+    continueLoadFromIR();
+
+    if (!resolveTypes())
+        return false;
+
+    if (!checkScripts())
+        return false;
+
+    if (!checkDependencies())
+        return false;
+
+    if (!checkCompositeSingletons())
+        return false;
+
+    createQQmlType();
+
+    setupICs(m_document, &m_inlineComponentData, finalUrl(), m_compiledData);
+    return true;
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQmlTypeData may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
 struct OwnQQmlTypeData : QQmlTypeData {
+  using QQmlTypeData::dataReceived;
+  using QQmlTypeData::initializeFromCachedUnit;
+  using QQmlTypeData::allDependenciesDone;
   using QQmlTypeData::stringAt;
 };
 
@@ -733,15 +1260,19 @@ typedef void (*CuteQQmlTypeDataCall1)(const void *, const QQmlDataBlob::SourceCo
 typedef void (*CuteQQmlTypeDataCall2)(const void *, const QQmlPrivate::CachedQmlUnit *, int *);
 typedef void (*CuteQQmlTypeDataCall3)(const void *, int *);
 typedef QString * (*CuteQQmlTypeDataCall4)(const void *, int, int *);
-typedef void (*CuteQQmlTypeDataCall5)(const void *, int *);
-typedef void (*CuteQQmlTypeDataCall6)(const void *, qreal, int *);
+typedef void (*CuteQQmlTypeDataCall5)(const void *, const QQmlRefPointer<QQmlScriptBlob> *, const QV4::CompiledData::Location *, const QString *, const QString *, int *);
+typedef void (*CuteQQmlTypeDataCall6)(const void *, int *);
+typedef void (*CuteQQmlTypeDataCall7)(const void *, qreal, int *);
+typedef bool (*CuteQQmlTypeDataCall8)(const void *, const QQmlRefPointer<QQmlQmldirData> *, QList<QQmlError> *, int *);
+typedef void (*CuteQQmlTypeDataCall9)(const void *, const QQmlDataBlob::Ptr *, int *);
 #if QT_CONFIG(qml_network)
-typedef void (*CuteQQmlTypeDataCall7)(const void *, int, int *);
+typedef void (*CuteQQmlTypeDataCall10)(const void *, int, int *);
 #endif  // QT_CONFIG(qml_network)
+typedef void (*CuteQQmlTypeDataCall11)(const void *, const QQmlDataBlob::Ptr *, int *);
 class CuteQQmlTypeData : public QQmlTypeData {
 public:
   using QQmlTypeData::QQmlTypeData;
-  void *taken[8] = {};
+  void *taken[12] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN12QQmlDataBlob4doneEv")) {
@@ -764,20 +1295,36 @@ public:
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QQmlDataBlob9completedEv")) {
+    if (!std::strcmp(key, "_ZN14QQmlTypeLoader4Blob14scriptImportedERK14QQmlRefPointerI14QQmlScriptBlobERKN3QV412CompiledData8LocationERK7QStringSD_")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QQmlDataBlob23downloadProgressChangedEd")) {
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob9completedEv")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob23downloadProgressChangedEd")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN14QQmlTypeLoader4Blob19qmldirDataAvailableERK14QQmlRefPointerI14QQmlQmldirDataEP5QListI9QQmlErrorE")) {
+      taken[8] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob18dependencyCompleteERK14QQmlRefPointerIS_E")) {
+      taken[9] = call;
       return true;
     }
 #if QT_CONFIG(qml_network)
     if (!std::strcmp(key, "_ZN12QQmlDataBlob12networkErrorEN13QNetworkReply12NetworkErrorE")) {
-      taken[7] = call;
+      taken[10] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_network)
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob15dependencyErrorERK14QQmlRefPointerIS_E")) {
+      taken[11] = call;
+      return true;
+    }
     return false;
   }
 
@@ -842,11 +1389,29 @@ public:
     return QQmlTypeData::stringAt(index);
   }
 
-  //  void QQmlNotifyingBlob::completed()
-  void completed() override {
+  //  void QQmlTypeData::scriptImported(const
+  //      QQmlRefPointer<QQmlScriptBlob> &blob, const
+  //      QV4::CompiledData::Location &location, const QString &nameSpace,
+  //      const QString &qualifier)
+  void scriptImported(
+      const QQmlRefPointer<QQmlScriptBlob> &blob,
+      const QV4::CompiledData::Location &location,
+      const QString &nameSpace,
+      const QString &qualifier) override {
     if (taken[5]) {
       int handled = 0;
       CuteQQmlTypeDataCall5 call = reinterpret_cast<CuteQQmlTypeDataCall5>(taken[5]);
+      call(this, &blob, &location, &nameSpace, &qualifier, &handled);
+      if (handled) return;
+    }
+    QQmlTypeData::scriptImported(blob, location, nameSpace, qualifier);
+  }
+
+  //  void QQmlNotifyingBlob::completed()
+  void completed() override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQQmlTypeDataCall6 call = reinterpret_cast<CuteQQmlTypeDataCall6>(taken[6]);
       call(this, &handled);
       if (handled) return;
     }
@@ -855,27 +1420,64 @@ public:
 
   //  void QQmlNotifyingBlob::downloadProgressChanged(qreal a0)
   void downloadProgressChanged(qreal a0) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQQmlTypeDataCall6 call = reinterpret_cast<CuteQQmlTypeDataCall6>(taken[6]);
+      CuteQQmlTypeDataCall7 call = reinterpret_cast<CuteQQmlTypeDataCall7>(taken[7]);
       call(this, a0, &handled);
       if (handled) return;
     }
     QQmlNotifyingBlob::downloadProgressChanged(a0);
   }
 
+  //  bool QQmlTypeLoader::Blob::qmldirDataAvailable(const
+  //      QQmlRefPointer<QQmlQmldirData> &a0, QList<QQmlError> *a1)
+  bool qmldirDataAvailable(
+      const QQmlRefPointer<QQmlQmldirData> &a0,
+      QList<QQmlError> *a1) override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQQmlTypeDataCall8 call = reinterpret_cast<CuteQQmlTypeDataCall8>(taken[8]);
+      bool given = call(this, &a0, a1, &handled);
+      if (handled) return given;
+    }
+    return QQmlTypeLoader::Blob::qmldirDataAvailable(a0, a1);
+  }
+
+  //  void QQmlTypeLoader::Blob::dependencyComplete(const QQmlDataBlob::Ptr
+  //      &a0)
+  void dependencyComplete(const QQmlDataBlob::Ptr &a0) override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQQmlTypeDataCall9 call = reinterpret_cast<CuteQQmlTypeDataCall9>(taken[9]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QQmlTypeLoader::Blob::dependencyComplete(a0);
+  }
+
 #if QT_CONFIG(qml_network)
   //  void QQmlDataBlob::networkError(QNetworkReply::NetworkError a0)
   void networkError(QNetworkReply::NetworkError a0) override {
-    if (taken[7]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQQmlTypeDataCall7 call = reinterpret_cast<CuteQQmlTypeDataCall7>(taken[7]);
+      CuteQQmlTypeDataCall10 call = reinterpret_cast<CuteQQmlTypeDataCall10>(taken[10]);
       call(this, static_cast<int>(a0), &handled);
       if (handled) return;
     }
     QQmlDataBlob::networkError(a0);
   }
 #endif  // QT_CONFIG(qml_network)
+
+  //  void QQmlDataBlob::dependencyError(const QQmlDataBlob::Ptr &a0)
+  void dependencyError(const QQmlDataBlob::Ptr &a0) override {
+    if (taken[11]) {
+      int handled = 0;
+      CuteQQmlTypeDataCall11 call = reinterpret_cast<CuteQQmlTypeDataCall11>(taken[11]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QQmlDataBlob::dependencyError(a0);
+  }
 };
 
 //  QString QQmlTypeData::tr(const char *sourceText, const char
@@ -1162,4 +1764,49 @@ void ritual_set_12QQmlTypeData22m_implicitImportLoaded(
     QQmlTypeData *self,
     bool value) {
   self->m_implicitImportLoaded = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQmlTypeData::dataReceived(const SourceCodeData &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN12QQmlTypeData12dataReceivedERKN12QQmlDataBlob14SourceCodeDataE(
+    QQmlTypeData *self,
+    const QQmlDataBlob::SourceCodeData *a0) {
+  static_cast<OwnQQmlTypeData *>(self)->OwnQQmlTypeData::dataReceived(*a0);
+}
+
+//  void QQmlTypeData::initializeFromCachedUnit(const
+//      QQmlPrivate::CachedQmlUnit *unit)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN12QQmlTypeData24initializeFromCachedUnitEPKN11QQmlPrivate13CachedQmlUnitE(
+    QQmlTypeData *self,
+    const QQmlPrivate::CachedQmlUnit *unit) {
+  static_cast<OwnQQmlTypeData *>(self)->OwnQQmlTypeData::initializeFromCachedUnit(
+      unit);
+}
+
+//  void QQmlTypeData::allDependenciesDone()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN12QQmlTypeData19allDependenciesDoneEv(QQmlTypeData *self) {
+  static_cast<OwnQQmlTypeData *>(self)->OwnQQmlTypeData::allDependenciesDone();
+}
+
+//  void QQmlTypeData::scriptImported(const QQmlRefPointer<QQmlScriptBlob>
+//      &blob, const QV4::CompiledData::Location &location, const QString
+//      &nameSpace, const QString &qualifier)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN12QQmlTypeData14scriptImportedERK14QQmlRefPointerI14QQmlScriptBlobERKN3QV412CompiledData8LocationERK7QStringSC_(
+    QQmlTypeData *self,
+    const QQmlRefPointer<QQmlScriptBlob> *blob,
+    const QV4::CompiledData::Location *location,
+    const QString *nameSpace,
+    const QString *qualifier) {
+  self->QQmlTypeData::scriptImported(
+      *blob,
+      *location,
+      *nameSpace,
+      *qualifier);
 }

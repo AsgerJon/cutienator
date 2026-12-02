@@ -16,7 +16,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -1103,18 +1103,17 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def expressionChanged(self) -> None:
     """
-    Calls Qt's 'void QQmlJavaScriptExpression::expressionChanged()'.
+    Qt's 'void QQmlJavaScriptExpression::expressionChanged()', an abstract
+    method: a class built on QQmlJavaScriptExpression writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljavascriptexpression.html#expressionChanged
     """
-    #  void QQmlJavaScriptExpression::expressionChanged()
-    self._callAs(
-        'QQmlJavaScriptExpression',
-        'ritual_ZN24QQmlJavaScriptExpression17expressionChangedEv',
-    )
 
   @overload()
   def evaluate(self) -> Tuple[int, bool]:

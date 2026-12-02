@@ -19,176 +19,193 @@
 //  A QTlsPrivate::X509Certificate that Python can take functions over in. Every QTlsPrivate::X509Certificate
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef bool (*CuteQTlsPrivate_X509CertificateCall0)(const void *, int *);
+typedef bool (*CuteQTlsPrivate_X509CertificateCall0)(const void *, const QTlsPrivate::X509Certificate *, int *);
 typedef bool (*CuteQTlsPrivate_X509CertificateCall1)(const void *, int *);
-typedef const QByteArray * (*CuteQTlsPrivate_X509CertificateCall2)(const void *, int *);
+typedef bool (*CuteQTlsPrivate_X509CertificateCall2)(const void *, int *);
 typedef const QByteArray * (*CuteQTlsPrivate_X509CertificateCall3)(const void *, int *);
-typedef const QDateTime * (*CuteQTlsPrivate_X509CertificateCall4)(const void *, int *);
+typedef const QByteArray * (*CuteQTlsPrivate_X509CertificateCall4)(const void *, int *);
 typedef const QDateTime * (*CuteQTlsPrivate_X509CertificateCall5)(const void *, int *);
-typedef void * (*CuteQTlsPrivate_X509CertificateCall6)(const void *, int *);
-typedef qsizetype (*CuteQTlsPrivate_X509CertificateCall7)(const void *, int *);
-typedef QString * (*CuteQTlsPrivate_X509CertificateCall8)(const void *, qsizetype, int *);
+typedef const QDateTime * (*CuteQTlsPrivate_X509CertificateCall6)(const void *, int *);
+typedef void * (*CuteQTlsPrivate_X509CertificateCall7)(const void *, int *);
+typedef qsizetype (*CuteQTlsPrivate_X509CertificateCall8)(const void *, int *);
 typedef QString * (*CuteQTlsPrivate_X509CertificateCall9)(const void *, qsizetype, int *);
-typedef const QVariant * (*CuteQTlsPrivate_X509CertificateCall10)(const void *, qsizetype, int *);
-typedef bool (*CuteQTlsPrivate_X509CertificateCall11)(const void *, qsizetype, int *);
+typedef QString * (*CuteQTlsPrivate_X509CertificateCall10)(const void *, qsizetype, int *);
+typedef const QVariant * (*CuteQTlsPrivate_X509CertificateCall11)(const void *, qsizetype, int *);
 typedef bool (*CuteQTlsPrivate_X509CertificateCall12)(const void *, qsizetype, int *);
-typedef const QByteArray * (*CuteQTlsPrivate_X509CertificateCall13)(const void *, int *);
+typedef bool (*CuteQTlsPrivate_X509CertificateCall13)(const void *, qsizetype, int *);
 typedef const QByteArray * (*CuteQTlsPrivate_X509CertificateCall14)(const void *, int *);
-typedef QString * (*CuteQTlsPrivate_X509CertificateCall15)(const void *, int *);
-typedef void * (*CuteQTlsPrivate_X509CertificateCall16)(const void *, int *);
-typedef size_t (*CuteQTlsPrivate_X509CertificateCall17)(const void *, size_t, int *);
+typedef const QByteArray * (*CuteQTlsPrivate_X509CertificateCall15)(const void *, int *);
+typedef QString * (*CuteQTlsPrivate_X509CertificateCall16)(const void *, int *);
+typedef void * (*CuteQTlsPrivate_X509CertificateCall17)(const void *, int *);
+typedef size_t (*CuteQTlsPrivate_X509CertificateCall18)(const void *, size_t, int *);
 class CuteQTlsPrivate_X509Certificate : public QTlsPrivate::X509Certificate {
 public:
   using QTlsPrivate::X509Certificate::X509Certificate;
-  void *taken[18] = {};
+  void *taken[19] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate6isNullEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate7isEqualERKS0_")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate12isSelfSignedEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate6isNullEv")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate7versionEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate12isSelfSignedEv")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate12serialNumberEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate7versionEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate13effectiveDateEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate12serialNumberEv")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate10expiryDateEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate13effectiveDateEv")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate9publicKeyEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate10expiryDateEv")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate18numberOfExtensionsEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate9publicKeyEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate15oidForExtensionEx")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate18numberOfExtensionsEv")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate16nameForExtensionEx")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate15oidForExtensionEx")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate17valueForExtensionEx")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate16nameForExtensionEx")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate19isExtensionCriticalEx")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate17valueForExtensionEx")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate20isExtensionSupportedEx")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate19isExtensionCriticalEx")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate5toPemEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate20isExtensionSupportedEx")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate5toDerEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate5toPemEv")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate6toTextEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate5toDerEv")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate6handleEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate6toTextEv")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate4hashEm")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate6handleEv")) {
       taken[17] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15X509Certificate4hashEm")) {
+      taken[18] = call;
       return true;
     }
     return false;
   }
 
-  //  bool QTlsPrivate::X509Certificate::isNull() const
-  bool isNull() const override {
+  //  bool QTlsPrivate::X509Certificate::isEqual(const X509Certificate
+  //      &other) const
+  bool isEqual(const QTlsPrivate::X509Certificate &other) const override {
     if (taken[0]) {
       int handled = 0;
       CuteQTlsPrivate_X509CertificateCall0 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall0>(taken[0]);
-      bool given = call(this, &handled);
+      bool given = call(this, &other, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
-  //  bool QTlsPrivate::X509Certificate::isSelfSigned() const
-  bool isSelfSigned() const override {
+  //  bool QTlsPrivate::X509Certificate::isNull() const
+  bool isNull() const override {
     if (taken[1]) {
       int handled = 0;
       CuteQTlsPrivate_X509CertificateCall1 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall1>(taken[1]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
+  }
+
+  //  bool QTlsPrivate::X509Certificate::isSelfSigned() const
+  bool isSelfSigned() const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQTlsPrivate_X509CertificateCall2 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall2>(taken[2]);
+      bool given = call(this, &handled);
+      if (handled) return given;
+    }
+    return bool();
   }
 
   //  QByteArray QTlsPrivate::X509Certificate::version() const
   QByteArray version() const override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQTlsPrivate_X509CertificateCall2 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall2>(taken[2]);
-      const QByteArray * given = call(this, &handled);
-      if (handled && given) return *given;
-    }
-    return {};
-  }
-
-  //  QByteArray QTlsPrivate::X509Certificate::serialNumber() const
-  QByteArray serialNumber() const override {
     if (taken[3]) {
       int handled = 0;
       CuteQTlsPrivate_X509CertificateCall3 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall3>(taken[3]);
       const QByteArray * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QByteArray();
+  }
+
+  //  QByteArray QTlsPrivate::X509Certificate::serialNumber() const
+  QByteArray serialNumber() const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQTlsPrivate_X509CertificateCall4 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall4>(taken[4]);
+      const QByteArray * given = call(this, &handled);
+      if (handled && given) return *given;
+    }
+    return QByteArray();
   }
 
   //  QDateTime QTlsPrivate::X509Certificate::effectiveDate() const
   QDateTime effectiveDate() const override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQTlsPrivate_X509CertificateCall4 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall4>(taken[4]);
-      const QDateTime * given = call(this, &handled);
-      if (handled && given) return *given;
-    }
-    return {};
-  }
-
-  //  QDateTime QTlsPrivate::X509Certificate::expiryDate() const
-  QDateTime expiryDate() const override {
     if (taken[5]) {
       int handled = 0;
       CuteQTlsPrivate_X509CertificateCall5 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall5>(taken[5]);
       const QDateTime * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QDateTime();
+  }
+
+  //  QDateTime QTlsPrivate::X509Certificate::expiryDate() const
+  QDateTime expiryDate() const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQTlsPrivate_X509CertificateCall6 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall6>(taken[6]);
+      const QDateTime * given = call(this, &handled);
+      if (handled && given) return *given;
+    }
+    return QDateTime();
   }
 
   //  TlsKey *QTlsPrivate::X509Certificate::publicKey() const
   QTlsPrivate::TlsKey *publicKey() const override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQTlsPrivate_X509CertificateCall6 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall6>(taken[6]);
+      CuteQTlsPrivate_X509CertificateCall7 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall7>(taken[7]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QTlsPrivate::TlsKey *>(given);
     }
@@ -197,34 +214,18 @@ public:
 
   //  qsizetype QTlsPrivate::X509Certificate::numberOfExtensions() const
   qsizetype numberOfExtensions() const override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQTlsPrivate_X509CertificateCall7 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall7>(taken[7]);
+      CuteQTlsPrivate_X509CertificateCall8 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall8>(taken[8]);
       qsizetype given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return qsizetype();
   }
 
   //  QString QTlsPrivate::X509Certificate::oidForExtension(qsizetype i)
   //      const
   QString oidForExtension(qsizetype i) const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQTlsPrivate_X509CertificateCall8 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall8>(taken[8]);
-      QString * given = call(this, i, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
-      }
-    }
-    return {};
-  }
-
-  //  QString QTlsPrivate::X509Certificate::nameForExtension(qsizetype i)
-  //      const
-  QString nameForExtension(qsizetype i) const override {
     if (taken[9]) {
       int handled = 0;
       CuteQTlsPrivate_X509CertificateCall9 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall9>(taken[9]);
@@ -235,72 +236,88 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
+  }
+
+  //  QString QTlsPrivate::X509Certificate::nameForExtension(qsizetype i)
+  //      const
+  QString nameForExtension(qsizetype i) const override {
+    if (taken[10]) {
+      int handled = 0;
+      CuteQTlsPrivate_X509CertificateCall10 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall10>(taken[10]);
+      QString * given = call(this, i, &handled);
+      if (handled && given) {
+        QString back(*given);
+        delete given;
+        return back;
+      }
+    }
+    return QString();
   }
 
   //  QVariant QTlsPrivate::X509Certificate::valueForExtension(qsizetype i)
   //      const
   QVariant valueForExtension(qsizetype i) const override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQTlsPrivate_X509CertificateCall10 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall10>(taken[10]);
+      CuteQTlsPrivate_X509CertificateCall11 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall11>(taken[11]);
       const QVariant * given = call(this, i, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QVariant();
   }
 
   //  bool QTlsPrivate::X509Certificate::isExtensionCritical(qsizetype i)
   //      const
   bool isExtensionCritical(qsizetype i) const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQTlsPrivate_X509CertificateCall11 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall11>(taken[11]);
-      bool given = call(this, i, &handled);
-      if (handled) return given;
-    }
-    return {};
-  }
-
-  //  bool QTlsPrivate::X509Certificate::isExtensionSupported(qsizetype i)
-  //      const
-  bool isExtensionSupported(qsizetype i) const override {
     if (taken[12]) {
       int handled = 0;
       CuteQTlsPrivate_X509CertificateCall12 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall12>(taken[12]);
       bool given = call(this, i, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
+  }
+
+  //  bool QTlsPrivate::X509Certificate::isExtensionSupported(qsizetype i)
+  //      const
+  bool isExtensionSupported(qsizetype i) const override {
+    if (taken[13]) {
+      int handled = 0;
+      CuteQTlsPrivate_X509CertificateCall13 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall13>(taken[13]);
+      bool given = call(this, i, &handled);
+      if (handled) return given;
+    }
+    return bool();
   }
 
   //  QByteArray QTlsPrivate::X509Certificate::toPem() const
   QByteArray toPem() const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQTlsPrivate_X509CertificateCall13 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall13>(taken[13]);
-      const QByteArray * given = call(this, &handled);
-      if (handled && given) return *given;
-    }
-    return {};
-  }
-
-  //  QByteArray QTlsPrivate::X509Certificate::toDer() const
-  QByteArray toDer() const override {
     if (taken[14]) {
       int handled = 0;
       CuteQTlsPrivate_X509CertificateCall14 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall14>(taken[14]);
       const QByteArray * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QByteArray();
+  }
+
+  //  QByteArray QTlsPrivate::X509Certificate::toDer() const
+  QByteArray toDer() const override {
+    if (taken[15]) {
+      int handled = 0;
+      CuteQTlsPrivate_X509CertificateCall15 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall15>(taken[15]);
+      const QByteArray * given = call(this, &handled);
+      if (handled && given) return *given;
+    }
+    return QByteArray();
   }
 
   //  QString QTlsPrivate::X509Certificate::toText() const
   QString toText() const override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQTlsPrivate_X509CertificateCall15 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall15>(taken[15]);
+      CuteQTlsPrivate_X509CertificateCall16 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall16>(taken[16]);
       QString * given = call(this, &handled);
       if (handled && given) {
         QString back(*given);
@@ -308,29 +325,29 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
   }
 
   //  Qt::HANDLE QTlsPrivate::X509Certificate::handle() const
   Qt::HANDLE handle() const override {
-    if (taken[16]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQTlsPrivate_X509CertificateCall16 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall16>(taken[16]);
+      CuteQTlsPrivate_X509CertificateCall17 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall17>(taken[17]);
       void * given = call(this, &handled);
       if (handled) return static_cast<Qt::HANDLE>(given);
     }
-    return {};
+    return Qt::HANDLE();
   }
 
   //  size_t QTlsPrivate::X509Certificate::hash(size_t seed) const
   size_t hash(size_t seed) const noexcept override {
-    if (taken[17]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQTlsPrivate_X509CertificateCall17 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall17>(taken[17]);
+      CuteQTlsPrivate_X509CertificateCall18 call = reinterpret_cast<CuteQTlsPrivate_X509CertificateCall18>(taken[18]);
       size_t given = call(this, seed, &handled);
       if (handled) return given;
     }
-    return {};
+    return size_t();
   }
 };
 

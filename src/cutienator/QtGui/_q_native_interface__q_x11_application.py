@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -262,9 +262,13 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def display(self) -> Optional[int]:
     """
-    Calls Qt's 'Display *QNativeInterface::QX11Application::display() const'.
+    Qt's 'Display *QNativeInterface::QX11Application::display() const', an
+    abstract method: a class built on QX11Application writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qx11application.html#display
@@ -276,15 +280,14 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'Display *', as a number; None when Qt gave
       back no address.
     """
-    #  Display *QNativeInterface::QX11Application::display() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface15QX11Application7displayEv',
-    )
 
+  @abstract
   def connection(self) -> Optional[int]:
     """
-    Calls Qt's 'xcb_connection_t
-    *QNativeInterface::QX11Application::connection() const'.
+    Qt's 'xcb_connection_t *QNativeInterface::QX11Application::connection()
+    const', an abstract method: a class built on QX11Application writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qx11application.html#connection
@@ -296,11 +299,6 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'xcb_connection_t *', as a number; None
       when Qt gave back no address.
     """
-    #  xcb_connection_t *QNativeInterface::QX11Application::connection()
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface15QX11Application10connectionEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

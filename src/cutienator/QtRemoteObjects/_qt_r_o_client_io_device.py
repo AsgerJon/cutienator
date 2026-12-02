@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -344,15 +344,17 @@ class QtROClientIoDevice(QtROIoDeviceBase):
         'ritual_ZN18QtROClientIoDevice20disconnectFromServerEv',
     )
 
+  @abstract
   def connectToServer(self) -> None:
     """
-    Calls Qt's 'void QtROClientIoDevice::connectToServer()'.
+    Qt's 'void QtROClientIoDevice::connectToServer()', an abstract method: a
+    class built on QtROClientIoDevice writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtroclientiodevice.html#connectToServer
     """
-    #  void QtROClientIoDevice::connectToServer()
-    self.uglySide.call('ritual_ZN18QtROClientIoDevice15connectToServerEv')
 
   @overload(THIS)
   @overload(NoneType)
@@ -377,17 +379,17 @@ class QtROClientIoDevice(QtROIoDeviceBase):
         self._addressOf(a0),
     )
 
+  @abstract
   def doDisconnectFromServer(self) -> None:
     """
-    Calls Qt's 'void QtROClientIoDevice::doDisconnectFromServer()'.
+    Qt's 'void QtROClientIoDevice::doDisconnectFromServer()', an abstract
+    method: a class built on QtROClientIoDevice writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtroclientiodevice.html#doDisconnectFromServer
     """
-    #  void QtROClientIoDevice::doDisconnectFromServer()
-    self.uglySide.call(
-        'ritual_ZN18QtROClientIoDevice22doDisconnectFromServerEv',
-    )
 
   def d_func(self) -> Optional[QtROClientIoDevicePrivate]:
     """

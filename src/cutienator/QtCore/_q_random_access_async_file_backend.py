@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -288,17 +288,17 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
         'ritual_get_29QRandomAccessAsyncFileBackend11m_fileState',
     ))
 
+  @abstract
   def size(self) -> int:
     """
-    Calls Qt's 'qint64 QRandomAccessAsyncFileBackend::size() const'.
+    Qt's 'qint64 QRandomAccessAsyncFileBackend::size() const', an abstract
+    method: a class built on QRandomAccessAsyncFileBackend writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomaccessasyncfilebackend.html#size
     """
-    #  qint64 QRandomAccessAsyncFileBackend::size() const
-    return self.uglySide.call(
-        'ritual_ZNK29QRandomAccessAsyncFileBackend4sizeEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -417,24 +417,27 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def init(self) -> bool:
     """
-    Calls Qt's 'bool QRandomAccessAsyncFileBackend::init()'.
+    Qt's 'bool QRandomAccessAsyncFileBackend::init()', an abstract method: a
+    class built on QRandomAccessAsyncFileBackend writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomaccessasyncfilebackend.html#init
     """
-    #  bool QRandomAccessAsyncFileBackend::init()
-    return self.uglySide.call(
-        'ritual_ZN29QRandomAccessAsyncFileBackend4initEv',
-    )
 
   @overload(QIOOperation)
   @overload(NoneType)
+  @abstract
   def cancelAndWait(self, op: Optional[QIOOperation]) -> None:
     """
-    Calls Qt's 'void
-    QRandomAccessAsyncFileBackend::cancelAndWait(QIOOperation *op)'.
+    Qt's 'void QRandomAccessAsyncFileBackend::cancelAndWait(QIOOperation
+    *op)', an abstract method: a class built on QRandomAccessAsyncFileBackend
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomaccessasyncfilebackend.html#cancelAndWait
@@ -446,32 +449,32 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QRandomAccessAsyncFileBackend::cancelAndWait(QIOOperation *op)
-    self.uglySide.call(
-        'ritual_ZN29QRandomAccessAsyncFileBackend13cancelAndWaitEP12QIOOper'
-        'ation',
-        self._addressOf(op),
-    )
 
+  @abstract
   def close(self) -> None:
     """
-    Calls Qt's 'void QRandomAccessAsyncFileBackend::close()'.
+    Qt's 'void QRandomAccessAsyncFileBackend::close()', an abstract method: a
+    class built on QRandomAccessAsyncFileBackend writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomaccessasyncfilebackend.html#close
     """
-    #  void QRandomAccessAsyncFileBackend::close()
-    self.uglySide.call('ritual_ZN29QRandomAccessAsyncFileBackend5closeEv')
 
   @overload(str, QIODeviceBase.OpenMode)
+  @abstract
   def open(
       self,
       path: str,
       mode: QIODeviceBase.OpenMode,
   ) -> Optional[QIOOperation]:
     """
-    Calls Qt's 'QIOOperation *QRandomAccessAsyncFileBackend::open(const
-    QString &path, QIODeviceBase::OpenMode mode)'.
+    Qt's 'QIOOperation *QRandomAccessAsyncFileBackend::open(const QString
+    &path, QIODeviceBase::OpenMode mode)', an abstract method: a class built
+    on QRandomAccessAsyncFileBackend writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomaccessasyncfilebackend.html#open
@@ -492,19 +495,14 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QIOOperation *QRandomAccessAsyncFileBackend::open(const QString &path,
-    #      QIODeviceBase::OpenMode mode)
-    address = self.uglySide.call(
-        'ritual_ZN29QRandomAccessAsyncFileBackend4openERK7QString6QFlagsIN1'
-        '3QIODeviceBase12OpenModeFlagEE',
-        path, mode.value,
-    )
-    from . import QIOOperation
-    return QIOOperation._cuteAt(address)
 
+  @abstract
   def flush(self) -> Optional[QIOOperation]:
     """
-    Calls Qt's 'QIOOperation *QRandomAccessAsyncFileBackend::flush()'.
+    Qt's 'QIOOperation *QRandomAccessAsyncFileBackend::flush()', an abstract
+    method: a class built on QRandomAccessAsyncFileBackend writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomaccessasyncfilebackend.html#flush
@@ -516,18 +514,16 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QIOOperation *QRandomAccessAsyncFileBackend::flush()
-    address = self.uglySide.call(
-        'ritual_ZN29QRandomAccessAsyncFileBackend5flushEv',
-    )
-    from . import QIOOperation
-    return QIOOperation._cuteAt(address)
 
   @overload(int, int)
+  @abstract
   def read(self, offset: int, maxSize: int) -> Optional[QIOReadOperation]:
     """
-    Calls Qt's 'QIOReadOperation *QRandomAccessAsyncFileBackend::read(qint64
-    offset, qint64 maxSize)'.
+    Qt's 'QIOReadOperation *QRandomAccessAsyncFileBackend::read(qint64
+    offset, qint64 maxSize)', an abstract method: a class built on
+    QRandomAccessAsyncFileBackend writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomaccessasyncfilebackend.html#read
@@ -548,24 +544,20 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QIOReadOperation *QRandomAccessAsyncFileBackend::read(qint64 offset,
-    #      qint64 maxSize)
-    address = self.uglySide.call(
-        'ritual_ZN29QRandomAccessAsyncFileBackend4readExx', offset, maxSize,
-    )
-    from . import QIOReadOperation
-    return QIOReadOperation._cuteAt(address)
 
   @overload(int, QByteArray)
+  @abstract
   def write(
       self,
       offset: int,
       data: QByteArray,
   ) -> Optional[QIOWriteOperation]:
     """
-    Calls Qt's 'QIOWriteOperation
-    *QRandomAccessAsyncFileBackend::write(qint64 offset, const QByteArray
-    &data)'.
+    Qt's 'QIOWriteOperation *QRandomAccessAsyncFileBackend::write(qint64
+    offset, const QByteArray &data)', an abstract method: a class built on
+    QRandomAccessAsyncFileBackend writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomaccessasyncfilebackend.html#write
@@ -587,14 +579,6 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QIOWriteOperation *QRandomAccessAsyncFileBackend::write(qint64 offset,
-    #      const QByteArray &data)
-    address = self.uglySide.call(
-        'ritual_ZN29QRandomAccessAsyncFileBackend5writeExRK10QByteArray',
-        offset, self._valueOf(data),
-    )
-    from . import QIOWriteOperation
-    return QIOWriteOperation._cuteAt(address)
 
   @staticmethod
   def readInto(*__, **_) -> Never:

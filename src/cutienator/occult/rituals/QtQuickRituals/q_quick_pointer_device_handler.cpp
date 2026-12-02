@@ -30,30 +30,31 @@ typedef bool (*CuteQQuickPointerDeviceHandlerCall4)(const void *, const QPointer
 typedef void (*CuteQQuickPointerDeviceHandlerCall5)(const void *, QPointerEvent *, int *);
 typedef void (*CuteQQuickPointerDeviceHandlerCall6)(const void *, QQuickItem *, int *);
 typedef void (*CuteQQuickPointerDeviceHandlerCall7)(const void *, int *);
-typedef bool (*CuteQQuickPointerDeviceHandlerCall8)(const void *, QPointerEvent *, const QEventPoint *, int *);
-typedef bool (*CuteQQuickPointerDeviceHandlerCall9)(const void *, QPointerEvent *, const QEventPoint *, QObject *, int *);
+typedef void (*CuteQQuickPointerDeviceHandlerCall8)(const void *, QQuickPointerHandler *, int, QPointerEvent *, QEventPoint *, int *);
+typedef bool (*CuteQQuickPointerDeviceHandlerCall9)(const void *, QPointerEvent *, const QEventPoint *, int *);
+typedef bool (*CuteQQuickPointerDeviceHandlerCall10)(const void *, QPointerEvent *, const QEventPoint *, QObject *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickPointerDeviceHandlerCall10)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQuickPointerDeviceHandlerCall11)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickPointerDeviceHandlerCall11)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQuickPointerDeviceHandlerCall12)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickPointerDeviceHandlerCall12)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQuickPointerDeviceHandlerCall13)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickPointerDeviceHandlerCall13)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickPointerDeviceHandlerCall14)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickPointerDeviceHandlerCall14)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQuickPointerDeviceHandlerCall15)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickPointerDeviceHandlerCall16)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQuickPointerDeviceHandler : public QQuickPointerDeviceHandler {
 public:
   using QQuickPointerDeviceHandler::QQuickPointerDeviceHandler;
-  void *taken[16] = {};
+  void *taken[17] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QQuickPointerHandler17wantsPointerEventEP13QPointerEvent")) {
@@ -90,47 +91,51 @@ public:
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQuickPointerHandler7canGrabEP13QPointerEventRK11QEventPoint")) {
+    if (!std::strcmp(key, "_ZN20QQuickPointerHandler13onGrabChangedEPS_N15QPointingDevice14GrabTransitionEP13QPointerEventR11QEventPoint")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQuickPointerHandler21approveGrabTransitionEP13QPointerEventRK11QEventPointP7QObject")) {
+    if (!std::strcmp(key, "_ZN20QQuickPointerHandler7canGrabEP13QPointerEventRK11QEventPoint")) {
       taken[9] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QQuickPointerHandler21approveGrabTransitionEP13QPointerEventRK11QEventPointP7QObject")) {
+      taken[10] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[10] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[15] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -232,12 +237,29 @@ public:
     QQuickPointerHandler::onActiveChanged();
   }
 
-  //  bool QQuickPointerHandler::canGrab(QPointerEvent *event, const
-  //      QEventPoint &point)
-  bool canGrab(QPointerEvent *event, const QEventPoint &point) override {
+  //  void QQuickPointerHandler::onGrabChanged(QQuickPointerHandler
+  //      *grabber, QPointingDevice::GrabTransition transition,
+  //      QPointerEvent *event, QEventPoint &point)
+  void onGrabChanged(
+      QQuickPointerHandler *grabber,
+      QPointingDevice::GrabTransition transition,
+      QPointerEvent *event,
+      QEventPoint &point) override {
     if (taken[8]) {
       int handled = 0;
       CuteQQuickPointerDeviceHandlerCall8 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall8>(taken[8]);
+      call(this, grabber, static_cast<int>(transition), event, &point, &handled);
+      if (handled) return;
+    }
+    QQuickPointerHandler::onGrabChanged(grabber, transition, event, point);
+  }
+
+  //  bool QQuickPointerHandler::canGrab(QPointerEvent *event, const
+  //      QEventPoint &point)
+  bool canGrab(QPointerEvent *event, const QEventPoint &point) override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQQuickPointerDeviceHandlerCall9 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall9>(taken[9]);
       bool given = call(this, event, &point, &handled);
       if (handled) return given;
     }
@@ -250,9 +272,9 @@ public:
       QPointerEvent *event,
       const QEventPoint &point,
       QObject *proposedGrabber) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQQuickPointerDeviceHandlerCall9 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall9>(taken[9]);
+      CuteQQuickPointerDeviceHandlerCall10 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall10>(taken[10]);
       bool given = call(this, event, &point, proposedGrabber, &handled);
       if (handled) return given;
     }
@@ -262,9 +284,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQQuickPointerDeviceHandlerCall10 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall10>(taken[10]);
+      CuteQQuickPointerDeviceHandlerCall11 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall11>(taken[11]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -275,9 +297,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQQuickPointerDeviceHandlerCall11 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall11>(taken[11]);
+      CuteQQuickPointerDeviceHandlerCall12 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -288,9 +310,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQQuickPointerDeviceHandlerCall12 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall12>(taken[12]);
+      CuteQQuickPointerDeviceHandlerCall13 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall13>(taken[13]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -301,9 +323,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQQuickPointerDeviceHandlerCall13 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall13>(taken[13]);
+      CuteQQuickPointerDeviceHandlerCall14 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall14>(taken[14]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -314,9 +336,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQQuickPointerDeviceHandlerCall14 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall14>(taken[14]);
+      CuteQQuickPointerDeviceHandlerCall15 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall15>(taken[15]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -327,9 +349,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQQuickPointerDeviceHandlerCall15 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall15>(taken[15]);
+      CuteQQuickPointerDeviceHandlerCall16 call = reinterpret_cast<CuteQQuickPointerDeviceHandlerCall16>(taken[16]);
       call(this, &signal, &handled);
       if (handled) return;
     }

@@ -160,9 +160,11 @@ class QSpinBoxValidator(QValidator):
     #      const
     input = Rituals.holdText(input)
     pos = ctypes.c_int(pos)
+    ritual = 'ritual_ZNK17QSpinBoxValidator8validateER7QStringRi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QSpinBoxValidator8validateER7QStringRi'
     given = QValidator.State(self.uglySide.call(
-        'ritual_ZNK17QSpinBoxValidator8validateER7QStringRi',
-        input, ctypes.addressof(pos),
+        ritual, input, ctypes.addressof(pos),
     ))
     return given, Rituals.releaseText(input), pos.value
 
@@ -290,7 +292,8 @@ class QSpinBoxValidator(QValidator):
     """
     #  void QSpinBoxValidator::fixup(QString &a0) const
     input = Rituals.holdText(input)
-    self.uglySide.call(
-        'ritual_ZNK17QSpinBoxValidator5fixupER7QString', input,
-    )
+    ritual = 'ritual_ZNK17QSpinBoxValidator5fixupER7QString'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QSpinBoxValidator5fixupER7QString'
+    self.uglySide.call(ritual, input)
     return Rituals.releaseText(input)

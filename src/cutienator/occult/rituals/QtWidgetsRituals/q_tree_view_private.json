@@ -297,6 +297,7 @@
     ],
     "ritual_set_16QTreeViewPrivate20sortHeaderConnection": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN16QTreeViewPrivateC1Ev": ["address"]
   }
 }

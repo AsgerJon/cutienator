@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -1147,10 +1147,14 @@ class QAbstractCameraController(Qt3DCore.QEntity):
     )
 
   @overload(InputState, float)
+  @abstract
   def moveCamera(self, state: InputState, dt: float) -> None:
     """
-    Calls Qt's 'void Qt3DExtras::QAbstractCameraController::moveCamera(const
-    InputState &state, float dt)'.
+    Qt's 'void Qt3DExtras::QAbstractCameraController::moveCamera(const
+    InputState &state, float dt)', an abstract method: a class built on
+    QAbstractCameraController writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qabstractcameracontroller.html
@@ -1166,13 +1170,6 @@ class QAbstractCameraController(Qt3DCore.QEntity):
     dt : float
       Passed on as it is.
     """
-    #  void Qt3DExtras::QAbstractCameraController::moveCamera(const
-    #      InputState &state, float dt)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DExtras25QAbstractCameraController10moveCameraERKNS0'
-        '_10InputStateEf',
-        self._valueOf(state), dt,
-    )
 
   def d_func(self) -> Optional[Qt3DExtras.QAbstractCameraControllerPrivate]:
     """

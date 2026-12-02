@@ -148,6 +148,9 @@
     ],
     "ritual_own_ZN12QFusionStyle8unpolishEP12QApplication": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN12QFusionStyle6polishER8QPalette": [
+      "nothing", "address", "address"
     ]
   }
 }

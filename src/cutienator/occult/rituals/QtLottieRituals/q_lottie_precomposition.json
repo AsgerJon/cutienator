@@ -51,6 +51,9 @@
     "ritual_get_21QLottiePrecomposition7m_refId": ["text", "address"],
     "ritual_set_21QLottiePrecomposition7m_refId": [
       "nothing", "address", "text"
+    ],
+    "ritual_own_ZNK21QLottiePrecomposition6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

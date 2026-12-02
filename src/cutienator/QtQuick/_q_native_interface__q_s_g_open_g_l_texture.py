@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -389,18 +389,17 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def nativeTexture(self) -> int:
     """
-    Calls Qt's 'GLuint QNativeInterface::QSGOpenGLTexture::nativeTexture()
-    const'.
+    Qt's 'GLuint QNativeInterface::QSGOpenGLTexture::nativeTexture() const',
+    an abstract method: a class built on QSGOpenGLTexture writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qsgopengltexture.html
     """
-    #  GLuint QNativeInterface::QSGOpenGLTexture::nativeTexture() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface16QSGOpenGLTexture13nativeTextureEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

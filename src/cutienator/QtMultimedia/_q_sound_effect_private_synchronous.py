@@ -1032,10 +1032,15 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
     """
     #  void QSoundEffectPrivateSynchronous::setSource(QUrl a0, QSampleCache
     #      &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN30QSoundEffectPrivateSynchronous9setSourceE4QUrlR12QSampl'
-        'eCache',
-        self._valueOf(url), self._addressOf(sampleCache),
+        'eCache')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN30QSoundEffectPrivateSynchronous9setSourceE4QUrlR12'
+          'QSampleCache')
+    self.uglySide.call(
+        ritual, self._valueOf(url), self._addressOf(sampleCache),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

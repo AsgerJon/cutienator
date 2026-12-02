@@ -23,6 +23,7 @@
 //  This one is, and makes them free for the rituals to call.
 struct OwnQGeoTiledMap : QGeoTiledMap {
   using QGeoTiledMap::updateSceneGraph;
+  using QGeoTiledMap::evaluateCopyrights;
 };
 
 //  A QGeoTiledMap that Python can take functions over in. Every QGeoTiledMap
@@ -34,39 +35,40 @@ typedef int (*CuteQGeoTiledMapCall2)(const void *, int *);
 typedef void (*CuteQGeoTiledMapCall3)(const void *, bool, int *);
 typedef void (*CuteQGeoTiledMapCall4)(const void *, int, int *);
 typedef void * (*CuteQGeoTiledMapCall5)(const void *, QSGNode *, QQuickWindow *, int *);
-typedef QString * (*CuteQGeoTiledMapCall6)(const void *, int *);
-typedef void (*CuteQGeoTiledMapCall7)(const void *, bool, bool, bool, bool, bool, int *);
-typedef bool (*CuteQGeoTiledMapCall8)(const void *, QEvent *, int *);
-typedef bool (*CuteQGeoTiledMapCall9)(const void *, qreal, const QGeoCoordinate *, int *);
-typedef const QGeoShape * (*CuteQGeoTiledMapCall10)(const void *, int *);
-typedef bool (*CuteQGeoTiledMapCall11)(const void *, const QGeoCoordinate *, const QPointF *, int *);
-typedef bool (*CuteQGeoTiledMapCall12)(const void *, const QGeoRectangle *, const QMargins *, int *);
-typedef void (*CuteQGeoTiledMapCall13)(const void *, const QTransform *, int *);
+typedef void (*CuteQGeoTiledMapCall6)(const void *, const QSet<QGeoTileSpec> *, int *);
+typedef QString * (*CuteQGeoTiledMapCall7)(const void *, int *);
+typedef void (*CuteQGeoTiledMapCall8)(const void *, bool, bool, bool, bool, bool, int *);
+typedef bool (*CuteQGeoTiledMapCall9)(const void *, QEvent *, int *);
+typedef bool (*CuteQGeoTiledMapCall10)(const void *, qreal, const QGeoCoordinate *, int *);
+typedef const QGeoShape * (*CuteQGeoTiledMapCall11)(const void *, int *);
+typedef bool (*CuteQGeoTiledMapCall12)(const void *, const QGeoCoordinate *, const QPointF *, int *);
+typedef bool (*CuteQGeoTiledMapCall13)(const void *, const QGeoRectangle *, const QMargins *, int *);
+typedef void (*CuteQGeoTiledMapCall14)(const void *, const QTransform *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQGeoTiledMapCall14)(const void *, QEvent *, int *);
+typedef bool (*CuteQGeoTiledMapCall15)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQGeoTiledMapCall15)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQGeoTiledMapCall16)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGeoTiledMapCall16)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQGeoTiledMapCall17)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGeoTiledMapCall17)(const void *, QChildEvent *, int *);
+typedef void (*CuteQGeoTiledMapCall18)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGeoTiledMapCall18)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGeoTiledMapCall19)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQGeoTiledMapCall19)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQGeoTiledMapCall20)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQGeoTiledMapCall21)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQGeoTiledMap : public QGeoTiledMap {
 public:
   using QGeoTiledMap::QGeoTiledMap;
-  void *taken[21] = {};
+  void *taken[22] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN7QGeoMap12prefetchDataEv")) {
@@ -93,77 +95,81 @@ public:
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QGeoMap20copyrightsStyleSheetEv")) {
+    if (!std::strcmp(key, "_ZN12QGeoTiledMap18evaluateCopyrightsERK4QSetI12QGeoTileSpecE")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QGeoMap19setAcceptedGesturesEbbbbb")) {
+    if (!std::strcmp(key, "_ZNK7QGeoMap20copyrightsStyleSheetEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QGeoMap11handleEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QGeoMap19setAcceptedGesturesEbbbbb")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QGeoMap10setBearingEdRK14QGeoCoordinate")) {
+    if (!std::strcmp(key, "_ZN7QGeoMap11handleEventEP6QEvent")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QGeoMap13visibleRegionEv")) {
+    if (!std::strcmp(key, "_ZN7QGeoMap10setBearingEdRK14QGeoCoordinate")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QGeoMap23anchorCoordinateToPointERK14QGeoCoordinateRK7QPointF")) {
+    if (!std::strcmp(key, "_ZNK7QGeoMap13visibleRegionEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QGeoMap25fitViewportToGeoRectangleERK13QGeoRectangleRK8QMargins")) {
+    if (!std::strcmp(key, "_ZN7QGeoMap23anchorCoordinateToPointERK14QGeoCoordinateRK7QPointF")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QGeoMap24setItemToWindowTransformERK10QTransform")) {
+    if (!std::strcmp(key, "_ZN7QGeoMap25fitViewportToGeoRectangleERK13QGeoRectangleRK8QMargins")) {
       taken[13] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QGeoMap24setItemToWindowTransformERK10QTransform")) {
+      taken[14] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[14] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[20] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -237,11 +243,23 @@ public:
     return QGeoTiledMap::updateSceneGraph(a0, window);
   }
 
-  //  QString QGeoMap::copyrightsStyleSheet() const
-  QString copyrightsStyleSheet() const override {
+  //  void QGeoTiledMap::evaluateCopyrights(const QSet<QGeoTileSpec>
+  //      &visibleTiles)
+  void evaluateCopyrights(const QSet<QGeoTileSpec> &visibleTiles) override {
     if (taken[6]) {
       int handled = 0;
       CuteQGeoTiledMapCall6 call = reinterpret_cast<CuteQGeoTiledMapCall6>(taken[6]);
+      call(this, &visibleTiles, &handled);
+      if (handled) return;
+    }
+    QGeoTiledMap::evaluateCopyrights(visibleTiles);
+  }
+
+  //  QString QGeoMap::copyrightsStyleSheet() const
+  QString copyrightsStyleSheet() const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQGeoTiledMapCall7 call = reinterpret_cast<CuteQGeoTiledMapCall7>(taken[7]);
       QString * given = call(this, &handled);
       if (handled && given) {
         QString back(*given);
@@ -260,9 +278,9 @@ public:
       bool pinch,
       bool rotate,
       bool tilt) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQGeoTiledMapCall7 call = reinterpret_cast<CuteQGeoTiledMapCall7>(taken[7]);
+      CuteQGeoTiledMapCall8 call = reinterpret_cast<CuteQGeoTiledMapCall8>(taken[8]);
       call(this, pan, flick, pinch, rotate, tilt, &handled);
       if (handled) return;
     }
@@ -271,9 +289,9 @@ public:
 
   //  bool QGeoMap::handleEvent(QEvent *event)
   bool handleEvent(QEvent *event) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQGeoTiledMapCall8 call = reinterpret_cast<CuteQGeoTiledMapCall8>(taken[8]);
+      CuteQGeoTiledMapCall9 call = reinterpret_cast<CuteQGeoTiledMapCall9>(taken[9]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -283,9 +301,9 @@ public:
   //  bool QGeoMap::setBearing(qreal bearing, const QGeoCoordinate
   //      &coordinate)
   bool setBearing(qreal bearing, const QGeoCoordinate &coordinate) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQGeoTiledMapCall9 call = reinterpret_cast<CuteQGeoTiledMapCall9>(taken[9]);
+      CuteQGeoTiledMapCall10 call = reinterpret_cast<CuteQGeoTiledMapCall10>(taken[10]);
       bool given = call(this, bearing, &coordinate, &handled);
       if (handled) return given;
     }
@@ -294,9 +312,9 @@ public:
 
   //  QGeoShape QGeoMap::visibleRegion() const
   QGeoShape visibleRegion() const override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQGeoTiledMapCall10 call = reinterpret_cast<CuteQGeoTiledMapCall10>(taken[10]);
+      CuteQGeoTiledMapCall11 call = reinterpret_cast<CuteQGeoTiledMapCall11>(taken[11]);
       const QGeoShape * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -308,9 +326,9 @@ public:
   bool anchorCoordinateToPoint(
       const QGeoCoordinate &coordinate,
       const QPointF &anchorPoint) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQGeoTiledMapCall11 call = reinterpret_cast<CuteQGeoTiledMapCall11>(taken[11]);
+      CuteQGeoTiledMapCall12 call = reinterpret_cast<CuteQGeoTiledMapCall12>(taken[12]);
       bool given = call(this, &coordinate, &anchorPoint, &handled);
       if (handled) return given;
     }
@@ -322,9 +340,9 @@ public:
   bool fitViewportToGeoRectangle(
       const QGeoRectangle &rectangle,
       const QMargins &borders) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQGeoTiledMapCall12 call = reinterpret_cast<CuteQGeoTiledMapCall12>(taken[12]);
+      CuteQGeoTiledMapCall13 call = reinterpret_cast<CuteQGeoTiledMapCall13>(taken[13]);
       bool given = call(this, &rectangle, &borders, &handled);
       if (handled) return given;
     }
@@ -335,9 +353,9 @@ public:
   //      &itemToWindowTransform)
   void setItemToWindowTransform(
       const QTransform &itemToWindowTransform) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQGeoTiledMapCall13 call = reinterpret_cast<CuteQGeoTiledMapCall13>(taken[13]);
+      CuteQGeoTiledMapCall14 call = reinterpret_cast<CuteQGeoTiledMapCall14>(taken[14]);
       call(this, &itemToWindowTransform, &handled);
       if (handled) return;
     }
@@ -347,9 +365,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQGeoTiledMapCall14 call = reinterpret_cast<CuteQGeoTiledMapCall14>(taken[14]);
+      CuteQGeoTiledMapCall15 call = reinterpret_cast<CuteQGeoTiledMapCall15>(taken[15]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -360,9 +378,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQGeoTiledMapCall15 call = reinterpret_cast<CuteQGeoTiledMapCall15>(taken[15]);
+      CuteQGeoTiledMapCall16 call = reinterpret_cast<CuteQGeoTiledMapCall16>(taken[16]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -373,9 +391,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[16]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQGeoTiledMapCall16 call = reinterpret_cast<CuteQGeoTiledMapCall16>(taken[16]);
+      CuteQGeoTiledMapCall17 call = reinterpret_cast<CuteQGeoTiledMapCall17>(taken[17]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -386,9 +404,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[17]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQGeoTiledMapCall17 call = reinterpret_cast<CuteQGeoTiledMapCall17>(taken[17]);
+      CuteQGeoTiledMapCall18 call = reinterpret_cast<CuteQGeoTiledMapCall18>(taken[18]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -399,9 +417,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[18]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQGeoTiledMapCall18 call = reinterpret_cast<CuteQGeoTiledMapCall18>(taken[18]);
+      CuteQGeoTiledMapCall19 call = reinterpret_cast<CuteQGeoTiledMapCall19>(taken[19]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -412,9 +430,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[19]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQGeoTiledMapCall19 call = reinterpret_cast<CuteQGeoTiledMapCall19>(taken[19]);
+      CuteQGeoTiledMapCall20 call = reinterpret_cast<CuteQGeoTiledMapCall20>(taken[20]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -425,9 +443,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[20]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQGeoTiledMapCall20 call = reinterpret_cast<CuteQGeoTiledMapCall20>(taken[20]);
+      CuteQGeoTiledMapCall21 call = reinterpret_cast<CuteQGeoTiledMapCall21>(taken[21]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -650,4 +668,18 @@ QSGNode *ritual_own_ZN12QGeoTiledMap16updateSceneGraphEP7QSGNodeP12QQuickWindow(
   return static_cast<OwnQGeoTiledMap *>(self)->OwnQGeoTiledMap::updateSceneGraph(
       a0,
       window);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QGeoTiledMap::evaluateCopyrights(const QSet<QGeoTileSpec>
+//      &visibleTiles)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN12QGeoTiledMap18evaluateCopyrightsERK4QSetI12QGeoTileSpecE(
+    QGeoTiledMap *self,
+    const QSet<QGeoTileSpec> *visibleTiles) {
+  static_cast<OwnQGeoTiledMap *>(self)->OwnQGeoTiledMap::evaluateCopyrights(
+      *visibleTiles);
 }

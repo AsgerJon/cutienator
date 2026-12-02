@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -2411,14 +2411,16 @@ class QRhiGraphicsPipeline(QRhiResource):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def create(self) -> bool:
     """
-    Calls Qt's 'bool QRhiGraphicsPipeline::create()'.
+    Qt's 'bool QRhiGraphicsPipeline::create()', an abstract method: a class
+    built on QRhiGraphicsPipeline writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhigraphicspipeline.html#create
     """
-    #  bool QRhiGraphicsPipeline::create()
-    return self.uglySide.call('ritual_ZN20QRhiGraphicsPipeline6createEv')
 
   @staticmethod
   def setShaderStages(*__, **_) -> Never:

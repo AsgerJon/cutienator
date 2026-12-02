@@ -22,10 +22,13 @@ typedef void (*CuteQSGDistanceFieldGlyphCacheCall0)(const void *, int *);
 typedef bool (*CuteQSGDistanceFieldGlyphCacheCall1)(const void *, int *);
 typedef bool (*CuteQSGDistanceFieldGlyphCacheCall2)(const void *, int *);
 typedef bool (*CuteQSGDistanceFieldGlyphCacheCall3)(const void *, int *);
+typedef void (*CuteQSGDistanceFieldGlyphCacheCall4)(const void *, const QSet<glyph_t> *, int *);
+typedef void (*CuteQSGDistanceFieldGlyphCacheCall5)(const void *, const QSet<glyph_t> *, int *);
+typedef void (*CuteQSGDistanceFieldGlyphCacheCall6)(const void *, const QSet<glyph_t> *, int *);
 class CuteQSGDistanceFieldGlyphCache : public QSGDistanceFieldGlyphCache {
 public:
   using QSGDistanceFieldGlyphCache::QSGDistanceFieldGlyphCache;
-  void *taken[4] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN26QSGDistanceFieldGlyphCache20processPendingGlyphsEv")) {
@@ -42,6 +45,18 @@ public:
     }
     if (!std::strcmp(key, "_ZNK26QSGDistanceFieldGlyphCache8isActiveEv")) {
       taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN26QSGDistanceFieldGlyphCache13requestGlyphsERK4QSetIjE")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN26QSGDistanceFieldGlyphCache15referenceGlyphsERK4QSetIjE")) {
+      taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN26QSGDistanceFieldGlyphCache13releaseGlyphsERK4QSetIjE")) {
+      taken[6] = call;
       return true;
     }
     return false;
@@ -67,7 +82,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSGDistanceFieldGlyphCache::screenSpaceDerivativesSupported()
@@ -79,7 +94,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSGDistanceFieldGlyphCache::isActive() const
@@ -91,6 +106,39 @@ public:
       if (handled) return given;
     }
     return QSGDistanceFieldGlyphCache::isActive();
+  }
+
+  //  void QSGDistanceFieldGlyphCache::requestGlyphs(const QSet<glyph_t>
+  //      &glyphs)
+  void requestGlyphs(const QSet<glyph_t> &glyphs) override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQSGDistanceFieldGlyphCacheCall4 call = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall4>(taken[4]);
+      call(this, &glyphs, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void QSGDistanceFieldGlyphCache::referenceGlyphs(const QSet<glyph_t>
+  //      &glyphs)
+  void referenceGlyphs(const QSet<glyph_t> &glyphs) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQSGDistanceFieldGlyphCacheCall5 call = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall5>(taken[5]);
+      call(this, &glyphs, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void QSGDistanceFieldGlyphCache::releaseGlyphs(const QSet<glyph_t>
+  //      &glyphs)
+  void releaseGlyphs(const QSet<glyph_t> &glyphs) override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQSGDistanceFieldGlyphCacheCall6 call = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall6>(taken[6]);
+      call(this, &glyphs, &handled);
+      if (handled) return;
+    }
   }
 };
 

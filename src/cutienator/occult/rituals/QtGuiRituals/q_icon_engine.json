@@ -62,6 +62,12 @@
     ],
     "ritual_own_ZN11QIconEngine12virtual_hookEiPv": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_own_ZN11QIconEngine4readER11QDataStream": [
+      "bool", "address", "address"
+    ],
+    "ritual_own_ZNK11QIconEngine5writeER11QDataStream": [
+      "bool", "address", "address"
     ]
   }
 }

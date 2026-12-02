@@ -667,9 +667,15 @@ class QSvgFontStyle(QSvgStyleProperty):
     """
     #  void QSvgFontStyle::apply(QPainter *p, const QSvgNode *node,
     #      QSvgExtraStates &states)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN13QSvgFontStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraSt'
-        'ates',
+        'ates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QSvgFontStyle5applyEP8QPainterPK8QSvgNodeR15QSvgE'
+          'xtraStates')
+    self.uglySide.call(
+        ritual,
         self._addressOf(p), self._addressOf(node), self._addressOf(states),
     )
 
@@ -694,7 +700,8 @@ class QSvgFontStyle(QSvgStyleProperty):
       change: the change is seen in the object.
     """
     #  void QSvgFontStyle::revert(QPainter *p, QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN13QSvgFontStyle6revertEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = 'ritual_ZN13QSvgFontStyle6revertEP8QPainterR15QSvgExtraStates'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QSvgFontStyle6revertEP8QPainterR15QSvgExtraStates')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))

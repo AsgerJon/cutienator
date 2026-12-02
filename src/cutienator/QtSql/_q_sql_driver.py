@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -701,9 +701,13 @@ class QSqlDriver(QObject):
     return QVariant._cuteOwning(address)
 
   @overload(DriverFeature)
+  @abstract
   def hasFeature(self, f: DriverFeature) -> bool:
     """
-    Calls Qt's 'bool QSqlDriver::hasFeature(DriverFeature f) const'.
+    Qt's 'bool QSqlDriver::hasFeature(DriverFeature f) const', an abstract
+    method: a class built on QSqlDriver writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqldriver.html#hasFeature
 
@@ -713,14 +717,14 @@ class QSqlDriver(QObject):
     f : DriverFeature
       Passed on as its number.
     """
-    #  bool QSqlDriver::hasFeature(DriverFeature f) const
-    return self.uglySide.call(
-        'ritual_ZNK10QSqlDriver10hasFeatureENS_13DriverFeatureE', f.value,
-    )
 
+  @abstract
   def createResult(self) -> Optional[QSqlResult]:
     """
-    Calls Qt's 'QSqlResult *QSqlDriver::createResult() const'.
+    Qt's 'QSqlResult *QSqlDriver::createResult() const', an abstract method:
+    a class built on QSqlDriver writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqldriver.html#createResult
 
@@ -731,10 +735,6 @@ class QSqlDriver(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSqlResult *QSqlDriver::createResult() const
-    address = self.uglySide.call('ritual_ZNK10QSqlDriver12createResultEv')
-    from . import QSqlResult
-    return QSqlResult._cuteAt(address)
 
   def subscribedToNotifications(self) -> QStringList:
     """
@@ -1132,34 +1132,33 @@ class QSqlDriver(QObject):
       ritual = 'ritual_own_ZN10QSqlDriver19rollbackTransactionEv'
     return self.uglySide.call(ritual)
 
+  @abstract
   def close(self) -> None:
     """
-    Calls Qt's 'void QSqlDriver::close()'.
+    Qt's 'void QSqlDriver::close()', an abstract method: a class built on
+    QSqlDriver writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqldriver.html#close
     """
-    #  void QSqlDriver::close()
-    self.uglySide.call('ritual_ZN10QSqlDriver5closeEv')
 
-  @overload(str)
-  @overload(str, str)
-  @overload(str, str, str)
-  @overload(str, str, str, str)
-  @overload(str, str, str, str, int)
   @overload(str, str, str, str, int, str)
+  @abstract
   def open(
       self,
       db: str,
-      user: str = '',
-      password: str = '',
-      host: str = '',
-      port: int = -1,
-      connOpts: str = '',
+      user: str,
+      password: str,
+      host: str,
+      port: int,
+      connOpts: str,
   ) -> bool:
     """
-    Calls Qt's 'bool QSqlDriver::open(const QString &db, const QString &user,
-    const QString &password, const QString &host, int port, const QString
-    &connOpts)'.
+    Qt's 'bool QSqlDriver::open(const QString &db, const QString &user, const
+    QString &password, const QString &host, int port, const QString
+    &connOpts)', an abstract method: a class built on QSqlDriver writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqldriver.html#open
 
@@ -1170,31 +1169,20 @@ class QSqlDriver(QObject):
       Passed on as it is: a QString is made of it for the call.
 
     user : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     password : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     host : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     port : int
-      Passed on as it is. May be left out, as in Qt: it is then -1.
+      Passed on as it is.
 
     connOpts : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QSqlDriver::open(const QString &db, const QString &user, const
-    #      QString &password, const QString &host, int port, const QString
-    #      &connOpts)
-    return self.uglySide.call(
-        'ritual_ZN10QSqlDriver4openERK7QStringS2_S2_S2_iS2_',
-        db, user, password, host, port, connOpts,
-    )
 
   @overload(str)
   def subscribeToNotification(self, name: str) -> bool:

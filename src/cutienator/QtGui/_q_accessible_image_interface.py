@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -105,9 +105,13 @@ class QAccessibleImageInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def imageDescription(self) -> str:
     """
-    Calls Qt's 'QString QAccessibleImageInterface::imageDescription() const'.
+    Qt's 'QString QAccessibleImageInterface::imageDescription() const', an
+    abstract method: a class built on QAccessibleImageInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleimageinterface.html#imageDescription
@@ -118,15 +122,14 @@ class QAccessibleImageInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QAccessibleImageInterface::imageDescription() const
-    return self._callAs(
-        'QAccessibleImageInterface',
-        'ritual_ZNK25QAccessibleImageInterface16imageDescriptionEv',
-    )
 
+  @abstract
   def imageSize(self) -> QSize:
     """
-    Calls Qt's 'QSize QAccessibleImageInterface::imageSize() const'.
+    Qt's 'QSize QAccessibleImageInterface::imageSize() const', an abstract
+    method: a class built on QAccessibleImageInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleimageinterface.html#imageSize
@@ -137,17 +140,14 @@ class QAccessibleImageInterface(CuteMixin, metaclass=MetaCute):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize QAccessibleImageInterface::imageSize() const
-    address = self._callAs(
-        'QAccessibleImageInterface',
-        'ritual_ZNK25QAccessibleImageInterface9imageSizeEv',
-    )
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
+  @abstract
   def imagePosition(self) -> QPoint:
     """
-    Calls Qt's 'QPoint QAccessibleImageInterface::imagePosition() const'.
+    Qt's 'QPoint QAccessibleImageInterface::imagePosition() const', an
+    abstract method: a class built on QAccessibleImageInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleimageinterface.html#imagePosition
@@ -158,13 +158,6 @@ class QAccessibleImageInterface(CuteMixin, metaclass=MetaCute):
     QPoint
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
-    #  QPoint QAccessibleImageInterface::imagePosition() const
-    address = self._callAs(
-        'QAccessibleImageInterface',
-        'ritual_ZNK25QAccessibleImageInterface13imagePositionEv',
-    )
-    from ..QtCore import QPoint
-    return QPoint._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

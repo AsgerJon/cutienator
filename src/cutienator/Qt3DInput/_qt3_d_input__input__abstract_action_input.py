@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -180,15 +180,17 @@ class AbstractActionInput(Qt3DInput.Input.BackendNode):
 
   @overload(WAIT['Qt3DInput.Input.InputHandler'], int)
   @overload(NoneType, int)
+  @abstract
   def process(
       self,
       inputHandler: Optional[Qt3DInput.Input.InputHandler],
       currentTime: int,
   ) -> bool:
     """
-    Calls Qt's 'bool
-    Qt3DInput::Input::AbstractActionInput::process(InputHandler
-    *inputHandler, qint64 currentTime)'.
+    Qt's 'bool Qt3DInput::Input::AbstractActionInput::process(InputHandler
+    *inputHandler, qint64 currentTime)', an abstract method: a class built on
+    AbstractActionInput writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dinput-input-abstractactioninput.html#process
@@ -203,10 +205,3 @@ class AbstractActionInput(Qt3DInput.Input.BackendNode):
     currentTime : int
       Passed on as it is.
     """
-    #  bool Qt3DInput::Input::AbstractActionInput::process(InputHandler
-    #      *inputHandler, qint64 currentTime)
-    return self.uglySide.call(
-        'ritual_ZN9Qt3DInput5Input19AbstractActionInput7processEPNS0_12Inpu'
-        'tHandlerEx',
-        self._addressOf(inputHandler), currentTime,
-    )

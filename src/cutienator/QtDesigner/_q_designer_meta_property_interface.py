@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
@@ -223,10 +223,14 @@ class QDesignerMetaPropertyInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def enumerator(self) -> Optional[QDesignerMetaEnumInterface]:
     """
-    Calls Qt's 'const QDesignerMetaEnumInterface
-    *QDesignerMetaPropertyInterface::enumerator() const'.
+    Qt's 'const QDesignerMetaEnumInterface
+    *QDesignerMetaPropertyInterface::enumerator() const', an abstract method:
+    a class built on QDesignerMetaPropertyInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetapropertyinterface.html#enumerator
@@ -238,17 +242,14 @@ class QDesignerMetaPropertyInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QDesignerMetaEnumInterface
-    #      *QDesignerMetaPropertyInterface::enumerator() const
-    address = self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaPropertyInterface10enumeratorEv',
-    )
-    from . import QDesignerMetaEnumInterface
-    return QDesignerMetaEnumInterface._cuteAt(address)
 
+  @abstract
   def kind(self) -> Kind:
     """
-    Calls Qt's 'Kind QDesignerMetaPropertyInterface::kind() const'.
+    Qt's 'Kind QDesignerMetaPropertyInterface::kind() const', an abstract
+    method: a class built on QDesignerMetaPropertyInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetapropertyinterface.html#kind
@@ -260,15 +261,14 @@ class QDesignerMetaPropertyInterface(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Kind(number)' gives.
     """
-    #  Kind QDesignerMetaPropertyInterface::kind() const
-    return QDesignerMetaPropertyInterface.Kind(self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaPropertyInterface4kindEv',
-    ))
 
+  @abstract
   def accessFlags(self) -> AccessFlags:
     """
-    Calls Qt's 'AccessFlags QDesignerMetaPropertyInterface::accessFlags()
-    const'.
+    Qt's 'AccessFlags QDesignerMetaPropertyInterface::accessFlags() const',
+    an abstract method: a class built on QDesignerMetaPropertyInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetapropertyinterface.html#accessFlags
@@ -279,15 +279,14 @@ class QDesignerMetaPropertyInterface(CuteMixin, metaclass=MetaCute):
     AccessFlags
       The value standing for the combination Qt gave back.
     """
-    #  AccessFlags QDesignerMetaPropertyInterface::accessFlags() const
-    return QDesignerMetaPropertyInterface.AccessFlags(self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaPropertyInterface11accessFlagsEv',
-    ))
 
+  @abstract
   def attributes(self) -> Attributes:
     """
-    Calls Qt's 'Attributes QDesignerMetaPropertyInterface::attributes()
-    const'.
+    Qt's 'Attributes QDesignerMetaPropertyInterface::attributes() const', an
+    abstract method: a class built on QDesignerMetaPropertyInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetapropertyinterface.html#attributes
@@ -298,26 +297,26 @@ class QDesignerMetaPropertyInterface(CuteMixin, metaclass=MetaCute):
     Attributes
       The value standing for the combination Qt gave back.
     """
-    #  Attributes QDesignerMetaPropertyInterface::attributes() const
-    return QDesignerMetaPropertyInterface.Attributes(self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaPropertyInterface10attributesEv',
-    ))
 
+  @abstract
   def type(self) -> int:
     """
-    Calls Qt's 'int QDesignerMetaPropertyInterface::type() const'.
+    Qt's 'int QDesignerMetaPropertyInterface::type() const', an abstract
+    method: a class built on QDesignerMetaPropertyInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetapropertyinterface.html#type
     """
-    #  int QDesignerMetaPropertyInterface::type() const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaPropertyInterface4typeEv',
-    )
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaPropertyInterface::name() const'.
+    Qt's 'QString QDesignerMetaPropertyInterface::name() const', an abstract
+    method: a class built on QDesignerMetaPropertyInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetapropertyinterface.html#name
@@ -328,14 +327,14 @@ class QDesignerMetaPropertyInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaPropertyInterface::name() const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaPropertyInterface4nameEv',
-    )
 
+  @abstract
   def typeName(self) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaPropertyInterface::typeName() const'.
+    Qt's 'QString QDesignerMetaPropertyInterface::typeName() const', an
+    abstract method: a class built on QDesignerMetaPropertyInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetapropertyinterface.html#typeName
@@ -346,41 +345,41 @@ class QDesignerMetaPropertyInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaPropertyInterface::typeName() const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaPropertyInterface8typeNameEv',
-    )
 
+  @abstract
   def userType(self) -> int:
     """
-    Calls Qt's 'int QDesignerMetaPropertyInterface::userType() const'.
+    Qt's 'int QDesignerMetaPropertyInterface::userType() const', an abstract
+    method: a class built on QDesignerMetaPropertyInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetapropertyinterface.html#userType
     """
-    #  int QDesignerMetaPropertyInterface::userType() const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaPropertyInterface8userTypeEv',
-    )
 
+  @abstract
   def hasSetter(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerMetaPropertyInterface::hasSetter() const'.
+    Qt's 'bool QDesignerMetaPropertyInterface::hasSetter() const', an
+    abstract method: a class built on QDesignerMetaPropertyInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetapropertyinterface.html#hasSetter
     """
-    #  bool QDesignerMetaPropertyInterface::hasSetter() const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaPropertyInterface9hasSetterEv',
-    )
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def read(self, object: Optional[QObject]) -> QVariant:
     """
-    Calls Qt's 'QVariant QDesignerMetaPropertyInterface::read(const QObject
-    *object) const'.
+    Qt's 'QVariant QDesignerMetaPropertyInterface::read(const QObject
+    *object) const', an abstract method: a class built on
+    QDesignerMetaPropertyInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetapropertyinterface.html#read
@@ -398,21 +397,16 @@ class QDesignerMetaPropertyInterface(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QDesignerMetaPropertyInterface::read(const QObject *object)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaPropertyInterface4readEPK7QObject',
-        self._addressOf(object, 'QObject'),
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def reset(self, object: Optional[QObject]) -> bool:
     """
-    Calls Qt's 'bool QDesignerMetaPropertyInterface::reset(QObject *object)
-    const'.
+    Qt's 'bool QDesignerMetaPropertyInterface::reset(QObject *object) const',
+    an abstract method: a class built on QDesignerMetaPropertyInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetapropertyinterface.html#reset
@@ -424,18 +418,17 @@ class QDesignerMetaPropertyInterface(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QDesignerMetaPropertyInterface::reset(QObject *object) const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaPropertyInterface5resetEP7QObject',
-        self._addressOf(object, 'QObject'),
-    )
 
   @overload(QObject, QVariant)
   @overload(NoneType, QVariant)
+  @abstract
   def write(self, object: Optional[QObject], value: QVariant) -> bool:
     """
-    Calls Qt's 'bool QDesignerMetaPropertyInterface::write(QObject *object,
-    const QVariant &value) const'.
+    Qt's 'bool QDesignerMetaPropertyInterface::write(QObject *object, const
+    QVariant &value) const', an abstract method: a class built on
+    QDesignerMetaPropertyInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetapropertyinterface.html#write
@@ -451,13 +444,6 @@ class QDesignerMetaPropertyInterface(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  bool QDesignerMetaPropertyInterface::write(QObject *object, const
-    #      QVariant &value) const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaPropertyInterface5writeEP7QObjectRK8QVari'
-        'ant',
-        self._addressOf(object, 'QObject'), self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

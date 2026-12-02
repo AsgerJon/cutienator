@@ -16,7 +16,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -3150,9 +3150,13 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     return QFixed._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def glyphIndex(self, ucs4: int) -> int:
     """
-    Calls Qt's 'glyph_t QFontEngine::glyphIndex(uint ucs4) const'.
+    Qt's 'glyph_t QFontEngine::glyphIndex(uint ucs4) const', an abstract
+    method: a class built on QFontEngine writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#glyphIndex
 
@@ -3162,8 +3166,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     ucs4 : int
       Passed on as it is.
     """
-    #  glyph_t QFontEngine::glyphIndex(uint ucs4) const
-    return self.uglySide.call('ritual_ZNK11QFontEngine10glyphIndexEj', ucs4)
 
   @overload(QChar, int, QGlyphLayout, ShaperFlags)
   @overload(QChar, int, NoneType, ShaperFlags)
@@ -3272,9 +3274,12 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     from . import QFixed
     return QFixed._cuteOwning(address)
 
+  @abstract
   def capHeight(self) -> QFixed:
     """
-    Calls Qt's 'QFixed QFontEngine::capHeight() const'.
+    Qt's 'QFixed QFontEngine::capHeight() const', an abstract method: a class
+    built on QFontEngine writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#capHeight
 
@@ -3284,10 +3289,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     QFixed
       A new cute QFixed around the copy Qt gave back. Python owns it.
     """
-    #  QFixed QFontEngine::capHeight() const
-    address = self.uglySide.call('ritual_ZNK11QFontEngine9capHeightEv')
-    from . import QFixed
-    return QFixed._cuteOwning(address)
 
   def descent(self) -> QFixed:
     """
@@ -3409,14 +3410,16 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     from . import QFixed
     return QFixed._cuteOwning(address)
 
+  @abstract
   def maxCharWidth(self) -> float:
     """
-    Calls Qt's 'qreal QFontEngine::maxCharWidth() const'.
+    Qt's 'qreal QFontEngine::maxCharWidth() const', an abstract method: a
+    class built on QFontEngine writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#maxCharWidth
     """
-    #  qreal QFontEngine::maxCharWidth() const
-    return self.uglySide.call('ritual_ZNK11QFontEngine12maxCharWidthEv')
 
   def minLeftBearing(self) -> float:
     """
@@ -4878,9 +4881,13 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     return glyph_metrics_t._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def boundingBox(self, glyph: int) -> glyph_metrics_t:
     """
-    Calls Qt's 'glyph_metrics_t QFontEngine::boundingBox(glyph_t glyph)'.
+    Qt's 'glyph_metrics_t QFontEngine::boundingBox(glyph_t glyph)', an
+    abstract method: a class built on QFontEngine writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#boundingBox
 
@@ -4897,12 +4904,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       A new cute glyph_metrics_t around the copy Qt gave back. Python owns
       it.
     """
-    #  glyph_metrics_t QFontEngine::boundingBox(glyph_t glyph)
-    address = self.uglySide.call(
-        'ritual_ZN11QFontEngine11boundingBoxEj', glyph,
-    )
-    from . import glyph_metrics_t
-    return glyph_metrics_t._cuteOwning(address)
 
   @overload(int, QTransform)
   def boundingBox(self, glyph: int, matrix: QTransform) -> glyph_metrics_t:

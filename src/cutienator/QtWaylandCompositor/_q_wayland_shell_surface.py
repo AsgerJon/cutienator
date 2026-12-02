@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -411,14 +411,17 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
 
   @overload(QWaylandQuickShellSurfaceItem)
   @overload(NoneType)
+  @abstract
   def createIntegration(
       self,
       item: Optional[QWaylandQuickShellSurfaceItem],
   ) -> Optional[QWaylandQuickShellIntegration]:
     """
-    Calls Qt's 'QWaylandQuickShellIntegration
+    Qt's 'QWaylandQuickShellIntegration
     *QWaylandShellSurface::createIntegration(QWaylandQuickShellSurfaceItem
-    *item)'.
+    *item)', an abstract method: a class built on QWaylandShellSurface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandshellsurface.html#createIntegration
@@ -437,16 +440,6 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWaylandQuickShellIntegration
-    #      *QWaylandShellSurface::createIntegration(
-    #      QWaylandQuickShellSurfaceItem *item)
-    address = self.uglySide.call(
-        'ritual_ZN20QWaylandShellSurface17createIntegrationEP29QWaylandQuic'
-        'kShellSurfaceItem',
-        self._addressOf(item),
-    )
-    from . import QWaylandQuickShellIntegration
-    return QWaylandQuickShellIntegration._cuteAt(address)
 
   def windowTypeChanged(self) -> None:
     """

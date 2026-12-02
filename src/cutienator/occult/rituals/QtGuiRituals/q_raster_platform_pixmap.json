@@ -110,6 +110,9 @@
     "ritual_get_21QRasterPlatformPixmap5image": ["address", "address"],
     "ritual_set_21QRasterPlatformPixmap5image": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN21QRasterPlatformPixmap16fromImageInPlaceER6QImage6QFlagsIN2Qt19ImageConversionFlagEE": [
+      "nothing", "address", "address", "int"
     ]
   }
 }

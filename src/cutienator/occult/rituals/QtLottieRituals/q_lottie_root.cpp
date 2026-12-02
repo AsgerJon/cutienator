@@ -30,11 +30,12 @@ typedef bool (*CuteQLottieRootCall3)(const void *, int, const QVariant *, int *)
 typedef int (*CuteQLottieRootCall4)(const void *, const QJsonObject *, int *);
 typedef bool (*CuteQLottieRootCall5)(const void *, int, int *);
 typedef void * (*CuteQLottieRootCall6)(const void *, const QString *, int *);
+typedef void (*CuteQLottieRootCall7)(const void *, QLottieRenderer *, int *);
 class CuteQLottieRoot : public QLottieRoot {
 public:
   using QLottieRoot::QLottieRoot;
   CuteQLottieRoot(const QLottieRoot & other) : QLottieRoot(other) {}
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QLottieBase5cloneEv")) {
@@ -63,6 +64,10 @@ public:
     }
     if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QLottieBase6renderER15QLottieRenderer")) {
+      taken[7] = call;
       return true;
     }
     return false;
@@ -146,6 +151,17 @@ public:
       if (handled) return static_cast<QLottieBase *>(given);
     }
     return QLottieBase::findChild(childName);
+  }
+
+  //  void QLottieBase::render(QLottieRenderer &renderer) const
+  void render(QLottieRenderer &renderer) const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQLottieRootCall7 call = reinterpret_cast<CuteQLottieRootCall7>(taken[7]);
+      call(this, &renderer, &handled);
+      if (handled) return;
+    }
+    QLottieBase::render(renderer);
   }
 };
 

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -467,46 +467,49 @@ class QAbstractGeoTileCache(QObject):
       ritual = 'ritual_own_ZNK21QAbstractGeoTileCache11memoryUsageEv'
     return self.uglySide.call(ritual)
 
+  @abstract
   def maxTextureUsage(self) -> int:
     """
-    Calls Qt's 'int QAbstractGeoTileCache::maxTextureUsage() const'.
+    Qt's 'int QAbstractGeoTileCache::maxTextureUsage() const', an abstract
+    method: a class built on QAbstractGeoTileCache writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#maxTextureUsage
     """
-    #  int QAbstractGeoTileCache::maxTextureUsage() const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractGeoTileCache15maxTextureUsageEv',
-    )
 
+  @abstract
   def minTextureUsage(self) -> int:
     """
-    Calls Qt's 'int QAbstractGeoTileCache::minTextureUsage() const'.
+    Qt's 'int QAbstractGeoTileCache::minTextureUsage() const', an abstract
+    method: a class built on QAbstractGeoTileCache writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#minTextureUsage
     """
-    #  int QAbstractGeoTileCache::minTextureUsage() const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractGeoTileCache15minTextureUsageEv',
-    )
 
+  @abstract
   def textureUsage(self) -> int:
     """
-    Calls Qt's 'int QAbstractGeoTileCache::textureUsage() const'.
+    Qt's 'int QAbstractGeoTileCache::textureUsage() const', an abstract
+    method: a class built on QAbstractGeoTileCache writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#textureUsage
     """
-    #  int QAbstractGeoTileCache::textureUsage() const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractGeoTileCache12textureUsageEv',
-    )
 
+  @abstract
   def costStrategyDisk(self) -> CostStrategy:
     """
-    Calls Qt's 'CostStrategy QAbstractGeoTileCache::costStrategyDisk()
-    const'.
+    Qt's 'CostStrategy QAbstractGeoTileCache::costStrategyDisk() const', an
+    abstract method: a class built on QAbstractGeoTileCache writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#costStrategyDisk
@@ -519,15 +522,14 @@ class QAbstractGeoTileCache(QObject):
       no name it is the member without a name that 'CostStrategy(number)'
       gives.
     """
-    #  CostStrategy QAbstractGeoTileCache::costStrategyDisk() const
-    return QAbstractGeoTileCache.CostStrategy(self.uglySide.call(
-        'ritual_ZNK21QAbstractGeoTileCache16costStrategyDiskEv',
-    ))
 
+  @abstract
   def costStrategyMemory(self) -> CostStrategy:
     """
-    Calls Qt's 'CostStrategy QAbstractGeoTileCache::costStrategyMemory()
-    const'.
+    Qt's 'CostStrategy QAbstractGeoTileCache::costStrategyMemory() const', an
+    abstract method: a class built on QAbstractGeoTileCache writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#costStrategyMemory
@@ -540,15 +542,14 @@ class QAbstractGeoTileCache(QObject):
       no name it is the member without a name that 'CostStrategy(number)'
       gives.
     """
-    #  CostStrategy QAbstractGeoTileCache::costStrategyMemory() const
-    return QAbstractGeoTileCache.CostStrategy(self.uglySide.call(
-        'ritual_ZNK21QAbstractGeoTileCache18costStrategyMemoryEv',
-    ))
 
+  @abstract
   def costStrategyTexture(self) -> CostStrategy:
     """
-    Calls Qt's 'CostStrategy QAbstractGeoTileCache::costStrategyTexture()
-    const'.
+    Qt's 'CostStrategy QAbstractGeoTileCache::costStrategyTexture() const',
+    an abstract method: a class built on QAbstractGeoTileCache writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#costStrategyTexture
@@ -561,10 +562,6 @@ class QAbstractGeoTileCache(QObject):
       no name it is the member without a name that 'CostStrategy(number)'
       gives.
     """
-    #  CostStrategy QAbstractGeoTileCache::costStrategyTexture() const
-    return QAbstractGeoTileCache.CostStrategy(self.uglySide.call(
-        'ritual_ZNK21QAbstractGeoTileCache19costStrategyTextureEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -612,10 +609,13 @@ class QAbstractGeoTileCache(QObject):
     self.uglySide.call(ritual, memoryUsage)
 
   @overload(int)
+  @abstract
   def setMinTextureUsage(self, textureUsage: int) -> None:
     """
-    Calls Qt's 'void QAbstractGeoTileCache::setMinTextureUsage(int
-    textureUsage)'.
+    Qt's 'void QAbstractGeoTileCache::setMinTextureUsage(int textureUsage)',
+    an abstract method: a class built on QAbstractGeoTileCache writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#setMinTextureUsage
@@ -626,17 +626,15 @@ class QAbstractGeoTileCache(QObject):
     textureUsage : int
       Passed on as it is.
     """
-    #  void QAbstractGeoTileCache::setMinTextureUsage(int textureUsage)
-    self.uglySide.call(
-        'ritual_ZN21QAbstractGeoTileCache18setMinTextureUsageEi',
-        textureUsage,
-    )
 
   @overload(int)
+  @abstract
   def setExtraTextureUsage(self, textureUsage: int) -> None:
     """
-    Calls Qt's 'void QAbstractGeoTileCache::setExtraTextureUsage(int
-    textureUsage)'.
+    Qt's 'void QAbstractGeoTileCache::setExtraTextureUsage(int
+    textureUsage)', an abstract method: a class built on
+    QAbstractGeoTileCache writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#setExtraTextureUsage
@@ -647,17 +645,15 @@ class QAbstractGeoTileCache(QObject):
     textureUsage : int
       Passed on as it is.
     """
-    #  void QAbstractGeoTileCache::setExtraTextureUsage(int textureUsage)
-    self.uglySide.call(
-        'ritual_ZN21QAbstractGeoTileCache20setExtraTextureUsageEi',
-        textureUsage,
-    )
 
   @overload(CostStrategy)
+  @abstract
   def setCostStrategyDisk(self, costStrategy: CostStrategy) -> None:
     """
-    Calls Qt's 'void QAbstractGeoTileCache::setCostStrategyDisk(CostStrategy
-    costStrategy)'.
+    Qt's 'void QAbstractGeoTileCache::setCostStrategyDisk(CostStrategy
+    costStrategy)', an abstract method: a class built on
+    QAbstractGeoTileCache writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#setCostStrategyDisk
@@ -668,19 +664,15 @@ class QAbstractGeoTileCache(QObject):
     costStrategy : CostStrategy
       Passed on as its number.
     """
-    #  void QAbstractGeoTileCache::setCostStrategyDisk(CostStrategy
-    #      costStrategy)
-    self.uglySide.call(
-        'ritual_ZN21QAbstractGeoTileCache19setCostStrategyDiskENS_12CostStr'
-        'ategyE',
-        costStrategy.value,
-    )
 
   @overload(CostStrategy)
+  @abstract
   def setCostStrategyMemory(self, costStrategy: CostStrategy) -> None:
     """
-    Calls Qt's 'void
-    QAbstractGeoTileCache::setCostStrategyMemory(CostStrategy costStrategy)'.
+    Qt's 'void QAbstractGeoTileCache::setCostStrategyMemory(CostStrategy
+    costStrategy)', an abstract method: a class built on
+    QAbstractGeoTileCache writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#setCostStrategyMemory
@@ -691,20 +683,15 @@ class QAbstractGeoTileCache(QObject):
     costStrategy : CostStrategy
       Passed on as its number.
     """
-    #  void QAbstractGeoTileCache::setCostStrategyMemory(CostStrategy
-    #      costStrategy)
-    self.uglySide.call(
-        'ritual_ZN21QAbstractGeoTileCache21setCostStrategyMemoryENS_12CostS'
-        'trategyE',
-        costStrategy.value,
-    )
 
   @overload(CostStrategy)
+  @abstract
   def setCostStrategyTexture(self, costStrategy: CostStrategy) -> None:
     """
-    Calls Qt's 'void
-    QAbstractGeoTileCache::setCostStrategyTexture(CostStrategy
-    costStrategy)'.
+    Qt's 'void QAbstractGeoTileCache::setCostStrategyTexture(CostStrategy
+    costStrategy)', an abstract method: a class built on
+    QAbstractGeoTileCache writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#setCostStrategyTexture
@@ -715,13 +702,6 @@ class QAbstractGeoTileCache(QObject):
     costStrategy : CostStrategy
       Passed on as its number.
     """
-    #  void QAbstractGeoTileCache::setCostStrategyTexture(CostStrategy
-    #      costStrategy)
-    self.uglySide.call(
-        'ritual_ZN21QAbstractGeoTileCache22setCostStrategyTextureENS_12Cost'
-        'StrategyE',
-        costStrategy.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -768,29 +748,34 @@ class QAbstractGeoTileCache(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def clearAll(self) -> None:
     """
-    Calls Qt's 'void QAbstractGeoTileCache::clearAll()'.
+    Qt's 'void QAbstractGeoTileCache::clearAll()', an abstract method: a
+    class built on QAbstractGeoTileCache writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#clearAll
     """
-    #  void QAbstractGeoTileCache::clearAll()
-    self.uglySide.call('ritual_ZN21QAbstractGeoTileCache8clearAllEv')
 
-  @overload(QGeoTileSpec, QByteArray, str)
   @overload(QGeoTileSpec, QByteArray, str, CacheAreas)
+  @abstract
   def insert(
       self,
       spec: QGeoTileSpec,
       bytes: QByteArray,
       format: str,
-      areas: CacheAreas = CacheAreas.AllCaches,
+      areas: CacheAreas,
   ) -> None:
     """
-    Calls Qt's 'void QAbstractGeoTileCache::insert(const QGeoTileSpec &spec,
-    const QByteArray &bytes, const QString &format,
-    QAbstractGeoTileCache::CacheAreas areas)'.
+    Qt's 'void QAbstractGeoTileCache::insert(const QGeoTileSpec &spec, const
+    QByteArray &bytes, const QString &format,
+    QAbstractGeoTileCache::CacheAreas areas)', an abstract method: a class
+    built on QAbstractGeoTileCache writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractgeotilecache.html#insert
 
@@ -809,17 +794,8 @@ class QAbstractGeoTileCache(QObject):
       Passed on as it is: a QString is made of it for the call.
 
     areas : CacheAreas
-      Passed on as its number. May be left out, as in Qt: it is then
-      CacheAreas.AllCaches.
+      Passed on as its number.
     """
-    #  void QAbstractGeoTileCache::insert(const QGeoTileSpec &spec, const
-    #      QByteArray &bytes, const QString &format,
-    #      QAbstractGeoTileCache::CacheAreas areas)
-    self.uglySide.call(
-        'ritual_ZN21QAbstractGeoTileCache6insertERK12QGeoTileSpecRK10QByteA'
-        'rrayRK7QString6QFlagsINS_9CacheAreaEE',
-        self._valueOf(spec), self._valueOf(bytes), format, areas.value,
-    )
 
   @overload(QGeoTileSpec, str)
   def handleError(self, spec: QGeoTileSpec, errorString: str) -> None:
@@ -851,24 +827,28 @@ class QAbstractGeoTileCache(QObject):
           'ecRK7QString')
     self.uglySide.call(ritual, self._valueOf(spec), errorString)
 
+  @abstract
   def init(self) -> None:
     """
-    Calls Qt's 'void QAbstractGeoTileCache::init()'.
+    Qt's 'void QAbstractGeoTileCache::init()', an abstract method: a class
+    built on QAbstractGeoTileCache writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractgeotilecache.html#init
     """
-    #  void QAbstractGeoTileCache::init()
-    self.uglySide.call('ritual_ZN21QAbstractGeoTileCache4initEv')
 
+  @abstract
   def printStats(self) -> None:
     """
-    Calls Qt's 'void QAbstractGeoTileCache::printStats()'.
+    Qt's 'void QAbstractGeoTileCache::printStats()', an abstract method: a
+    class built on QAbstractGeoTileCache writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#printStats
     """
-    #  void QAbstractGeoTileCache::printStats()
-    self.uglySide.call('ritual_ZN21QAbstractGeoTileCache10printStatsEv')
 
   @staticmethod
   def get(*__, **_) -> Never:

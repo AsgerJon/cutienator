@@ -66,83 +66,126 @@ struct OwnQRemoteObjectPackets_CodecBase : QRemoteObjectPackets::CodecBase {
 //  A QRemoteObjectPackets::CodecBase that Python can take functions over in. Every QRemoteObjectPackets::CodecBase
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef void (*CuteQRemoteObjectPackets_CodecBaseCall0)(const void *, const QRemoteObjectRootSource *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall0)(const void *, QDataStream *, QRemoteObjectPackets::ObjectInfoList *, int *);
 typedef void (*CuteQRemoteObjectPackets_CodecBaseCall1)(const void *, const QRemoteObjectRootSource *, int *);
-typedef void (*CuteQRemoteObjectPackets_CodecBaseCall2)(const void *, QRemoteObjectSourceBase *, int, int *);
-typedef void (*CuteQRemoteObjectPackets_CodecBaseCall3)(const void *, const QRemoteObjectSourceBase *, int, int *);
-typedef void (*CuteQRemoteObjectPackets_CodecBaseCall4)(const void *, const QString *, int *);
-typedef void (*CuteQRemoteObjectPackets_CodecBaseCall5)(const void *, const QString *, int *);
-typedef void (*CuteQRemoteObjectPackets_CodecBaseCall6)(const void *, const QString *, int, const QVariant *, int *);
-typedef void (*CuteQRemoteObjectPackets_CodecBaseCall7)(const void *, int *);
-typedef void (*CuteQRemoteObjectPackets_CodecBaseCall8)(const void *, const QString *, int *);
-typedef void (*CuteQRemoteObjectPackets_CodecBaseCall9)(const void *, const QString *, bool, int *);
-typedef const QByteArray * (*CuteQRemoteObjectPackets_CodecBaseCall10)(const void *, int *);
-typedef void (*CuteQRemoteObjectPackets_CodecBaseCall11)(const void *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall2)(const void *, const QRemoteObjectRootSource *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall3)(const void *, QRemoteObjectSourceBase *, int, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall4)(const void *, QDataStream *, int *, QVariant *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall5)(const void *, const QRemoteObjectSourceBase *, int, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall6)(const void *, const QString *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall7)(const void *, const QString *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall8)(const void *, QDataStream *, int *, int *, QVariantList *, int *, int *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall9)(const void *, const QString *, int, const QVariant *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall10)(const void *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall11)(const void *, const QString *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall12)(const void *, const QString *, bool, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall13)(const void *, QDataStream *, bool *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall14)(const void *, QDataStream *, QVariantList *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall15)(const void *, QDataStream *, int *, QVariant *, int *);
+typedef const QByteArray * (*CuteQRemoteObjectPackets_CodecBaseCall16)(const void *, int *);
+typedef void (*CuteQRemoteObjectPackets_CodecBaseCall17)(const void *, int *);
 class CuteQRemoteObjectPackets_CodecBase : public QRemoteObjectPackets::CodecBase {
 public:
   using QRemoteObjectPackets::CodecBase::CodecBase;
-  void *taken[12] = {};
+  void *taken[18] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase19serializeInitPacketEPK23QRemoteObjectRootSource")) {
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase27deserializeObjectListPacketER11QDataStreamR5QListINS_10ObjectInfoEE")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase26serializeInitDynamicPacketEPK23QRemoteObjectRootSource")) {
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase19serializeInitPacketEPK23QRemoteObjectRootSource")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase29serializePropertyChangePacketEP23QRemoteObjectSourceBasei")) {
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase26serializeInitDynamicPacketEPK23QRemoteObjectRootSource")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase17serializePropertyEPK23QRemoteObjectSourceBasei")) {
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase29serializePropertyChangePacketEP23QRemoteObjectSourceBasei")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase19serializePingPacketERK7QString")) {
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase31deserializePropertyChangePacketER11QDataStreamRiR8QVariant")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase19serializePongPacketERK7QString")) {
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase17serializePropertyEPK23QRemoteObjectSourceBasei")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase26serializeInvokeReplyPacketERK7QStringiRK8QVariant")) {
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase19serializePingPacketERK7QString")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase24serializeHandshakePacketEv")) {
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase19serializePongPacketERK7QString")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase27serializeRemoveObjectPacketERK7QString")) {
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase23deserializeInvokePacketER11QDataStreamRiS3_R5QListI8QVariantES3_S3_")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase24serializeAddObjectPacketERK7QStringb")) {
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase26serializeInvokeReplyPacketERK7QStringiRK8QVariant")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase10getPayloadEv")) {
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase24serializeHandshakePacketEv")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase5resetEv")) {
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase27serializeRemoveObjectPacketERK7QString")) {
       taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase24serializeAddObjectPacketERK7QStringb")) {
+      taken[12] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase26deserializeAddObjectPacketER11QDataStreamRb")) {
+      taken[13] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase21deserializeInitPacketER11QDataStreamR5QListI8QVariantE")) {
+      taken[14] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase28deserializeInvokeReplyPacketER11QDataStreamRiR8QVariant")) {
+      taken[15] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase10getPayloadEv")) {
+      taken[16] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QRemoteObjectPackets9CodecBase5resetEv")) {
+      taken[17] = call;
       return true;
     }
     return false;
   }
 
+  //  void QRemoteObjectPackets::CodecBase::deserializeObjectListPacket(QDa
+  //      taStream &in, ObjectInfoList &a1)
+  void deserializeObjectListPacket(
+      QDataStream &in,
+      QRemoteObjectPackets::ObjectInfoList &a1) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall0 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall0>(taken[0]);
+      cuteCall(this, &in, &a1, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
   //  void QRemoteObjectPackets::CodecBase::serializeInitPacket(const
   //      QRemoteObjectRootSource *a0)
   void serializeInitPacket(const QRemoteObjectRootSource *a0) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQRemoteObjectPackets_CodecBaseCall0 call = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall0>(taken[0]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall1 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall1>(taken[1]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -151,11 +194,11 @@ public:
   //      QRemoteObjectRootSource *a0)
   void serializeInitDynamicPacket(
       const QRemoteObjectRootSource *a0) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQRemoteObjectPackets_CodecBaseCall1 call = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall1>(taken[1]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall2 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall2>(taken[2]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -164,11 +207,25 @@ public:
   void serializePropertyChangePacket(
       QRemoteObjectSourceBase *source,
       int signalIndex) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQRemoteObjectPackets_CodecBaseCall2 call = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall2>(taken[2]);
-      call(this, source, signalIndex, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall3 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall3>(taken[3]);
+      cuteCall(this, source, signalIndex, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void QRemoteObjectPackets::CodecBase::deserializePropertyChangePacket
+  //      (QDataStream &in, int &index, QVariant &value)
+  void deserializePropertyChangePacket(
+      QDataStream &in,
+      int &index,
+      QVariant &value) override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall4 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall4>(taken[4]);
+      cuteCall(this, &in, &index, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -177,33 +234,52 @@ public:
   void serializeProperty(
       const QRemoteObjectSourceBase *source,
       int internalIndex) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQRemoteObjectPackets_CodecBaseCall3 call = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall3>(taken[3]);
-      call(this, source, internalIndex, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall5 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall5>(taken[5]);
+      cuteCall(this, source, internalIndex, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QRemoteObjectPackets::CodecBase::serializePingPacket(const
   //      QString &name)
   void serializePingPacket(const QString &name) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQRemoteObjectPackets_CodecBaseCall4 call = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall4>(taken[4]);
-      call(this, &name, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall6 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall6>(taken[6]);
+      cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QRemoteObjectPackets::CodecBase::serializePongPacket(const
   //      QString &name)
   void serializePongPacket(const QString &name) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQRemoteObjectPackets_CodecBaseCall5 call = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall5>(taken[5]);
-      call(this, &name, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall7 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall7>(taken[7]);
+      cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void
+  //      QRemoteObjectPackets::CodecBase::deserializeInvokePacket(QDataStr
+  //      eam &in, int &call, int &index, QVariantList &args, int
+  //      &serialId, int &propertyIndex)
+  void deserializeInvokePacket(
+      QDataStream &in,
+      int &call,
+      int &index,
+      QVariantList &args,
+      int &serialId,
+      int &propertyIndex) override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall8 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall8>(taken[8]);
+      cuteCall(this, &in, &call, &index, &args, &serialId, &propertyIndex, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -214,21 +290,21 @@ public:
       const QString &name,
       int ackedSerialId,
       const QVariant &value) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQRemoteObjectPackets_CodecBaseCall6 call = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall6>(taken[6]);
-      call(this, &name, ackedSerialId, &value, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall9 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall9>(taken[9]);
+      cuteCall(this, &name, ackedSerialId, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QRemoteObjectPackets::CodecBase::serializeHandshakePacket()
   void serializeHandshakePacket() override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQRemoteObjectPackets_CodecBaseCall7 call = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall10 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall10>(taken[10]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -236,11 +312,11 @@ public:
   //      QRemoteObjectPackets::CodecBase::serializeRemoveObjectPacket(cons
   //      t QString &name)
   void serializeRemoveObjectPacket(const QString &name) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQRemoteObjectPackets_CodecBaseCall8 call = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall8>(taken[8]);
-      call(this, &name, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall11 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall11>(taken[11]);
+      cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -249,32 +325,71 @@ public:
   void serializeAddObjectPacket(
       const QString &name,
       bool isDynamic) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQRemoteObjectPackets_CodecBaseCall9 call = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall9>(taken[9]);
-      call(this, &name, isDynamic, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall12 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall12>(taken[12]);
+      cuteCall(this, &name, isDynamic, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void QRemoteObjectPackets::CodecBase::deserializeAddObjectPacket(QDat
+  //      aStream &a0, bool &isDynamic)
+  void deserializeAddObjectPacket(
+      QDataStream &a0,
+      bool &isDynamic) override {
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall13 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall13>(taken[13]);
+      cuteCall(this, &a0, &isDynamic, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void
+  //      QRemoteObjectPackets::CodecBase::deserializeInitPacket(QDataStrea
+  //      m &a0, QVariantList &a1)
+  void deserializeInitPacket(QDataStream &a0, QVariantList &a1) override {
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall14 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall14>(taken[14]);
+      cuteCall(this, &a0, &a1, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void QRemoteObjectPackets::CodecBase::deserializeInvokeReplyPacket(QD
+  //      ataStream &in, int &ackedSerialId, QVariant &value)
+  void deserializeInvokeReplyPacket(
+      QDataStream &in,
+      int &ackedSerialId,
+      QVariant &value) override {
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall15 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall15>(taken[15]);
+      cuteCall(this, &in, &ackedSerialId, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  const QByteArray &QRemoteObjectPackets::CodecBase::getPayload()
   const QByteArray &getPayload() override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQRemoteObjectPackets_CodecBaseCall10 call = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall10>(taken[10]);
-      const QByteArray * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall16 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall16>(taken[16]);
+      const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return {};
   }
 
   //  void QRemoteObjectPackets::CodecBase::reset()
   void reset() override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQRemoteObjectPackets_CodecBaseCall11 call = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall11>(taken[11]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectPackets_CodecBaseCall17 cuteCall = reinterpret_cast<CuteQRemoteObjectPackets_CodecBaseCall17>(taken[17]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRemoteObjectPackets::CodecBase::reset();
   }

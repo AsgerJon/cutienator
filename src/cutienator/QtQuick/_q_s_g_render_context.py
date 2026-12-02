@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -909,16 +909,14 @@ class QSGRenderContext(QObject):
       ritual = 'ritual_own_ZNK16QSGRenderContext7isValidEv'
     return self.uglySide.call(ritual)
 
-  @overload(QImage)
   @overload(QImage, int)
-  def createTexture(
-      self,
-      image: QImage,
-      flags: int = 1,
-  ) -> Optional[QSGTexture]:
+  @abstract
+  def createTexture(self, image: QImage, flags: int) -> Optional[QSGTexture]:
     """
-    Calls Qt's 'QSGTexture *QSGRenderContext::createTexture(const QImage
-    &image, uint flags) const'.
+    Qt's 'QSGTexture *QSGRenderContext::createTexture(const QImage &image,
+    uint flags) const', an abstract method: a class built on QSGRenderContext
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrendercontext.html#createTexture
@@ -931,7 +929,7 @@ class QSGRenderContext(QObject):
       own.
 
     flags : int
-      Passed on as it is. May be left out, as in Qt: it is then 1.
+      Passed on as it is.
 
     Returns
     -------
@@ -940,14 +938,6 @@ class QSGRenderContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGTexture *QSGRenderContext::createTexture(const QImage &image, uint
-    #      flags) const
-    address = self.uglySide.call(
-        'ritual_ZNK16QSGRenderContext13createTextureERK6QImagej',
-        self._valueOf(image), flags,
-    )
-    from . import QSGTexture
-    return QSGTexture._cuteAt(address)
 
   @overload(QSGCompressedTextureFactory)
   @overload(NoneType)
@@ -990,17 +980,17 @@ class QSGRenderContext(QObject):
     from . import QSGTexture
     return QSGTexture._cuteAt(address)
 
+  @abstract
   def maxTextureSize(self) -> int:
     """
-    Calls Qt's 'int QSGRenderContext::maxTextureSize() const'.
+    Qt's 'int QSGRenderContext::maxTextureSize() const', an abstract method:
+    a class built on QSGRenderContext writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrendercontext.html#maxTextureSize
     """
-    #  int QSGRenderContext::maxTextureSize() const
-    return self.uglySide.call(
-        'ritual_ZNK16QSGRenderContext14maxTextureSizeEv',
-    )
 
   def rhi(self) -> Optional[QRhi]:
     """
@@ -1246,10 +1236,13 @@ class QSGRenderContext(QObject):
 
   @overload(QSGRenderer)
   @overload(NoneType)
+  @abstract
   def renderNextFrame(self, renderer: Optional[QSGRenderer]) -> None:
     """
-    Calls Qt's 'void QSGRenderContext::renderNextFrame(QSGRenderer
-    *renderer)'.
+    Qt's 'void QSGRenderContext::renderNextFrame(QSGRenderer *renderer)', an
+    abstract method: a class built on QSGRenderContext writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrendercontext.html#renderNextFrame
@@ -1261,11 +1254,6 @@ class QSGRenderContext(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGRenderContext::renderNextFrame(QSGRenderer *renderer)
-    self.uglySide.call(
-        'ritual_ZN16QSGRenderContext15renderNextFrameEP11QSGRenderer',
-        self._addressOf(renderer),
-    )
 
   @overload(QSGRenderer)
   @overload(NoneType)
@@ -1461,17 +1449,18 @@ class QSGRenderContext(QObject):
     from . import QSGTexture
     return QSGTexture._cuteAt(address)
 
-  @overload()
   @overload(QSGRendererInterface.RenderMode)
+  @abstract
   def createRenderer(
       self,
-      renderMode: QSGRendererInterface.RenderMode = (
-          QSGRendererInterface.RenderMode.RenderMode2D),
+      renderMode: QSGRendererInterface.RenderMode,
   ) -> Optional[QSGRenderer]:
     """
-    Calls Qt's 'QSGRenderer
+    Qt's 'QSGRenderer
     *QSGRenderContext::createRenderer(QSGRendererInterface::RenderMode
-    renderMode)'.
+    renderMode)', an abstract method: a class built on QSGRenderContext
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrendercontext.html#createRenderer
@@ -1480,8 +1469,7 @@ class QSGRenderContext(QObject):
     ----------
 
     renderMode : QSGRendererInterface.RenderMode
-      Passed on as its number. May be left out, as in Qt: it is then
-      QSGRendererInterface.RenderMode.RenderMode2D.
+      Passed on as its number.
 
     Returns
     -------
@@ -1490,16 +1478,6 @@ class QSGRenderContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGRenderer
-    #      *QSGRenderContext::createRenderer(QSGRendererInterface::RenderMode
-    #      renderMode)
-    address = self.uglySide.call(
-        'ritual_ZN16QSGRenderContext14createRendererEN20QSGRendererInterfac'
-        'e10RenderModeE',
-        renderMode.value,
-    )
-    from . import QSGRenderer
-    return QSGRenderer._cuteAt(address)
 
   @overload(QFontEngine)
   @overload(NoneType)

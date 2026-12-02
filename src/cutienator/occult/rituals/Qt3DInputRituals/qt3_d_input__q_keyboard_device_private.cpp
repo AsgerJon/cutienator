@@ -185,10 +185,13 @@ inline QKeyboardDevicePrivate::QKeyboardDevicePrivate()
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQt3DInput_QKeyboardDevicePrivateCall0)(const void *, Qt3DCore::QScene *, int *);
 typedef void (*CuteQt3DInput_QKeyboardDevicePrivateCall1)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQt3DInput_QKeyboardDevicePrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQt3DInput_QKeyboardDevicePrivate : public Qt3DInput::QKeyboardDevicePrivate {
 public:
   using Qt3DInput::QKeyboardDevicePrivate::QKeyboardDevicePrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN8Qt3DCore12QNodePrivate8setSceneEPNS_6QSceneE")) {
@@ -199,6 +202,12 @@ public:
       taken[1] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -223,6 +232,19 @@ public:
     }
     Qt3DCore::QNodePrivate::update();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQt3DInput_QKeyboardDevicePrivateCall2 call = reinterpret_cast<CuteQt3DInput_QKeyboardDevicePrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  Qt3DInput::QKeyboardDevicePrivate::QKeyboardDevicePrivate()

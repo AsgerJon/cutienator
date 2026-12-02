@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -494,14 +494,16 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK20QPlatformMediaPlayer11mediaStatusEv',
     ))
 
+  @abstract
   def duration(self) -> int:
     """
-    Calls Qt's 'qint64 QPlatformMediaPlayer::duration() const'.
+    Qt's 'qint64 QPlatformMediaPlayer::duration() const', an abstract method:
+    a class built on QPlatformMediaPlayer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmediaplayer.html#duration
     """
-    #  qint64 QPlatformMediaPlayer::duration() const
-    return self.uglySide.call('ritual_ZNK20QPlatformMediaPlayer8durationEv')
 
   def position(self) -> int:
     """
@@ -515,17 +517,17 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK20QPlatformMediaPlayer8positionEv'
     return self.uglySide.call(ritual)
 
+  @abstract
   def bufferProgress(self) -> float:
     """
-    Calls Qt's 'float QPlatformMediaPlayer::bufferProgress() const'.
+    Qt's 'float QPlatformMediaPlayer::bufferProgress() const', an abstract
+    method: a class built on QPlatformMediaPlayer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediaplayer.html#bufferProgress
     """
-    #  float QPlatformMediaPlayer::bufferProgress() const
-    return self.uglySide.call(
-        'ritual_ZNK20QPlatformMediaPlayer14bufferProgressEv',
-    )
 
   def isAudioAvailable(self) -> bool:
     """
@@ -566,10 +568,13 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK20QPlatformMediaPlayer10isSeekableEv'
     return self.uglySide.call(ritual)
 
+  @abstract
   def availablePlaybackRanges(self) -> QMediaTimeRange:
     """
-    Calls Qt's 'QMediaTimeRange
-    QPlatformMediaPlayer::availablePlaybackRanges() const'.
+    Qt's 'QMediaTimeRange QPlatformMediaPlayer::availablePlaybackRanges()
+    const', an abstract method: a class built on QPlatformMediaPlayer writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediaplayer.html#availablePlaybackRanges
@@ -581,28 +586,26 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
       A new cute QMediaTimeRange around the copy Qt gave back. Python owns
       it.
     """
-    #  QMediaTimeRange QPlatformMediaPlayer::availablePlaybackRanges() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QPlatformMediaPlayer23availablePlaybackRangesEv',
-    )
-    from . import QMediaTimeRange
-    return QMediaTimeRange._cuteOwning(address)
 
+  @abstract
   def playbackRate(self) -> float:
     """
-    Calls Qt's 'qreal QPlatformMediaPlayer::playbackRate() const'.
+    Qt's 'qreal QPlatformMediaPlayer::playbackRate() const', an abstract
+    method: a class built on QPlatformMediaPlayer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediaplayer.html#playbackRate
     """
-    #  qreal QPlatformMediaPlayer::playbackRate() const
-    return self.uglySide.call(
-        'ritual_ZNK20QPlatformMediaPlayer12playbackRateEv',
-    )
 
+  @abstract
   def media(self) -> QUrl:
     """
-    Calls Qt's 'QUrl QPlatformMediaPlayer::media() const'.
+    Qt's 'QUrl QPlatformMediaPlayer::media() const', an abstract method: a
+    class built on QPlatformMediaPlayer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmediaplayer.html#media
 
@@ -612,14 +615,14 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     QUrl
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
-    #  QUrl QPlatformMediaPlayer::media() const
-    address = self.uglySide.call('ritual_ZNK20QPlatformMediaPlayer5mediaEv')
-    from ..QtCore import QUrl
-    return QUrl._cuteOwning(address)
 
+  @abstract
   def mediaStream(self) -> Optional[QIODevice]:
     """
-    Calls Qt's 'const QIODevice *QPlatformMediaPlayer::mediaStream() const'.
+    Qt's 'const QIODevice *QPlatformMediaPlayer::mediaStream() const', an
+    abstract method: a class built on QPlatformMediaPlayer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediaplayer.html#mediaStream
@@ -631,12 +634,6 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QIODevice *QPlatformMediaPlayer::mediaStream() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QPlatformMediaPlayer11mediaStreamEv',
-    )
-    from ..QtCore import QIODevice
-    return QIODevice._cuteAt(address)
 
   def streamPlaybackSupported(self) -> bool:
     """
@@ -899,9 +896,13 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
+  @abstract
   def setPosition(self, position: int) -> None:
     """
-    Calls Qt's 'void QPlatformMediaPlayer::setPosition(qint64 position)'.
+    Qt's 'void QPlatformMediaPlayer::setPosition(qint64 position)', an
+    abstract method: a class built on QPlatformMediaPlayer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediaplayer.html#setPosition
@@ -912,15 +913,15 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     position : int
       Passed on as it is.
     """
-    #  void QPlatformMediaPlayer::setPosition(qint64 position)
-    self.uglySide.call(
-        'ritual_ZN20QPlatformMediaPlayer11setPositionEx', position,
-    )
 
   @overload(float)
+  @abstract
   def setPlaybackRate(self, rate: float) -> None:
     """
-    Calls Qt's 'void QPlatformMediaPlayer::setPlaybackRate(qreal rate)'.
+    Qt's 'void QPlatformMediaPlayer::setPlaybackRate(qreal rate)', an
+    abstract method: a class built on QPlatformMediaPlayer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediaplayer.html#setPlaybackRate
@@ -931,17 +932,16 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     rate : float
       Passed on as it is.
     """
-    #  void QPlatformMediaPlayer::setPlaybackRate(qreal rate)
-    self.uglySide.call(
-        'ritual_ZN20QPlatformMediaPlayer15setPlaybackRateEd', rate,
-    )
 
   @overload(QUrl, QIODevice)
   @overload(QUrl, NoneType)
+  @abstract
   def setMedia(self, media: QUrl, stream: Optional[QIODevice]) -> None:
     """
-    Calls Qt's 'void QPlatformMediaPlayer::setMedia(const QUrl &media,
-    QIODevice *stream)'.
+    Qt's 'void QPlatformMediaPlayer::setMedia(const QUrl &media, QIODevice
+    *stream)', an abstract method: a class built on QPlatformMediaPlayer
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmediaplayer.html#setMedia
 
@@ -955,12 +955,6 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformMediaPlayer::setMedia(const QUrl &media, QIODevice
-    #      *stream)
-    self.uglySide.call(
-        'ritual_ZN20QPlatformMediaPlayer8setMediaERK4QUrlP9QIODevice',
-        self._valueOf(media), self._addressOf(stream),
-    )
 
   @overload(QPlatformAudioOutput)
   @overload(NoneType)
@@ -1022,9 +1016,13 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
 
   @overload(QVideoSink)
   @overload(NoneType)
+  @abstract
   def setVideoSink(self, sink: Optional[QVideoSink]) -> None:
     """
-    Calls Qt's 'void QPlatformMediaPlayer::setVideoSink(QVideoSink *a0)'.
+    Qt's 'void QPlatformMediaPlayer::setVideoSink(QVideoSink *a0)', an
+    abstract method: a class built on QPlatformMediaPlayer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediaplayer.html#setVideoSink
@@ -1036,11 +1034,6 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformMediaPlayer::setVideoSink(QVideoSink *a0)
-    self.uglySide.call(
-        'ritual_ZN20QPlatformMediaPlayer12setVideoSinkEP10QVideoSink',
-        self._addressOf(sink),
-    )
 
   @overload(TrackType, int)
   def setActiveTrack(self, a0: TrackType, a1: int) -> None:
@@ -1198,32 +1191,38 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def play(self) -> None:
     """
-    Calls Qt's 'void QPlatformMediaPlayer::play()'.
+    Qt's 'void QPlatformMediaPlayer::play()', an abstract method: a class
+    built on QPlatformMediaPlayer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmediaplayer.html#play
     """
-    #  void QPlatformMediaPlayer::play()
-    self.uglySide.call('ritual_ZN20QPlatformMediaPlayer4playEv')
 
+  @abstract
   def pause(self) -> None:
     """
-    Calls Qt's 'void QPlatformMediaPlayer::pause()'.
+    Qt's 'void QPlatformMediaPlayer::pause()', an abstract method: a class
+    built on QPlatformMediaPlayer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmediaplayer.html#pause
     """
-    #  void QPlatformMediaPlayer::pause()
-    self.uglySide.call('ritual_ZN20QPlatformMediaPlayer5pauseEv')
 
+  @abstract
   def stop(self) -> None:
     """
-    Calls Qt's 'void QPlatformMediaPlayer::stop()'.
+    Qt's 'void QPlatformMediaPlayer::stop()', an abstract method: a class
+    built on QPlatformMediaPlayer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmediaplayer.html#stop
     """
-    #  void QPlatformMediaPlayer::stop()
-    self.uglySide.call('ritual_ZN20QPlatformMediaPlayer4stopEv')
 
   @overload(TrackType)
   def trackCount(self, a0: TrackType) -> int:

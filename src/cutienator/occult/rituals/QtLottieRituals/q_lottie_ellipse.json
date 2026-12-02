@@ -39,6 +39,9 @@
     "ritual_get_14QLottieEllipse10m_position": ["address", "address"],
     "ritual_set_14QLottieEllipse10m_position": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK14QLottieEllipse6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

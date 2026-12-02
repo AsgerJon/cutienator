@@ -91,6 +91,9 @@
     "ritual_get_27QQmlAbstractProfilerAdapter7running": ["bool", "address"],
     "ritual_set_27QQmlAbstractProfilerAdapter7running": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN27QQmlAbstractProfilerAdapterC1EP7QObject": [
+      "address", "address"
     ]
   }
 }

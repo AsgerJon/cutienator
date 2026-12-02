@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -347,15 +347,18 @@ class QQmlPropertyToUnbindablePropertyBinding(QQmlAbstractBinding):
 
   @overload(QMetaObject, QMetaProperty)
   @overload(NoneType, QMetaProperty)
+  @abstract
   def captureProperty(
       self,
       sourceMetaObject: Optional[QMetaObject],
       sourceProperty: QMetaProperty,
   ) -> None:
     """
-    Calls Qt's 'void
-    QQmlPropertyToUnbindablePropertyBinding::captureProperty(const
-    QMetaObject *sourceMetaObject, const QMetaProperty &sourceProperty)'.
+    Qt's 'void QQmlPropertyToUnbindablePropertyBinding::captureProperty(const
+    QMetaObject *sourceMetaObject, const QMetaProperty &sourceProperty)', an
+    abstract method: a class built on QQmlPropertyToUnbindablePropertyBinding
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlpropertytounbindablepropertybinding.html
@@ -371,13 +374,3 @@ class QQmlPropertyToUnbindablePropertyBinding(QQmlAbstractBinding):
       Passed on as a value: Qt reads the C++ QMetaProperty, which stays
       Python's own.
     """
-    #  void QQmlPropertyToUnbindablePropertyBinding::captureProperty(const
-    #      QMetaObject *sourceMetaObject, const QMetaProperty
-    #      &sourceProperty)
-    self._callAs(
-        'QQmlPropertyToUnbindablePropertyBinding',
-        'ritual_ZN39QQmlPropertyToUnbindablePropertyBinding15capturePropert'
-        'yEPK11QMetaObjectRK13QMetaProperty',
-        self._addressOf(sourceMetaObject, 'QMetaObject'),
-        self._valueOf(sourceProperty),
-    )

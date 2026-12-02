@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import abstract
+
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -179,10 +181,14 @@ class QRtAudioEngineVoice(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def format(self) -> QAudioFormat:
     """
-    Calls Qt's 'const QAudioFormat
-    &QtMultimediaPrivate::QRtAudioEngineVoice::format()'.
+    Qt's 'const QAudioFormat
+    &QtMultimediaPrivate::QRtAudioEngineVoice::format()', an abstract method:
+    a class built on QRtAudioEngineVoice writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtmultimediaprivate-qrtaudioenginevoice.html
@@ -193,12 +199,6 @@ class QRtAudioEngineVoice(CuteMixin, metaclass=MetaCute):
     QAudioFormat
       A new cute QAudioFormat around the copy Qt gave back. Python owns it.
     """
-    #  const QAudioFormat &QtMultimediaPrivate::QRtAudioEngineVoice::format()
-    address = self.uglySide.call(
-        'ritual_ZN19QtMultimediaPrivate19QRtAudioEngineVoice6formatEv',
-    )
-    from . import QAudioFormat
-    return QAudioFormat._cuteOwning(address)
 
   @staticmethod
   def isActive(*__, **_) -> Never:

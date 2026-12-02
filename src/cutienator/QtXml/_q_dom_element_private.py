@@ -816,10 +816,10 @@ class QDomElementPrivate(QDomNodePrivate):
       Passed on as it is.
     """
     #  void QDomElementPrivate::save(QTextStream &s, int a1, int a2) const
-    self.uglySide.call(
-        'ritual_ZNK18QDomElementPrivate4saveER11QTextStreamii',
-        self._addressOf(s), depth, indent,
-    )
+    ritual = 'ritual_ZNK18QDomElementPrivate4saveER11QTextStreamii'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18QDomElementPrivate4saveER11QTextStreamii'
+    self.uglySide.call(ritual, self._addressOf(s), depth, indent)
 
   @overload(QTextStream, int, int)
   def afterSave(self, s: QTextStream, depth: int, indent: int) -> None:
@@ -844,7 +844,8 @@ class QDomElementPrivate(QDomNodePrivate):
     """
     #  void QDomElementPrivate::afterSave(QTextStream &s, int a1, int a2)
     #      const
-    self.uglySide.call(
-        'ritual_ZNK18QDomElementPrivate9afterSaveER11QTextStreamii',
-        self._addressOf(s), depth, indent,
-    )
+    ritual = 'ritual_ZNK18QDomElementPrivate9afterSaveER11QTextStreamii'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18QDomElementPrivate9afterSaveER11QTextStreamii')
+    self.uglySide.call(ritual, self._addressOf(s), depth, indent)

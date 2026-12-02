@@ -26,6 +26,12 @@
     "ritual_get_9QSvgImage7m_image": ["address", "address"],
     "ritual_set_9QSvgImage7m_image": ["nothing", "address", "address"],
     "ritual_get_9QSvgImage8m_bounds": ["address", "address"],
-    "ritual_set_9QSvgImage8m_bounds": ["nothing", "address", "address"]
+    "ritual_set_9QSvgImage8m_bounds": ["nothing", "address", "address"],
+    "ritual_own_ZN9QSvgImage11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZNK9QSvgImage14internalBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
+    ]
   }
 }

@@ -604,6 +604,231 @@ inline void QDomDocumentTypePrivate::init()
     }
 }
 #endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 3221, as local:qdom.cpp:quotedValue
+#if QT_CONFIG(dom)
+static QString quotedValue(const QString &data)
+{
+    QChar quote = data.indexOf(u'\'') == -1 ? u'\'' : u'"';
+    return quote + data + quote;
+}
+#endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 1050, as _ZN15QDomNodePrivateC2EP19QDomDocumentPrivatePS_
+#if QT_CONFIG(dom)
+inline QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate *doc, QDomNodePrivate *par) : ref(1)
+{
+    if (par)
+        setParent(par);
+    else
+        setOwnerDocument(doc);
+    prev = nullptr;
+    next = nullptr;
+    first = nullptr;
+    last = nullptr;
+    createdWithDom1Interface = true;
+    lineNumber = -1;
+    columnNumber = -1;
+}
+#endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 1088, as _ZN15QDomNodePrivateD2Ev
+#if QT_CONFIG(dom)
+inline QDomNodePrivate::~QDomNodePrivate()
+{
+    QDomNodePrivate *p = this;
+
+    // post-order depth-first-search; visitation is deletion (avoids recursion)
+    while (true) {
+        if (QDomNodePrivate *c = p->first) {
+            p->first = c->next;          // peel firstChild off p
+            if (c->ref.deref())
+                c->setNoParent();        // survivor: detach, don't descend
+            else
+                p = c;                   // descend; c's parent() remembers p
+        } else {                         // p ran out of children (= is a leaf now)
+            if (p == this)
+                break;                   // we're done, don't `delete this`
+            delete std::exchange(p, p->parent());  // deletes and ascends
+        }
+    }
+}
+#endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 3227, as _ZNK23QDomDocumentTypePrivate4saveER11QTextStreamii
+#if QT_CONFIG(dom)
+inline void QDomDocumentTypePrivate::save(QTextStream& s, int, int indent) const
+{
+    if (name.isEmpty())
+        return;
+
+    s << "<!DOCTYPE " << name;
+
+    if (!publicId.isNull()) {
+        s << " PUBLIC " << quotedValue(publicId);
+        if (!systemId.isNull()) {
+            s << ' ' << quotedValue(systemId);
+        }
+    } else if (!systemId.isNull()) {
+        s << " SYSTEM " << quotedValue(systemId);
+    }
+
+    if (entities->length()>0 || notations->length()>0) {
+        s << " [" << Qt::endl;
+
+        auto it2 = notations->map.constBegin();
+        for (; it2 != notations->map.constEnd(); ++it2)
+            it2.value()->saveSubTree(it2.value(), s, 0, indent);
+
+        auto it = entities->map.constBegin();
+        for (; it != entities->map.constEnd(); ++it)
+            it.value()->saveSubTree(it.value(), s, 0, indent);
+
+        s << ']';
+    }
+
+    s << '>' << Qt::endl;
+}
+#endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 1454, as _ZN15QDomNodePrivate11appendChildEPS_
+#if QT_CONFIG(dom)
+inline QDomNodePrivate* QDomNodePrivate::appendChild(QDomNodePrivate* newChild)
+{
+    // No reference manipulation needed. Done in insertAfter.
+    return insertAfter(newChild, nullptr);
+}
+#endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 1472, as _ZN15QDomNodePrivate9cloneNodeEb
+#if QT_CONFIG(dom)
+inline QDomNodePrivate* QDomNodePrivate::cloneNode(bool deep)
+{
+    QDomNodePrivate* p = new QDomNodePrivate(this, deep);
+    // We are not interested in this node
+    p->ref.deref();
+    return p;
+}
+#endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 1065, as _ZN15QDomNodePrivateC2EPS_b
+#if QT_CONFIG(dom)
+inline QDomNodePrivate::QDomNodePrivate(QDomNodePrivate *n, bool deep) : ref(1)
+{
+    setOwnerDocument(n->ownerDocument());
+    prev = nullptr;
+    next = nullptr;
+    first = nullptr;
+    last = nullptr;
+
+    name = n->name;
+    value = n->value;
+    prefix = n->prefix;
+    namespaceURI = n->namespaceURI;
+    createdWithDom1Interface = n->createdWithDom1Interface;
+    lineNumber = -1;
+    columnNumber = -1;
+
+    if (!deep)
+        return;
+
+    for (QDomNodePrivate* x = n->first; x; x = x->next)
+        appendChild(x->cloneNode(true));
+}
+#endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 1044, as _ZN15QDomNodePrivate16setOwnerDocumentEP19QDomDocumentPrivate
+#if QT_CONFIG(dom)
+inline void QDomNodePrivate::setOwnerDocument(QDomDocumentPrivate *doc)
+{
+    ownerNode = doc;
+    hasParent = false;
+}
+#endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 3556, as _ZN24QDomCharacterDataPrivate10appendDataERK7QString
+#if QT_CONFIG(dom)
+inline void QDomCharacterDataPrivate::appendData(const QString& arg)
+{
+    value += arg;
+}
+#endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 1509, as _ZNK15QDomNodePrivate11saveSubTreeEPKS_R11QTextStreamii
+#if QT_CONFIG(dom)
+inline void QDomNodePrivate::saveSubTree(const QDomNodePrivate *n, QTextStream &s,
+                                  int depth, int indent) const
+{
+    if (!n)
+        return;
+
+    const QDomNodePrivate *root = n->first;
+    n->save(s, depth, indent);
+    if (root) {
+        const int branchDepth = depth + 1;
+        int layerDepth = 0;
+        while (root) {
+            root->save(s, layerDepth + branchDepth, indent);
+            // A flattened (non-recursive) depth-first walk through the node tree.
+            if (root->first) {
+                layerDepth ++;
+                root = root->first;
+                continue;
+            }
+            root->afterSave(s, layerDepth + branchDepth, indent);
+            const QDomNodePrivate *prev = root;
+            root = root->next;
+            // Close QDomElementPrivate groups
+            while (!root && (layerDepth > 0)) {
+                root = prev->parent();
+                layerDepth --;
+                root->afterSave(s, layerDepth + branchDepth, indent);
+                prev = root;
+                root = root->next;
+            }
+        }
+        Q_ASSERT(layerDepth == 0);
+    }
+    n->afterSave(s, depth, indent);
+}
+#endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 2805, as _ZNK23QDomNamedNodeMapPrivate6lengthEv
+#if QT_CONFIG(dom)
+inline int QDomNamedNodeMapPrivate::length() const
+{
+    return map.size();
+}
+#endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 3101, as _ZN23QDomDocumentTypePrivateC1EP19QDomDocumentPrivateP15QDomNodePrivate
+#if QT_CONFIG(dom)
+inline QDomDocumentTypePrivate::QDomDocumentTypePrivate(QDomDocumentPrivate* doc, QDomNodePrivate* parent)
+    : QDomNodePrivate(doc, parent)
+{
+    init();
+}
+#endif  // QT_CONFIG(dom)
+
+//  from src/xml/dom/qdom.cpp, line 3107, as _ZN23QDomDocumentTypePrivateC1EPS_b
+#if QT_CONFIG(dom)
+inline QDomDocumentTypePrivate::QDomDocumentTypePrivate(QDomDocumentTypePrivate* n, bool deep)
+    : QDomNodePrivate(n, deep)
+{
+    init();
+    // Refill the maps with our new children
+    QDomNodePrivate* p = first;
+    while (p) {
+        if (p->isEntity())
+            // Don't use normal insert function since we would create infinite recursion
+            entities->map.insert(p->nodeName(), p);
+        if (p->isNotation())
+            // Don't use normal insert function since we would create infinite recursion
+            notations->map.insert(p->nodeName(), p);
+        p = p->next;
+    }
+}
+#endif  // QT_CONFIG(dom)
 //  -----------------------------------------------------------------------
 
 //  A QDomDocumentTypePrivate that Python can take functions over in. Every QDomDocumentTypePrivate
@@ -631,19 +856,25 @@ typedef void * (*CuteQDomDocumentTypePrivateCall5)(const void *, QDomNodePrivate
 typedef int (*CuteQDomDocumentTypePrivateCall6)(const void *, int *);
 #endif  // QT_CONFIG(dom)
 #if QT_CONFIG(dom)
-typedef void (*CuteQDomDocumentTypePrivateCall7)(const void *, const QString *, int *);
+typedef void (*CuteQDomDocumentTypePrivateCall7)(const void *, QTextStream *, int, int, int *);
 #endif  // QT_CONFIG(dom)
 #if QT_CONFIG(dom)
-typedef void (*CuteQDomDocumentTypePrivateCall8)(const void *, int *);
+typedef void (*CuteQDomDocumentTypePrivateCall8)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(dom)
 #if QT_CONFIG(dom)
 typedef void (*CuteQDomDocumentTypePrivateCall9)(const void *, int *);
+#endif  // QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+typedef void (*CuteQDomDocumentTypePrivateCall10)(const void *, int *);
+#endif  // QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+typedef void (*CuteQDomDocumentTypePrivateCall11)(const void *, QTextStream *, int, int, int *);
 #endif  // QT_CONFIG(dom)
 class CuteQDomDocumentTypePrivate : public QDomDocumentTypePrivate {
 public:
   using QDomDocumentTypePrivate::QDomDocumentTypePrivate;
   CuteQDomDocumentTypePrivate(const QDomDocumentTypePrivate & other) : QDomDocumentTypePrivate(other) {}
-  void *taken[10] = {};
+  void *taken[12] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(dom)
@@ -689,20 +920,32 @@ public:
     }
 #endif  // QT_CONFIG(dom)
 #if QT_CONFIG(dom)
-    if (!std::strcmp(key, "_ZN15QDomNodePrivate12setNodeValueERK7QString")) {
+    if (!std::strcmp(key, "_ZNK15QDomNodePrivate4saveER11QTextStreamii")) {
       taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(dom)
 #if QT_CONFIG(dom)
-    if (!std::strcmp(key, "_ZN15QDomNodePrivate9normalizeEv")) {
+    if (!std::strcmp(key, "_ZN15QDomNodePrivate12setNodeValueERK7QString")) {
       taken[8] = call;
       return true;
     }
 #endif  // QT_CONFIG(dom)
 #if QT_CONFIG(dom)
-    if (!std::strcmp(key, "_ZN15QDomNodePrivate5clearEv")) {
+    if (!std::strcmp(key, "_ZN15QDomNodePrivate9normalizeEv")) {
       taken[9] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+    if (!std::strcmp(key, "_ZN15QDomNodePrivate5clearEv")) {
+      taken[10] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+    if (!std::strcmp(key, "_ZNK15QDomNodePrivate9afterSaveER11QTextStreamii")) {
+      taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(dom)
@@ -814,11 +1057,25 @@ public:
 #endif  // QT_CONFIG(dom)
 
 #if QT_CONFIG(dom)
-  //  void QDomNodePrivate::setNodeValue(const QString &v)
-  void setNodeValue(const QString &v) override {
+  //  void QDomDocumentTypePrivate::save(QTextStream &s, int a1, int a2)
+  //      const
+  void save(QTextStream &s, int a1, int a2) const override {
     if (taken[7]) {
       int handled = 0;
       CuteQDomDocumentTypePrivateCall7 call = reinterpret_cast<CuteQDomDocumentTypePrivateCall7>(taken[7]);
+      call(this, &s, a1, a2, &handled);
+      if (handled) return;
+    }
+    QDomDocumentTypePrivate::save(s, a1, a2);
+  }
+#endif  // QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+  //  void QDomNodePrivate::setNodeValue(const QString &v)
+  void setNodeValue(const QString &v) override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQDomDocumentTypePrivateCall8 call = reinterpret_cast<CuteQDomDocumentTypePrivateCall8>(taken[8]);
       call(this, &v, &handled);
       if (handled) return;
     }
@@ -829,9 +1086,9 @@ public:
 #if QT_CONFIG(dom)
   //  void QDomNodePrivate::normalize()
   void normalize() override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQDomDocumentTypePrivateCall8 call = reinterpret_cast<CuteQDomDocumentTypePrivateCall8>(taken[8]);
+      CuteQDomDocumentTypePrivateCall9 call = reinterpret_cast<CuteQDomDocumentTypePrivateCall9>(taken[9]);
       call(this, &handled);
       if (handled) return;
     }
@@ -842,13 +1099,27 @@ public:
 #if QT_CONFIG(dom)
   //  void QDomNodePrivate::clear()
   void clear() override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQDomDocumentTypePrivateCall9 call = reinterpret_cast<CuteQDomDocumentTypePrivateCall9>(taken[9]);
+      CuteQDomDocumentTypePrivateCall10 call = reinterpret_cast<CuteQDomDocumentTypePrivateCall10>(taken[10]);
       call(this, &handled);
       if (handled) return;
     }
     QDomNodePrivate::clear();
+  }
+#endif  // QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+  //  void QDomNodePrivate::afterSave(QTextStream &a0, int a1, int a2)
+  //      const
+  void afterSave(QTextStream &a0, int a1, int a2) const override {
+    if (taken[11]) {
+      int handled = 0;
+      CuteQDomDocumentTypePrivateCall11 call = reinterpret_cast<CuteQDomDocumentTypePrivateCall11>(taken[11]);
+      call(this, &a0, a1, a2, &handled);
+      if (handled) return;
+    }
+    QDomNodePrivate::afterSave(a0, a1, a2);
   }
 #endif  // QT_CONFIG(dom)
 };
@@ -1104,6 +1375,70 @@ void ritual_set_23QDomDocumentTypePrivate14internalSubset(
     const QString *value) {
   self->internalSubset = *value;
 }
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+//  QDomDocumentTypePrivate::QDomDocumentTypePrivate(QDomDocumentPrivate *a0,
+//      QDomNodePrivate *parent)
+extern "C" Q_DECL_EXPORT
+QDomDocumentTypePrivate *ritual_ZN23QDomDocumentTypePrivateC1EP19QDomDocumentPrivateP15QDomNodePrivate(
+    QDomDocumentPrivate *a0,
+    QDomNodePrivate *parent) {
+  return new CuteQDomDocumentTypePrivate(a0, parent);
+}
+#endif  // QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+//  QDomDocumentTypePrivate::QDomDocumentTypePrivate(QDomDocumentTypePrivate
+//      *n, bool deep)
+extern "C" Q_DECL_EXPORT
+QDomDocumentTypePrivate *ritual_ZN23QDomDocumentTypePrivateC1EPS_b(
+    QDomDocumentTypePrivate *n,
+    bool deep) {
+  return new CuteQDomDocumentTypePrivate(n, deep);
+}
+#endif  // QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+//  QDomDocumentTypePrivate::QDomDocumentTypePrivate(const
+//      QDomDocumentTypePrivate &other)
+extern "C" Q_DECL_EXPORT
+QDomDocumentTypePrivate *ritual_ZN23QDomDocumentTypePrivateC1ERKS_(
+    const QDomDocumentTypePrivate *other) {
+  return new CuteQDomDocumentTypePrivate(*other);
+}
+#endif  // QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+//  QDomNodePrivate *QDomDocumentTypePrivate::cloneNode(bool deep)
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_own_ZN23QDomDocumentTypePrivate9cloneNodeEb(
+    QDomDocumentTypePrivate *self,
+    bool deep) {
+  return self->QDomDocumentTypePrivate::cloneNode(deep);
+}
+#endif  // QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+//  void QDomDocumentTypePrivate::save(QTextStream &s, int a1, int a2) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK23QDomDocumentTypePrivate4saveER11QTextStreamii(
+    const QDomDocumentTypePrivate *self,
+    QTextStream *s,
+    int a1,
+    int a2) {
+  self->QDomDocumentTypePrivate::save(*s, a1, a2);
+}
+#endif  // QT_CONFIG(dom)
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -194,10 +194,13 @@ class QOpenGLInformationService(Qt3DCore.QAbstractServiceProvider):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def format(self) -> QSurfaceFormat:
     """
-    Calls Qt's 'QSurfaceFormat Qt3DCore::QOpenGLInformationService::format()
-    const'.
+    Qt's 'QSurfaceFormat Qt3DCore::QOpenGLInformationService::format()
+    const', an abstract method: a class built on QOpenGLInformationService
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qopenglinformationservice.html#format
@@ -208,12 +211,6 @@ class QOpenGLInformationService(Qt3DCore.QAbstractServiceProvider):
     QSurfaceFormat
       A new cute QSurfaceFormat around the copy Qt gave back. Python owns it.
     """
-    #  QSurfaceFormat Qt3DCore::QOpenGLInformationService::format() const
-    address = self.uglySide.call(
-        'ritual_ZNK8Qt3DCore25QOpenGLInformationService6formatEv',
-    )
-    from ..QtGui import QSurfaceFormat
-    return QSurfaceFormat._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

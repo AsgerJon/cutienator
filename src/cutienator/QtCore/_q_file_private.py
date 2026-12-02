@@ -308,10 +308,10 @@ class QFilePrivate(QFileDevicePrivate):
       change: the change is seen in the object.
     """
     #  void QFilePrivate::writeToDebugStream(QDebug &a0) const
-    self.uglySide.call(
-        'ritual_ZNK12QFilePrivate18writeToDebugStreamER6QDebug',
-        self._addressOf(dbg),
-    )
+    ritual = 'ritual_ZNK12QFilePrivate18writeToDebugStreamER6QDebug'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK12QFilePrivate18writeToDebugStreamER6QDebug'
+    self.uglySide.call(ritual, self._addressOf(dbg))
 
   @staticmethod
   def copy(*__, **_) -> Never:

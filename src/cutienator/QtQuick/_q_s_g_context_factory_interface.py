@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteFlags, WAIT
 from ..QtCore import QFactoryInterface
@@ -152,10 +152,13 @@ class QSGContextFactoryInterface(QFactoryInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def create(self, key: str) -> Optional[QSGContext]:
     """
-    Calls Qt's 'QSGContext *QSGContextFactoryInterface::create(const QString
-    &key) const'.
+    Qt's 'QSGContext *QSGContextFactoryInterface::create(const QString &key)
+    const', an abstract method: a class built on QSGContextFactoryInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcontextfactoryinterface.html#create
@@ -173,21 +176,15 @@ class QSGContextFactoryInterface(QFactoryInterface):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGContext *QSGContextFactoryInterface::create(const QString &key)
-    #      const
-    address = self._callAs(
-        'QSGContextFactoryInterface',
-        'ritual_ZNK26QSGContextFactoryInterface6createERK7QString',
-        key,
-    )
-    from . import QSGContext
-    return QSGContext._cuteAt(address)
 
   @overload(str)
+  @abstract
   def flags(self, key: str) -> Flags:
     """
-    Calls Qt's 'Flags QSGContextFactoryInterface::flags(const QString &key)
-    const'.
+    Qt's 'Flags QSGContextFactoryInterface::flags(const QString &key) const',
+    an abstract method: a class built on QSGContextFactoryInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcontextfactoryinterface.html#flags
@@ -204,12 +201,6 @@ class QSGContextFactoryInterface(QFactoryInterface):
     Flags
       The value standing for the combination Qt gave back.
     """
-    #  Flags QSGContextFactoryInterface::flags(const QString &key) const
-    return QSGContextFactoryInterface.Flags(self._callAs(
-        'QSGContextFactoryInterface',
-        'ritual_ZNK26QSGContextFactoryInterface5flagsERK7QString',
-        key,
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,14 +252,17 @@ class QSGContextFactoryInterface(QFactoryInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QImage)
+  @abstract
   def createTextureFactoryFromImage(
       self,
       image: QImage,
   ) -> Optional[QQuickTextureFactory]:
     """
-    Calls Qt's 'QQuickTextureFactory
+    Qt's 'QQuickTextureFactory
     *QSGContextFactoryInterface::createTextureFactoryFromImage(const QImage
-    &image)'.
+    &image)', an abstract method: a class built on QSGContextFactoryInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcontextfactoryinterface.html
@@ -287,22 +281,14 @@ class QSGContextFactoryInterface(QFactoryInterface):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQuickTextureFactory
-    #      *QSGContextFactoryInterface::createTextureFactoryFromImage(const
-    #      QImage &image)
-    address = self._callAs(
-        'QSGContextFactoryInterface',
-        'ritual_ZN26QSGContextFactoryInterface29createTextureFactoryFromIma'
-        'geERK6QImage',
-        self._valueOf(image),
-    )
-    from . import QQuickTextureFactory
-    return QQuickTextureFactory._cuteAt(address)
 
+  @abstract
   def createWindowManager(self) -> Optional[QSGRenderLoop]:
     """
-    Calls Qt's 'QSGRenderLoop
-    *QSGContextFactoryInterface::createWindowManager()'.
+    Qt's 'QSGRenderLoop *QSGContextFactoryInterface::createWindowManager()',
+    an abstract method: a class built on QSGContextFactoryInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcontextfactoryinterface.html
@@ -314,10 +300,3 @@ class QSGContextFactoryInterface(QFactoryInterface):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGRenderLoop *QSGContextFactoryInterface::createWindowManager()
-    address = self._callAs(
-        'QSGContextFactoryInterface',
-        'ritual_ZN26QSGContextFactoryInterface19createWindowManagerEv',
-    )
-    from . import QSGRenderLoop
-    return QSGRenderLoop._cuteAt(address)

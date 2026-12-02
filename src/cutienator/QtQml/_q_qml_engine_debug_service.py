@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -320,14 +320,17 @@ class QQmlEngineDebugService(QQmlDebugService):
   @overload(QJSEngine, NoneType)
   @overload(NoneType, QObject)
   @overload(NoneType, NoneType)
+  @abstract
   def objectCreated(
       self,
       engine: Optional[QJSEngine],
       object: Optional[QObject],
   ) -> None:
     """
-    Calls Qt's 'void QQmlEngineDebugService::objectCreated(QJSEngine *engine,
-    QObject *object)'.
+    Qt's 'void QQmlEngineDebugService::objectCreated(QJSEngine *engine,
+    QObject *object)', an abstract method: a class built on
+    QQmlEngineDebugService writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlenginedebugservice.html#objectCreated
@@ -343,13 +346,6 @@ class QQmlEngineDebugService(QQmlDebugService):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlEngineDebugService::objectCreated(QJSEngine *engine, QObject
-    #      *object)
-    self.uglySide.call(
-        'ritual_ZN22QQmlEngineDebugService13objectCreatedEP9QJSEngineP7QObj'
-        'ect',
-        self._addressOf(engine), self._addressOf(object, 'QObject'),
-    )
 
   @overload(QQmlBoundSignal)
   @overload(NoneType)

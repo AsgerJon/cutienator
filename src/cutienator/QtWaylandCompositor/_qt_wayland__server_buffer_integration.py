@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -152,11 +152,14 @@ class ServerBufferIntegration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QtWayland.ServerBuffer.Format)
+  @abstract
   def supportsFormat(self, format: QtWayland.ServerBuffer.Format) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     QtWayland::ServerBufferIntegration::supportsFormat(ServerBuffer::Format
-    format) const'.
+    format) const', an abstract method: a class built on
+    ServerBufferIntegration writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtwayland-serverbufferintegration.html
@@ -167,13 +170,6 @@ class ServerBufferIntegration(CuteMixin, metaclass=MetaCute):
     format : QtWayland.ServerBuffer.Format
       Passed on as its number.
     """
-    #  bool QtWayland::ServerBufferIntegration::supportsFormat(ServerBuffer::
-    #      Format format) const
-    return self.uglySide.call(
-        'ritual_ZNK9QtWayland23ServerBufferIntegration14supportsFormatENS_1'
-        '2ServerBuffer6FormatE',
-        format.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,15 +255,19 @@ class ServerBufferIntegration(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(ritual, self._addressOf(compositor))
 
   @overload(QImage, QtWayland.ServerBuffer.Format)
+  @abstract
   def createServerBufferFromImage(
       self,
       qimage: QImage,
       format: QtWayland.ServerBuffer.Format,
   ) -> Optional[QtWayland.ServerBuffer]:
     """
-    Calls Qt's 'ServerBuffer
+    Qt's 'ServerBuffer
     *QtWayland::ServerBufferIntegration::createServerBufferFromImage(const
-    QImage &qimage, ServerBuffer::Format format)'.
+    QImage &qimage, ServerBuffer::Format format)', an abstract method: a
+    class built on ServerBufferIntegration writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtwayland-serverbufferintegration.html
@@ -289,15 +289,6 @@ class ServerBufferIntegration(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  ServerBuffer
-    #      *QtWayland::ServerBufferIntegration::createServerBufferFromImage(
-    #      const QImage &qimage, ServerBuffer::Format format)
-    address = self.uglySide.call(
-        'ritual_ZN9QtWayland23ServerBufferIntegration27createServerBufferFr'
-        'omImageERK6QImageNS_12ServerBuffer6FormatE',
-        self._valueOf(qimage), format.value,
-    )
-    return QtWayland.ServerBuffer._cuteAt(address)
 
   @overload(QByteArrayView, QSize, int)
   def createServerBufferFromData(

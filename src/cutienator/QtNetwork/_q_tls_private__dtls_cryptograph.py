@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..QtCore import QList
@@ -275,10 +275,13 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def cryptographMode(self) -> QSslSocket.SslMode:
     """
-    Calls Qt's 'QSslSocket::SslMode
-    QTlsPrivate::DtlsCryptograph::cryptographMode() const'.
+    Qt's 'QSslSocket::SslMode QTlsPrivate::DtlsCryptograph::cryptographMode()
+    const', an abstract method: a class built on DtlsCryptograph writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#cryptographMode
@@ -291,16 +294,14 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
       no name it is the member without a name that
       'QSslSocket.SslMode(number)' gives.
     """
-    #  QSslSocket::SslMode QTlsPrivate::DtlsCryptograph::cryptographMode()
-    #      const
-    return QSslSocket.SslMode(self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15DtlsCryptograph15cryptographModeEv',
-    ))
 
+  @abstract
   def peerAddress(self) -> QHostAddress:
     """
-    Calls Qt's 'QHostAddress QTlsPrivate::DtlsCryptograph::peerAddress()
-    const'.
+    Qt's 'QHostAddress QTlsPrivate::DtlsCryptograph::peerAddress() const', an
+    abstract method: a class built on DtlsCryptograph writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#peerAddress
@@ -311,29 +312,26 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     QHostAddress
       A new cute QHostAddress around the copy Qt gave back. Python owns it.
     """
-    #  QHostAddress QTlsPrivate::DtlsCryptograph::peerAddress() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15DtlsCryptograph11peerAddressEv',
-    )
-    from . import QHostAddress
-    return QHostAddress._cuteOwning(address)
 
+  @abstract
   def peerPort(self) -> int:
     """
-    Calls Qt's 'quint16 QTlsPrivate::DtlsCryptograph::peerPort() const'.
+    Qt's 'quint16 QTlsPrivate::DtlsCryptograph::peerPort() const', an
+    abstract method: a class built on DtlsCryptograph writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#peerPort
     """
-    #  quint16 QTlsPrivate::DtlsCryptograph::peerPort() const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15DtlsCryptograph8peerPortEv',
-    )
 
+  @abstract
   def peerVerificationName(self) -> str:
     """
-    Calls Qt's 'QString QTlsPrivate::DtlsCryptograph::peerVerificationName()
-    const'.
+    Qt's 'QString QTlsPrivate::DtlsCryptograph::peerVerificationName()
+    const', an abstract method: a class built on DtlsCryptograph writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html
@@ -344,27 +342,26 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     str
       The text Qt gave back.
     """
-    #  QString QTlsPrivate::DtlsCryptograph::peerVerificationName() const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15DtlsCryptograph20peerVerificationNameEv',
-    )
 
+  @abstract
   def dtlsMtuHint(self) -> int:
     """
-    Calls Qt's 'quint16 QTlsPrivate::DtlsCryptograph::dtlsMtuHint() const'.
+    Qt's 'quint16 QTlsPrivate::DtlsCryptograph::dtlsMtuHint() const', an
+    abstract method: a class built on DtlsCryptograph writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#dtlsMtuHint
     """
-    #  quint16 QTlsPrivate::DtlsCryptograph::dtlsMtuHint() const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15DtlsCryptograph11dtlsMtuHintEv',
-    )
 
+  @abstract
   def state(self) -> QDtls.HandshakeState:
     """
-    Calls Qt's 'QDtls::HandshakeState QTlsPrivate::DtlsCryptograph::state()
-    const'.
+    Qt's 'QDtls::HandshakeState QTlsPrivate::DtlsCryptograph::state() const',
+    an abstract method: a class built on DtlsCryptograph writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#state
@@ -377,23 +374,18 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
       no name it is the member without a name that
       'QDtls.HandshakeState(number)' gives.
     """
-    #  QDtls::HandshakeState QTlsPrivate::DtlsCryptograph::state() const
-    return QDtls.HandshakeState(self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15DtlsCryptograph5stateEv',
-    ))
 
+  @abstract
   def isConnectionEncrypted(self) -> bool:
     """
-    Calls Qt's 'bool QTlsPrivate::DtlsCryptograph::isConnectionEncrypted()
-    const'.
+    Qt's 'bool QTlsPrivate::DtlsCryptograph::isConnectionEncrypted() const',
+    an abstract method: a class built on DtlsCryptograph writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html
     """
-    #  bool QTlsPrivate::DtlsCryptograph::isConnectionEncrypted() const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15DtlsCryptograph21isConnectionEncryptedEv',
-    )
 
   def peerVerificationErrors(self) -> QList[QSslError]:
     """
@@ -417,10 +409,13 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     from . import QSslError
     return QList[QSslError]._cuteOwning(address)
 
+  @abstract
   def dtlsSessionCipher(self) -> QSslCipher:
     """
-    Calls Qt's 'QSslCipher QTlsPrivate::DtlsCryptograph::dtlsSessionCipher()
-    const'.
+    Qt's 'QSslCipher QTlsPrivate::DtlsCryptograph::dtlsSessionCipher()
+    const', an abstract method: a class built on DtlsCryptograph writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#dtlsSessionCipher
@@ -431,17 +426,15 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     QSslCipher
       A new cute QSslCipher around the copy Qt gave back. Python owns it.
     """
-    #  QSslCipher QTlsPrivate::DtlsCryptograph::dtlsSessionCipher() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15DtlsCryptograph17dtlsSessionCipherEv',
-    )
-    from . import QSslCipher
-    return QSslCipher._cuteOwning(address)
 
+  @abstract
   def dtlsSessionProtocol(self) -> QSsl.SslProtocol:
     """
-    Calls Qt's 'QSsl::SslProtocol
-    QTlsPrivate::DtlsCryptograph::dtlsSessionProtocol() const'.
+    Qt's 'QSsl::SslProtocol
+    QTlsPrivate::DtlsCryptograph::dtlsSessionProtocol() const', an abstract
+    method: a class built on DtlsCryptograph writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html
@@ -454,21 +447,19 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
       no name it is the member without a name that 'QSsl.SslProtocol(number)'
       gives.
     """
-    #  QSsl::SslProtocol QTlsPrivate::DtlsCryptograph::dtlsSessionProtocol()
-    #      const
-    return QSsl.SslProtocol(self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15DtlsCryptograph19dtlsSessionProtocolEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QHostAddress, int, str)
+  @abstract
   def setPeer(self, addr: QHostAddress, port: int, name: str) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::DtlsCryptograph::setPeer(const QHostAddress
-    &addr, quint16 port, const QString &name)'.
+    Qt's 'void QTlsPrivate::DtlsCryptograph::setPeer(const QHostAddress
+    &addr, quint16 port, const QString &name)', an abstract method: a class
+    built on DtlsCryptograph writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#setPeer
@@ -486,20 +477,15 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QTlsPrivate::DtlsCryptograph::setPeer(const QHostAddress &addr,
-    #      quint16 port, const QString &name)
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptograph7setPeerERK12QHostAddresstR'
-        'K7QString',
-        self._valueOf(addr), port, name,
-    )
 
   @overload(str)
+  @abstract
   def setPeerVerificationName(self, name: str) -> None:
     """
-    Calls Qt's 'void
-    QTlsPrivate::DtlsCryptograph::setPeerVerificationName(const QString
-    &name)'.
+    Qt's 'void QTlsPrivate::DtlsCryptograph::setPeerVerificationName(const
+    QString &name)', an abstract method: a class built on DtlsCryptograph
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html
@@ -510,19 +496,15 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QTlsPrivate::DtlsCryptograph::setPeerVerificationName(const
-    #      QString &name)
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptograph23setPeerVerificationNameER'
-        'K7QString',
-        name,
-    )
 
   @overload(int)
+  @abstract
   def setDtlsMtuHint(self, mtu: int) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::DtlsCryptograph::setDtlsMtuHint(quint16
-    mtu)'.
+    Qt's 'void QTlsPrivate::DtlsCryptograph::setDtlsMtuHint(quint16 mtu)', an
+    abstract method: a class built on DtlsCryptograph writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#setDtlsMtuHint
@@ -533,10 +515,6 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     mtu : int
       Passed on as it is.
     """
-    #  void QTlsPrivate::DtlsCryptograph::setDtlsMtuHint(quint16 mtu)
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptograph14setDtlsMtuHintEt', mtu,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,14 +563,17 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
 
   @overload(QUdpSocket, QByteArray)
   @overload(NoneType, QByteArray)
+  @abstract
   def startHandshake(
       self,
       socket: Optional[QUdpSocket],
       dgram: QByteArray,
   ) -> bool:
     """
-    Calls Qt's 'bool QTlsPrivate::DtlsCryptograph::startHandshake(QUdpSocket
-    *socket, const QByteArray &dgram)'.
+    Qt's 'bool QTlsPrivate::DtlsCryptograph::startHandshake(QUdpSocket
+    *socket, const QByteArray &dgram)', an abstract method: a class built on
+    DtlsCryptograph writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#startHandshake
@@ -608,20 +589,16 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
-    #  bool QTlsPrivate::DtlsCryptograph::startHandshake(QUdpSocket *socket,
-    #      const QByteArray &dgram)
-    return self.uglySide.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptograph14startHandshakeEP10QUdpSoc'
-        'ketRK10QByteArray',
-        self._addressOf(socket), self._valueOf(dgram),
-    )
 
   @overload(QUdpSocket)
   @overload(NoneType)
+  @abstract
   def handleTimeout(self, socket: Optional[QUdpSocket]) -> bool:
     """
-    Calls Qt's 'bool QTlsPrivate::DtlsCryptograph::handleTimeout(QUdpSocket
-    *socket)'.
+    Qt's 'bool QTlsPrivate::DtlsCryptograph::handleTimeout(QUdpSocket
+    *socket)', an abstract method: a class built on DtlsCryptograph writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#handleTimeout
@@ -633,24 +610,20 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QTlsPrivate::DtlsCryptograph::handleTimeout(QUdpSocket *socket)
-    return self.uglySide.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptograph13handleTimeoutEP10QUdpSock'
-        'et',
-        self._addressOf(socket),
-    )
 
   @overload(QUdpSocket, QByteArray)
   @overload(NoneType, QByteArray)
+  @abstract
   def continueHandshake(
       self,
       socket: Optional[QUdpSocket],
       dgram: QByteArray,
   ) -> bool:
     """
-    Calls Qt's 'bool
-    QTlsPrivate::DtlsCryptograph::continueHandshake(QUdpSocket *socket, const
-    QByteArray &dgram)'.
+    Qt's 'bool QTlsPrivate::DtlsCryptograph::continueHandshake(QUdpSocket
+    *socket, const QByteArray &dgram)', an abstract method: a class built on
+    DtlsCryptograph writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#continueHandshake
@@ -666,20 +639,16 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
-    #  bool QTlsPrivate::DtlsCryptograph::continueHandshake(QUdpSocket
-    #      *socket, const QByteArray &dgram)
-    return self.uglySide.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptograph17continueHandshakeEP10QUdp'
-        'SocketRK10QByteArray',
-        self._addressOf(socket), self._valueOf(dgram),
-    )
 
   @overload(QUdpSocket)
   @overload(NoneType)
+  @abstract
   def resumeHandshake(self, socket: Optional[QUdpSocket]) -> bool:
     """
-    Calls Qt's 'bool QTlsPrivate::DtlsCryptograph::resumeHandshake(QUdpSocket
-    *socket)'.
+    Qt's 'bool QTlsPrivate::DtlsCryptograph::resumeHandshake(QUdpSocket
+    *socket)', an abstract method: a class built on DtlsCryptograph writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#resumeHandshake
@@ -691,19 +660,16 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QTlsPrivate::DtlsCryptograph::resumeHandshake(QUdpSocket *socket)
-    return self.uglySide.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptograph15resumeHandshakeEP10QUdpSo'
-        'cket',
-        self._addressOf(socket),
-    )
 
   @overload(QUdpSocket)
   @overload(NoneType)
+  @abstract
   def abortHandshake(self, socket: Optional[QUdpSocket]) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::DtlsCryptograph::abortHandshake(QUdpSocket
-    *socket)'.
+    Qt's 'void QTlsPrivate::DtlsCryptograph::abortHandshake(QUdpSocket
+    *socket)', an abstract method: a class built on DtlsCryptograph writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#abortHandshake
@@ -715,19 +681,16 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QTlsPrivate::DtlsCryptograph::abortHandshake(QUdpSocket *socket)
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptograph14abortHandshakeEP10QUdpSoc'
-        'ket',
-        self._addressOf(socket),
-    )
 
   @overload(QUdpSocket)
   @overload(NoneType)
+  @abstract
   def sendShutdownAlert(self, socket: Optional[QUdpSocket]) -> None:
     """
-    Calls Qt's 'void
-    QTlsPrivate::DtlsCryptograph::sendShutdownAlert(QUdpSocket *socket)'.
+    Qt's 'void QTlsPrivate::DtlsCryptograph::sendShutdownAlert(QUdpSocket
+    *socket)', an abstract method: a class built on DtlsCryptograph writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#sendShutdownAlert
@@ -739,13 +702,6 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QTlsPrivate::DtlsCryptograph::sendShutdownAlert(QUdpSocket
-    #      *socket)
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptograph17sendShutdownAlertEP10QUdp'
-        'Socket',
-        self._addressOf(socket),
-    )
 
   @overload(QList[QSslError])
   def ignoreVerificationErrors(
@@ -778,15 +734,18 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
 
   @overload(QUdpSocket, QByteArray)
   @overload(NoneType, QByteArray)
+  @abstract
   def writeDatagramEncrypted(
       self,
       socket: Optional[QUdpSocket],
       dgram: QByteArray,
   ) -> int:
     """
-    Calls Qt's 'qint64
+    Qt's 'qint64
     QTlsPrivate::DtlsCryptograph::writeDatagramEncrypted(QUdpSocket *socket,
-    const QByteArray &dgram)'.
+    const QByteArray &dgram)', an abstract method: a class built on
+    DtlsCryptograph writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html
@@ -802,25 +761,20 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
-    #  qint64 QTlsPrivate::DtlsCryptograph::writeDatagramEncrypted(QUdpSocket
-    #      *socket, const QByteArray &dgram)
-    return self.uglySide.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptograph22writeDatagramEncryptedEP1'
-        '0QUdpSocketRK10QByteArray',
-        self._addressOf(socket), self._valueOf(dgram),
-    )
 
   @overload(QUdpSocket, QByteArray)
   @overload(NoneType, QByteArray)
+  @abstract
   def decryptDatagram(
       self,
       socket: Optional[QUdpSocket],
       dgram: QByteArray,
   ) -> QByteArray:
     """
-    Calls Qt's 'QByteArray
-    QTlsPrivate::DtlsCryptograph::decryptDatagram(QUdpSocket *socket, const
-    QByteArray &dgram)'.
+    Qt's 'QByteArray QTlsPrivate::DtlsCryptograph::decryptDatagram(QUdpSocket
+    *socket, const QByteArray &dgram)', an abstract method: a class built on
+    DtlsCryptograph writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#decryptDatagram
@@ -842,12 +796,3 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QTlsPrivate::DtlsCryptograph::decryptDatagram(QUdpSocket
-    #      *socket, const QByteArray &dgram)
-    address = self.uglySide.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptograph15decryptDatagramEP10QUdpSo'
-        'cketRK10QByteArray',
-        self._addressOf(socket), self._valueOf(dgram),
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)

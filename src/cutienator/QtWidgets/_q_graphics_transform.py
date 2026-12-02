@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -291,9 +291,13 @@ class QGraphicsTransform(QObject):
 
   @overload(QMatrix4x4)
   @overload(NoneType)
+  @abstract
   def applyTo(self, matrix: Optional[QMatrix4x4]) -> None:
     """
-    Calls Qt's 'void QGraphicsTransform::applyTo(QMatrix4x4 *matrix) const'.
+    Qt's 'void QGraphicsTransform::applyTo(QMatrix4x4 *matrix) const', an
+    abstract method: a class built on QGraphicsTransform writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicstransform.html#applyTo
 
@@ -304,11 +308,6 @@ class QGraphicsTransform(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QGraphicsTransform::applyTo(QMatrix4x4 *matrix) const
-    self.uglySide.call(
-        'ritual_ZNK18QGraphicsTransform7applyToEP10QMatrix4x4',
-        self._addressOf(matrix),
-    )
 
   def update(self) -> None:
     """

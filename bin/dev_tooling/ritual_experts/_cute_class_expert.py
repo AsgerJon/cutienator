@@ -482,27 +482,28 @@ class CuteClassExpert(RitualExpert):
         lines.append('      %s%s' % (
             CppText.joinType(argument['written'], argument['name']), end))
     callName = '%sCall%d' % (cuteName, index)
-    passed = ', '.join(['this', *function['cPassed'], '&handled'])
+    passed = ', '.join(['this', *function['cPassed'], '&cuteHandled'])
     nothing = function['cGives'] == 'void'
     lines.append('    if (taken[%d]) {' % index)
-    lines.append('      int handled = 0;')
-    lines.append('      %s call = reinterpret_cast<%s>(taken[%d]);' % (
+    lines.append('      int cuteHandled = 0;')
+    lines.append('      %s cuteCall = reinterpret_cast<%s>(taken[%d]);' % (
         callName, callName, index))
     if nothing:
-      lines.append('      call(%s);' % passed)
-      lines.append('      if (handled) return;')
+      lines.append('      cuteCall(%s);' % passed)
+      lines.append('      if (cuteHandled) return;')
     else:
-      lines.append(
-          '      %s given = call(%s);' % (function['cGives'], passed))
-      test = 'handled'
-      if function['given'] == '*given':
-        test = 'handled && given'
+      lines.append('      %s cuteGiven = cuteCall(%s);' % (
+          function['cGives'], passed))
+      test = 'cuteHandled'
+      if function['given'] == '*cuteGiven':
+        test = 'cuteHandled && cuteGiven'
       if function['gives'][1] == 'text':
         #  The text was made for this call alone, so it is removed here.
         lines.append('      if (%s) {' % test)
-        lines.append('        %s back(*given);' % giving['className'])
-        lines.append('        delete given;')
-        lines.append('        return back;')
+        lines.append(
+            '        %s cuteBack(*cuteGiven);' % giving['className'])
+        lines.append('        delete cuteGiven;')
+        lines.append('        return cuteBack;')
         lines.append('      }')
       else:
         lines.append('      if (%s) return %s;' % (test, function['given']))

@@ -614,11 +614,14 @@ class QQuickPathAngleArc(QQuickCurve):
     """
     #  void QQuickPathAngleArc::addToPath(QPainterPath &path, const
     #      QQuickPathData &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18QQuickPathAngleArc9addToPathER12QPainterPathRK14QQuickP'
-        'athData',
-        self._addressOf(path), self._valueOf(a1),
-    )
+        'athData')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QQuickPathAngleArc9addToPathER12QPainterPathRK14Q'
+          'QuickPathData')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(a1))
 
   def centerXChanged(self) -> None:
     """

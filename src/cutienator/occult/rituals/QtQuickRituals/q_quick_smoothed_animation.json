@@ -58,6 +58,9 @@
     "ritual_own_ZNK23QQuickSmoothedAnimation8durationEv": ["int", "address"],
     "ritual_own_ZN23QQuickSmoothedAnimation11setDurationEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZN23QQuickSmoothedAnimation10transitionER5QListI17QQuickStateActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19TransitionDirectionEP7QObject": [
+      "address", "address", "address", "address", "int", "address"
     ]
   }
 }

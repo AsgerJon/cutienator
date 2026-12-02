@@ -17,13 +17,15 @@
 typedef void * (*CuteQHwVideoBufferCall0)(const void *, int *);
 typedef const QVideoFrameFormat * (*CuteQHwVideoBufferCall1)(const void *, int *);
 typedef const QMatrix4x4 * (*CuteQHwVideoBufferCall2)(const void *, int *);
-typedef bool (*CuteQHwVideoBufferCall3)(const void *, int *);
-typedef const QAbstractVideoBuffer::MapData * (*CuteQHwVideoBufferCall4)(const void *, int, int *);
-typedef void (*CuteQHwVideoBufferCall5)(const void *, int *);
+typedef void (*CuteQHwVideoBufferCall3)(const void *, QRhi *, int *);
+typedef bool (*CuteQHwVideoBufferCall4)(const void *, int *);
+typedef quint64 (*CuteQHwVideoBufferCall5)(const void *, QRhi *, int, int *);
+typedef const QAbstractVideoBuffer::MapData * (*CuteQHwVideoBufferCall6)(const void *, int, int *);
+typedef void (*CuteQHwVideoBufferCall7)(const void *, int *);
 class CuteQHwVideoBuffer : public QHwVideoBuffer {
 public:
   using QHwVideoBuffer::QHwVideoBuffer;
-  void *taken[6] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK14QHwVideoBuffer26associatedCurrentThreadRhiEv")) {
@@ -38,16 +40,24 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK14QHwVideoBuffer8isDmaBufEv")) {
+    if (!std::strcmp(key, "_ZN14QHwVideoBuffer20initTextureConverterER4QRhi")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractVideoBuffer3mapEN11QVideoFrame7MapModeE")) {
+    if (!std::strcmp(key, "_ZNK14QHwVideoBuffer8isDmaBufEv")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractVideoBuffer5unmapEv")) {
+    if (!std::strcmp(key, "_ZN26QVideoFrameTexturesHandles13textureHandleER4QRhii")) {
       taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QAbstractVideoBuffer3mapEN11QVideoFrame7MapModeE")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QAbstractVideoBuffer5unmapEv")) {
+      taken[7] = call;
       return true;
     }
     return false;
@@ -86,33 +96,55 @@ public:
     return QHwVideoBuffer::externalTextureMatrix();
   }
 
-  //  bool QHwVideoBuffer::isDmaBuf() const
-  bool isDmaBuf() const override {
+  //  void QHwVideoBuffer::initTextureConverter(QRhi &a0)
+  void initTextureConverter(QRhi &a0) override {
     if (taken[3]) {
       int handled = 0;
       CuteQHwVideoBufferCall3 call = reinterpret_cast<CuteQHwVideoBufferCall3>(taken[3]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QHwVideoBuffer::initTextureConverter(a0);
+  }
+
+  //  bool QHwVideoBuffer::isDmaBuf() const
+  bool isDmaBuf() const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQHwVideoBufferCall4 call = reinterpret_cast<CuteQHwVideoBufferCall4>(taken[4]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
     return QHwVideoBuffer::isDmaBuf();
   }
 
+  //  quint64 QVideoFrameTexturesHandles::textureHandle(QRhi &a0, int a1)
+  quint64 textureHandle(QRhi &a0, int a1) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQHwVideoBufferCall5 call = reinterpret_cast<CuteQHwVideoBufferCall5>(taken[5]);
+      quint64 given = call(this, &a0, a1, &handled);
+      if (handled) return given;
+    }
+    return QVideoFrameTexturesHandles::textureHandle(a0, a1);
+  }
+
   //  MapData QAbstractVideoBuffer::map(QVideoFrame::MapMode mode)
   QAbstractVideoBuffer::MapData map(QVideoFrame::MapMode mode) override {
-    if (taken[4]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQHwVideoBufferCall4 call = reinterpret_cast<CuteQHwVideoBufferCall4>(taken[4]);
+      CuteQHwVideoBufferCall6 call = reinterpret_cast<CuteQHwVideoBufferCall6>(taken[6]);
       const QAbstractVideoBuffer::MapData * given = call(this, static_cast<int>(mode), &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QAbstractVideoBuffer::MapData();
   }
 
   //  void QAbstractVideoBuffer::unmap()
   void unmap() override {
-    if (taken[5]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQHwVideoBufferCall5 call = reinterpret_cast<CuteQHwVideoBufferCall5>(taken[5]);
+      CuteQHwVideoBufferCall7 call = reinterpret_cast<CuteQHwVideoBufferCall7>(taken[7]);
       call(this, &handled);
       if (handled) return;
     }
@@ -253,4 +285,16 @@ void ritual_set_14QHwVideoBuffer6m_type(
     QHwVideoBuffer *self,
     QVideoFrame::HandleType value) {
   self->m_type = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QHwVideoBuffer::initTextureConverter(QRhi &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN14QHwVideoBuffer20initTextureConverterER4QRhi(
+    QHwVideoBuffer *self,
+    QRhi *a0) {
+  self->QHwVideoBuffer::initTextureConverter(*a0);
 }

@@ -15,15 +15,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import Qt, QObject
+from ..QtWidgets import QWidget
 from . import QDesignerObjectInspectorInterface, qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -48,8 +49,8 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
   Every function of Qt's qdesigner_internal::QDesignerObjectInspector that
   has a ritual and that Python can call so far, 6 names in all: 'metaObject',
   'tr', 'selectObject', 'getSelection', 'clearSelection',
-  'mainContainerChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'mainContainerChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +65,7 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
   What has no ritual
   ------------------
 
-  3 of the 11 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 11 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -84,9 +83,6 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
     qdesigner_internal::QDesignerObjectInspector. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's qdesigner_internal::QDesignerObjectInspector that has
-    no cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,19 +149,6 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
   __take_ritual__ = 'ritual_take_qdesigner_internal_QDesignerObjectInspector'
 
   #  The functions Qt calls itself that
-  #  qdesigner_internal::QDesignerObjectInspector is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'getSelection': (
-          'void '
-          'qdesigner_internal::QDesignerObjectInspector::getSelection(Selec'
-          'tion &) const',
-      ),
-  }
-
-  #  The functions Qt calls itself that
   #  qdesigner_internal::QDesignerObjectInspector is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
@@ -177,6 +160,15 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
            ('bool', 'number', ''),
            (
                ('address', 'address', 'QtCore:QObject'),
+           )),
+      ),
+      'getSelection': (
+          ('_ZNK18qdesigner_internal24QDesignerObjectInspector12getSelectio'
+           'nERNS_9SelectionE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address',
+                'QtDesigner:qdesigner_internal.Selection'),
            )),
       ),
       'clearSelection': (
@@ -245,22 +237,43 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QWidget)
+  @overload(NoneType)
+  @overload(QWidget, Qt.WindowFlags)
+  @overload(NoneType, Qt.WindowFlags)
+  def __init__(
+      self,
+      parent: Optional[QWidget] = None,
+      flags: Qt.WindowFlags = Qt.WindowFlags(),
+  ) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'qdesigner_internal::QDesignerObjectInspector::QDesignerObjectInspector(
-    QWidget *parent, Qt::WindowFlags flags)': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    QWidget *parent, Qt::WindowFlags flags)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qdesignerobjectinspector.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    flags : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.WindowFlags().
     """
-    raise NotImplementedError(
-        "'qdesigner_internal.QDesignerObjectInspector.__init__' has no cute "
-        "function yet. Qt's "
-        "'qdesigner_internal::QDesignerObjectInspector::QDesignerObjectInspe"
-        "ctor(QWidget *parent, Qt::WindowFlags flags)': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+    #  qdesigner_internal::QDesignerObjectInspector::
+    #      QDesignerObjectInspector(QWidget *parent, Qt::WindowFlags flags)
+    self._noteCreation(QDesignerObjectInspector, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal24QDesignerObjectInspectorC1EP7QWidge'
+        't6QFlagsIN2Qt10WindowTypeEE',
+        self._addressOf(parent), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,10 +297,14 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def selectObject(self, o: Optional[QObject]) -> bool:
     """
-    Calls Qt's 'bool
-    qdesigner_internal::QDesignerObjectInspector::selectObject(QObject *o)'.
+    Qt's 'bool
+    qdesigner_internal::QDesignerObjectInspector::selectObject(QObject *o)',
+    an abstract method: a class built on QDesignerObjectInspector writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qdesignerobjectinspector.html
@@ -299,21 +316,16 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool
-    #      qdesigner_internal::QDesignerObjectInspector::selectObject(QObject
-    #      *o)
-    return self.uglySide.call(
-        'ritual_ZN18qdesigner_internal24QDesignerObjectInspector12selectObj'
-        'ectEP7QObject',
-        self._addressOf(o, 'QObject'),
-    )
 
   @overload(WAIT['qdesigner_internal.Selection'])
+  @abstract
   def getSelection(self, s: qdesigner_internal.Selection) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     qdesigner_internal::QDesignerObjectInspector::getSelection(Selection &s)
-    const'.
+    const', an abstract method: a class built on QDesignerObjectInspector
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qdesignerobjectinspector.html
@@ -325,27 +337,19 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void qdesigner_internal::QDesignerObjectInspector::getSelection(
-    #      Selection &s) const
-    self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal24QDesignerObjectInspector12getSelec'
-        'tionERNS_9SelectionE',
-        self._addressOf(s),
-    )
 
+  @abstract
   def clearSelection(self) -> None:
     """
-    Calls Qt's 'void
-    qdesigner_internal::QDesignerObjectInspector::clearSelection()'.
+    Qt's 'void
+    qdesigner_internal::QDesignerObjectInspector::clearSelection()', an
+    abstract method: a class built on QDesignerObjectInspector writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qdesignerobjectinspector.html
     """
-    #  void qdesigner_internal::QDesignerObjectInspector::clearSelection()
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal24QDesignerObjectInspector14clearSele'
-        'ctionEv',
-    )
 
   def mainContainerChanged(self) -> None:
     """

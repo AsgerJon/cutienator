@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -108,10 +108,13 @@ class QBackendNodeMapper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DCore.QNodeId'])
+  @abstract
   def create(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QBackendNode]:
     """
-    Calls Qt's 'QBackendNode *Qt3DCore::QBackendNodeMapper::create(QNodeId
-    id) const'.
+    Qt's 'QBackendNode *Qt3DCore::QBackendNodeMapper::create(QNodeId id)
+    const', an abstract method: a class built on QBackendNodeMapper writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qbackendnodemapper.html#create
@@ -130,18 +133,15 @@ class QBackendNodeMapper(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QBackendNode *Qt3DCore::QBackendNodeMapper::create(QNodeId id) const
-    address = self.uglySide.call(
-        'ritual_ZNK8Qt3DCore18QBackendNodeMapper6createENS_7QNodeIdE',
-        self._valueOf(id),
-    )
-    return Qt3DCore.QBackendNode._cuteAt(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
+  @abstract
   def get(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QBackendNode]:
     """
-    Calls Qt's 'QBackendNode *Qt3DCore::QBackendNodeMapper::get(QNodeId id)
-    const'.
+    Qt's 'QBackendNode *Qt3DCore::QBackendNodeMapper::get(QNodeId id) const',
+    an abstract method: a class built on QBackendNodeMapper writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qbackendnodemapper.html#get
@@ -160,12 +160,6 @@ class QBackendNodeMapper(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QBackendNode *Qt3DCore::QBackendNodeMapper::get(QNodeId id) const
-    address = self.uglySide.call(
-        'ritual_ZNK8Qt3DCore18QBackendNodeMapper3getENS_7QNodeIdE',
-        self._valueOf(id),
-    )
-    return Qt3DCore.QBackendNode._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,10 +213,13 @@ class QBackendNodeMapper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DCore.QNodeId'])
+  @abstract
   def destroy(self, id: Qt3DCore.QNodeId) -> None:
     """
-    Calls Qt's 'void Qt3DCore::QBackendNodeMapper::destroy(QNodeId id)
-    const'.
+    Qt's 'void Qt3DCore::QBackendNodeMapper::destroy(QNodeId id) const', an
+    abstract method: a class built on QBackendNodeMapper writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qbackendnodemapper.html#destroy
@@ -234,8 +231,3 @@ class QBackendNodeMapper(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
       Python's own.
     """
-    #  void Qt3DCore::QBackendNodeMapper::destroy(QNodeId id) const
-    self.uglySide.call(
-        'ritual_ZNK8Qt3DCore18QBackendNodeMapper7destroyENS_7QNodeIdE',
-        self._valueOf(id),
-    )

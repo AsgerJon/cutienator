@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -162,10 +162,13 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QFutureCallOutEvent)
+  @abstract
   def postCallOutEvent(self, callOutEvent: QFutureCallOutEvent) -> None:
     """
-    Calls Qt's 'void QFutureCallOutInterface::postCallOutEvent(const
-    QFutureCallOutEvent &a0)'.
+    Qt's 'void QFutureCallOutInterface::postCallOutEvent(const
+    QFutureCallOutEvent &a0)', an abstract method: a class built on
+    QFutureCallOutInterface writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qfuturecalloutinterface.html#postCallOutEvent
@@ -177,28 +180,18 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QFutureCallOutEvent, which stays
       Python's own.
     """
-    #  void QFutureCallOutInterface::postCallOutEvent(const
-    #      QFutureCallOutEvent &a0)
-    self._callAs(
-        'QFutureCallOutInterface',
-        'ritual_ZN23QFutureCallOutInterface16postCallOutEventERK19QFutureCa'
-        'llOutEvent',
-        self._valueOf(callOutEvent),
-    )
 
+  @abstract
   def callOutInterfaceDisconnected(self) -> None:
     """
-    Calls Qt's 'void
-    QFutureCallOutInterface::callOutInterfaceDisconnected()'.
+    Qt's 'void QFutureCallOutInterface::callOutInterfaceDisconnected()', an
+    abstract method: a class built on QFutureCallOutInterface writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qfuturecalloutinterface.html
     """
-    #  void QFutureCallOutInterface::callOutInterfaceDisconnected()
-    self._callAs(
-        'QFutureCallOutInterface',
-        'ritual_ZN23QFutureCallOutInterface28callOutInterfaceDisconnectedEv',
-    )
 
 
 #  Qt's 'QList<QFutureCallOutInterface *>': the list of

@@ -67,7 +67,11 @@ What it does
   takes it, Ctrl+Right its next word, Ctrl+Alt+Right the rest of its
   line, Esc drops it; the model shown in the status bar. What is
   taken and still stands half a minute later is remembered, and the model
-  is shown those most like the code it is asked about.
+  is shown those most like the code it is asked about. CutiePy runs the
+  model itself where asked, 0.5B, 1.5B, 7B at Q4_K_M or 7B at Q8_0
+  ('ManagedPins'). The panel AI Chat, Alt+Shift+C, asks that model, or
+  an instruct model of its own, 1.5B or 7B, run in a second server and
+  downloaded at the first question ('AiChatPanel').
 - Run configurations, Alt+Shift+F10: a script with arguments, a working
   folder, more of the environment and a Python of its own, kept by name
   and edited in a dialog; Run Again runs the one run last.

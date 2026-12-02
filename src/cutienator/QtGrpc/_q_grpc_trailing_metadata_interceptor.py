@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -23,9 +26,8 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGrpcTrailingMetadataInterceptor yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QGrpcTrailingMetadataInterceptor yet. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -39,13 +41,6 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     &metadata)': names 'QMultiHash<QByteArray, QByteArray>', which has no
     cute class yet.
 
-  What has no ritual
-  ------------------
-
-  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
-
   What to expect
   --------------
 
@@ -58,8 +53,8 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QGrpcTrailingMetadataInterceptor.
   - Each name of Qt's QGrpcTrailingMetadataInterceptor that has no cute
-    function yet, '__init__', 'onTrailingMetadata', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'onTrailingMetadata', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -73,6 +68,11 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGrpcTrailingMetadataInterceptor'
+
+  #  A C++ QGrpcTrailingMetadataInterceptor Python makes is of a C++ class of
+  #  ours, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QGrpcTrailingMetadataInterceptor'
 
   #  The functions Qt calls itself that QGrpcTrailingMetadataInterceptor is
   #  the first to declare and that cannot be handed to Python yet, each as Qt
@@ -115,20 +115,21 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's
-    'QGrpcTrailingMetadataInterceptor::QGrpcTrailingMetadataInterceptor()':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QGrpcTrailingMetadataInterceptor::QGrpcTrailingMetadataInterceptor()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpctrailingmetadatainterceptor.html
     """
-    raise NotImplementedError(
-        "'QGrpcTrailingMetadataInterceptor.__init__' has no cute function "
-        "yet. Qt's "
-        "'QGrpcTrailingMetadataInterceptor::QGrpcTrailingMetadataInterceptor"
-        "()': the class is abstract, so C++ cannot make one, and the C++ "
-        "class of ours does not fill in every function it leaves open.")
+    #  QGrpcTrailingMetadataInterceptor::QGrpcTrailingMetadataInterceptor()
+    self._noteCreation(
+        QGrpcTrailingMetadataInterceptor, lambda: Rituals.call(
+            'ritual_ZN32QGrpcTrailingMetadataInterceptorC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

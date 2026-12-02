@@ -9,84 +9,100 @@
 //  A QWebEngineUrlRequestInterceptor that Python can take functions over in. Every QWebEngineUrlRequestInterceptor
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
+typedef void (*CuteQWebEngineUrlRequestInterceptorCall0)(const void *, QWebEngineUrlRequestInfo *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQWebEngineUrlRequestInterceptorCall0)(const void *, QEvent *, int *);
+typedef bool (*CuteQWebEngineUrlRequestInterceptorCall1)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQWebEngineUrlRequestInterceptorCall1)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQWebEngineUrlRequestInterceptorCall2)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWebEngineUrlRequestInterceptorCall2)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQWebEngineUrlRequestInterceptorCall3)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWebEngineUrlRequestInterceptorCall3)(const void *, QChildEvent *, int *);
+typedef void (*CuteQWebEngineUrlRequestInterceptorCall4)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWebEngineUrlRequestInterceptorCall4)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWebEngineUrlRequestInterceptorCall5)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQWebEngineUrlRequestInterceptorCall5)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQWebEngineUrlRequestInterceptorCall6)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQWebEngineUrlRequestInterceptorCall7)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQWebEngineUrlRequestInterceptor : public QWebEngineUrlRequestInterceptor {
 public:
   using QWebEngineUrlRequestInterceptor::QWebEngineUrlRequestInterceptor;
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN31QWebEngineUrlRequestInterceptor16interceptRequestER24QWebEngineUrlRequestInfo")) {
       taken[0] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[1] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[6] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
   }
 
-#if !defined(QT_NO_QOBJECT)
-  //  bool QObject::event(QEvent *event)
-  bool event(QEvent *event) override {
+  //  void QWebEngineUrlRequestInterceptor::interceptRequest(QWebEngineUrlR
+  //      equestInfo &info)
+  void interceptRequest(QWebEngineUrlRequestInfo &info) override {
     if (taken[0]) {
       int handled = 0;
       CuteQWebEngineUrlRequestInterceptorCall0 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall0>(taken[0]);
+      call(this, &info, &handled);
+      if (handled) return;
+    }
+  }
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::event(QEvent *event)
+  bool event(QEvent *event) override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQWebEngineUrlRequestInterceptorCall1 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall1>(taken[1]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -97,9 +113,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[1]) {
+    if (taken[2]) {
       int handled = 0;
-      CuteQWebEngineUrlRequestInterceptorCall1 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall1>(taken[1]);
+      CuteQWebEngineUrlRequestInterceptorCall2 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall2>(taken[2]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -110,9 +126,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQWebEngineUrlRequestInterceptorCall2 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall2>(taken[2]);
+      CuteQWebEngineUrlRequestInterceptorCall3 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall3>(taken[3]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -123,9 +139,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQWebEngineUrlRequestInterceptorCall3 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall3>(taken[3]);
+      CuteQWebEngineUrlRequestInterceptorCall4 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall4>(taken[4]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -136,9 +152,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQWebEngineUrlRequestInterceptorCall4 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall4>(taken[4]);
+      CuteQWebEngineUrlRequestInterceptorCall5 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall5>(taken[5]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -149,9 +165,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQWebEngineUrlRequestInterceptorCall5 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall5>(taken[5]);
+      CuteQWebEngineUrlRequestInterceptorCall6 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall6>(taken[6]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -162,9 +178,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQWebEngineUrlRequestInterceptorCall6 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall6>(taken[6]);
+      CuteQWebEngineUrlRequestInterceptorCall7 call = reinterpret_cast<CuteQWebEngineUrlRequestInterceptorCall7>(taken[7]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -233,4 +249,16 @@ bool ritual_take_QWebEngineUrlRequestInterceptor(
     const char *key,
     void *call) {
   return static_cast<CuteQWebEngineUrlRequestInterceptor *>(self)->take(key, call);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QWebEngineUrlRequestInterceptor::QWebEngineUrlRequestInterceptor(QObject
+//      *p)
+extern "C" Q_DECL_EXPORT
+QWebEngineUrlRequestInterceptor *ritual_ZN31QWebEngineUrlRequestInterceptorC1EP7QObject(
+    QObject *p) {
+  return new CuteQWebEngineUrlRequestInterceptor(p);
 }

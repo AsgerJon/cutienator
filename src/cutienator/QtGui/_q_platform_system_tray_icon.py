@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -279,9 +279,13 @@ class QPlatformSystemTrayIcon(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def geometry(self) -> QRect:
     """
-    Calls Qt's 'QRect QPlatformSystemTrayIcon::geometry() const'.
+    Qt's 'QRect QPlatformSystemTrayIcon::geometry() const', an abstract
+    method: a class built on QPlatformSystemTrayIcon writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsystemtrayicon.html#geometry
@@ -292,36 +296,30 @@ class QPlatformSystemTrayIcon(QObject):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect QPlatformSystemTrayIcon::geometry() const
-    address = self.uglySide.call(
-        'ritual_ZNK23QPlatformSystemTrayIcon8geometryEv',
-    )
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
+  @abstract
   def isSystemTrayAvailable(self) -> bool:
     """
-    Calls Qt's 'bool QPlatformSystemTrayIcon::isSystemTrayAvailable() const'.
+    Qt's 'bool QPlatformSystemTrayIcon::isSystemTrayAvailable() const', an
+    abstract method: a class built on QPlatformSystemTrayIcon writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsystemtrayicon.html#isSystemTrayAvailable
     """
-    #  bool QPlatformSystemTrayIcon::isSystemTrayAvailable() const
-    return self.uglySide.call(
-        'ritual_ZNK23QPlatformSystemTrayIcon21isSystemTrayAvailableEv',
-    )
 
+  @abstract
   def supportsMessages(self) -> bool:
     """
-    Calls Qt's 'bool QPlatformSystemTrayIcon::supportsMessages() const'.
+    Qt's 'bool QPlatformSystemTrayIcon::supportsMessages() const', an
+    abstract method: a class built on QPlatformSystemTrayIcon writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsystemtrayicon.html#supportsMessages
     """
-    #  bool QPlatformSystemTrayIcon::supportsMessages() const
-    return self.uglySide.call(
-        'ritual_ZNK23QPlatformSystemTrayIcon16supportsMessagesEv',
-    )
 
   def createMenu(self) -> Optional[QPlatformMenu]:
     """
@@ -396,29 +394,37 @@ class QPlatformSystemTrayIcon(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def init(self) -> None:
     """
-    Calls Qt's 'void QPlatformSystemTrayIcon::init()'.
+    Qt's 'void QPlatformSystemTrayIcon::init()', an abstract method: a class
+    built on QPlatformSystemTrayIcon writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformsystemtrayicon.html#init
     """
-    #  void QPlatformSystemTrayIcon::init()
-    self.uglySide.call('ritual_ZN23QPlatformSystemTrayIcon4initEv')
 
+  @abstract
   def cleanup(self) -> None:
     """
-    Calls Qt's 'void QPlatformSystemTrayIcon::cleanup()'.
+    Qt's 'void QPlatformSystemTrayIcon::cleanup()', an abstract method: a
+    class built on QPlatformSystemTrayIcon writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsystemtrayicon.html#cleanup
     """
-    #  void QPlatformSystemTrayIcon::cleanup()
-    self.uglySide.call('ritual_ZN23QPlatformSystemTrayIcon7cleanupEv')
 
   @overload(QIcon)
+  @abstract
   def updateIcon(self, icon: QIcon) -> None:
     """
-    Calls Qt's 'void QPlatformSystemTrayIcon::updateIcon(const QIcon &icon)'.
+    Qt's 'void QPlatformSystemTrayIcon::updateIcon(const QIcon &icon)', an
+    abstract method: a class built on QPlatformSystemTrayIcon writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsystemtrayicon.html#updateIcon
@@ -429,17 +435,15 @@ class QPlatformSystemTrayIcon(QObject):
     icon : QIcon
       Passed on as a value: Qt reads the C++ QIcon, which stays Python's own.
     """
-    #  void QPlatformSystemTrayIcon::updateIcon(const QIcon &icon)
-    self.uglySide.call(
-        'ritual_ZN23QPlatformSystemTrayIcon10updateIconERK5QIcon',
-        self._valueOf(icon),
-    )
 
   @overload(str)
+  @abstract
   def updateToolTip(self, tooltip: str) -> None:
     """
-    Calls Qt's 'void QPlatformSystemTrayIcon::updateToolTip(const QString
-    &tooltip)'.
+    Qt's 'void QPlatformSystemTrayIcon::updateToolTip(const QString
+    &tooltip)', an abstract method: a class built on QPlatformSystemTrayIcon
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsystemtrayicon.html#updateToolTip
@@ -450,18 +454,16 @@ class QPlatformSystemTrayIcon(QObject):
     tooltip : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QPlatformSystemTrayIcon::updateToolTip(const QString &tooltip)
-    self.uglySide.call(
-        'ritual_ZN23QPlatformSystemTrayIcon13updateToolTipERK7QString',
-        tooltip,
-    )
 
   @overload(QPlatformMenu)
   @overload(NoneType)
+  @abstract
   def updateMenu(self, menu: Optional[QPlatformMenu]) -> None:
     """
-    Calls Qt's 'void QPlatformSystemTrayIcon::updateMenu(QPlatformMenu
-    *menu)'.
+    Qt's 'void QPlatformSystemTrayIcon::updateMenu(QPlatformMenu *menu)', an
+    abstract method: a class built on QPlatformSystemTrayIcon writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsystemtrayicon.html#updateMenu
@@ -473,13 +475,9 @@ class QPlatformSystemTrayIcon(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformSystemTrayIcon::updateMenu(QPlatformMenu *menu)
-    self.uglySide.call(
-        'ritual_ZN23QPlatformSystemTrayIcon10updateMenuEP13QPlatformMenu',
-        self._addressOf(menu),
-    )
 
   @overload(str, str, QIcon, MessageIcon, int)
+  @abstract
   def showMessage(
       self,
       title: str,
@@ -489,9 +487,11 @@ class QPlatformSystemTrayIcon(QObject):
       msecs: int,
   ) -> None:
     """
-    Calls Qt's 'void QPlatformSystemTrayIcon::showMessage(const QString
-    &title, const QString &msg, const QIcon &icon, MessageIcon iconType, int
-    msecs)'.
+    Qt's 'void QPlatformSystemTrayIcon::showMessage(const QString &title,
+    const QString &msg, const QIcon &icon, MessageIcon iconType, int msecs)',
+    an abstract method: a class built on QPlatformSystemTrayIcon writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsystemtrayicon.html#showMessage
@@ -514,13 +514,6 @@ class QPlatformSystemTrayIcon(QObject):
     msecs : int
       Passed on as it is.
     """
-    #  void QPlatformSystemTrayIcon::showMessage(const QString &title, const
-    #      QString &msg, const QIcon &icon, MessageIcon iconType, int msecs)
-    self.uglySide.call(
-        'ritual_ZN23QPlatformSystemTrayIcon11showMessageERK7QStringS2_RK5QI'
-        'conNS_11MessageIconEi',
-        title, msg, self._valueOf(icon), iconType.value, msecs,
-    )
 
   @overload(ActivationReason)
   def activated(self, reason: ActivationReason) -> None:

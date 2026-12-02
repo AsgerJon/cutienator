@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -167,22 +167,26 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def isFlag(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerMetaEnumInterface::isFlag() const'.
+    Qt's 'bool QDesignerMetaEnumInterface::isFlag() const', an abstract
+    method: a class built on QDesignerMetaEnumInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html#isFlag
     """
-    #  bool QDesignerMetaEnumInterface::isFlag() const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerMetaEnumInterface6isFlagEv',
-    )
 
   @overload(int)
+  @abstract
   def key(self, index: int) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaEnumInterface::key(int index) const'.
+    Qt's 'QString QDesignerMetaEnumInterface::key(int index) const', an
+    abstract method: a class built on QDesignerMetaEnumInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html#key
@@ -199,28 +203,27 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaEnumInterface::key(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerMetaEnumInterface3keyEi', index,
-    )
 
+  @abstract
   def keyCount(self) -> int:
     """
-    Calls Qt's 'int QDesignerMetaEnumInterface::keyCount() const'.
+    Qt's 'int QDesignerMetaEnumInterface::keyCount() const', an abstract
+    method: a class built on QDesignerMetaEnumInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html#keyCount
     """
-    #  int QDesignerMetaEnumInterface::keyCount() const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerMetaEnumInterface8keyCountEv',
-    )
 
   @overload(str)
+  @abstract
   def keyToValue(self, key: str) -> int:
     """
-    Calls Qt's 'int QDesignerMetaEnumInterface::keyToValue(const QString
-    &key) const'.
+    Qt's 'int QDesignerMetaEnumInterface::keyToValue(const QString &key)
+    const', an abstract method: a class built on QDesignerMetaEnumInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html#keyToValue
@@ -231,16 +234,15 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
     key : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  int QDesignerMetaEnumInterface::keyToValue(const QString &key) const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerMetaEnumInterface10keyToValueERK7QString', key,
-    )
 
   @overload(str)
+  @abstract
   def keysToValue(self, keys: str) -> int:
     """
-    Calls Qt's 'int QDesignerMetaEnumInterface::keysToValue(const QString
-    &keys) const'.
+    Qt's 'int QDesignerMetaEnumInterface::keysToValue(const QString &keys)
+    const', an abstract method: a class built on QDesignerMetaEnumInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html#keysToValue
@@ -251,15 +253,14 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
     keys : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  int QDesignerMetaEnumInterface::keysToValue(const QString &keys) const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerMetaEnumInterface11keysToValueERK7QString',
-        keys,
-    )
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaEnumInterface::name() const'.
+    Qt's 'QString QDesignerMetaEnumInterface::name() const', an abstract
+    method: a class built on QDesignerMetaEnumInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html#name
@@ -270,14 +271,14 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaEnumInterface::name() const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerMetaEnumInterface4nameEv',
-    )
 
+  @abstract
   def enumName(self) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaEnumInterface::enumName() const'.
+    Qt's 'QString QDesignerMetaEnumInterface::enumName() const', an abstract
+    method: a class built on QDesignerMetaEnumInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html#enumName
@@ -288,14 +289,14 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaEnumInterface::enumName() const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerMetaEnumInterface8enumNameEv',
-    )
 
+  @abstract
   def scope(self) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaEnumInterface::scope() const'.
+    Qt's 'QString QDesignerMetaEnumInterface::scope() const', an abstract
+    method: a class built on QDesignerMetaEnumInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html#scope
@@ -306,14 +307,14 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaEnumInterface::scope() const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerMetaEnumInterface5scopeEv',
-    )
 
+  @abstract
   def separator(self) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaEnumInterface::separator() const'.
+    Qt's 'QString QDesignerMetaEnumInterface::separator() const', an abstract
+    method: a class built on QDesignerMetaEnumInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html#separator
@@ -324,15 +325,15 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaEnumInterface::separator() const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerMetaEnumInterface9separatorEv',
-    )
 
   @overload(int)
+  @abstract
   def value(self, index: int) -> int:
     """
-    Calls Qt's 'int QDesignerMetaEnumInterface::value(int index) const'.
+    Qt's 'int QDesignerMetaEnumInterface::value(int index) const', an
+    abstract method: a class built on QDesignerMetaEnumInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html#value
@@ -343,16 +344,15 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  int QDesignerMetaEnumInterface::value(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerMetaEnumInterface5valueEi', index,
-    )
 
   @overload(int)
+  @abstract
   def valueToKey(self, value: int) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaEnumInterface::valueToKey(int value)
-    const'.
+    Qt's 'QString QDesignerMetaEnumInterface::valueToKey(int value) const',
+    an abstract method: a class built on QDesignerMetaEnumInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html#valueToKey
@@ -369,16 +369,15 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaEnumInterface::valueToKey(int value) const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerMetaEnumInterface10valueToKeyEi', value,
-    )
 
   @overload(int)
+  @abstract
   def valueToKeys(self, value: int) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaEnumInterface::valueToKeys(int value)
-    const'.
+    Qt's 'QString QDesignerMetaEnumInterface::valueToKeys(int value) const',
+    an abstract method: a class built on QDesignerMetaEnumInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaenuminterface.html#valueToKeys
@@ -395,10 +394,6 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaEnumInterface::valueToKeys(int value) const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerMetaEnumInterface11valueToKeysEi', value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

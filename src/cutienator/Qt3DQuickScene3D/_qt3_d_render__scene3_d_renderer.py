@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -738,18 +738,17 @@ class Scene3DRenderer(QObject):
       )
       return Qt3DRender.Render.AbstractRenderer._cuteAt(address)
 
+    @abstract
     def isYUp(self) -> bool:
       """
-      Calls Qt's 'bool Qt3DRender::Scene3DRenderer::QuickRenderer::isYUp()
-      const'.
+      Qt's 'bool Qt3DRender::Scene3DRenderer::QuickRenderer::isYUp() const',
+      an abstract method: a class built on Scene3DRenderer.QuickRenderer
+      writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+      object of a class that leaves it unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
       """
-      #  bool Qt3DRender::Scene3DRenderer::QuickRenderer::isYUp() const
-      return self.uglySide.call(
-          'ritual_ZNK10Qt3DRender15Scene3DRenderer13QuickRenderer5isYUpEv',
-      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -862,15 +861,19 @@ class Scene3DRenderer(QObject):
     @overload(Scene3DRenderer, NoneType)
     @overload(NoneType, WAIT['Qt3DRender.Render.AbstractRenderer'])
     @overload(NoneType, NoneType)
+    @abstract
     def initialize(
         self,
         scene3DRenderer: Optional[Scene3DRenderer],
         renderer: Optional[Qt3DRender.Render.AbstractRenderer],
     ) -> None:
       """
-      Calls Qt's 'void
+      Qt's 'void
       Qt3DRender::Scene3DRenderer::QuickRenderer::initialize(Scene3DRenderer
-      *scene3DRenderer, Qt3DRender::Render::AbstractRenderer *renderer)'.
+      *scene3DRenderer, Qt3DRender::Render::AbstractRenderer *renderer)', an
+      abstract method: a class built on Scene3DRenderer.QuickRenderer writes
+      it, and Qt calls what it wrote. worktoy's '@abstract' makes no object
+      of a class that leaves it unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
@@ -886,25 +889,21 @@ class Scene3DRenderer(QObject):
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
-      #  void Qt3DRender::Scene3DRenderer::QuickRenderer::initialize(
-      #      Scene3DRenderer *scene3DRenderer,
-      #      Qt3DRender::Render::AbstractRenderer *renderer)
-      self.uglySide.call(
-          'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer10initializ'
-          'eEPS0_PNS_6Render16AbstractRendererE',
-          self._addressOf(scene3DRenderer), self._addressOf(renderer),
-      )
 
     @overload(Scene3DRenderer)
     @overload(NoneType)
+    @abstract
     def beforeSynchronize(
         self,
         scene3DRenderer: Optional[Scene3DRenderer],
     ) -> None:
       """
-      Calls Qt's 'void
+      Qt's 'void
       Qt3DRender::Scene3DRenderer::QuickRenderer::beforeSynchronize(
-      Scene3DRenderer *scene3DRenderer)'.
+      Scene3DRenderer *scene3DRenderer)', an abstract method: a class built
+      on Scene3DRenderer.QuickRenderer writes it, and Qt calls what it wrote.
+      worktoy's '@abstract' makes no object of a class that leaves it
+      unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
@@ -916,24 +915,20 @@ class Scene3DRenderer(QObject):
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
-      #  void Qt3DRender::Scene3DRenderer::QuickRenderer::beforeSynchronize(
-      #      Scene3DRenderer *scene3DRenderer)
-      self.uglySide.call(
-          'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer17beforeSyn'
-          'chronizeEPS0_',
-          self._addressOf(scene3DRenderer),
-      )
 
     @overload(Scene3DRenderer)
     @overload(NoneType)
+    @abstract
     def beforeRendering(
         self,
         scene3DRenderer: Optional[Scene3DRenderer],
     ) -> None:
       """
-      Calls Qt's 'void
-      Qt3DRender::Scene3DRenderer::QuickRenderer::beforeRendering(
-      Scene3DRenderer *scene3DRenderer)'.
+      Qt's 'void Qt3DRender::Scene3DRenderer::QuickRenderer::beforeRendering(
+      Scene3DRenderer *scene3DRenderer)', an abstract method: a class built
+      on Scene3DRenderer.QuickRenderer writes it, and Qt calls what it wrote.
+      worktoy's '@abstract' makes no object of a class that leaves it
+      unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
@@ -945,24 +940,21 @@ class Scene3DRenderer(QObject):
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
-      #  void Qt3DRender::Scene3DRenderer::QuickRenderer::beforeRendering(
-      #      Scene3DRenderer *scene3DRenderer)
-      self.uglySide.call(
-          'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer15beforeRen'
-          'deringEPS0_',
-          self._addressOf(scene3DRenderer),
-      )
 
     @overload(Scene3DRenderer)
     @overload(NoneType)
+    @abstract
     def beforeRenderPassRecording(
         self,
         scene3DRenderer: Optional[Scene3DRenderer],
     ) -> None:
       """
-      Calls Qt's 'void
+      Qt's 'void
       Qt3DRender::Scene3DRenderer::QuickRenderer::beforeRenderPassRecording(
-      Scene3DRenderer *scene3DRenderer)'.
+      Scene3DRenderer *scene3DRenderer)', an abstract method: a class built
+      on Scene3DRenderer.QuickRenderer writes it, and Qt calls what it wrote.
+      worktoy's '@abstract' makes no object of a class that leaves it
+      unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
@@ -974,21 +966,18 @@ class Scene3DRenderer(QObject):
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
-      #  void Qt3DRender::Scene3DRenderer::QuickRenderer::
-      #      beforeRenderPassRecording(Scene3DRenderer *scene3DRenderer)
-      self.uglySide.call(
-          'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer25beforeRen'
-          'derPassRecordingEPS0_',
-          self._addressOf(scene3DRenderer),
-      )
 
     @overload(Scene3DRenderer)
     @overload(NoneType)
+    @abstract
     def shutdown(self, sceneRenderer: Optional[Scene3DRenderer]) -> None:
       """
-      Calls Qt's 'void
+      Qt's 'void
       Qt3DRender::Scene3DRenderer::QuickRenderer::shutdown(Scene3DRenderer
-      *sceneRenderer)'.
+      *sceneRenderer)', an abstract method: a class built on
+      Scene3DRenderer.QuickRenderer writes it, and Qt calls what it wrote.
+      worktoy's '@abstract' makes no object of a class that leaves it
+      unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
@@ -1000,13 +989,6 @@ class Scene3DRenderer(QObject):
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
-      #  void Qt3DRender::Scene3DRenderer::QuickRenderer::shutdown(
-      #      Scene3DRenderer *sceneRenderer)
-      self.uglySide.call(
-          'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer8shutdownEP'
-          'S0_',
-          self._addressOf(sceneRenderer),
-      )
 
   class RHIRenderer(CuteMixin, metaclass=MetaCute):
     """

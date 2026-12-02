@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -128,16 +128,6 @@ class QSoundEffectPrivate(QObjectPrivate):
   __qt_class__ = 'QSoundEffectPrivate'
 
   #  The functions Qt calls itself that QSoundEffectPrivate is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'setSource': (
-          'void QSoundEffectPrivate::setSource(QUrl, QSampleCache &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QSoundEffectPrivate is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -215,6 +205,14 @@ class QSoundEffectPrivate(QObjectPrivate):
            ('bool', 'number', ''),
            ()),
       ),
+      'setSource': (
+          ('_ZN19QSoundEffectPrivate9setSourceE4QUrlR12QSampleCache',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtCore:QUrl'),
+               ('address', 'address', 'QtMultimedia:QSampleCache'),
+           )),
+      ),
   }
 
   #  Fallback Variables
@@ -251,9 +249,13 @@ class QSoundEffectPrivate(QObjectPrivate):
     from ..QtCore import QUrl
     return QUrl._cuteInside(address, self)
 
+  @abstract
   def audioDevice(self) -> QAudioDevice:
     """
-    Calls Qt's 'QAudioDevice QSoundEffectPrivate::audioDevice() const'.
+    Qt's 'QAudioDevice QSoundEffectPrivate::audioDevice() const', an abstract
+    method: a class built on QSoundEffectPrivate writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsoundeffectprivate.html#audioDevice
@@ -264,13 +266,6 @@ class QSoundEffectPrivate(QObjectPrivate):
     QAudioDevice
       A new cute QAudioDevice around the copy Qt gave back. Python owns it.
     """
-    #  QAudioDevice QSoundEffectPrivate::audioDevice() const
-    address = self._callAs(
-        'QSoundEffectPrivate',
-        'ritual_ZNK19QSoundEffectPrivate11audioDeviceEv',
-    )
-    from . import QAudioDevice
-    return QAudioDevice._cuteOwning(address)
 
   def url(self) -> QUrl:
     """
@@ -291,9 +286,13 @@ class QSoundEffectPrivate(QObjectPrivate):
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
+  @abstract
   def status(self) -> QSoundEffect.Status:
     """
-    Calls Qt's 'QSoundEffect::Status QSoundEffectPrivate::status() const'.
+    Qt's 'QSoundEffect::Status QSoundEffectPrivate::status() const', an
+    abstract method: a class built on QSoundEffectPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsoundeffectprivate.html#status
 
@@ -305,67 +304,62 @@ class QSoundEffectPrivate(QObjectPrivate):
       no name it is the member without a name that
       'QSoundEffect.Status(number)' gives.
     """
-    #  QSoundEffect::Status QSoundEffectPrivate::status() const
-    return QSoundEffect.Status(self._callAs(
-        'QSoundEffectPrivate', 'ritual_ZNK19QSoundEffectPrivate6statusEv',
-    ))
 
+  @abstract
   def loopCount(self) -> int:
     """
-    Calls Qt's 'int QSoundEffectPrivate::loopCount() const'.
+    Qt's 'int QSoundEffectPrivate::loopCount() const', an abstract method: a
+    class built on QSoundEffectPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsoundeffectprivate.html#loopCount
     """
-    #  int QSoundEffectPrivate::loopCount() const
-    return self._callAs(
-        'QSoundEffectPrivate', 'ritual_ZNK19QSoundEffectPrivate9loopCountEv',
-    )
 
+  @abstract
   def loopsRemaining(self) -> int:
     """
-    Calls Qt's 'int QSoundEffectPrivate::loopsRemaining() const'.
+    Qt's 'int QSoundEffectPrivate::loopsRemaining() const', an abstract
+    method: a class built on QSoundEffectPrivate writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsoundeffectprivate.html#loopsRemaining
     """
-    #  int QSoundEffectPrivate::loopsRemaining() const
-    return self._callAs(
-        'QSoundEffectPrivate',
-        'ritual_ZNK19QSoundEffectPrivate14loopsRemainingEv',
-    )
 
+  @abstract
   def volume(self) -> float:
     """
-    Calls Qt's 'float QSoundEffectPrivate::volume() const'.
+    Qt's 'float QSoundEffectPrivate::volume() const', an abstract method: a
+    class built on QSoundEffectPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsoundeffectprivate.html#volume
     """
-    #  float QSoundEffectPrivate::volume() const
-    return self._callAs(
-        'QSoundEffectPrivate', 'ritual_ZNK19QSoundEffectPrivate6volumeEv',
-    )
 
+  @abstract
   def muted(self) -> bool:
     """
-    Calls Qt's 'bool QSoundEffectPrivate::muted() const'.
+    Qt's 'bool QSoundEffectPrivate::muted() const', an abstract method: a
+    class built on QSoundEffectPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsoundeffectprivate.html#muted
     """
-    #  bool QSoundEffectPrivate::muted() const
-    return self._callAs(
-        'QSoundEffectPrivate', 'ritual_ZNK19QSoundEffectPrivate5mutedEv',
-    )
 
+  @abstract
   def playing(self) -> bool:
     """
-    Calls Qt's 'bool QSoundEffectPrivate::playing() const'.
+    Qt's 'bool QSoundEffectPrivate::playing() const', an abstract method: a
+    class built on QSoundEffectPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsoundeffectprivate.html#playing
     """
-    #  bool QSoundEffectPrivate::playing() const
-    return self._callAs(
-        'QSoundEffectPrivate', 'ritual_ZNK19QSoundEffectPrivate7playingEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,10 +382,13 @@ class QSoundEffectPrivate(QObjectPrivate):
     )
 
   @overload(QAudioDevice)
+  @abstract
   def setAudioDevice(self, device: QAudioDevice) -> bool:
     """
-    Calls Qt's 'bool QSoundEffectPrivate::setAudioDevice(QAudioDevice
-    device)'.
+    Qt's 'bool QSoundEffectPrivate::setAudioDevice(QAudioDevice device)', an
+    abstract method: a class built on QSoundEffectPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsoundeffectprivate.html#setAudioDevice
@@ -403,17 +400,15 @@ class QSoundEffectPrivate(QObjectPrivate):
       Passed on as a value: Qt reads the C++ QAudioDevice, which stays
       Python's own.
     """
-    #  bool QSoundEffectPrivate::setAudioDevice(QAudioDevice device)
-    return self._callAs(
-        'QSoundEffectPrivate',
-        'ritual_ZN19QSoundEffectPrivate14setAudioDeviceE12QAudioDevice',
-        self._valueOf(device),
-    )
 
   @overload(int)
+  @abstract
   def setLoopCount(self, loopCount: int) -> bool:
     """
-    Calls Qt's 'bool QSoundEffectPrivate::setLoopCount(int a0)'.
+    Qt's 'bool QSoundEffectPrivate::setLoopCount(int a0)', an abstract
+    method: a class built on QSoundEffectPrivate writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsoundeffectprivate.html#setLoopCount
@@ -424,17 +419,15 @@ class QSoundEffectPrivate(QObjectPrivate):
     loopCount : int
       Passed on as it is.
     """
-    #  bool QSoundEffectPrivate::setLoopCount(int a0)
-    return self._callAs(
-        'QSoundEffectPrivate',
-        'ritual_ZN19QSoundEffectPrivate12setLoopCountEi',
-        loopCount,
-    )
 
   @overload(float)
+  @abstract
   def setVolume(self, a0: float) -> bool:
     """
-    Calls Qt's 'bool QSoundEffectPrivate::setVolume(float a0)'.
+    Qt's 'bool QSoundEffectPrivate::setVolume(float a0)', an abstract method:
+    a class built on QSoundEffectPrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsoundeffectprivate.html#setVolume
 
@@ -444,16 +437,15 @@ class QSoundEffectPrivate(QObjectPrivate):
     a0 : float
       Passed on as it is.
     """
-    #  bool QSoundEffectPrivate::setVolume(float a0)
-    return self._callAs(
-        'QSoundEffectPrivate', 'ritual_ZN19QSoundEffectPrivate9setVolumeEf',
-        a0,
-    )
 
   @overload(bool)
+  @abstract
   def setMuted(self, muted: bool) -> bool:
     """
-    Calls Qt's 'bool QSoundEffectPrivate::setMuted(bool a0)'.
+    Qt's 'bool QSoundEffectPrivate::setMuted(bool a0)', an abstract method: a
+    class built on QSoundEffectPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsoundeffectprivate.html#setMuted
 
@@ -463,17 +455,15 @@ class QSoundEffectPrivate(QObjectPrivate):
     muted : bool
       Passed on as it is.
     """
-    #  bool QSoundEffectPrivate::setMuted(bool a0)
-    return self._callAs(
-        'QSoundEffectPrivate', 'ritual_ZN19QSoundEffectPrivate8setMutedEb',
-        muted,
-    )
 
   @overload(QUrl, QSampleCache)
+  @abstract
   def setSource(self, url: QUrl, sampleCache: QSampleCache) -> None:
     """
-    Calls Qt's 'void QSoundEffectPrivate::setSource(QUrl a0, QSampleCache
-    &a1)'.
+    Qt's 'void QSoundEffectPrivate::setSource(QUrl a0, QSampleCache &a1)', an
+    abstract method: a class built on QSoundEffectPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsoundeffectprivate.html#setSource
 
@@ -487,12 +477,6 @@ class QSoundEffectPrivate(QObjectPrivate):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QSoundEffectPrivate::setSource(QUrl a0, QSampleCache &a1)
-    self._callAs(
-        'QSoundEffectPrivate',
-        'ritual_ZN19QSoundEffectPrivate9setSourceE4QUrlR12QSampleCache',
-        self._valueOf(url), self._addressOf(sampleCache),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,24 +551,24 @@ class QSoundEffectPrivate(QObjectPrivate):
         self._valueOf(url), self._addressOf(cache),
     )
 
+  @abstract
   def play(self) -> None:
     """
-    Calls Qt's 'void QSoundEffectPrivate::play()'.
+    Qt's 'void QSoundEffectPrivate::play()', an abstract method: a class
+    built on QSoundEffectPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsoundeffectprivate.html#play
     """
-    #  void QSoundEffectPrivate::play()
-    self._callAs(
-        'QSoundEffectPrivate', 'ritual_ZN19QSoundEffectPrivate4playEv',
-    )
 
+  @abstract
   def stop(self) -> None:
     """
-    Calls Qt's 'void QSoundEffectPrivate::stop()'.
+    Qt's 'void QSoundEffectPrivate::stop()', an abstract method: a class
+    built on QSoundEffectPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsoundeffectprivate.html#stop
     """
-    #  void QSoundEffectPrivate::stop()
-    self._callAs(
-        'QSoundEffectPrivate', 'ritual_ZN19QSoundEffectPrivate4stopEv',
-    )

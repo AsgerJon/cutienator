@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -1146,10 +1146,14 @@ class QQuickContext2DTexture(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def renderTarget(self) -> QQuickCanvasItem.RenderTarget:
     """
-    Calls Qt's 'QQuickCanvasItem::RenderTarget
-    QQuickContext2DTexture::renderTarget() const'.
+    Qt's 'QQuickCanvasItem::RenderTarget
+    QQuickContext2DTexture::renderTarget() const', an abstract method: a
+    class built on QQuickContext2DTexture writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickcontext2dtexture.html#renderTarget
@@ -1162,11 +1166,6 @@ class QQuickContext2DTexture(QObject):
       no name it is the member without a name that
       'QQuickCanvasItem.RenderTarget(number)' gives.
     """
-    #  QQuickCanvasItem::RenderTarget QQuickContext2DTexture::renderTarget()
-    #      const
-    return QQuickCanvasItem.RenderTarget(self.uglySide.call(
-        'ritual_ZNK22QQuickContext2DTexture12renderTargetEv',
-    ))
 
   def isOnCustomThread(self) -> bool:
     """
@@ -1201,10 +1200,13 @@ class QQuickContext2DTexture(QObject):
     from ..QtGui import QVector2D
     return QVector2D._cuteOwning(address)
 
+  @abstract
   def createTile(self) -> Optional[QQuickContext2DTile]:
     """
-    Calls Qt's 'QQuickContext2DTile *QQuickContext2DTexture::createTile()
-    const'.
+    Qt's 'QQuickContext2DTile *QQuickContext2DTexture::createTile() const',
+    an abstract method: a class built on QQuickContext2DTexture writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickcontext2dtexture.html#createTile
@@ -1216,12 +1218,6 @@ class QQuickContext2DTexture(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQuickContext2DTile *QQuickContext2DTexture::createTile() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QQuickContext2DTexture10createTileEv',
-    )
-    from . import QQuickContext2DTile
-    return QQuickContext2DTile._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1664,15 +1660,17 @@ class QQuickContext2DTexture(QObject):
   @overload(QSGTexture, NoneType)
   @overload(NoneType, QQuickWindow)
   @overload(NoneType, NoneType)
+  @abstract
   def textureForNextFrame(
       self,
       lastFrame: Optional[QSGTexture],
       window: Optional[QQuickWindow],
   ) -> Optional[QSGTexture]:
     """
-    Calls Qt's 'QSGTexture
-    *QQuickContext2DTexture::textureForNextFrame(QSGTexture *lastFrame,
-    QQuickWindow *window)'.
+    Qt's 'QSGTexture *QQuickContext2DTexture::textureForNextFrame(QSGTexture
+    *lastFrame, QQuickWindow *window)', an abstract method: a class built on
+    QQuickContext2DTexture writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickcontext2dtexture.html#textureForNextFrame
@@ -1695,15 +1693,6 @@ class QQuickContext2DTexture(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGTexture *QQuickContext2DTexture::textureForNextFrame(QSGTexture
-    #      *lastFrame, QQuickWindow *window)
-    address = self.uglySide.call(
-        'ritual_ZN22QQuickContext2DTexture19textureForNextFrameEP10QSGTextu'
-        'reP12QQuickWindow',
-        self._addressOf(lastFrame), self._addressOf(window),
-    )
-    from . import QSGTexture
-    return QSGTexture._cuteAt(address)
 
   @overload(QEvent)
   @overload(NoneType)
@@ -1821,12 +1810,14 @@ class QQuickContext2DTexture(QObject):
         'ritual_ZN22QQuickContext2DTexture16markDirtyTextureEv',
     )
 
-  @overload()
   @overload(QRectF)
-  def grabImage(self, region: Optional[QRectF] = None) -> None:
+  @abstract
+  def grabImage(self, region: QRectF) -> None:
     """
-    Calls Qt's 'void QQuickContext2DTexture::grabImage(const QRectF
-    &region)'.
+    Qt's 'void QQuickContext2DTexture::grabImage(const QRectF &region)', an
+    abstract method: a class built on QQuickContext2DTexture writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickcontext2dtexture.html#grabImage
@@ -1834,18 +1825,10 @@ class QQuickContext2DTexture(QObject):
     Parameters
     ----------
 
-    region : Optional[QRectF]
+    region : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
-      own. May be left out, as in Qt: a new 'QRectF()' is then passed on.
+      own.
     """
-    #  void QQuickContext2DTexture::grabImage(const QRectF &region)
-    if region is None:
-      from ..QtCore import QRectF
-      region = QRectF()
-    self.uglySide.call(
-        'ritual_ZN22QQuickContext2DTexture9grabImageERK6QRectF',
-        self._valueOf(region),
-    )
 
   def beginPainting(self) -> Optional[QPaintDevice]:
     """
@@ -1884,10 +1867,13 @@ class QQuickContext2DTexture(QObject):
 
   @overload(QQuickContext2DTile)
   @overload(NoneType)
+  @abstract
   def compositeTile(self, tile: Optional[QQuickContext2DTile]) -> None:
     """
-    Calls Qt's 'void
-    QQuickContext2DTexture::compositeTile(QQuickContext2DTile *tile)'.
+    Qt's 'void QQuickContext2DTexture::compositeTile(QQuickContext2DTile
+    *tile)', an abstract method: a class built on QQuickContext2DTexture
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickcontext2dtexture.html#compositeTile
@@ -1899,12 +1885,6 @@ class QQuickContext2DTexture(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickContext2DTexture::compositeTile(QQuickContext2DTile *tile)
-    self.uglySide.call(
-        'ritual_ZN22QQuickContext2DTexture13compositeTileEP19QQuickContext2'
-        'DTile',
-        self._addressOf(tile),
-    )
 
   def clearTiles(self) -> None:
     """

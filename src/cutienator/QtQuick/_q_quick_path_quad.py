@@ -446,11 +446,14 @@ class QQuickPathQuad(QQuickCurve):
     """
     #  void QQuickPathQuad::addToPath(QPainterPath &path, const
     #      QQuickPathData &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN14QQuickPathQuad9addToPathER12QPainterPathRK14QQuickPathD'
-        'ata',
-        self._addressOf(path), self._valueOf(data),
-    )
+        'ata')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14QQuickPathQuad9addToPathER12QPainterPathRK14QQuic'
+          'kPathData')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(data))
 
   def controlXChanged(self) -> None:
     """

@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -274,10 +274,6 @@ class AbstractDomain(QObject):
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'calculateGeometryPoint': (
-          'QPointF AbstractDomain::calculateGeometryPoint(const QPointF &, '
-          'bool &) const',
-      ),
       'calculateGeometryPoints': (
           'QList<QPointF> AbstractDomain::calculateGeometryPoints(const '
           'QList<QPointF> &) const',
@@ -331,6 +327,14 @@ class AbstractDomain(QObject):
            (
                ('double', 'number', ''),
                ('double', 'number', ''),
+           )),
+      ),
+      'calculateGeometryPoint': (
+          ('_ZNK14AbstractDomain22calculateGeometryPointERK7QPointFRb',
+           ('address', 'value', 'QtCore:QPointF'),
+           (
+               ('address', 'value', 'QtCore:QPointF'),
+               ('address', 'number reference', 'bool'),
            )),
       ),
       'calculateDomainPoint': (
@@ -607,14 +611,17 @@ class AbstractDomain(QObject):
     )
 
   @overload(QPointF, bool)
+  @abstract
   def calculateGeometryPoint(
       self,
       point: QPointF,
       ok: bool,
   ) -> Tuple[QPointF, bool]:
     """
-    Calls Qt's 'QPointF AbstractDomain::calculateGeometryPoint(const QPointF
-    &point, bool &ok) const'.
+    Qt's 'QPointF AbstractDomain::calculateGeometryPoint(const QPointF
+    &point, bool &ok) const', an abstract method: a class built on
+    AbstractDomain writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstractdomain.html#calculateGeometryPoint
@@ -627,32 +634,24 @@ class AbstractDomain(QObject):
       own.
 
     ok : bool
-      Qt reads it and may change it: the number as Qt left it is given back
-      after the result.
+      What Qt holds when it calls the method. The method gives back what it
+      is to hold, after its result.
 
     Returns
     -------
 
     Tuple[QPointF, bool]
-      A new cute QPointF around the copy Qt gave back. Python owns it. Then
-      what Qt left in 'ok'.
+      The result Qt takes, then what 'ok' are to hold.
     """
-    #  QPointF AbstractDomain::calculateGeometryPoint(const QPointF &point,
-    #      bool &ok) const
-    ok = ctypes.c_bool(ok)
-    address = self.uglySide.call(
-        'ritual_ZNK14AbstractDomain22calculateGeometryPointERK7QPointFRb',
-        self._valueOf(point, 'QPointF'), ctypes.addressof(ok),
-    )
-    from ..QtCore import QPointF
-    given = QPointF._cuteOwning(address)
-    return given, ok.value
 
   @overload(QPointF)
+  @abstract
   def calculateDomainPoint(self, point: QPointF) -> QPointF:
     """
-    Calls Qt's 'QPointF AbstractDomain::calculateDomainPoint(const QPointF
-    &point) const'.
+    Qt's 'QPointF AbstractDomain::calculateDomainPoint(const QPointF &point)
+    const', an abstract method: a class built on AbstractDomain writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstractdomain.html#calculateDomainPoint
@@ -670,14 +669,6 @@ class AbstractDomain(QObject):
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
     """
-    #  QPointF AbstractDomain::calculateDomainPoint(const QPointF &point)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK14AbstractDomain20calculateDomainPointERK7QPointF',
-        self._valueOf(point, 'QPointF'),
-    )
-    from ..QtCore import QPointF
-    return QPointF._cuteOwning(address)
 
   @overload(QList[QPointF])
   def calculateGeometryPoints(self, list: QList[QPointF]) -> QList[QPointF]:
@@ -903,6 +894,7 @@ class AbstractDomain(QObject):
     self.uglySide.call(ritual, self._valueOf(size))
 
   @overload(float, float, float, float)
+  @abstract
   def setRange(
       self,
       minX: float,
@@ -911,8 +903,10 @@ class AbstractDomain(QObject):
       maxY: float,
   ) -> None:
     """
-    Calls Qt's 'void AbstractDomain::setRange(qreal minX, qreal maxX, qreal
-    minY, qreal maxY)'.
+    Qt's 'void AbstractDomain::setRange(qreal minX, qreal maxX, qreal minY,
+    qreal maxY)', an abstract method: a class built on AbstractDomain writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/abstractdomain.html#setRange
 
@@ -931,11 +925,6 @@ class AbstractDomain(QObject):
     maxY : float
       Passed on as it is.
     """
-    #  void AbstractDomain::setRange(qreal minX, qreal maxX, qreal minY,
-    #      qreal maxY)
-    self.uglySide.call(
-        'ritual_ZN14AbstractDomain8setRangeEdddd', minX, maxX, minY, maxY,
-    )
 
   @overload(float, float)
   def setRangeX(self, min: float, max: float) -> None:
@@ -1116,9 +1105,12 @@ class AbstractDomain(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def type(self) -> DomainType:
     """
-    Calls Qt's 'DomainType AbstractDomain::type()'.
+    Qt's 'DomainType AbstractDomain::type()', an abstract method: a class
+    built on AbstractDomain writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/abstractdomain.html#type
 
@@ -1130,10 +1122,6 @@ class AbstractDomain(QObject):
       no name it is the member without a name that 'DomainType(number)'
       gives.
     """
-    #  DomainType AbstractDomain::type()
-    return AbstractDomain.DomainType(self.uglySide.call(
-        'ritual_ZN14AbstractDomain4typeEv',
-    ))
 
   @overload(bool)
   def blockRangeSignals(self, block: bool) -> None:
@@ -1182,9 +1170,13 @@ class AbstractDomain(QObject):
     return self.uglySide.call('ritual_ZN14AbstractDomain8isZoomedEv')
 
   @overload(QRectF)
+  @abstract
   def zoomIn(self, rect: QRectF) -> None:
     """
-    Calls Qt's 'void AbstractDomain::zoomIn(const QRectF &rect)'.
+    Qt's 'void AbstractDomain::zoomIn(const QRectF &rect)', an abstract
+    method: a class built on AbstractDomain writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/abstractdomain.html#zoomIn
 
@@ -1195,15 +1187,15 @@ class AbstractDomain(QObject):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void AbstractDomain::zoomIn(const QRectF &rect)
-    self.uglySide.call(
-        'ritual_ZN14AbstractDomain6zoomInERK6QRectF', self._valueOf(rect),
-    )
 
   @overload(QRectF)
+  @abstract
   def zoomOut(self, rect: QRectF) -> None:
     """
-    Calls Qt's 'void AbstractDomain::zoomOut(const QRectF &rect)'.
+    Qt's 'void AbstractDomain::zoomOut(const QRectF &rect)', an abstract
+    method: a class built on AbstractDomain writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/abstractdomain.html#zoomOut
 
@@ -1214,15 +1206,15 @@ class AbstractDomain(QObject):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void AbstractDomain::zoomOut(const QRectF &rect)
-    self.uglySide.call(
-        'ritual_ZN14AbstractDomain7zoomOutERK6QRectF', self._valueOf(rect),
-    )
 
   @overload(float, float)
+  @abstract
   def move(self, dx: float, dy: float) -> None:
     """
-    Calls Qt's 'void AbstractDomain::move(qreal dx, qreal dy)'.
+    Qt's 'void AbstractDomain::move(qreal dx, qreal dy)', an abstract method:
+    a class built on AbstractDomain writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/abstractdomain.html#move
 
@@ -1235,8 +1227,6 @@ class AbstractDomain(QObject):
     dy : float
       Passed on as it is.
     """
-    #  void AbstractDomain::move(qreal dx, qreal dy)
-    self.uglySide.call('ritual_ZN14AbstractDomain4moveEdd', dx, dy)
 
   @overload(QAbstractAxis)
   @overload(NoneType)

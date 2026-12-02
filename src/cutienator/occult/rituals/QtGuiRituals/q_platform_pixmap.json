@@ -124,6 +124,9 @@
     "ritual_get_15QPlatformPixmap9is_cached": ["unsigned int", "address"],
     "ritual_set_15QPlatformPixmap9is_cached": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_own_ZN15QPlatformPixmap16fromImageInPlaceER6QImage6QFlagsIN2Qt19ImageConversionFlagEE": [
+      "nothing", "address", "address", "int"
     ]
   }
 }

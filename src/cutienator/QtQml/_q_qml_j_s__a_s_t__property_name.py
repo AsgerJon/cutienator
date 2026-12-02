@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -176,9 +176,13 @@ class PropertyName(QQmlJS.AST.Node):
     address = self.uglySide.call(ritual)
     return QQmlJS.SourceLocation._cuteOwning(address)
 
+  @abstract
   def asString(self) -> str:
     """
-    Calls Qt's 'QString QQmlJS::AST::PropertyName::asString() const'.
+    Qt's 'QString QQmlJS::AST::PropertyName::asString() const', an abstract
+    method: a class built on PropertyName writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-propertyname.html#asString
@@ -189,10 +193,6 @@ class PropertyName(QQmlJS.AST.Node):
     str
       The text Qt gave back.
     """
-    #  QString QQmlJS::AST::PropertyName::asString() const
-    return self.uglySide.call(
-        'ritual_ZNK6QQmlJS3AST12PropertyName8asStringEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

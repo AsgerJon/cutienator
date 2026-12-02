@@ -716,7 +716,8 @@ class QDomDocumentTypePrivate(QDomNodePrivate):
     """
     #  void QDomDocumentTypePrivate::save(QTextStream &s, int a1, int a2)
     #      const
-    self.uglySide.call(
-        'ritual_ZNK23QDomDocumentTypePrivate4saveER11QTextStreamii',
-        self._addressOf(s), a1, indent,
-    )
+    ritual = 'ritual_ZNK23QDomDocumentTypePrivate4saveER11QTextStreamii'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK23QDomDocumentTypePrivate4saveER11QTextStreamii')
+    self.uglySide.call(ritual, self._addressOf(s), a1, indent)

@@ -46,13 +46,19 @@ typedef QString * (*CuteQPixmapIconEngineCall7)(const void *, int *);
 #if !defined(QT_NO_ICON)
 typedef void * (*CuteQPixmapIconEngineCall8)(const void *, int *);
 #endif  // !defined(QT_NO_ICON)
-typedef QString * (*CuteQPixmapIconEngineCall9)(const void *, int *);
-typedef void (*CuteQPixmapIconEngineCall10)(const void *, int, void *, int *);
+#if !defined(QT_NO_ICON)
+typedef bool (*CuteQPixmapIconEngineCall9)(const void *, QDataStream *, int *);
+#endif  // !defined(QT_NO_ICON)
+#if !defined(QT_NO_ICON)
+typedef bool (*CuteQPixmapIconEngineCall10)(const void *, QDataStream *, int *);
+#endif  // !defined(QT_NO_ICON)
+typedef QString * (*CuteQPixmapIconEngineCall11)(const void *, int *);
+typedef void (*CuteQPixmapIconEngineCall12)(const void *, int, void *, int *);
 class CuteQPixmapIconEngine : public QPixmapIconEngine {
 public:
   using QPixmapIconEngine::QPixmapIconEngine;
   CuteQPixmapIconEngine(const QPixmapIconEngine & other) : QPixmapIconEngine(other) {}
-  void *taken[11] = {};
+  void *taken[13] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_ICON)
@@ -109,12 +115,24 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZN11QIconEngine8iconNameEv")) {
+#if !defined(QT_NO_ICON)
+    if (!std::strcmp(key, "_ZN11QIconEngine4readER11QDataStream")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QIconEngine12virtual_hookEiPv")) {
+#endif  // !defined(QT_NO_ICON)
+#if !defined(QT_NO_ICON)
+    if (!std::strcmp(key, "_ZNK11QIconEngine5writeER11QDataStream")) {
       taken[10] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_ICON)
+    if (!std::strcmp(key, "_ZN11QIconEngine8iconNameEv")) {
+      taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN11QIconEngine12virtual_hookEiPv")) {
+      taken[12] = call;
       return true;
     }
     return false;
@@ -268,11 +286,37 @@ public:
   }
 #endif  // !defined(QT_NO_ICON)
 
-  //  QString QIconEngine::iconName()
-  QString iconName() override {
+#if !defined(QT_NO_ICON)
+  //  bool QPixmapIconEngine::read(QDataStream &in)
+  bool read(QDataStream &in) override {
     if (taken[9]) {
       int handled = 0;
       CuteQPixmapIconEngineCall9 call = reinterpret_cast<CuteQPixmapIconEngineCall9>(taken[9]);
+      bool given = call(this, &in, &handled);
+      if (handled) return given;
+    }
+    return QPixmapIconEngine::read(in);
+  }
+#endif  // !defined(QT_NO_ICON)
+
+#if !defined(QT_NO_ICON)
+  //  bool QPixmapIconEngine::write(QDataStream &out) const
+  bool write(QDataStream &out) const override {
+    if (taken[10]) {
+      int handled = 0;
+      CuteQPixmapIconEngineCall10 call = reinterpret_cast<CuteQPixmapIconEngineCall10>(taken[10]);
+      bool given = call(this, &out, &handled);
+      if (handled) return given;
+    }
+    return QPixmapIconEngine::write(out);
+  }
+#endif  // !defined(QT_NO_ICON)
+
+  //  QString QIconEngine::iconName()
+  QString iconName() override {
+    if (taken[11]) {
+      int handled = 0;
+      CuteQPixmapIconEngineCall11 call = reinterpret_cast<CuteQPixmapIconEngineCall11>(taken[11]);
       QString * given = call(this, &handled);
       if (handled && given) {
         QString back(*given);
@@ -285,9 +329,9 @@ public:
 
   //  void QIconEngine::virtual_hook(int id, void *data)
   void virtual_hook(int id, void *data) override {
-    if (taken[10]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQPixmapIconEngineCall10 call = reinterpret_cast<CuteQPixmapIconEngineCall10>(taken[10]);
+      CuteQPixmapIconEngineCall12 call = reinterpret_cast<CuteQPixmapIconEngineCall12>(taken[12]);
       call(this, id, data, &handled);
       if (handled) return;
     }
@@ -596,6 +640,30 @@ void ritual_set_17QPixmapIconEngine7pixmaps(
     QPixmapIconEngine *self,
     const QList<QPixmapIconEngineEntry> *value) {
   self->pixmaps = *value;
+}
+
+#endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_ICON)
+
+//  bool QPixmapIconEngine::read(QDataStream &in)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN17QPixmapIconEngine4readER11QDataStream(
+    QPixmapIconEngine *self,
+    QDataStream *in) {
+  return self->QPixmapIconEngine::read(*in);
+}
+
+//  bool QPixmapIconEngine::write(QDataStream &out) const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK17QPixmapIconEngine5writeER11QDataStream(
+    const QPixmapIconEngine *self,
+    QDataStream *out) {
+  return self->QPixmapIconEngine::write(*out);
 }
 
 #endif  // !defined(QT_NO_ICON)

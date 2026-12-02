@@ -105,6 +105,9 @@
     "ritual_get_23QCanvasBoxShadowPrivate7changed": ["bool", "address"],
     "ritual_set_23QCanvasBoxShadowPrivate7changed": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZNK23QCanvasBoxShadowPrivate6equalsERK19QCanvasBrushPrivate": [
+      "bool", "address", "address"
     ]
   }
 }

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -557,18 +557,24 @@ class QSettingsPrivate(QObjectPrivate):
     )
     return QStringList._cuteOwning(address)
 
+  @abstract
   def isWritable(self) -> bool:
     """
-    Calls Qt's 'bool QSettingsPrivate::isWritable() const'.
+    Qt's 'bool QSettingsPrivate::isWritable() const', an abstract method: a
+    class built on QSettingsPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettingsprivate.html#isWritable
     """
-    #  bool QSettingsPrivate::isWritable() const
-    return self.uglySide.call('ritual_ZNK16QSettingsPrivate10isWritableEv')
 
+  @abstract
   def fileName(self) -> str:
     """
-    Calls Qt's 'QString QSettingsPrivate::fileName() const'.
+    Qt's 'QString QSettingsPrivate::fileName() const', an abstract method: a
+    class built on QSettingsPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettingsprivate.html#fileName
 
@@ -578,8 +584,6 @@ class QSettingsPrivate(QObjectPrivate):
     str
       The text Qt gave back.
     """
-    #  QString QSettingsPrivate::fileName() const
-    return self.uglySide.call('ritual_ZNK16QSettingsPrivate8fileNameEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -784,9 +788,13 @@ class QSettingsPrivate(QObjectPrivate):
     return QSettings._cuteAt(address)
 
   @overload(str)
+  @abstract
   def remove(self, key: str) -> None:
     """
-    Calls Qt's 'void QSettingsPrivate::remove(const QString &key)'.
+    Qt's 'void QSettingsPrivate::remove(const QString &key)', an abstract
+    method: a class built on QSettingsPrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettingsprivate.html#remove
 
@@ -796,14 +804,15 @@ class QSettingsPrivate(QObjectPrivate):
     key : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QSettingsPrivate::remove(const QString &key)
-    self.uglySide.call('ritual_ZN16QSettingsPrivate6removeERK7QString', key)
 
   @overload(str, QVariant)
+  @abstract
   def set(self, key: str, value: QVariant) -> None:
     """
-    Calls Qt's 'void QSettingsPrivate::set(const QString &key, const QVariant
-    &value)'.
+    Qt's 'void QSettingsPrivate::set(const QString &key, const QVariant
+    &value)', an abstract method: a class built on QSettingsPrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettingsprivate.html#set
 
@@ -817,38 +826,36 @@ class QSettingsPrivate(QObjectPrivate):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QSettingsPrivate::set(const QString &key, const QVariant &value)
-    self.uglySide.call(
-        'ritual_ZN16QSettingsPrivate3setERK7QStringRK8QVariant',
-        key, self._valueOf(value),
-    )
 
+  @abstract
   def clear(self) -> None:
     """
-    Calls Qt's 'void QSettingsPrivate::clear()'.
+    Qt's 'void QSettingsPrivate::clear()', an abstract method: a class built
+    on QSettingsPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettingsprivate.html#clear
     """
-    #  void QSettingsPrivate::clear()
-    self.uglySide.call('ritual_ZN16QSettingsPrivate5clearEv')
 
+  @abstract
   def sync(self) -> None:
     """
-    Calls Qt's 'void QSettingsPrivate::sync()'.
+    Qt's 'void QSettingsPrivate::sync()', an abstract method: a class built
+    on QSettingsPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettingsprivate.html#sync
     """
-    #  void QSettingsPrivate::sync()
-    self.uglySide.call('ritual_ZN16QSettingsPrivate4syncEv')
 
+  @abstract
   def flush(self) -> None:
     """
-    Calls Qt's 'void QSettingsPrivate::flush()'.
+    Qt's 'void QSettingsPrivate::flush()', an abstract method: a class built
+    on QSettingsPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettingsprivate.html#flush
     """
-    #  void QSettingsPrivate::flush()
-    self.uglySide.call('ritual_ZN16QSettingsPrivate5flushEv')
 
   @overload(QSettingsGroup)
   def beginGroupOrArray(self, group: QSettingsGroup) -> None:

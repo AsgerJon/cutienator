@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -375,12 +375,16 @@ class QRhiTextureRenderTarget(QRhiRenderTarget):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def newCompatibleRenderPassDescriptor(
       self,
   ) -> Optional[QRhiRenderPassDescriptor]:
     """
-    Calls Qt's 'QRhiRenderPassDescriptor
-    *QRhiTextureRenderTarget::newCompatibleRenderPassDescriptor()'.
+    Qt's 'QRhiRenderPassDescriptor
+    *QRhiTextureRenderTarget::newCompatibleRenderPassDescriptor()', an
+    abstract method: a class built on QRhiTextureRenderTarget writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhitexturerendertarget.html
@@ -392,21 +396,15 @@ class QRhiTextureRenderTarget(QRhiRenderTarget):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiRenderPassDescriptor
-    #      *QRhiTextureRenderTarget::newCompatibleRenderPassDescriptor()
-    address = self.uglySide.call(
-        'ritual_ZN23QRhiTextureRenderTarget33newCompatibleRenderPassDescrip'
-        'torEv',
-    )
-    from . import QRhiRenderPassDescriptor
-    return QRhiRenderPassDescriptor._cuteAt(address)
 
+  @abstract
   def create(self) -> bool:
     """
-    Calls Qt's 'bool QRhiTextureRenderTarget::create()'.
+    Qt's 'bool QRhiTextureRenderTarget::create()', an abstract method: a
+    class built on QRhiTextureRenderTarget writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhitexturerendertarget.html#create
     """
-    #  bool QRhiTextureRenderTarget::create()
-    return self.uglySide.call('ritual_ZN23QRhiTextureRenderTarget6createEv')

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
@@ -1100,14 +1100,17 @@ class QGeoMap(QObject):
   @overload(QSGNode, NoneType)
   @overload(NoneType, QQuickWindow)
   @overload(NoneType, NoneType)
+  @abstract
   def updateSceneGraph(
       self,
       node: Optional[QSGNode],
       window: Optional[QQuickWindow],
   ) -> Optional[QSGNode]:
     """
-    Calls Qt's 'QSGNode *QGeoMap::updateSceneGraph(QSGNode *node,
-    QQuickWindow *window)'.
+    Qt's 'QSGNode *QGeoMap::updateSceneGraph(QSGNode *node, QQuickWindow
+    *window)', an abstract method: a class built on QGeoMap writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeomap.html#updateSceneGraph
 
@@ -1129,14 +1132,6 @@ class QGeoMap(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGNode *QGeoMap::updateSceneGraph(QSGNode *node, QQuickWindow
-    #      *window)
-    address = self.uglySide.call(
-        'ritual_ZN7QGeoMap16updateSceneGraphEP7QSGNodeP12QQuickWindow',
-        self._addressOf(node, 'QSGNode'), self._addressOf(window),
-    )
-    from ..QtQuick import QSGNode
-    return QSGNode._cuteAt(address)
 
   @overload(QGeoCameraData)
   def cameraDataChanged(self, cameraData: QGeoCameraData) -> None:

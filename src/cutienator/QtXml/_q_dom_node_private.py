@@ -112,19 +112,6 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QDomNodePrivate'
 
   #  The functions Qt calls itself that QDomNodePrivate is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'save': (
-          'void QDomNodePrivate::save(QTextStream &, int, int) const',
-      ),
-      'afterSave': (
-          'void QDomNodePrivate::afterSave(QTextStream &, int, int) const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QDomNodePrivate is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -195,6 +182,24 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
           ('_ZNK15QDomNodePrivate8nodeTypeEv',
            ('int', 'enum', 'QtXml:QDomNode.NodeType'),
            ()),
+      ),
+      'save': (
+          ('_ZNK15QDomNodePrivate4saveER11QTextStreamii',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QTextStream'),
+               ('int', 'number', ''),
+               ('int', 'number', ''),
+           )),
+      ),
+      'afterSave': (
+          ('_ZNK15QDomNodePrivate9afterSaveER11QTextStreamii',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QTextStream'),
+               ('int', 'number', ''),
+               ('int', 'number', ''),
+           )),
       ),
   }
 
@@ -1315,10 +1320,10 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QDomNodePrivate::save(QTextStream &a0, int a1, int a2) const
-    self.uglySide.call(
-        'ritual_ZNK15QDomNodePrivate4saveER11QTextStreamii',
-        self._addressOf(a0), a1, a2,
-    )
+    ritual = 'ritual_ZNK15QDomNodePrivate4saveER11QTextStreamii'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QDomNodePrivate4saveER11QTextStreamii'
+    self.uglySide.call(ritual, self._addressOf(a0), a1, a2)
 
   @overload(QTextStream, int, int)
   def afterSave(self, s: QTextStream, depth: int, indent: int) -> None:
@@ -1342,10 +1347,10 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QDomNodePrivate::afterSave(QTextStream &a0, int a1, int a2) const
-    self.uglySide.call(
-        'ritual_ZNK15QDomNodePrivate9afterSaveER11QTextStreamii',
-        self._addressOf(s), depth, indent,
-    )
+    ritual = 'ritual_ZNK15QDomNodePrivate9afterSaveER11QTextStreamii'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QDomNodePrivate9afterSaveER11QTextStreamii'
+    self.uglySide.call(ritual, self._addressOf(s), depth, indent)
 
 
 #  Qt's 'QList<QDomNodePrivate *>': the list of QDomNodePrivate, which

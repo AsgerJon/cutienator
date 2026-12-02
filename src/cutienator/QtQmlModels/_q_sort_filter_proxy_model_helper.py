@@ -17,7 +17,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -933,10 +933,14 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QModelIndex
     return QModelIndex._cuteOwning(address)
 
+  @abstract
   def proxyModel(self) -> Optional[QAbstractProxyModel]:
     """
-    Calls Qt's 'const QAbstractProxyModel
-    *QSortFilterProxyModelHelper::proxyModel() const'.
+    Qt's 'const QAbstractProxyModel
+    *QSortFilterProxyModelHelper::proxyModel() const', an abstract method: a
+    class built on QSortFilterProxyModelHelper writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsortfilterproxymodelhelper.html#proxyModel
@@ -948,14 +952,6 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QAbstractProxyModel *QSortFilterProxyModelHelper::proxyModel()
-    #      const
-    address = self._callAs(
-        'QSortFilterProxyModelHelper',
-        'ritual_ZNK27QSortFilterProxyModelHelper10proxyModelEv',
-    )
-    from ..QtCore import QAbstractProxyModel
-    return QAbstractProxyModel._cuteAt(address)
 
   @overload(int, QModelIndex)
   def filterAcceptsRowInternal(

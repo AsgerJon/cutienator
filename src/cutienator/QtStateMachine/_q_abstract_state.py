@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -352,9 +352,13 @@ class QAbstractState(QObject):
 
   @overload(QEvent)
   @overload(NoneType)
+  @abstract
   def onEntry(self, event: Optional[QEvent]) -> None:
     """
-    Calls Qt's 'void QAbstractState::onEntry(QEvent *event)'.
+    Qt's 'void QAbstractState::onEntry(QEvent *event)', an abstract method: a
+    class built on QAbstractState writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractstate.html#onEntry
 
@@ -365,16 +369,16 @@ class QAbstractState(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstractState::onEntry(QEvent *event)
-    self.uglySide.call(
-        'ritual_ZN14QAbstractState7onEntryEP6QEvent', self._addressOf(event),
-    )
 
   @overload(QEvent)
   @overload(NoneType)
+  @abstract
   def onExit(self, event: Optional[QEvent]) -> None:
     """
-    Calls Qt's 'void QAbstractState::onExit(QEvent *event)'.
+    Qt's 'void QAbstractState::onExit(QEvent *event)', an abstract method: a
+    class built on QAbstractState writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractstate.html#onExit
 
@@ -385,10 +389,6 @@ class QAbstractState(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstractState::onExit(QEvent *event)
-    self.uglySide.call(
-        'ritual_ZN14QAbstractState6onExitEP6QEvent', self._addressOf(event),
-    )
 
   @overload(QEvent)
   @overload(NoneType)

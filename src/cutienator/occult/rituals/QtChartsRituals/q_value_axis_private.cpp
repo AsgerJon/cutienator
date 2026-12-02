@@ -32,31 +32,32 @@ typedef void (*CuteQValueAxisPrivateCall5)(const void *, const QVariant *, int *
 typedef void (*CuteQValueAxisPrivateCall6)(const void *, const QVariant *, int *);
 typedef void (*CuteQValueAxisPrivateCall7)(const void *, const QVariant *, const QVariant *, int *);
 typedef void (*CuteQValueAxisPrivateCall8)(const void *, ChartTheme *, bool, int *);
+typedef void (*CuteQValueAxisPrivateCall9)(const void *, int, int, QEasingCurve *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQValueAxisPrivateCall9)(const void *, QEvent *, int *);
+typedef bool (*CuteQValueAxisPrivateCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQValueAxisPrivateCall10)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQValueAxisPrivateCall11)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQValueAxisPrivateCall11)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQValueAxisPrivateCall12)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQValueAxisPrivateCall12)(const void *, QChildEvent *, int *);
+typedef void (*CuteQValueAxisPrivateCall13)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQValueAxisPrivateCall13)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQValueAxisPrivateCall14)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQValueAxisPrivateCall14)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQValueAxisPrivateCall15)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQValueAxisPrivateCall16)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQValueAxisPrivate : public QValueAxisPrivate {
 public:
   using QValueAxisPrivate::QValueAxisPrivate;
-  void *taken[16] = {};
+  void *taken[17] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate18initializeGraphicsEP13QGraphicsItem")) {
@@ -95,45 +96,49 @@ public:
       taken[8] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve")) {
       taken[9] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[15] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -241,12 +246,28 @@ public:
     QAbstractAxisPrivate::initializeTheme(theme, forced);
   }
 
-#if !defined(QT_NO_QOBJECT)
-  //  bool QObject::event(QEvent *event)
-  bool event(QEvent *event) override {
+  //  void
+  //      QAbstractAxisPrivate::initializeAnimations(QChart::AnimationOptio
+  //      ns options, int duration, QEasingCurve &curve)
+  void initializeAnimations(
+      QChart::AnimationOptions options,
+      int duration,
+      QEasingCurve &curve) override {
     if (taken[9]) {
       int handled = 0;
       CuteQValueAxisPrivateCall9 call = reinterpret_cast<CuteQValueAxisPrivateCall9>(taken[9]);
+      call(this, static_cast<int>(options.toInt()), duration, &curve, &handled);
+      if (handled) return;
+    }
+    QAbstractAxisPrivate::initializeAnimations(options, duration, curve);
+  }
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::event(QEvent *event)
+  bool event(QEvent *event) override {
+    if (taken[10]) {
+      int handled = 0;
+      CuteQValueAxisPrivateCall10 call = reinterpret_cast<CuteQValueAxisPrivateCall10>(taken[10]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -257,9 +278,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQValueAxisPrivateCall10 call = reinterpret_cast<CuteQValueAxisPrivateCall10>(taken[10]);
+      CuteQValueAxisPrivateCall11 call = reinterpret_cast<CuteQValueAxisPrivateCall11>(taken[11]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -270,9 +291,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQValueAxisPrivateCall11 call = reinterpret_cast<CuteQValueAxisPrivateCall11>(taken[11]);
+      CuteQValueAxisPrivateCall12 call = reinterpret_cast<CuteQValueAxisPrivateCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -283,9 +304,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQValueAxisPrivateCall12 call = reinterpret_cast<CuteQValueAxisPrivateCall12>(taken[12]);
+      CuteQValueAxisPrivateCall13 call = reinterpret_cast<CuteQValueAxisPrivateCall13>(taken[13]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -296,9 +317,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQValueAxisPrivateCall13 call = reinterpret_cast<CuteQValueAxisPrivateCall13>(taken[13]);
+      CuteQValueAxisPrivateCall14 call = reinterpret_cast<CuteQValueAxisPrivateCall14>(taken[14]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -309,9 +330,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQValueAxisPrivateCall14 call = reinterpret_cast<CuteQValueAxisPrivateCall14>(taken[14]);
+      CuteQValueAxisPrivateCall15 call = reinterpret_cast<CuteQValueAxisPrivateCall15>(taken[15]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -322,9 +343,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQValueAxisPrivateCall15 call = reinterpret_cast<CuteQValueAxisPrivateCall15>(taken[15]);
+      CuteQValueAxisPrivateCall16 call = reinterpret_cast<CuteQValueAxisPrivateCall16>(taken[16]);
       call(this, &signal, &handled);
       if (handled) return;
     }

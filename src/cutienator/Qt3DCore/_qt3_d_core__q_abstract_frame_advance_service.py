@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -300,40 +300,38 @@ class QAbstractFrameAdvanceService(Qt3DCore.QAbstractServiceProvider):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def waitForNextFrame(self) -> int:
     """
-    Calls Qt's 'qint64
-    Qt3DCore::QAbstractFrameAdvanceService::waitForNextFrame()'.
+    Qt's 'qint64 Qt3DCore::QAbstractFrameAdvanceService::waitForNextFrame()',
+    an abstract method: a class built on QAbstractFrameAdvanceService writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qabstractframeadvanceservice.html
     """
-    #  qint64 Qt3DCore::QAbstractFrameAdvanceService::waitForNextFrame()
-    return self.uglySide.call(
-        'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceService16waitForNextFrame'
-        'Ev',
-    )
 
+  @abstract
   def start(self) -> None:
     """
-    Calls Qt's 'void Qt3DCore::QAbstractFrameAdvanceService::start()'.
+    Qt's 'void Qt3DCore::QAbstractFrameAdvanceService::start()', an abstract
+    method: a class built on QAbstractFrameAdvanceService writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qabstractframeadvanceservice.html#start
     """
-    #  void Qt3DCore::QAbstractFrameAdvanceService::start()
-    self.uglySide.call(
-        'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceService5startEv',
-    )
 
+  @abstract
   def stop(self) -> None:
     """
-    Calls Qt's 'void Qt3DCore::QAbstractFrameAdvanceService::stop()'.
+    Qt's 'void Qt3DCore::QAbstractFrameAdvanceService::stop()', an abstract
+    method: a class built on QAbstractFrameAdvanceService writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qabstractframeadvanceservice.html#stop
     """
-    #  void Qt3DCore::QAbstractFrameAdvanceService::stop()
-    self.uglySide.call(
-        'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceService4stopEv',
-    )

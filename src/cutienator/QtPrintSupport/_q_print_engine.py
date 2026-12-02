@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -177,10 +177,13 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(PrintEnginePropertyKey)
+  @abstract
   def property(self, key: PrintEnginePropertyKey) -> QVariant:
     """
-    Calls Qt's 'QVariant QPrintEngine::property(PrintEnginePropertyKey key)
-    const'.
+    Qt's 'QVariant QPrintEngine::property(PrintEnginePropertyKey key) const',
+    an abstract method: a class built on QPrintEngine writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qprintengine.html#property
 
@@ -196,20 +199,15 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QPrintEngine::property(PrintEnginePropertyKey key) const
-    address = self._callAs(
-        'QPrintEngine',
-        'ritual_ZNK12QPrintEngine8propertyENS_22PrintEnginePropertyKeyE',
-        key.value,
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   @overload(QPaintDevice.PaintDeviceMetric)
+  @abstract
   def metric(self, a0: QPaintDevice.PaintDeviceMetric) -> int:
     """
-    Calls Qt's 'int QPrintEngine::metric(QPaintDevice::PaintDeviceMetric a0)
-    const'.
+    Qt's 'int QPrintEngine::metric(QPaintDevice::PaintDeviceMetric a0)
+    const', an abstract method: a class built on QPrintEngine writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qprintengine.html#metric
 
@@ -219,17 +217,14 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
     a0 : QPaintDevice.PaintDeviceMetric
       Passed on as its number.
     """
-    #  int QPrintEngine::metric(QPaintDevice::PaintDeviceMetric a0) const
-    return self._callAs(
-        'QPrintEngine',
-        'ritual_ZNK12QPrintEngine6metricEN12QPaintDevice17PaintDeviceMetric'
-        'E',
-        a0.value,
-    )
 
+  @abstract
   def printerState(self) -> QPrinter.PrinterState:
     """
-    Calls Qt's 'QPrinter::PrinterState QPrintEngine::printerState() const'.
+    Qt's 'QPrinter::PrinterState QPrintEngine::printerState() const', an
+    abstract method: a class built on QPrintEngine writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qprintengine.html#printerState
 
@@ -241,24 +236,23 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QPrinter.PrinterState(number)' gives.
     """
-    #  QPrinter::PrinterState QPrintEngine::printerState() const
-    return QPrinter.PrinterState(self._callAs(
-        'QPrintEngine', 'ritual_ZNK12QPrintEngine12printerStateEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(PrintEnginePropertyKey, QVariant)
+  @abstract
   def setProperty(
       self,
       key: PrintEnginePropertyKey,
       value: QVariant,
   ) -> None:
     """
-    Calls Qt's 'void QPrintEngine::setProperty(PrintEnginePropertyKey key,
-    const QVariant &value)'.
+    Qt's 'void QPrintEngine::setProperty(PrintEnginePropertyKey key, const
+    QVariant &value)', an abstract method: a class built on QPrintEngine
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qprintengine.html#setProperty
 
@@ -272,14 +266,6 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QPrintEngine::setProperty(PrintEnginePropertyKey key, const
-    #      QVariant &value)
-    self._callAs(
-        'QPrintEngine',
-        'ritual_ZN12QPrintEngine11setPropertyENS_22PrintEnginePropertyKeyER'
-        'K8QVariant',
-        key.value, self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,20 +312,22 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def newPage(self) -> bool:
     """
-    Calls Qt's 'bool QPrintEngine::newPage()'.
+    Qt's 'bool QPrintEngine::newPage()', an abstract method: a class built on
+    QPrintEngine writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qprintengine.html#newPage
     """
-    #  bool QPrintEngine::newPage()
-    return self._callAs('QPrintEngine', 'ritual_ZN12QPrintEngine7newPageEv')
 
+  @abstract
   def abort(self) -> bool:
     """
-    Calls Qt's 'bool QPrintEngine::abort()'.
+    Qt's 'bool QPrintEngine::abort()', an abstract method: a class built on
+    QPrintEngine writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qprintengine.html#abort
     """
-    #  bool QPrintEngine::abort()
-    return self._callAs('QPrintEngine', 'ritual_ZN12QPrintEngine5abortEv')

@@ -198,9 +198,14 @@ class QSvgImage(QSvgNode):
     """
     #  QRectF QSvgImage::internalBounds(QPainter *p, QSvgExtraStates &states)
     #      const
+    ritual = (
+        'ritual_ZNK9QSvgImage14internalBoundsEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK9QSvgImage14internalBoundsEP8QPainterR15QSvgExtraS'
+          'tates')
     address = self.uglySide.call(
-        'ritual_ZNK9QSvgImage14internalBoundsEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -394,7 +399,9 @@ class QSvgImage(QSvgNode):
       change: the change is seen in the object.
     """
     #  void QSvgImage::drawCommand(QPainter *p, QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN9QSvgImage11drawCommandEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = 'ritual_ZN9QSvgImage11drawCommandEP8QPainterR15QSvgExtraStates'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9QSvgImage11drawCommandEP8QPainterR15QSvgExtraState'
+          's')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))

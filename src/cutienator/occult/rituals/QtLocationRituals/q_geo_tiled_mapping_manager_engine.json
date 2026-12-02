@@ -107,6 +107,9 @@
     ],
     "ritual_set_29QGeoTiledMappingManagerEngine5d_ptr": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN29QGeoTiledMappingManagerEngine18updateTileRequestsEP12QGeoTiledMapRK4QSetI12QGeoTileSpecES6_": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

@@ -97,6 +97,9 @@
     ],
     "ritual_set_21QLottieBasicTransform25m_hasLinkedLayerTransform": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZNK21QLottieBasicTransform6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

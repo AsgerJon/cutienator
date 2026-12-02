@@ -166,10 +166,10 @@ class QThemeIconEngine(QProxyIconEngine):
       change: the change is seen in the object.
     """
     #  bool QThemeIconEngine::write(QDataStream &out) const
-    return self.uglySide.call(
-        'ritual_ZNK16QThemeIconEngine5writeER11QDataStream',
-        self._addressOf(out),
-    )
+    ritual = 'ritual_ZNK16QThemeIconEngine5writeER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QThemeIconEngine5writeER11QDataStream'
+    return self.uglySide.call(ritual, self._addressOf(out))
 
   def proxiedEngine(self) -> Optional[QIconEngine]:
     """
@@ -305,7 +305,7 @@ class QThemeIconEngine(QProxyIconEngine):
       change: the change is seen in the object.
     """
     #  bool QThemeIconEngine::read(QDataStream &in)
-    return self.uglySide.call(
-        'ritual_ZN16QThemeIconEngine4readER11QDataStream',
-        self._addressOf(in_),
-    )
+    ritual = 'ritual_ZN16QThemeIconEngine4readER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16QThemeIconEngine4readER11QDataStream'
+    return self.uglySide.call(ritual, self._addressOf(in_))

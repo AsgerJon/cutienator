@@ -4,13 +4,14 @@ QValidator binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qvalidator.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qvalidator.h, Qt 6.12.0. Changes made here are lost, save
+#  'validate', '__init__', written by hand on 2026-12-02 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -18,14 +19,15 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
-  from ..QtCore import QLocale, QMetaObject
+  from ..QtCore import QLocale, QMetaObject, QObjectPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QLocale = WAIT['QLocale']
+  QObjectPrivate = WAIT['QObjectPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,8 +47,8 @@ class QValidator(QObject):
 
   Every function of Qt's QValidator that has a ritual and that Python can
   call so far, 8 names in all: 'metaObject', 'tr', 'setLocale', 'locale',
-  'validate', 'fixup', 'changed', 'd_func'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'validate', 'fixup', 'changed', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +59,15 @@ class QValidator(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QValidator::~QValidator()': the destructor: Python never removes a
     C++ QValidator.
+  - Qt's 'QValidator::QValidator(QValidatorPrivate &d, QObject *parent)':
+    names 'QValidatorPrivate', which has no cute class yet.
   - Qt's 'const QValidatorPrivate *QValidator::d_func() const': takes in
     Python what 'QValidatorPrivate *QValidator::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  7 of the 19 functions Qt declares: 3 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open; 2 not a gap; 2 forbidden.
+  4 of the 19 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -80,9 +82,6 @@ class QValidator(QObject):
   - Qt tells when it has removed the C++ QValidator. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QValidator that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QValidator, each a class in here as in C++,
@@ -159,16 +158,25 @@ class QValidator(QObject):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QValidator'
 
-  #  The functions Qt calls itself that QValidator is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  The functions Qt calls itself that QValidator is the first to declare. A
+  #  class of a program built on it can write one anew, and Qt then calls
+  #  that. For each name: the key C++ knows the function by, what it gives,
+  #  and what it takes.
+  __virtual_functions__ = {
       'validate': (
-          'State QValidator::validate(QString &, int &) const',
+          ('_ZNK10QValidator8validateER7QStringRi',
+           ('int', 'enum', 'QtGui:QValidator.State'),
+           (
+               ('address', 'text reference', ''),
+               ('address', 'number reference', 'int'),
+           )),
       ),
       'fixup': (
-          'void QValidator::fixup(QString &) const',
+          ('_ZNK10QValidator5fixupER7QString',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'text reference', ''),
+           )),
       ),
   }
 
@@ -220,39 +228,36 @@ class QValidator(QObject):
     return QLocale._cuteOwning(address)
 
   @overload(str, int)
+  @abstract
   def validate(self, input: str, pos: int) -> Tuple[State, str, int]:
     """
-    Calls Qt's 'State QValidator::validate(QString &a0, int &a1) const'.
+    Qt's 'State QValidator::validate(QString &input, int &pos) const', an
+    abstract method: every class built on QValidator writes it, and only an
+    object of such a class is made, as worktoy's '@abstract' and 'ABCMeta'
+    hold it. Written by hand.
 
     Qt's own words: https://doc.qt.io/qt-6/qvalidator.html#validate
+
+    Qt calls it with the text being typed and the place of the cursor in
+    it, and Qt may be handed both changed: it gives back the state and then
+    the text and the place as they are to be, as
+    '(QValidator.State.Acceptable, input, pos)'.
 
     Parameters
     ----------
 
     input : str
-      Qt reads the text and may change it: the text as Qt left it is given
-      back after the result.
+      The text.
 
     pos : int
-      Qt reads it and may change it: the number as Qt left it is given back
-      after the result.
+      The place of the cursor in it.
 
     Returns
     -------
 
     Tuple[State, str, int]
-      The member standing for the number Qt gave back. For a number Qt gives
-      no name it is the member without a name that 'State(number)' gives.
-      Then what Qt left in 'input' and 'pos'.
+      The state of the text, the text and the place of the cursor.
     """
-    #  State QValidator::validate(QString &a0, int &a1) const
-    input = Rituals.holdText(input)
-    pos = ctypes.c_int(pos)
-    given = QValidator.State(self.uglySide.call(
-        'ritual_ZNK10QValidator8validateER7QStringRi',
-        input, ctypes.addressof(pos),
-    ))
-    return given, Rituals.releaseText(input), pos.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,30 +294,34 @@ class QValidator(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    - Qt's 'QValidator::QValidator(QObject *parent)': the class is abstract,
-      so C++ cannot make one, and the C++ class of ours does not fill in
-      every function it leaves open.
-    - Qt's 'QValidator::QValidator(QObjectPrivate &d, QObject *parent)': the
-      class is abstract, so C++ cannot make one, and the C++ class of ours
-      does not fill in every function it leaves open.
-    - Qt's 'QValidator::QValidator(QValidatorPrivate &d, QObject *parent)':
-      the class is abstract, so C++ cannot make one, and the C++ class of
-      ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's 'QValidator::QValidator(QObject
+    *parent)', which is called at the first use. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvalidator.html#QValidator
+
+    QValidator has an abstract method, 'validate', so worktoy refuses
+    'QValidator(...)' itself with 'MissingImplementation': only an object
+    of a class built on it that writes 'validate' is made, and the C++
+    object of ours calls that 'validate'.
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QValidator.__init__' has no cute function yet. Qt's "
-        "'QValidator::QValidator(QObject *parent)': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open. Qt's "
-        "'QValidator::QValidator(QObjectPrivate &d, QObject *parent)': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open. Qt's "
-        "'QValidator::QValidator(QValidatorPrivate &d, QObject *parent)': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QValidator::QValidator(QObject *parent)
+    self._noteCreation(QValidator, lambda: Rituals.call(
+        'ritual_ZN10QValidatorC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
+
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,7 +365,10 @@ class QValidator(QObject):
     """
     #  void QValidator::fixup(QString &a0) const
     a0 = Rituals.holdText(a0)
-    self.uglySide.call('ritual_ZNK10QValidator5fixupER7QString', a0)
+    ritual = 'ritual_ZNK10QValidator5fixupER7QString'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK10QValidator5fixupER7QString'
+    self.uglySide.call(ritual, a0)
     return Rituals.releaseText(a0)
 
   def changed(self) -> None:

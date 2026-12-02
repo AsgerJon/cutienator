@@ -257,10 +257,13 @@ typedef void (*CuteQAbstract3DAxisPrivateCall3)(const void *, int *);
 typedef bool (*CuteQAbstract3DAxisPrivateCall4)(const void *, int *);
 typedef bool (*CuteQAbstract3DAxisPrivateCall5)(const void *, int *);
 typedef bool (*CuteQAbstract3DAxisPrivateCall6)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQAbstract3DAxisPrivateCall7)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQAbstract3DAxisPrivate : public QAbstract3DAxisPrivate {
 public:
   using QAbstract3DAxisPrivate::QAbstract3DAxisPrivate;
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN22QAbstract3DAxisPrivate8setRangeEffb")) {
@@ -291,6 +294,12 @@ public:
       taken[6] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[7] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -347,7 +356,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QAbstract3DAxisPrivate::allowNegatives()
@@ -358,7 +367,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QAbstract3DAxisPrivate::allowMinMaxSame()
@@ -369,8 +378,21 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQAbstract3DAxisPrivateCall7 call = reinterpret_cast<CuteQAbstract3DAxisPrivateCall7>(taken[7]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QAbstract3DAxis *QAbstract3DAxisPrivate::q_func()

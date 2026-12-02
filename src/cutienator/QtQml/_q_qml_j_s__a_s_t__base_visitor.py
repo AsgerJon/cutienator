@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -1654,9 +1654,13 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
 
   @overload(WAIT['QQmlJS.AST.Node'])
   @overload(NoneType)
+  @abstract
   def preVisit(self, a0: Optional[QQmlJS.AST.Node]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::preVisit(Node *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::preVisit(Node *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#preVisit
@@ -1668,17 +1672,16 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::preVisit(Node *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8preVisitEPNS0_4NodeE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.Node'])
   @overload(NoneType)
+  @abstract
   def postVisit(self, a0: Optional[QQmlJS.AST.Node]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::postVisit(Node *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::postVisit(Node *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#postVisit
@@ -1690,17 +1693,16 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::postVisit(Node *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor9postVisitEPNS0_4NodeE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiProgram'])
   @overload(NoneType)
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiProgram]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiProgram *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiProgram *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1711,16 +1713,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiProgram *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_9UiProgramE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiHeaderItemList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiHeaderItemList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiHeaderItemList *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiHeaderItemList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1731,16 +1732,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiHeaderItemList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16UiHeaderItemListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiPragmaValueList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiPragmaValueList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiPragmaValueList *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiPragmaValueList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1751,16 +1751,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiPragmaValueList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17UiPragmaValueListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiPragma'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiPragma]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiPragma *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiPragma *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1771,16 +1770,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiPragma *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_8UiPragmaE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiImport'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiImport]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiImport *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiImport *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1791,16 +1789,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiImport *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_8UiImportE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiPublicMember'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiPublicMember]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiPublicMember *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiPublicMember *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1811,16 +1808,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiPublicMember *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14UiPublicMemberE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiSourceElement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiSourceElement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiSourceElement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiSourceElement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1831,17 +1827,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiSourceElement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15UiSourceElementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiObjectDefinition'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiObjectDefinition]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiObjectDefinition
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiObjectDefinition *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1852,17 +1846,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiObjectDefinition *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_18UiObjectDefinitionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiObjectInitializer'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiObjectInitializer]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiObjectInitializer
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiObjectInitializer *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1873,17 +1865,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiObjectInitializer *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19UiObjectInitializer'
-        'E',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiObjectBinding'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiObjectBinding]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiObjectBinding *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiObjectBinding *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1894,16 +1884,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiObjectBinding *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15UiObjectBindingE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiScriptBinding'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiScriptBinding]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiScriptBinding *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiScriptBinding *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1914,16 +1903,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiScriptBinding *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15UiScriptBindingE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiArrayBinding'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiArrayBinding]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiArrayBinding *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiArrayBinding *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1934,16 +1922,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiArrayBinding *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14UiArrayBindingE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiParameterList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiParameterList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiParameterList *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiParameterList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1954,17 +1941,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiParameterList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15UiParameterListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiObjectMemberList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiObjectMemberList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiObjectMemberList
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiObjectMemberList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1975,16 +1960,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiObjectMemberList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_18UiObjectMemberListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiArrayMemberList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiArrayMemberList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiArrayMemberList *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiArrayMemberList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -1995,16 +1979,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiArrayMemberList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17UiArrayMemberListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiQualifiedId'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiQualifiedId]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiQualifiedId *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiQualifiedId *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2015,16 +1998,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiQualifiedId *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13UiQualifiedIdE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiEnumDeclaration'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiEnumDeclaration]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiEnumDeclaration *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiEnumDeclaration *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2035,16 +2017,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiEnumDeclaration *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17UiEnumDeclarationE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiEnumMemberList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiEnumMemberList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiEnumMemberList *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiEnumMemberList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2055,17 +2036,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiEnumMemberList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16UiEnumMemberListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiVersionSpecifier'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiVersionSpecifier]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiVersionSpecifier
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiVersionSpecifier *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2076,16 +2055,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiVersionSpecifier *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_18UiVersionSpecifierE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiInlineComponent'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiInlineComponent]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiInlineComponent *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiInlineComponent *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2096,16 +2074,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiInlineComponent *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17UiInlineComponentE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiAnnotation'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiAnnotation]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiAnnotation *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiAnnotation *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2116,16 +2093,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiAnnotation *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12UiAnnotationE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiAnnotationList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiAnnotationList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiAnnotationList *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiAnnotationList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2136,16 +2112,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiAnnotationList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16UiAnnotationListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiRequired'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UiRequired]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiRequired *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UiRequired *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2156,16 +2131,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UiRequired *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_10UiRequiredE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.TypeExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.TypeExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TypeExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TypeExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2176,16 +2150,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(TypeExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14TypeExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ThisExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ThisExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ThisExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ThisExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2196,17 +2169,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ThisExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14ThisExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.IdentifierExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.IdentifierExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(IdentifierExpression
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(IdentifierExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2217,17 +2188,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(IdentifierExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_20IdentifierExpressio'
-        'nE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.NullExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.NullExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NullExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NullExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2238,16 +2207,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(NullExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14NullExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.TrueLiteral'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.TrueLiteral]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TrueLiteral *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TrueLiteral *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2258,16 +2226,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(TrueLiteral *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11TrueLiteralE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.FalseLiteral'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.FalseLiteral]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(FalseLiteral *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(FalseLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2278,16 +2245,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(FalseLiteral *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12FalseLiteralE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.SuperLiteral'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.SuperLiteral]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(SuperLiteral *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(SuperLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2298,16 +2264,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(SuperLiteral *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12SuperLiteralE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.StringLiteral'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.StringLiteral]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(StringLiteral *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(StringLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2318,16 +2283,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(StringLiteral *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13StringLiteralE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.TemplateLiteral'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.TemplateLiteral]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TemplateLiteral *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TemplateLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2338,16 +2302,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(TemplateLiteral *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15TemplateLiteralE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.NumericLiteral'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.NumericLiteral]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NumericLiteral *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NumericLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2358,16 +2321,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(NumericLiteral *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14NumericLiteralE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.RegExpLiteral'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.RegExpLiteral]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(RegExpLiteral *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(RegExpLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2378,16 +2340,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(RegExpLiteral *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13RegExpLiteralE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ArrayPattern'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ArrayPattern]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ArrayPattern *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ArrayPattern *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2398,16 +2359,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ArrayPattern *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ArrayPatternE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ObjectPattern'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ObjectPattern]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ObjectPattern *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ObjectPattern *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2418,17 +2378,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ObjectPattern *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13ObjectPatternE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.PatternElementList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.PatternElementList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PatternElementList
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PatternElementList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2439,17 +2397,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(PatternElementList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_18PatternElementListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.PatternPropertyList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.PatternPropertyList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PatternPropertyList
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PatternPropertyList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2460,17 +2416,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(PatternPropertyList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19PatternPropertyList'
-        'E',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.PatternElement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.PatternElement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PatternElement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PatternElement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2481,16 +2435,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(PatternElement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14PatternElementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.PatternProperty'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.PatternProperty]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PatternProperty *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PatternProperty *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2501,16 +2454,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(PatternProperty *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15PatternPropertyE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.Elision'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.Elision]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(Elision *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(Elision *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2521,16 +2473,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(Elision *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_7ElisionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.NestedExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.NestedExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NestedExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NestedExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2541,17 +2492,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(NestedExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16NestedExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.IdentifierPropertyName'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.IdentifierPropertyName]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(IdentifierPropertyName
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(IdentifierPropertyName *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2562,21 +2511,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(IdentifierPropertyName *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_22IdentifierPropertyN'
-        'ameE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.StringLiteralPropertyName'])
+  @abstract
   def visit(
       self,
       a0: Optional[QQmlJS.AST.StringLiteralPropertyName],
   ) -> bool:
     """
-    Calls Qt's 'bool
-    QQmlJS::AST::BaseVisitor::visit(StringLiteralPropertyName *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(StringLiteralPropertyName
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2587,21 +2533,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(StringLiteralPropertyName *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_25StringLiteralProper'
-        'tyNameE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.NumericLiteralPropertyName'])
+  @abstract
   def visit(
       self,
       a0: Optional[QQmlJS.AST.NumericLiteralPropertyName],
   ) -> bool:
     """
-    Calls Qt's 'bool
-    QQmlJS::AST::BaseVisitor::visit(NumericLiteralPropertyName *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NumericLiteralPropertyName
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2612,18 +2555,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(NumericLiteralPropertyName *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_26NumericLiteralPrope'
-        'rtyNameE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ComputedPropertyName'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ComputedPropertyName]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ComputedPropertyName
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ComputedPropertyName *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2634,18 +2574,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ComputedPropertyName *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_20ComputedPropertyNam'
-        'eE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ArrayMemberExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ArrayMemberExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ArrayMemberExpression
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ArrayMemberExpression *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2656,18 +2593,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ArrayMemberExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_21ArrayMemberExpressi'
-        'onE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.FieldMemberExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.FieldMemberExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(FieldMemberExpression
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(FieldMemberExpression *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2678,17 +2612,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(FieldMemberExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_21FieldMemberExpressi'
-        'onE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.TaggedTemplate'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.TaggedTemplate]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TaggedTemplate *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TaggedTemplate *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2699,17 +2631,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(TaggedTemplate *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14TaggedTemplateE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.NewMemberExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.NewMemberExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NewMemberExpression
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NewMemberExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2720,17 +2650,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(NewMemberExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19NewMemberExpression'
-        'E',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.NewExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.NewExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NewExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NewExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2741,16 +2669,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(NewExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13NewExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.CallExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.CallExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(CallExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(CallExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2761,16 +2688,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(CallExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14CallExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ArgumentList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ArgumentList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ArgumentList *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ArgumentList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2781,17 +2707,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ArgumentList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ArgumentListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.PostIncrementExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.PostIncrementExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PostIncrementExpression
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PostIncrementExpression *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2802,18 +2726,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(PostIncrementExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_23PostIncrementExpres'
-        'sionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.PostDecrementExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.PostDecrementExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PostDecrementExpression
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PostDecrementExpression *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2824,17 +2745,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(PostDecrementExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_23PostDecrementExpres'
-        'sionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.DeleteExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.DeleteExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(DeleteExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(DeleteExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2845,16 +2764,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(DeleteExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16DeleteExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.VoidExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.VoidExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(VoidExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(VoidExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2865,16 +2783,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(VoidExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14VoidExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.TypeOfExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.TypeOfExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TypeOfExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TypeOfExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2885,17 +2802,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(TypeOfExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16TypeOfExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.PreIncrementExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.PreIncrementExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PreIncrementExpression
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PreIncrementExpression *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2906,18 +2821,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(PreIncrementExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_22PreIncrementExpress'
-        'ionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.PreDecrementExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.PreDecrementExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PreDecrementExpression
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(PreDecrementExpression *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2928,18 +2840,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(PreDecrementExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_22PreDecrementExpress'
-        'ionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UnaryPlusExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UnaryPlusExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UnaryPlusExpression
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UnaryPlusExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2950,18 +2859,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UnaryPlusExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19UnaryPlusExpression'
-        'E',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UnaryMinusExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.UnaryMinusExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UnaryMinusExpression
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(UnaryMinusExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2972,17 +2878,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(UnaryMinusExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_20UnaryMinusExpressio'
-        'nE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.TildeExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.TildeExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TildeExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TildeExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -2993,16 +2897,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(TildeExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15TildeExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.NotExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.NotExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NotExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NotExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3013,16 +2916,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(NotExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13NotExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.BinaryExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.BinaryExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(BinaryExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(BinaryExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3033,17 +2935,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(BinaryExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16BinaryExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ConditionalExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ConditionalExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ConditionalExpression
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ConditionalExpression *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3054,17 +2954,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ConditionalExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_21ConditionalExpressi'
-        'onE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.CommaExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.CommaExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(CommaExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(CommaExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3075,16 +2973,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(CommaExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15CommaExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.Block'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.Block]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(Block *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(Block *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3095,16 +2992,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(Block *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_5BlockE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.StatementList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.StatementList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(StatementList *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(StatementList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3115,16 +3011,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(StatementList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13StatementListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.VariableStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.VariableStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(VariableStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(VariableStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3135,17 +3030,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(VariableStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17VariableStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.VariableDeclarationList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.VariableDeclarationList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(VariableDeclarationList
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(VariableDeclarationList *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3156,17 +3049,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(VariableDeclarationList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_23VariableDeclaration'
-        'ListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.EmptyStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.EmptyStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(EmptyStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(EmptyStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3177,17 +3068,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(EmptyStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14EmptyStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ExpressionStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ExpressionStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ExpressionStatement
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ExpressionStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3198,17 +3087,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ExpressionStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19ExpressionStatement'
-        'E',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.IfStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.IfStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(IfStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(IfStatement *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3219,16 +3106,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(IfStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11IfStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.DoWhileStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.DoWhileStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(DoWhileStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(DoWhileStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3239,16 +3125,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(DoWhileStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16DoWhileStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.WhileStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.WhileStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(WhileStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(WhileStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3259,16 +3144,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(WhileStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14WhileStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ForStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ForStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ForStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ForStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3279,16 +3163,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ForStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ForStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ForEachStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ForEachStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ForEachStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ForEachStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3299,16 +3182,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ForEachStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16ForEachStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ContinueStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ContinueStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ContinueStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ContinueStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3319,16 +3201,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ContinueStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17ContinueStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.BreakStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.BreakStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(BreakStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(BreakStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3339,16 +3220,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(BreakStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14BreakStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ReturnStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ReturnStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ReturnStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ReturnStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3359,16 +3239,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ReturnStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15ReturnStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.YieldExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.YieldExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(YieldExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(YieldExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3379,16 +3258,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(YieldExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15YieldExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.WithStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.WithStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(WithStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(WithStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3399,16 +3277,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(WithStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13WithStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.SwitchStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.SwitchStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(SwitchStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(SwitchStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3419,16 +3296,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(SwitchStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15SwitchStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.CaseBlock'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.CaseBlock]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(CaseBlock *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(CaseBlock *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3439,16 +3315,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(CaseBlock *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_9CaseBlockE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.CaseClauses'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.CaseClauses]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(CaseClauses *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(CaseClauses *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3459,16 +3334,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(CaseClauses *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11CaseClausesE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.CaseClause'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.CaseClause]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(CaseClause *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(CaseClause *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3479,16 +3353,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(CaseClause *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_10CaseClauseE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.DefaultClause'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.DefaultClause]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(DefaultClause *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(DefaultClause *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3499,16 +3372,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(DefaultClause *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13DefaultClauseE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.LabelledStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.LabelledStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(LabelledStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(LabelledStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3519,16 +3391,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(LabelledStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17LabelledStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ThrowStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ThrowStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ThrowStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ThrowStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3539,16 +3410,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ThrowStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14ThrowStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.TryStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.TryStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TryStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TryStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3559,16 +3429,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(TryStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12TryStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.Catch'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.Catch]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(Catch *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(Catch *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3579,16 +3448,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(Catch *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_5CatchE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.Finally'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.Finally]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(Finally *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(Finally *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3599,17 +3467,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(Finally *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_7FinallyE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.FunctionDeclaration'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.FunctionDeclaration]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(FunctionDeclaration
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(FunctionDeclaration *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3620,18 +3486,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(FunctionDeclaration *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19FunctionDeclaration'
-        'E',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.FunctionExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.FunctionExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(FunctionExpression
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(FunctionExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3642,17 +3505,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(FunctionExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_18FunctionExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.FormalParameterList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.FormalParameterList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(FormalParameterList
-    *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(FormalParameterList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3663,17 +3524,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(FormalParameterList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19FormalParameterList'
-        'E',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ClassExpression'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ClassExpression]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ClassExpression *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ClassExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3684,16 +3543,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ClassExpression *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15ClassExpressionE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ClassDeclaration'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ClassDeclaration]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ClassDeclaration *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ClassDeclaration *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3704,16 +3562,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ClassDeclaration *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16ClassDeclarationE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ClassElementList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ClassElementList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ClassElementList *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ClassElementList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3724,16 +3581,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ClassElementList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16ClassElementListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.Program'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.Program]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(Program *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(Program *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3744,16 +3600,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(Program *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_7ProgramE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.NameSpaceImport'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.NameSpaceImport]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NameSpaceImport *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NameSpaceImport *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3764,16 +3619,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(NameSpaceImport *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15NameSpaceImportE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ImportSpecifier'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ImportSpecifier]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ImportSpecifier *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ImportSpecifier *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3784,16 +3638,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ImportSpecifier *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15ImportSpecifierE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ImportsList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ImportsList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ImportsList *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ImportsList *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3804,16 +3657,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ImportsList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11ImportsListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.NamedImports'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.NamedImports]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NamedImports *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(NamedImports *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3824,16 +3676,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(NamedImports *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12NamedImportsE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.FromClause'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.FromClause]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(FromClause *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(FromClause *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3844,16 +3695,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(FromClause *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_10FromClauseE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ImportClause'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ImportClause]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ImportClause *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ImportClause *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3864,16 +3714,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ImportClause *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ImportClauseE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ImportDeclaration'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ImportDeclaration]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ImportDeclaration *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ImportDeclaration *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3884,16 +3733,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ImportDeclaration *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17ImportDeclarationE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ExportSpecifier'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ExportSpecifier]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ExportSpecifier *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ExportSpecifier *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3904,16 +3752,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ExportSpecifier *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15ExportSpecifierE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ExportsList'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ExportsList]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ExportsList *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ExportsList *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3924,16 +3771,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ExportsList *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11ExportsListE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ExportClause'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ExportClause]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ExportClause *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ExportClause *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3944,16 +3790,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ExportClause *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ExportClauseE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ExportDeclaration'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ExportDeclaration]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ExportDeclaration *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ExportDeclaration *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3964,16 +3809,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ExportDeclaration *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17ExportDeclarationE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.ESModule'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.ESModule]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ESModule *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(ESModule *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -3984,16 +3828,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(ESModule *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_8ESModuleE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.DebuggerStatement'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.DebuggerStatement]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(DebuggerStatement *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(DebuggerStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -4004,16 +3847,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(DebuggerStatement *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17DebuggerStatementE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.Type'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.Type]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(Type *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(Type *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -4024,16 +3866,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(Type *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_4TypeE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.TypeAnnotation'])
+  @abstract
   def visit(self, a0: Optional[QQmlJS.AST.TypeAnnotation]) -> bool:
     """
-    Calls Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TypeAnnotation *a0)'.
+    Qt's 'bool QQmlJS::AST::BaseVisitor::visit(TypeAnnotation *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#visit
 
@@ -4044,17 +3885,16 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QQmlJS::AST::BaseVisitor::visit(TypeAnnotation *a0)
-    return self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14TypeAnnotationE',
-        self._addressOf(a0),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiProgram'])
   @overload(NoneType)
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiProgram]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiProgram *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiProgram *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4066,17 +3906,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiProgram *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_9UiProgramE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiHeaderItemList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiHeaderItemList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiHeaderItemList
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiHeaderItemList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4088,18 +3926,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiHeaderItemList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16UiHeaderItemList'
-        'E',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiPragmaValueList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiPragmaValueList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiPragmaValueList
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiPragmaValueList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4111,17 +3946,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiPragmaValueList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17UiPragmaValueLis'
-        'tE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiPragma'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiPragma]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiPragma *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiPragma *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4133,16 +3966,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiPragma *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_8UiPragmaE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiImport'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiImport]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiImport *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiImport *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4154,16 +3986,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiImport *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_8UiImportE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiPublicMember'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiPublicMember]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiPublicMember *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiPublicMember *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4175,17 +4006,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiPublicMember *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14UiPublicMemberE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiSourceElement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiSourceElement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiSourceElement
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiSourceElement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4197,17 +4026,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiSourceElement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15UiSourceElementE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiObjectDefinition'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiObjectDefinition]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiObjectDefinition
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiObjectDefinition *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4219,18 +4046,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiObjectDefinition *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_18UiObjectDefiniti'
-        'onE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiObjectInitializer'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiObjectInitializer]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiObjectInitializer
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiObjectInitializer *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4242,18 +4066,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiObjectInitializer *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19UiObjectInitiali'
-        'zerE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiObjectBinding'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiObjectBinding]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiObjectBinding
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiObjectBinding *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4265,17 +4086,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiObjectBinding *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15UiObjectBindingE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiScriptBinding'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiScriptBinding]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiScriptBinding
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiScriptBinding *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4287,16 +4106,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiScriptBinding *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15UiScriptBindingE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiArrayBinding'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiArrayBinding]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiArrayBinding *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiArrayBinding *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4308,17 +4126,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiArrayBinding *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14UiArrayBindingE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiParameterList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiParameterList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiParameterList
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiParameterList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4330,17 +4146,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiParameterList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15UiParameterListE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiObjectMemberList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiObjectMemberList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiObjectMemberList
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiObjectMemberList *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4352,18 +4166,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiObjectMemberList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_18UiObjectMemberLi'
-        'stE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiArrayMemberList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiArrayMemberList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiArrayMemberList
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiArrayMemberList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4375,17 +4186,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiArrayMemberList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17UiArrayMemberLis'
-        'tE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiQualifiedId'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiQualifiedId]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiQualifiedId *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiQualifiedId *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4397,17 +4206,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiQualifiedId *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13UiQualifiedIdE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiEnumDeclaration'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiEnumDeclaration]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiEnumDeclaration
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiEnumDeclaration *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4419,18 +4226,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiEnumDeclaration *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17UiEnumDeclaratio'
-        'nE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiEnumMemberList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiEnumMemberList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiEnumMemberList
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiEnumMemberList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4442,18 +4246,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiEnumMemberList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16UiEnumMemberList'
-        'E',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiVersionSpecifier'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiVersionSpecifier]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiVersionSpecifier
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiVersionSpecifier *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4465,18 +4266,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiVersionSpecifier *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_18UiVersionSpecifi'
-        'erE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiInlineComponent'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiInlineComponent]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiInlineComponent
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiInlineComponent *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4488,17 +4286,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiInlineComponent *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17UiInlineComponen'
-        'tE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiAnnotation'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiAnnotation]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiAnnotation *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiAnnotation *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4510,17 +4306,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiAnnotation *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12UiAnnotationE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiAnnotationList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiAnnotationList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiAnnotationList
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiAnnotationList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4532,17 +4326,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiAnnotationList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16UiAnnotationList'
-        'E',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UiRequired'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UiRequired]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiRequired *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UiRequired *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4554,16 +4346,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UiRequired *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_10UiRequiredE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.TypeExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.TypeExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TypeExpression *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TypeExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4575,16 +4366,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(TypeExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14TypeExpressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ThisExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ThisExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ThisExpression *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ThisExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4596,17 +4386,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ThisExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14ThisExpressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.IdentifierExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.IdentifierExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(IdentifierExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(IdentifierExpression *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4618,17 +4406,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(IdentifierExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_20IdentifierExpres'
-        'sionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.NullExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.NullExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NullExpression *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NullExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4640,16 +4426,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(NullExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14NullExpressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.TrueLiteral'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.TrueLiteral]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TrueLiteral *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TrueLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4661,16 +4446,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(TrueLiteral *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11TrueLiteralE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.FalseLiteral'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.FalseLiteral]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(FalseLiteral *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(FalseLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4682,16 +4466,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(FalseLiteral *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12FalseLiteralE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.SuperLiteral'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.SuperLiteral]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(SuperLiteral *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(SuperLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4703,16 +4486,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(SuperLiteral *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12SuperLiteralE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.StringLiteral'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.StringLiteral]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(StringLiteral *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(StringLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4724,17 +4506,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(StringLiteral *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13StringLiteralE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.TemplateLiteral'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.TemplateLiteral]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TemplateLiteral
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TemplateLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4746,16 +4526,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(TemplateLiteral *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15TemplateLiteralE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.NumericLiteral'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.NumericLiteral]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NumericLiteral *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NumericLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4767,16 +4546,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(NumericLiteral *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14NumericLiteralE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.RegExpLiteral'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.RegExpLiteral]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(RegExpLiteral *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(RegExpLiteral *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4788,16 +4566,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(RegExpLiteral *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13RegExpLiteralE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ArrayPattern'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ArrayPattern]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ArrayPattern *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ArrayPattern *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4809,16 +4586,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ArrayPattern *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ArrayPatternE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ObjectPattern'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ObjectPattern]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ObjectPattern *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ObjectPattern *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4830,17 +4606,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ObjectPattern *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13ObjectPatternE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.PatternElementList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.PatternElementList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(PatternElementList
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(PatternElementList *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4852,18 +4626,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(PatternElementList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_18PatternElementLi'
-        'stE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.PatternPropertyList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.PatternPropertyList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(PatternPropertyList
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(PatternPropertyList *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4875,17 +4646,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(PatternPropertyList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19PatternPropertyL'
-        'istE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.PatternElement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.PatternElement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(PatternElement *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(PatternElement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4897,17 +4666,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(PatternElement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14PatternElementE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.PatternProperty'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.PatternProperty]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(PatternProperty
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(PatternProperty *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4919,16 +4686,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(PatternProperty *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15PatternPropertyE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.Elision'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.Elision]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(Elision *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(Elision *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4940,17 +4706,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(Elision *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_7ElisionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.NestedExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.NestedExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NestedExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NestedExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4962,21 +4726,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(NestedExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16NestedExpression'
-        'E',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.IdentifierPropertyName'])
+  @abstract
   def endVisit(
       self,
       ast: Optional[QQmlJS.AST.IdentifierPropertyName],
   ) -> None:
     """
-    Calls Qt's 'void
-    QQmlJS::AST::BaseVisitor::endVisit(IdentifierPropertyName *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(IdentifierPropertyName
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -4988,21 +4749,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(IdentifierPropertyName *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_22IdentifierProper'
-        'tyNameE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.StringLiteralPropertyName'])
+  @abstract
   def endVisit(
       self,
       ast: Optional[QQmlJS.AST.StringLiteralPropertyName],
   ) -> None:
     """
-    Calls Qt's 'void
-    QQmlJS::AST::BaseVisitor::endVisit(StringLiteralPropertyName *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(StringLiteralPropertyName
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5014,21 +4772,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(StringLiteralPropertyName *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_25StringLiteralPro'
-        'pertyNameE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.NumericLiteralPropertyName'])
+  @abstract
   def endVisit(
       self,
       ast: Optional[QQmlJS.AST.NumericLiteralPropertyName],
   ) -> None:
     """
-    Calls Qt's 'void
-    QQmlJS::AST::BaseVisitor::endVisit(NumericLiteralPropertyName *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NumericLiteralPropertyName
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5040,19 +4795,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(NumericLiteralPropertyName
-    #      *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_26NumericLiteralPr'
-        'opertyNameE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ComputedPropertyName'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ComputedPropertyName]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ComputedPropertyName
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ComputedPropertyName *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5064,21 +4815,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ComputedPropertyName *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_20ComputedProperty'
-        'NameE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ArrayMemberExpression'])
+  @abstract
   def endVisit(
       self,
       ast: Optional[QQmlJS.AST.ArrayMemberExpression],
   ) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ArrayMemberExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ArrayMemberExpression
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5090,21 +4838,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ArrayMemberExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_21ArrayMemberExpre'
-        'ssionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.FieldMemberExpression'])
+  @abstract
   def endVisit(
       self,
       ast: Optional[QQmlJS.AST.FieldMemberExpression],
   ) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(FieldMemberExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(FieldMemberExpression
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5116,17 +4861,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(FieldMemberExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_21FieldMemberExpre'
-        'ssionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.TaggedTemplate'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.TaggedTemplate]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TaggedTemplate *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TaggedTemplate *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5138,17 +4881,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(TaggedTemplate *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14TaggedTemplateE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.NewMemberExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.NewMemberExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NewMemberExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NewMemberExpression *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5160,17 +4901,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(NewMemberExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19NewMemberExpress'
-        'ionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.NewExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.NewExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NewExpression *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NewExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5182,16 +4921,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(NewExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13NewExpressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.CallExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.CallExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(CallExpression *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(CallExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5203,16 +4941,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(CallExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14CallExpressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ArgumentList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ArgumentList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ArgumentList *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ArgumentList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5224,20 +4961,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ArgumentList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ArgumentListE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.PostIncrementExpression'])
+  @abstract
   def endVisit(
       self,
       ast: Optional[QQmlJS.AST.PostIncrementExpression],
   ) -> None:
     """
-    Calls Qt's 'void
-    QQmlJS::AST::BaseVisitor::endVisit(PostIncrementExpression *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(PostIncrementExpression
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5249,21 +4984,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(PostIncrementExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_23PostIncrementExp'
-        'ressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.PostDecrementExpression'])
+  @abstract
   def endVisit(
       self,
       ast: Optional[QQmlJS.AST.PostDecrementExpression],
   ) -> None:
     """
-    Calls Qt's 'void
-    QQmlJS::AST::BaseVisitor::endVisit(PostDecrementExpression *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(PostDecrementExpression
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5275,18 +5007,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(PostDecrementExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_23PostDecrementExp'
-        'ressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.DeleteExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.DeleteExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(DeleteExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(DeleteExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5298,17 +5027,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(DeleteExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16DeleteExpression'
-        'E',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.VoidExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.VoidExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(VoidExpression *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(VoidExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5320,17 +5047,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(VoidExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14VoidExpressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.TypeOfExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.TypeOfExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TypeOfExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TypeOfExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5342,21 +5067,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(TypeOfExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16TypeOfExpression'
-        'E',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.PreIncrementExpression'])
+  @abstract
   def endVisit(
       self,
       ast: Optional[QQmlJS.AST.PreIncrementExpression],
   ) -> None:
     """
-    Calls Qt's 'void
-    QQmlJS::AST::BaseVisitor::endVisit(PreIncrementExpression *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(PreIncrementExpression
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5368,21 +5090,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(PreIncrementExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_22PreIncrementExpr'
-        'essionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.PreDecrementExpression'])
+  @abstract
   def endVisit(
       self,
       ast: Optional[QQmlJS.AST.PreDecrementExpression],
   ) -> None:
     """
-    Calls Qt's 'void
-    QQmlJS::AST::BaseVisitor::endVisit(PreDecrementExpression *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(PreDecrementExpression
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5394,18 +5113,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(PreDecrementExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_22PreDecrementExpr'
-        'essionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UnaryPlusExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UnaryPlusExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UnaryPlusExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UnaryPlusExpression *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5417,18 +5133,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UnaryPlusExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19UnaryPlusExpress'
-        'ionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.UnaryMinusExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.UnaryMinusExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UnaryMinusExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(UnaryMinusExpression *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5440,18 +5153,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(UnaryMinusExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_20UnaryMinusExpres'
-        'sionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.TildeExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.TildeExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TildeExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TildeExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5463,16 +5173,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(TildeExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15TildeExpressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.NotExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.NotExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NotExpression *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NotExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5484,17 +5193,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(NotExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13NotExpressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.BinaryExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.BinaryExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(BinaryExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(BinaryExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5506,21 +5213,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(BinaryExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16BinaryExpression'
-        'E',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ConditionalExpression'])
+  @abstract
   def endVisit(
       self,
       ast: Optional[QQmlJS.AST.ConditionalExpression],
   ) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ConditionalExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ConditionalExpression
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5532,18 +5236,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ConditionalExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_21ConditionalExpre'
-        'ssionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.CommaExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.CommaExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(CommaExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(CommaExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5555,16 +5256,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(CommaExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15CommaExpressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.Block'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.Block]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(Block *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(Block *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5576,16 +5276,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(Block *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_5BlockE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.StatementList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.StatementList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(StatementList *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(StatementList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5597,17 +5296,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(StatementList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13StatementListE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.VariableStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.VariableStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(VariableStatement
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(VariableStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5619,21 +5316,18 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(VariableStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17VariableStatemen'
-        'tE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.VariableDeclarationList'])
+  @abstract
   def endVisit(
       self,
       ast: Optional[QQmlJS.AST.VariableDeclarationList],
   ) -> None:
     """
-    Calls Qt's 'void
-    QQmlJS::AST::BaseVisitor::endVisit(VariableDeclarationList *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(VariableDeclarationList
+    *a0)', an abstract method: a class built on BaseVisitor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5645,17 +5339,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(VariableDeclarationList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_23VariableDeclarat'
-        'ionListE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.EmptyStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.EmptyStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(EmptyStatement *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(EmptyStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5667,17 +5359,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(EmptyStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14EmptyStatementE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ExpressionStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ExpressionStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ExpressionStatement
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ExpressionStatement *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5689,17 +5379,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ExpressionStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19ExpressionStatem'
-        'entE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.IfStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.IfStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(IfStatement *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(IfStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5711,17 +5399,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(IfStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11IfStatementE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.DoWhileStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.DoWhileStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(DoWhileStatement
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(DoWhileStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5733,17 +5419,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(DoWhileStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16DoWhileStatement'
-        'E',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.WhileStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.WhileStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(WhileStatement *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(WhileStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5755,16 +5439,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(WhileStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14WhileStatementE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ForStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ForStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ForStatement *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ForStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5776,17 +5459,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ForStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ForStatementE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ForEachStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ForEachStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ForEachStatement
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ForEachStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5798,18 +5479,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ForEachStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16ForEachStatement'
-        'E',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ContinueStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ContinueStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ContinueStatement
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ContinueStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5821,17 +5499,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ContinueStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17ContinueStatemen'
-        'tE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.BreakStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.BreakStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(BreakStatement *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(BreakStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5843,17 +5519,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(BreakStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14BreakStatementE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ReturnStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ReturnStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ReturnStatement
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ReturnStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5865,17 +5539,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ReturnStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15ReturnStatementE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.YieldExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.YieldExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(YieldExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(YieldExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5887,16 +5559,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(YieldExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15YieldExpressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.WithStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.WithStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(WithStatement *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(WithStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5908,17 +5579,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(WithStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13WithStatementE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.SwitchStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.SwitchStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(SwitchStatement
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(SwitchStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5930,16 +5599,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(SwitchStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15SwitchStatementE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.CaseBlock'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.CaseBlock]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(CaseBlock *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(CaseBlock *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5951,16 +5619,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(CaseBlock *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_9CaseBlockE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.CaseClauses'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.CaseClauses]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(CaseClauses *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(CaseClauses *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5972,16 +5639,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(CaseClauses *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11CaseClausesE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.CaseClause'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.CaseClause]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(CaseClause *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(CaseClause *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -5993,16 +5659,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(CaseClause *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_10CaseClauseE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.DefaultClause'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.DefaultClause]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(DefaultClause *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(DefaultClause *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6014,17 +5679,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(DefaultClause *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13DefaultClauseE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.LabelledStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.LabelledStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(LabelledStatement
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(LabelledStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6036,17 +5699,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(LabelledStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17LabelledStatemen'
-        'tE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ThrowStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ThrowStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ThrowStatement *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ThrowStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6058,16 +5719,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ThrowStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14ThrowStatementE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.TryStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.TryStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TryStatement *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TryStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6079,16 +5739,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(TryStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12TryStatementE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.Catch'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.Catch]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(Catch *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(Catch *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6100,16 +5759,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(Catch *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_5CatchE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.Finally'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.Finally]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(Finally *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(Finally *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6121,17 +5779,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(Finally *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_7FinallyE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.FunctionDeclaration'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.FunctionDeclaration]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(FunctionDeclaration
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(FunctionDeclaration *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6143,18 +5799,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(FunctionDeclaration *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19FunctionDeclarat'
-        'ionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.FunctionExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.FunctionExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(FunctionExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(FunctionExpression *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6166,18 +5819,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(FunctionExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_18FunctionExpressi'
-        'onE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.FormalParameterList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.FormalParameterList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(FormalParameterList
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(FormalParameterList *a0)',
+    an abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6189,18 +5839,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(FormalParameterList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19FormalParameterL'
-        'istE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ClassExpression'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ClassExpression]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ClassExpression
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ClassExpression *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6212,17 +5859,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ClassExpression *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15ClassExpressionE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ClassDeclaration'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ClassDeclaration]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ClassDeclaration
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ClassDeclaration *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6234,18 +5879,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ClassDeclaration *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16ClassDeclaration'
-        'E',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ClassElementList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ClassElementList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ClassElementList
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ClassElementList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6257,17 +5899,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ClassElementList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16ClassElementList'
-        'E',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.Program'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.Program]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(Program *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(Program *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6279,17 +5919,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(Program *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_7ProgramE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.NameSpaceImport'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.NameSpaceImport]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NameSpaceImport
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NameSpaceImport *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6301,17 +5939,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(NameSpaceImport *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15NameSpaceImportE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ImportSpecifier'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ImportSpecifier]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ImportSpecifier
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ImportSpecifier *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6323,16 +5959,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ImportSpecifier *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15ImportSpecifierE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ImportsList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ImportsList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ImportsList *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ImportsList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6344,16 +5979,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ImportsList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11ImportsListE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.NamedImports'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.NamedImports]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NamedImports *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(NamedImports *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6365,16 +5999,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(NamedImports *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12NamedImportsE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.FromClause'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.FromClause]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(FromClause *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(FromClause *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6386,16 +6019,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(FromClause *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_10FromClauseE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ImportClause'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ImportClause]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ImportClause *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ImportClause *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6407,17 +6039,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ImportClause *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ImportClauseE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ImportDeclaration'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ImportDeclaration]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ImportDeclaration
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ImportDeclaration *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6429,18 +6059,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ImportDeclaration *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17ImportDeclaratio'
-        'nE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ExportSpecifier'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ExportSpecifier]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ExportSpecifier
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ExportSpecifier *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6452,16 +6079,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ExportSpecifier *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15ExportSpecifierE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ExportsList'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ExportsList]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ExportsList *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ExportsList *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6473,16 +6099,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ExportsList *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11ExportsListE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ExportClause'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ExportClause]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ExportClause *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ExportClause *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6494,17 +6119,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ExportClause *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ExportClauseE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ExportDeclaration'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ExportDeclaration]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ExportDeclaration
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ExportDeclaration *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6516,17 +6139,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ExportDeclaration *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17ExportDeclaratio'
-        'nE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.ESModule'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.ESModule]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ESModule *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(ESModule *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6538,17 +6159,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(ESModule *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_8ESModuleE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.DebuggerStatement'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.DebuggerStatement]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(DebuggerStatement
-    *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(DebuggerStatement *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6560,17 +6179,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(DebuggerStatement *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17DebuggerStatemen'
-        'tE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.Type'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.Type]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(Type *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(Type *a0)', an abstract
+    method: a class built on BaseVisitor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6582,16 +6199,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(Type *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_4TypeE',
-        self._addressOf(ast),
-    )
 
   @overload(WAIT['QQmlJS.AST.TypeAnnotation'])
+  @abstract
   def endVisit(self, ast: Optional[QQmlJS.AST.TypeAnnotation]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TypeAnnotation *a0)'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::endVisit(TypeAnnotation *a0)', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html#endVisit
@@ -6603,20 +6219,15 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::BaseVisitor::endVisit(TypeAnnotation *a0)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14TypeAnnotationE',
-        self._addressOf(ast),
-    )
 
+  @abstract
   def throwRecursionDepthError(self) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::BaseVisitor::throwRecursionDepthError()'.
+    Qt's 'void QQmlJS::AST::BaseVisitor::throwRecursionDepthError()', an
+    abstract method: a class built on BaseVisitor writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-basevisitor.html
     """
-    #  void QQmlJS::AST::BaseVisitor::throwRecursionDepthError()
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST11BaseVisitor24throwRecursionDepthErrorEv',
-    )

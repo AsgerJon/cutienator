@@ -228,9 +228,11 @@ class QIntValidator(QValidator):
     #  QValidator::State QIntValidator::validate(QString &a0, int &a1) const
     input = Rituals.holdText(input)
     a1 = ctypes.c_int(a1)
+    ritual = 'ritual_ZNK13QIntValidator8validateER7QStringRi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK13QIntValidator8validateER7QStringRi'
     given = QValidator.State(self.uglySide.call(
-        'ritual_ZNK13QIntValidator8validateER7QStringRi',
-        input, ctypes.addressof(a1),
+        ritual, input, ctypes.addressof(a1),
     ))
     return given, Rituals.releaseText(input), a1.value
 
@@ -440,7 +442,10 @@ class QIntValidator(QValidator):
     """
     #  void QIntValidator::fixup(QString &input) const
     input = Rituals.holdText(input)
-    self.uglySide.call('ritual_ZNK13QIntValidator5fixupER7QString', input)
+    ritual = 'ritual_ZNK13QIntValidator5fixupER7QString'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK13QIntValidator5fixupER7QString'
+    self.uglySide.call(ritual, input)
     return Rituals.releaseText(input)
 
   @overload(int)

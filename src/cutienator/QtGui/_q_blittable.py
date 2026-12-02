@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
@@ -333,10 +333,13 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call('ritual_ZN10QBlittable6d_funcEv')
 
   @overload(QRectF, QColor)
+  @abstract
   def fillRect(self, rect: QRectF, color: QColor) -> None:
     """
-    Calls Qt's 'void QBlittable::fillRect(const QRectF &rect, const QColor
-    &color)'.
+    Qt's 'void QBlittable::fillRect(const QRectF &rect, const QColor
+    &color)', an abstract method: a class built on QBlittable writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qblittable.html#fillRect
 
@@ -351,13 +354,9 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QBlittable::fillRect(const QRectF &rect, const QColor &color)
-    self.uglySide.call(
-        'ritual_ZN10QBlittable8fillRectERK6QRectFRK6QColor',
-        self._valueOf(rect), self._valueOf(color),
-    )
 
   @overload(QRectF, QPixmap, QRectF)
+  @abstract
   def drawPixmap(
       self,
       rect: QRectF,
@@ -365,8 +364,10 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
       subrect: QRectF,
   ) -> None:
     """
-    Calls Qt's 'void QBlittable::drawPixmap(const QRectF &rect, const QPixmap
-    &pixmap, const QRectF &subrect)'.
+    Qt's 'void QBlittable::drawPixmap(const QRectF &rect, const QPixmap
+    &pixmap, const QRectF &subrect)', an abstract method: a class built on
+    QBlittable writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qblittable.html#drawPixmap
 
@@ -385,12 +386,6 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QBlittable::drawPixmap(const QRectF &rect, const QPixmap &pixmap,
-    #      const QRectF &subrect)
-    self.uglySide.call(
-        'ritual_ZN10QBlittable10drawPixmapERK6QRectFRK7QPixmapS2_',
-        self._valueOf(rect), self._valueOf(pixmap), self._valueOf(subrect),
-    )
 
   @overload(QRectF, QColor, QPainter.CompositionMode)
   def alphaFillRect(
@@ -602,9 +597,12 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
     #  void QBlittable::unlock()
     self.uglySide.call('ritual_ZN10QBlittable6unlockEv')
 
+  @abstract
   def doLock(self) -> Optional[QImage]:
     """
-    Calls Qt's 'QImage *QBlittable::doLock()'.
+    Qt's 'QImage *QBlittable::doLock()', an abstract method: a class built on
+    QBlittable writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qblittable.html#doLock
 
@@ -615,16 +613,13 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QImage *QBlittable::doLock()
-    address = self.uglySide.call('ritual_ZN10QBlittable6doLockEv')
-    from . import QImage
-    return QImage._cuteAt(address)
 
+  @abstract
   def doUnlock(self) -> None:
     """
-    Calls Qt's 'void QBlittable::doUnlock()'.
+    Qt's 'void QBlittable::doUnlock()', an abstract method: a class built on
+    QBlittable writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qblittable.html#doUnlock
     """
-    #  void QBlittable::doUnlock()
-    self.uglySide.call('ritual_ZN10QBlittable8doUnlockEv')

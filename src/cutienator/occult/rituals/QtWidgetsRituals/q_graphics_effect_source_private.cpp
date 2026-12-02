@@ -96,10 +96,13 @@ typedef const QPixmap * (*CuteQGraphicsEffectSourcePrivateCall9)(const void *, i
 #if QT_CONFIG(graphicseffect)
 typedef void (*CuteQGraphicsEffectSourcePrivateCall10)(const void *, int *);
 #endif  // QT_CONFIG(graphicseffect)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQGraphicsEffectSourcePrivateCall11)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQGraphicsEffectSourcePrivate : public QGraphicsEffectSourcePrivate {
 public:
   using QGraphicsEffectSourcePrivate::QGraphicsEffectSourcePrivate;
-  void *taken[11] = {};
+  void *taken[12] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicseffect)
@@ -168,6 +171,12 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(graphicseffect)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[11] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -194,7 +203,7 @@ public:
       const QRectF * given = call(this, static_cast<int>(system), &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QRectF();
   }
 #endif  // QT_CONFIG(graphicseffect)
 
@@ -207,7 +216,7 @@ public:
       const QRect * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QRect();
   }
 #endif  // QT_CONFIG(graphicseffect)
 
@@ -221,7 +230,7 @@ public:
       void * given = call(this, &handled);
       if (handled) return static_cast<const QGraphicsItem *>(given);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(graphicseffect)
 
@@ -234,7 +243,7 @@ public:
       void * given = call(this, &handled);
       if (handled) return static_cast<const QWidget *>(given);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(graphicseffect)
 
@@ -247,7 +256,7 @@ public:
       void * given = call(this, &handled);
       if (handled) return static_cast<const QStyleOption *>(given);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(graphicseffect)
 
@@ -284,7 +293,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(graphicseffect)
 
@@ -302,7 +311,7 @@ public:
       const QPixmap * given = call(this, static_cast<int>(system), offset, static_cast<int>(mode), &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QPixmap();
   }
 #endif  // QT_CONFIG(graphicseffect)
 
@@ -317,6 +326,19 @@ public:
     }
   }
 #endif  // QT_CONFIG(graphicseffect)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[11]) {
+      int handled = 0;
+      CuteQGraphicsEffectSourcePrivateCall11 call = reinterpret_cast<CuteQGraphicsEffectSourcePrivateCall11>(taken[11]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QGraphicsEffectSource *QGraphicsEffectSourcePrivate::q_func()

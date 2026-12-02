@@ -138,6 +138,9 @@
     ],
     "ritual_own_ZN13QNetworkReply33setSslConfigurationImplementationERK17QSslConfiguration": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK13QNetworkReply30sslConfigurationImplementationER17QSslConfiguration": [
+      "nothing", "address", "address"
     ]
   }
 }

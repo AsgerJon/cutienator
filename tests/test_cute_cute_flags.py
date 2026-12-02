@@ -13,7 +13,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute.dispatch import DispatchException
 from worktoy.work_test import BaseTest
 
-from cutienator.cute import CuteFlags, CuteNum, DoorNumber
+from cutienator.cute import CuteFlags, CuteJoin, CuteNum, DoorNumber
 
 
 class _Align(CuteFlags):
@@ -191,7 +191,7 @@ class TestCuteCuteFlags(BaseTest):
 
   def test_bits_with_another_class(self) -> None:
     """Bits with flags of another class or a member of an enum give a
-    plain number, as C++ does."""
+    join of their number, never a plain number."""
     left = _Align.AlignLeft.value
     for other in (_Small.First, _Mode.One):
       with self.subTest(other=other):
@@ -199,8 +199,8 @@ class TestCuteCuteFlags(BaseTest):
         for operate in (lambda a, b: a | b, lambda a, b: a & b,
                         lambda a, b: a ^ b):
           given = operate(_Align.AlignLeft, other)
-          self.assertIs(type(given), int)
-          self.assertEqual(given, operate(left, number))
+          self.assertIs(type(given), CuteJoin)
+          self.assertEqual(given.value, operate(left, number))
 
   def test_a_value_holds_another(self) -> None:
     """A value holds another of its class when it has each of its bits;

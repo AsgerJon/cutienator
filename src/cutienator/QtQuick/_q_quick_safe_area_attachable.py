@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -148,10 +148,13 @@ class QQuickSafeAreaAttachable(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def safeAreaAttachmentItem(self) -> Optional[QQuickItem]:
     """
-    Calls Qt's 'QQuickItem
-    *QQuickSafeAreaAttachable::safeAreaAttachmentItem()'.
+    Qt's 'QQuickItem *QQuickSafeAreaAttachable::safeAreaAttachmentItem()', an
+    abstract method: a class built on QQuickSafeAreaAttachable writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquicksafeareaattachable.html
@@ -163,10 +166,3 @@ class QQuickSafeAreaAttachable(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQuickItem *QQuickSafeAreaAttachable::safeAreaAttachmentItem()
-    address = self._callAs(
-        'QQuickSafeAreaAttachable',
-        'ritual_ZN24QQuickSafeAreaAttachable22safeAreaAttachmentItemEv',
-    )
-    from . import QQuickItem
-    return QQuickItem._cuteAt(address)

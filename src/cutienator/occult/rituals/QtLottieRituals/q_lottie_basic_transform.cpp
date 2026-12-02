@@ -27,21 +27,22 @@
 typedef void * (*CuteQLottieBasicTransformCall0)(const void *, int *);
 typedef int (*CuteQLottieBasicTransformCall1)(const void *, const QJsonObject *, int *);
 typedef void (*CuteQLottieBasicTransformCall2)(const void *, int, int *);
-typedef const QPointF * (*CuteQLottieBasicTransformCall3)(const void *, int *);
-typedef bool (*CuteQLottieBasicTransformCall4)(const void *, int *);
-typedef const QPainterPath * (*CuteQLottieBasicTransformCall5)(const void *, int *);
-typedef bool (*CuteQLottieBasicTransformCall6)(const void *, int *);
-typedef void (*CuteQLottieBasicTransformCall7)(const void *, const QLottieTrimPath *, int *);
-typedef const QPainterPath * (*CuteQLottieBasicTransformCall8)(const void *, int *);
-typedef bool (*CuteQLottieBasicTransformCall9)(const void *, int, const QVariant *, int *);
-typedef bool (*CuteQLottieBasicTransformCall10)(const void *, int, int *);
-typedef void * (*CuteQLottieBasicTransformCall11)(const void *, const QString *, int *);
-typedef const QSize * (*CuteQLottieBasicTransformCall12)(const void *, int *);
+typedef void (*CuteQLottieBasicTransformCall3)(const void *, QLottieRenderer *, int *);
+typedef const QPointF * (*CuteQLottieBasicTransformCall4)(const void *, int *);
+typedef bool (*CuteQLottieBasicTransformCall5)(const void *, int *);
+typedef const QPainterPath * (*CuteQLottieBasicTransformCall6)(const void *, int *);
+typedef bool (*CuteQLottieBasicTransformCall7)(const void *, int *);
+typedef void (*CuteQLottieBasicTransformCall8)(const void *, const QLottieTrimPath *, int *);
+typedef const QPainterPath * (*CuteQLottieBasicTransformCall9)(const void *, int *);
+typedef bool (*CuteQLottieBasicTransformCall10)(const void *, int, const QVariant *, int *);
+typedef bool (*CuteQLottieBasicTransformCall11)(const void *, int, int *);
+typedef void * (*CuteQLottieBasicTransformCall12)(const void *, const QString *, int *);
+typedef const QSize * (*CuteQLottieBasicTransformCall13)(const void *, int *);
 class CuteQLottieBasicTransform : public QLottieBasicTransform {
 public:
   using QLottieBasicTransform::QLottieBasicTransform;
   CuteQLottieBasicTransform(const QLottieBasicTransform & other) : QLottieBasicTransform(other) {}
-  void *taken[13] = {};
+  void *taken[14] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QLottieBase5cloneEv")) {
@@ -56,44 +57,48 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK21QLottieBasicTransform8positionEv")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6renderER15QLottieRenderer")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QLottieShape10isAnimatedEv")) {
+    if (!std::strcmp(key, "_ZNK21QLottieBasicTransform8positionEv")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QLottieShape4pathEv")) {
+    if (!std::strcmp(key, "_ZNK12QLottieShape10isAnimatedEv")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QLottieShape11acceptsTrimEv")) {
+    if (!std::strcmp(key, "_ZNK12QLottieShape4pathEv")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QLottieShape9applyTrimERK15QLottieTrimPath")) {
+    if (!std::strcmp(key, "_ZNK12QLottieShape11acceptsTrimEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QLottieShape12fallbackPathEv")) {
+    if (!std::strcmp(key, "_ZN12QLottieShape9applyTrimERK15QLottieTrimPath")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase11setPropertyEN14QLottieLiteral12PropertyTypeE8QVariant")) {
+    if (!std::strcmp(key, "_ZNK12QLottieShape12fallbackPathEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase6activeEi")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase11setPropertyEN14QLottieLiteral12PropertyTypeE8QVariant")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6activeEi")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
       taken[12] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+      taken[13] = call;
       return true;
     }
     return false;
@@ -132,11 +137,22 @@ public:
     QLottieBasicTransform::updateProperties(frame);
   }
 
-  //  QPointF QLottieBasicTransform::position() const
-  QPointF position() const override {
+  //  void QLottieBasicTransform::render(QLottieRenderer &renderer) const
+  void render(QLottieRenderer &renderer) const override {
     if (taken[3]) {
       int handled = 0;
       CuteQLottieBasicTransformCall3 call = reinterpret_cast<CuteQLottieBasicTransformCall3>(taken[3]);
+      call(this, &renderer, &handled);
+      if (handled) return;
+    }
+    QLottieBasicTransform::render(renderer);
+  }
+
+  //  QPointF QLottieBasicTransform::position() const
+  QPointF position() const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQLottieBasicTransformCall4 call = reinterpret_cast<CuteQLottieBasicTransformCall4>(taken[4]);
       const QPointF * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -145,9 +161,9 @@ public:
 
   //  bool QLottieShape::isAnimated() const
   bool isAnimated() const override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQLottieBasicTransformCall4 call = reinterpret_cast<CuteQLottieBasicTransformCall4>(taken[4]);
+      CuteQLottieBasicTransformCall5 call = reinterpret_cast<CuteQLottieBasicTransformCall5>(taken[5]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -156,9 +172,9 @@ public:
 
   //  const QPainterPath &QLottieShape::path() const
   const QPainterPath &path() const override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQLottieBasicTransformCall5 call = reinterpret_cast<CuteQLottieBasicTransformCall5>(taken[5]);
+      CuteQLottieBasicTransformCall6 call = reinterpret_cast<CuteQLottieBasicTransformCall6>(taken[6]);
       const QPainterPath * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -167,9 +183,9 @@ public:
 
   //  bool QLottieShape::acceptsTrim() const
   bool acceptsTrim() const override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQLottieBasicTransformCall6 call = reinterpret_cast<CuteQLottieBasicTransformCall6>(taken[6]);
+      CuteQLottieBasicTransformCall7 call = reinterpret_cast<CuteQLottieBasicTransformCall7>(taken[7]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -178,9 +194,9 @@ public:
 
   //  void QLottieShape::applyTrim(const QLottieTrimPath &trimmer)
   void applyTrim(const QLottieTrimPath &trimmer) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQLottieBasicTransformCall7 call = reinterpret_cast<CuteQLottieBasicTransformCall7>(taken[7]);
+      CuteQLottieBasicTransformCall8 call = reinterpret_cast<CuteQLottieBasicTransformCall8>(taken[8]);
       call(this, &trimmer, &handled);
       if (handled) return;
     }
@@ -189,9 +205,9 @@ public:
 
   //  QPainterPath QLottieShape::fallbackPath() const
   QPainterPath fallbackPath() const override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQLottieBasicTransformCall8 call = reinterpret_cast<CuteQLottieBasicTransformCall8>(taken[8]);
+      CuteQLottieBasicTransformCall9 call = reinterpret_cast<CuteQLottieBasicTransformCall9>(taken[9]);
       const QPainterPath * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -203,9 +219,9 @@ public:
   bool setProperty(
       QLottieLiteral::PropertyType propertyType,
       QVariant value) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQLottieBasicTransformCall9 call = reinterpret_cast<CuteQLottieBasicTransformCall9>(taken[9]);
+      CuteQLottieBasicTransformCall10 call = reinterpret_cast<CuteQLottieBasicTransformCall10>(taken[10]);
       bool given = call(this, static_cast<int>(propertyType), &value, &handled);
       if (handled) return given;
     }
@@ -214,9 +230,9 @@ public:
 
   //  bool QLottieBase::active(int frame) const
   bool active(int frame) const override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQLottieBasicTransformCall10 call = reinterpret_cast<CuteQLottieBasicTransformCall10>(taken[10]);
+      CuteQLottieBasicTransformCall11 call = reinterpret_cast<CuteQLottieBasicTransformCall11>(taken[11]);
       bool given = call(this, frame, &handled);
       if (handled) return given;
     }
@@ -225,9 +241,9 @@ public:
 
   //  QLottieBase *QLottieBase::findChild(const QString &childName)
   QLottieBase *findChild(const QString &childName) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQLottieBasicTransformCall11 call = reinterpret_cast<CuteQLottieBasicTransformCall11>(taken[11]);
+      CuteQLottieBasicTransformCall12 call = reinterpret_cast<CuteQLottieBasicTransformCall12>(taken[12]);
       void * given = call(this, &childName, &handled);
       if (handled) return static_cast<QLottieBase *>(given);
     }
@@ -236,9 +252,9 @@ public:
 
   //  QSize QLottieBase::layerSize() const
   QSize layerSize() const override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQLottieBasicTransformCall12 call = reinterpret_cast<CuteQLottieBasicTransformCall12>(taken[12]);
+      CuteQLottieBasicTransformCall13 call = reinterpret_cast<CuteQLottieBasicTransformCall13>(taken[13]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -527,4 +543,16 @@ void ritual_set_21QLottieBasicTransform25m_hasLinkedLayerTransform(
     QLottieBasicTransform *self,
     bool value) {
   self->m_hasLinkedLayerTransform = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QLottieBasicTransform::render(QLottieRenderer &renderer) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK21QLottieBasicTransform6renderER15QLottieRenderer(
+    const QLottieBasicTransform *self,
+    QLottieRenderer *renderer) {
+  self->QLottieBasicTransform::render(*renderer);
 }

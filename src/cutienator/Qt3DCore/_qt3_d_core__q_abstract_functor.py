@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -98,14 +98,16 @@ class QAbstractFunctor(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def id(self) -> int:
     """
-    Calls Qt's 'qintptr Qt3DCore::QAbstractFunctor::id() const'.
+    Qt's 'qintptr Qt3DCore::QAbstractFunctor::id() const', an abstract
+    method: a class built on QAbstractFunctor writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qabstractfunctor.html#id
     """
-    #  qintptr Qt3DCore::QAbstractFunctor::id() const
-    return self.uglySide.call('ritual_ZNK8Qt3DCore16QAbstractFunctor2idEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

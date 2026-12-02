@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -319,9 +319,12 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_12SourceApiMap12m_subclasses')
     return QList[SourceApiMap]._cuteInside(address, self)
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString SourceApiMap::name() const'.
+    Qt's 'QString SourceApiMap::name() const', an abstract method: a class
+    built on SourceApiMap writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#name
 
@@ -331,13 +334,15 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString SourceApiMap::name() const
-    return self.uglySide.call('ritual_ZNK12SourceApiMap4nameEv')
 
   @overload()
+  @abstract
   def typeName(self) -> str:
     """
-    Calls Qt's 'QString SourceApiMap::typeName() const'.
+    Qt's 'QString SourceApiMap::typeName() const', an abstract method: a
+    class built on SourceApiMap writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#typeName
 
@@ -347,13 +352,15 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString SourceApiMap::typeName() const
-    return self.uglySide.call('ritual_ZNK12SourceApiMap8typeNameEv')
 
   @overload(int)
+  @abstract
   def typeName(self, index: int) -> QByteArray:
     """
-    Calls Qt's 'const QByteArray SourceApiMap::typeName(int index) const'.
+    Qt's 'const QByteArray SourceApiMap::typeName(int index) const', an
+    abstract method: a class built on SourceApiMap writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#typeName
 
@@ -369,12 +376,6 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  const QByteArray SourceApiMap::typeName(int index) const
-    address = self.uglySide.call(
-        'ritual_ZNK12SourceApiMap8typeNameEi', index,
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   def className(self) -> QByteArray:
     """
@@ -396,46 +397,55 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
+  @abstract
   def enumCount(self) -> int:
     """
-    Calls Qt's 'int SourceApiMap::enumCount() const'.
+    Qt's 'int SourceApiMap::enumCount() const', an abstract method: a class
+    built on SourceApiMap writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#enumCount
     """
-    #  int SourceApiMap::enumCount() const
-    return self.uglySide.call('ritual_ZNK12SourceApiMap9enumCountEv')
 
+  @abstract
   def propertyCount(self) -> int:
     """
-    Calls Qt's 'int SourceApiMap::propertyCount() const'.
+    Qt's 'int SourceApiMap::propertyCount() const', an abstract method: a
+    class built on SourceApiMap writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#propertyCount
     """
-    #  int SourceApiMap::propertyCount() const
-    return self.uglySide.call('ritual_ZNK12SourceApiMap13propertyCountEv')
 
+  @abstract
   def signalCount(self) -> int:
     """
-    Calls Qt's 'int SourceApiMap::signalCount() const'.
+    Qt's 'int SourceApiMap::signalCount() const', an abstract method: a class
+    built on SourceApiMap writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#signalCount
     """
-    #  int SourceApiMap::signalCount() const
-    return self.uglySide.call('ritual_ZNK12SourceApiMap11signalCountEv')
 
+  @abstract
   def methodCount(self) -> int:
     """
-    Calls Qt's 'int SourceApiMap::methodCount() const'.
+    Qt's 'int SourceApiMap::methodCount() const', an abstract method: a class
+    built on SourceApiMap writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#methodCount
     """
-    #  int SourceApiMap::methodCount() const
-    return self.uglySide.call('ritual_ZNK12SourceApiMap11methodCountEv')
 
   @overload(int)
+  @abstract
   def sourceEnumIndex(self, index: int) -> int:
     """
-    Calls Qt's 'int SourceApiMap::sourceEnumIndex(int index) const'.
+    Qt's 'int SourceApiMap::sourceEnumIndex(int index) const', an abstract
+    method: a class built on SourceApiMap writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#sourceEnumIndex
 
@@ -445,15 +455,15 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  int SourceApiMap::sourceEnumIndex(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK12SourceApiMap15sourceEnumIndexEi', index,
-    )
 
   @overload(int)
+  @abstract
   def sourcePropertyIndex(self, index: int) -> int:
     """
-    Calls Qt's 'int SourceApiMap::sourcePropertyIndex(int index) const'.
+    Qt's 'int SourceApiMap::sourcePropertyIndex(int index) const', an
+    abstract method: a class built on SourceApiMap writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#sourcePropertyIndex
@@ -464,15 +474,15 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  int SourceApiMap::sourcePropertyIndex(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK12SourceApiMap19sourcePropertyIndexEi', index,
-    )
 
   @overload(int)
+  @abstract
   def sourceSignalIndex(self, index: int) -> int:
     """
-    Calls Qt's 'int SourceApiMap::sourceSignalIndex(int index) const'.
+    Qt's 'int SourceApiMap::sourceSignalIndex(int index) const', an abstract
+    method: a class built on SourceApiMap writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#sourceSignalIndex
@@ -483,15 +493,15 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  int SourceApiMap::sourceSignalIndex(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK12SourceApiMap17sourceSignalIndexEi', index,
-    )
 
   @overload(int)
+  @abstract
   def sourceMethodIndex(self, index: int) -> int:
     """
-    Calls Qt's 'int SourceApiMap::sourceMethodIndex(int index) const'.
+    Qt's 'int SourceApiMap::sourceMethodIndex(int index) const', an abstract
+    method: a class built on SourceApiMap writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#sourceMethodIndex
@@ -502,15 +512,15 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  int SourceApiMap::sourceMethodIndex(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK12SourceApiMap17sourceMethodIndexEi', index,
-    )
 
   @overload(int)
+  @abstract
   def signalParameterCount(self, index: int) -> int:
     """
-    Calls Qt's 'int SourceApiMap::signalParameterCount(int index) const'.
+    Qt's 'int SourceApiMap::signalParameterCount(int index) const', an
+    abstract method: a class built on SourceApiMap writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#signalParameterCount
@@ -521,16 +531,15 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  int SourceApiMap::signalParameterCount(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK12SourceApiMap20signalParameterCountEi', index,
-    )
 
   @overload(int, int)
+  @abstract
   def signalParameterType(self, sigIndex: int, paramIndex: int) -> int:
     """
-    Calls Qt's 'int SourceApiMap::signalParameterType(int sigIndex, int
-    paramIndex) const'.
+    Qt's 'int SourceApiMap::signalParameterType(int sigIndex, int paramIndex)
+    const', an abstract method: a class built on SourceApiMap writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#signalParameterType
@@ -544,18 +553,15 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     paramIndex : int
       Passed on as it is.
     """
-    #  int SourceApiMap::signalParameterType(int sigIndex, int paramIndex)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK12SourceApiMap19signalParameterTypeEii',
-        sigIndex, paramIndex,
-    )
 
   @overload(int)
+  @abstract
   def signalSignature(self, index: int) -> QByteArray:
     """
-    Calls Qt's 'const QByteArray SourceApiMap::signalSignature(int index)
-    const'.
+    Qt's 'const QByteArray SourceApiMap::signalSignature(int index) const',
+    an abstract method: a class built on SourceApiMap writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#signalSignature
 
@@ -571,12 +577,6 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  const QByteArray SourceApiMap::signalSignature(int index) const
-    address = self.uglySide.call(
-        'ritual_ZNK12SourceApiMap15signalSignatureEi', index,
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   @overload(int)
   def signalParameterNames(self, index: int) -> QList[QByteArray]:
@@ -607,9 +607,13 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     return QList[QByteArray]._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def methodParameterCount(self, index: int) -> int:
     """
-    Calls Qt's 'int SourceApiMap::methodParameterCount(int index) const'.
+    Qt's 'int SourceApiMap::methodParameterCount(int index) const', an
+    abstract method: a class built on SourceApiMap writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#methodParameterCount
@@ -620,16 +624,15 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  int SourceApiMap::methodParameterCount(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK12SourceApiMap20methodParameterCountEi', index,
-    )
 
   @overload(int, int)
+  @abstract
   def methodParameterType(self, methodIndex: int, paramIndex: int) -> int:
     """
-    Calls Qt's 'int SourceApiMap::methodParameterType(int methodIndex, int
-    paramIndex) const'.
+    Qt's 'int SourceApiMap::methodParameterType(int methodIndex, int
+    paramIndex) const', an abstract method: a class built on SourceApiMap
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#methodParameterType
@@ -643,18 +646,15 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     paramIndex : int
       Passed on as it is.
     """
-    #  int SourceApiMap::methodParameterType(int methodIndex, int paramIndex)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK12SourceApiMap19methodParameterTypeEii',
-        methodIndex, paramIndex,
-    )
 
   @overload(int)
+  @abstract
   def methodSignature(self, index: int) -> QByteArray:
     """
-    Calls Qt's 'const QByteArray SourceApiMap::methodSignature(int index)
-    const'.
+    Qt's 'const QByteArray SourceApiMap::methodSignature(int index) const',
+    an abstract method: a class built on SourceApiMap writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#methodSignature
 
@@ -670,18 +670,15 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  const QByteArray SourceApiMap::methodSignature(int index) const
-    address = self.uglySide.call(
-        'ritual_ZNK12SourceApiMap15methodSignatureEi', index,
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def methodType(self, index: int) -> QMetaMethod.MethodType:
     """
-    Calls Qt's 'QMetaMethod::MethodType SourceApiMap::methodType(int index)
-    const'.
+    Qt's 'QMetaMethod::MethodType SourceApiMap::methodType(int index) const',
+    an abstract method: a class built on SourceApiMap writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#methodType
 
@@ -699,10 +696,6 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QMetaMethod.MethodType(number)' gives.
     """
-    #  QMetaMethod::MethodType SourceApiMap::methodType(int index) const
-    return QMetaMethod.MethodType(self.uglySide.call(
-        'ritual_ZNK12SourceApiMap10methodTypeEi', index,
-    ))
 
   @overload(int)
   def methodParameterNames(self, index: int) -> QList[QByteArray]:
@@ -733,9 +726,13 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     return QList[QByteArray]._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def propertyIndexFromSignal(self, index: int) -> int:
     """
-    Calls Qt's 'int SourceApiMap::propertyIndexFromSignal(int index) const'.
+    Qt's 'int SourceApiMap::propertyIndexFromSignal(int index) const', an
+    abstract method: a class built on SourceApiMap writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#propertyIndexFromSignal
@@ -746,16 +743,15 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  int SourceApiMap::propertyIndexFromSignal(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK12SourceApiMap23propertyIndexFromSignalEi', index,
-    )
 
   @overload(int)
+  @abstract
   def propertyRawIndexFromSignal(self, index: int) -> int:
     """
-    Calls Qt's 'int SourceApiMap::propertyRawIndexFromSignal(int index)
-    const'.
+    Qt's 'int SourceApiMap::propertyRawIndexFromSignal(int index) const', an
+    abstract method: a class built on SourceApiMap writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#propertyRawIndexFromSignal
@@ -766,14 +762,14 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  int SourceApiMap::propertyRawIndexFromSignal(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK12SourceApiMap26propertyRawIndexFromSignalEi', index,
-    )
 
+  @abstract
   def objectSignature(self) -> QByteArray:
     """
-    Calls Qt's 'QByteArray SourceApiMap::objectSignature() const'.
+    Qt's 'QByteArray SourceApiMap::objectSignature() const', an abstract
+    method: a class built on SourceApiMap writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#objectSignature
 
@@ -783,12 +779,6 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray SourceApiMap::objectSignature() const
-    address = self.uglySide.call(
-        'ritual_ZNK12SourceApiMap15objectSignatureEv',
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   def isDynamic(self) -> bool:
     """

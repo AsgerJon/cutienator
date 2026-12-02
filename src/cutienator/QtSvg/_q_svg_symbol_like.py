@@ -252,10 +252,15 @@ class QSvgSymbolLike(QSvgStructureNode):
     """
     #  QRectF QSvgSymbolLike::decoratedInternalBounds(QPainter *p,
     #      QSvgExtraStates &states) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK14QSvgSymbolLike23decoratedInternalBoundsEP8QPainterR15Q'
-        'SvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
+        'SvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK14QSvgSymbolLike23decoratedInternalBoundsEP8QPaint'
+          'erR15QSvgExtraStates')
+    address = self.uglySide.call(
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -615,8 +620,11 @@ class QSvgSymbolLike(QSvgStructureNode):
       change: the change is seen in the object.
     """
     #  void QSvgSymbolLike::drawCommand(QPainter *a0, QSvgExtraStates &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN14QSvgSymbolLike11drawCommandEP8QPainterR15QSvgExtraState'
-        's',
-        self._addressOf(p), self._addressOf(states),
-    )
+        's')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14QSvgSymbolLike11drawCommandEP8QPainterR15QSvgExtr'
+          'aStates')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))

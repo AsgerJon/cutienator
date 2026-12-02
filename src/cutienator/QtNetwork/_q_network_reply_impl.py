@@ -365,11 +365,14 @@ class QNetworkReplyImpl(QNetworkReply):
     """
     #  void QNetworkReplyImpl::sslConfigurationImplementation(
     #      QSslConfiguration &configuration) const
-    self.uglySide.call(
+    ritual = (
         'ritual_ZNK17QNetworkReplyImpl30sslConfigurationImplementationER17Q'
-        'SslConfiguration',
-        self._addressOf(configuration),
-    )
+        'SslConfiguration')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QNetworkReplyImpl30sslConfigurationImplementatio'
+          'nER17QSslConfiguration')
+    self.uglySide.call(ritual, self._addressOf(configuration))
 
   def ignoreSslErrors(self) -> None:
     """

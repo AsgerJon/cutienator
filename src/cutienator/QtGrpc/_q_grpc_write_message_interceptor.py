@@ -9,13 +9,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtProtobuf import QProtobufMessage
   from . import QGrpcInterceptionContext
 else:
@@ -35,22 +34,14 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcWriteMessageInterceptor that has a ritual and
-  that Python can call so far, 1 name in all: 'onWriteMessage'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 1 name in all: 'onWriteMessage'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGrpcWriteMessageInterceptor::~QGrpcWriteMessageInterceptor()': the
     destructor: Python never removes a C++ QGrpcWriteMessageInterceptor.
-
-  What has no ritual
-  ------------------
-
-  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -63,9 +54,6 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGrpcWriteMessageInterceptor.
-  - Each name of Qt's QGrpcWriteMessageInterceptor that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -80,16 +68,24 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGrpcWriteMessageInterceptor'
 
+  #  A C++ QGrpcWriteMessageInterceptor Python makes is of a C++ class of
+  #  ours, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QGrpcWriteMessageInterceptor'
+
   #  The functions Qt calls itself that QGrpcWriteMessageInterceptor is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'onWriteMessage': (
-          'void '
-          'QGrpcWriteMessageInterceptor::onWriteMessage(QGrpcInterceptionCo'
-          'ntext &, QProtobufMessage &)',
+          ('_ZN28QGrpcWriteMessageInterceptor14onWriteMessageER24QGrpcInter'
+           'ceptionContextR16QProtobufMessage',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGrpc:QGrpcInterceptionContext'),
+               ('address', 'address', 'QtProtobuf:QProtobufMessage'),
+           )),
       ),
   }
 
@@ -121,19 +117,20 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QGrpcWriteMessageInterceptor::QGrpcWriteMessageInterceptor()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QGrpcWriteMessageInterceptor::QGrpcWriteMessageInterceptor()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcwritemessageinterceptor.html
     """
-    raise NotImplementedError(
-        "'QGrpcWriteMessageInterceptor.__init__' has no cute function yet. "
-        "Qt's "
-        "'QGrpcWriteMessageInterceptor::QGrpcWriteMessageInterceptor()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QGrpcWriteMessageInterceptor::QGrpcWriteMessageInterceptor()
+    self._noteCreation(QGrpcWriteMessageInterceptor, lambda: Rituals.call(
+        'ritual_ZN28QGrpcWriteMessageInterceptorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,15 +153,19 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QGrpcInterceptionContext, QProtobufMessage)
+  @abstract
   def onWriteMessage(
       self,
       context: QGrpcInterceptionContext,
       message: QProtobufMessage,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QGrpcWriteMessageInterceptor::onWriteMessage(QGrpcInterceptionContext
-    &context, QProtobufMessage &message)'.
+    &context, QProtobufMessage &message)', an abstract method: a class built
+    on QGrpcWriteMessageInterceptor writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgrpcwritemessageinterceptor.html#onWriteMessage
@@ -180,10 +181,3 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QGrpcWriteMessageInterceptor::onWriteMessage(
-    #      QGrpcInterceptionContext &context, QProtobufMessage &message)
-    self.uglySide.call(
-        'ritual_ZN28QGrpcWriteMessageInterceptor14onWriteMessageER24QGrpcIn'
-        'terceptionContextR16QProtobufMessage',
-        self._addressOf(context), self._addressOf(message),
-    )

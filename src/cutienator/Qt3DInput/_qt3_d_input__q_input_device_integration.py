@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -262,14 +262,17 @@ class QInputDeviceIntegration(QObject):
     return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
+  @abstract
   def physicalDevice(
       self,
       id: Qt3DCore.QNodeId,
   ) -> Optional[Qt3DInput.QAbstractPhysicalDeviceBackendNode]:
     """
-    Calls Qt's 'QAbstractPhysicalDeviceBackendNode
+    Qt's 'QAbstractPhysicalDeviceBackendNode
     *Qt3DInput::QInputDeviceIntegration::physicalDevice(Qt3DCore::QNodeId id)
-    const'.
+    const', an abstract method: a class built on QInputDeviceIntegration
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dinput-qinputdeviceintegration.html
@@ -288,15 +291,6 @@ class QInputDeviceIntegration(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAbstractPhysicalDeviceBackendNode
-    #      *Qt3DInput::QInputDeviceIntegration::physicalDevice(Qt3DCore::
-    #      QNodeId id) const
-    address = self.uglySide.call(
-        'ritual_ZNK9Qt3DInput23QInputDeviceIntegration14physicalDeviceEN8Qt'
-        '3DCore7QNodeIdE',
-        self._valueOf(id),
-    )
-    return Qt3DInput.QAbstractPhysicalDeviceBackendNode._cuteAt(address)
 
   def deviceNames(self) -> QStringList:
     """
@@ -426,14 +420,17 @@ class QInputDeviceIntegration(QObject):
     )
 
   @overload(str)
+  @abstract
   def createPhysicalDevice(
       self,
       name: str,
   ) -> Optional[Qt3DInput.QAbstractPhysicalDevice]:
     """
-    Calls Qt's 'QAbstractPhysicalDevice
+    Qt's 'QAbstractPhysicalDevice
     *Qt3DInput::QInputDeviceIntegration::createPhysicalDevice(const QString
-    &name)'.
+    &name)', an abstract method: a class built on QInputDeviceIntegration
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dinput-qinputdeviceintegration.html
@@ -451,27 +448,18 @@ class QInputDeviceIntegration(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAbstractPhysicalDevice
-    #      *Qt3DInput::QInputDeviceIntegration::createPhysicalDevice(const
-    #      QString &name)
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput23QInputDeviceIntegration20createPhysicalDevice'
-        'ERK7QString',
-        name,
-    )
-    return Qt3DInput.QAbstractPhysicalDevice._cuteAt(address)
 
+  @abstract
   def onInitialize(self) -> None:
     """
-    Calls Qt's 'void Qt3DInput::QInputDeviceIntegration::onInitialize()'.
+    Qt's 'void Qt3DInput::QInputDeviceIntegration::onInitialize()', an
+    abstract method: a class built on QInputDeviceIntegration writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dinput-qinputdeviceintegration.html
     """
-    #  void Qt3DInput::QInputDeviceIntegration::onInitialize()
-    self.uglySide.call(
-        'ritual_ZN9Qt3DInput23QInputDeviceIntegration12onInitializeEv',
-    )
 
   def d_func(self) -> Optional[Qt3DInput.QInputDeviceIntegrationPrivate]:
     """

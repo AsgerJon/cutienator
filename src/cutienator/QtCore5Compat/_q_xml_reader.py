@@ -10,7 +10,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 
@@ -269,9 +269,13 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     return given, ok.value
 
   @overload(str)
+  @abstract
   def hasFeature(self, name: str) -> bool:
     """
-    Calls Qt's 'bool QXmlReader::hasFeature(const QString &name) const'.
+    Qt's 'bool QXmlReader::hasFeature(const QString &name) const', an
+    abstract method: a class built on QXmlReader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#hasFeature
 
@@ -281,10 +285,6 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlReader::hasFeature(const QString &name) const
-    return self.uglySide.call(
-        'ritual_ZNK10QXmlReader10hasFeatureERK7QString', name,
-    )
 
   @overload(str)
   def property(self, name: str) -> Tuple[Optional[int], bool]:
@@ -316,9 +316,13 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     return given, ok.value
 
   @overload(str)
+  @abstract
   def hasProperty(self, name: str) -> bool:
     """
-    Calls Qt's 'bool QXmlReader::hasProperty(const QString &name) const'.
+    Qt's 'bool QXmlReader::hasProperty(const QString &name) const', an
+    abstract method: a class built on QXmlReader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#hasProperty
 
@@ -328,14 +332,14 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlReader::hasProperty(const QString &name) const
-    return self.uglySide.call(
-        'ritual_ZNK10QXmlReader11hasPropertyERK7QString', name,
-    )
 
+  @abstract
   def entityResolver(self) -> Optional[QXmlEntityResolver]:
     """
-    Calls Qt's 'QXmlEntityResolver *QXmlReader::entityResolver() const'.
+    Qt's 'QXmlEntityResolver *QXmlReader::entityResolver() const', an
+    abstract method: a class built on QXmlReader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#entityResolver
 
@@ -346,14 +350,14 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QXmlEntityResolver *QXmlReader::entityResolver() const
-    address = self.uglySide.call('ritual_ZNK10QXmlReader14entityResolverEv')
-    from . import QXmlEntityResolver
-    return QXmlEntityResolver._cuteAt(address)
 
+  @abstract
   def DTDHandler(self) -> Optional[QXmlDTDHandler]:
     """
-    Calls Qt's 'QXmlDTDHandler *QXmlReader::DTDHandler() const'.
+    Qt's 'QXmlDTDHandler *QXmlReader::DTDHandler() const', an abstract
+    method: a class built on QXmlReader writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#DTDHandler
 
@@ -364,14 +368,14 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QXmlDTDHandler *QXmlReader::DTDHandler() const
-    address = self.uglySide.call('ritual_ZNK10QXmlReader10DTDHandlerEv')
-    from . import QXmlDTDHandler
-    return QXmlDTDHandler._cuteAt(address)
 
+  @abstract
   def contentHandler(self) -> Optional[QXmlContentHandler]:
     """
-    Calls Qt's 'QXmlContentHandler *QXmlReader::contentHandler() const'.
+    Qt's 'QXmlContentHandler *QXmlReader::contentHandler() const', an
+    abstract method: a class built on QXmlReader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#contentHandler
 
@@ -382,14 +386,14 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QXmlContentHandler *QXmlReader::contentHandler() const
-    address = self.uglySide.call('ritual_ZNK10QXmlReader14contentHandlerEv')
-    from . import QXmlContentHandler
-    return QXmlContentHandler._cuteAt(address)
 
+  @abstract
   def errorHandler(self) -> Optional[QXmlErrorHandler]:
     """
-    Calls Qt's 'QXmlErrorHandler *QXmlReader::errorHandler() const'.
+    Qt's 'QXmlErrorHandler *QXmlReader::errorHandler() const', an abstract
+    method: a class built on QXmlReader writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#errorHandler
 
@@ -400,14 +404,14 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QXmlErrorHandler *QXmlReader::errorHandler() const
-    address = self.uglySide.call('ritual_ZNK10QXmlReader12errorHandlerEv')
-    from . import QXmlErrorHandler
-    return QXmlErrorHandler._cuteAt(address)
 
+  @abstract
   def lexicalHandler(self) -> Optional[QXmlLexicalHandler]:
     """
-    Calls Qt's 'QXmlLexicalHandler *QXmlReader::lexicalHandler() const'.
+    Qt's 'QXmlLexicalHandler *QXmlReader::lexicalHandler() const', an
+    abstract method: a class built on QXmlReader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#lexicalHandler
 
@@ -418,14 +422,14 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QXmlLexicalHandler *QXmlReader::lexicalHandler() const
-    address = self.uglySide.call('ritual_ZNK10QXmlReader14lexicalHandlerEv')
-    from . import QXmlLexicalHandler
-    return QXmlLexicalHandler._cuteAt(address)
 
+  @abstract
   def declHandler(self) -> Optional[QXmlDeclHandler]:
     """
-    Calls Qt's 'QXmlDeclHandler *QXmlReader::declHandler() const'.
+    Qt's 'QXmlDeclHandler *QXmlReader::declHandler() const', an abstract
+    method: a class built on QXmlReader writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#declHandler
 
@@ -436,20 +440,19 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QXmlDeclHandler *QXmlReader::declHandler() const
-    address = self.uglySide.call('ritual_ZNK10QXmlReader11declHandlerEv')
-    from . import QXmlDeclHandler
-    return QXmlDeclHandler._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, bool)
+  @abstract
   def setFeature(self, name: str, value: bool) -> None:
     """
-    Calls Qt's 'void QXmlReader::setFeature(const QString &name, bool
-    value)'.
+    Qt's 'void QXmlReader::setFeature(const QString &name, bool value)', an
+    abstract method: a class built on QXmlReader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setFeature
 
@@ -462,16 +465,15 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     value : bool
       Passed on as it is.
     """
-    #  void QXmlReader::setFeature(const QString &name, bool value)
-    self.uglySide.call(
-        'ritual_ZN10QXmlReader10setFeatureERK7QStringb', name, value,
-    )
 
   @overload(str, object)
+  @abstract
   def setProperty(self, name: str, value: object) -> None:
     """
-    Calls Qt's 'void QXmlReader::setProperty(const QString &name, void
-    *value)'.
+    Qt's 'void QXmlReader::setProperty(const QString &name, void *value)', an
+    abstract method: a class built on QXmlReader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setProperty
 
@@ -488,18 +490,16 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       it begins. An int is taken as an address and passed on as it is, and
       None as no address.
     """
-    #  void QXmlReader::setProperty(const QString &name, void *value)
-    value = self._memoryOf(value, None, True)
-    self.uglySide.call(
-        'ritual_ZN10QXmlReader11setPropertyERK7QStringPv', name, value[0],
-    )
 
   @overload(QXmlEntityResolver)
   @overload(NoneType)
+  @abstract
   def setEntityResolver(self, handler: Optional[QXmlEntityResolver]) -> None:
     """
-    Calls Qt's 'void QXmlReader::setEntityResolver(QXmlEntityResolver
-    *handler)'.
+    Qt's 'void QXmlReader::setEntityResolver(QXmlEntityResolver *handler)',
+    an abstract method: a class built on QXmlReader writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setEntityResolver
 
@@ -510,17 +510,16 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QXmlReader::setEntityResolver(QXmlEntityResolver *handler)
-    self.uglySide.call(
-        'ritual_ZN10QXmlReader17setEntityResolverEP18QXmlEntityResolver',
-        self._addressOf(handler, 'QXmlEntityResolver'),
-    )
 
   @overload(QXmlDTDHandler)
   @overload(NoneType)
+  @abstract
   def setDTDHandler(self, handler: Optional[QXmlDTDHandler]) -> None:
     """
-    Calls Qt's 'void QXmlReader::setDTDHandler(QXmlDTDHandler *handler)'.
+    Qt's 'void QXmlReader::setDTDHandler(QXmlDTDHandler *handler)', an
+    abstract method: a class built on QXmlReader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setDTDHandler
 
@@ -531,18 +530,16 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QXmlReader::setDTDHandler(QXmlDTDHandler *handler)
-    self.uglySide.call(
-        'ritual_ZN10QXmlReader13setDTDHandlerEP14QXmlDTDHandler',
-        self._addressOf(handler, 'QXmlDTDHandler'),
-    )
 
   @overload(QXmlContentHandler)
   @overload(NoneType)
+  @abstract
   def setContentHandler(self, handler: Optional[QXmlContentHandler]) -> None:
     """
-    Calls Qt's 'void QXmlReader::setContentHandler(QXmlContentHandler
-    *handler)'.
+    Qt's 'void QXmlReader::setContentHandler(QXmlContentHandler *handler)',
+    an abstract method: a class built on QXmlReader writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setContentHandler
 
@@ -553,17 +550,16 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QXmlReader::setContentHandler(QXmlContentHandler *handler)
-    self.uglySide.call(
-        'ritual_ZN10QXmlReader17setContentHandlerEP18QXmlContentHandler',
-        self._addressOf(handler),
-    )
 
   @overload(QXmlErrorHandler)
   @overload(NoneType)
+  @abstract
   def setErrorHandler(self, handler: Optional[QXmlErrorHandler]) -> None:
     """
-    Calls Qt's 'void QXmlReader::setErrorHandler(QXmlErrorHandler *handler)'.
+    Qt's 'void QXmlReader::setErrorHandler(QXmlErrorHandler *handler)', an
+    abstract method: a class built on QXmlReader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setErrorHandler
 
@@ -574,18 +570,16 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QXmlReader::setErrorHandler(QXmlErrorHandler *handler)
-    self.uglySide.call(
-        'ritual_ZN10QXmlReader15setErrorHandlerEP16QXmlErrorHandler',
-        self._addressOf(handler, 'QXmlErrorHandler'),
-    )
 
   @overload(QXmlLexicalHandler)
   @overload(NoneType)
+  @abstract
   def setLexicalHandler(self, handler: Optional[QXmlLexicalHandler]) -> None:
     """
-    Calls Qt's 'void QXmlReader::setLexicalHandler(QXmlLexicalHandler
-    *handler)'.
+    Qt's 'void QXmlReader::setLexicalHandler(QXmlLexicalHandler *handler)',
+    an abstract method: a class built on QXmlReader writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setLexicalHandler
 
@@ -596,17 +590,16 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QXmlReader::setLexicalHandler(QXmlLexicalHandler *handler)
-    self.uglySide.call(
-        'ritual_ZN10QXmlReader17setLexicalHandlerEP18QXmlLexicalHandler',
-        self._addressOf(handler, 'QXmlLexicalHandler'),
-    )
 
   @overload(QXmlDeclHandler)
   @overload(NoneType)
+  @abstract
   def setDeclHandler(self, handler: Optional[QXmlDeclHandler]) -> None:
     """
-    Calls Qt's 'void QXmlReader::setDeclHandler(QXmlDeclHandler *handler)'.
+    Qt's 'void QXmlReader::setDeclHandler(QXmlDeclHandler *handler)', an
+    abstract method: a class built on QXmlReader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setDeclHandler
 
@@ -617,11 +610,6 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QXmlReader::setDeclHandler(QXmlDeclHandler *handler)
-    self.uglySide.call(
-        'ritual_ZN10QXmlReader14setDeclHandlerEP15QXmlDeclHandler',
-        self._addressOf(handler, 'QXmlDeclHandler'),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -669,9 +657,13 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QXmlInputSource)
+  @abstract
   def parse(self, input: QXmlInputSource) -> bool:
     """
-    Calls Qt's 'bool QXmlReader::parse(const QXmlInputSource &input)'.
+    Qt's 'bool QXmlReader::parse(const QXmlInputSource &input)', an abstract
+    method: a class built on QXmlReader writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#parse
 
@@ -682,16 +674,15 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QXmlInputSource, which stays
       Python's own.
     """
-    #  bool QXmlReader::parse(const QXmlInputSource &input)
-    return self.uglySide.call(
-        'ritual_ZN10QXmlReader5parseERK15QXmlInputSource',
-        self._valueOf(input),
-    )
 
   @overload(NoneType)
+  @abstract
   def parse(self, input: Optional[QXmlInputSource]) -> bool:
     """
-    Calls Qt's 'bool QXmlReader::parse(const QXmlInputSource *input)'.
+    Qt's 'bool QXmlReader::parse(const QXmlInputSource *input)', an abstract
+    method: a class built on QXmlReader writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#parse
 
@@ -702,8 +693,3 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QXmlReader::parse(const QXmlInputSource *input)
-    return self.uglySide.call(
-        'ritual_ZN10QXmlReader5parseEPK15QXmlInputSource',
-        self._addressOf(input),
-    )

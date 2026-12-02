@@ -75,6 +75,12 @@
     "ritual_get_17QPixmapIconEngine7pixmaps": ["address", "address"],
     "ritual_set_17QPixmapIconEngine7pixmaps": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN17QPixmapIconEngine4readER11QDataStream": [
+      "bool", "address", "address"
+    ],
+    "ritual_own_ZNK17QPixmapIconEngine5writeER11QDataStream": [
+      "bool", "address", "address"
     ]
   }
 }

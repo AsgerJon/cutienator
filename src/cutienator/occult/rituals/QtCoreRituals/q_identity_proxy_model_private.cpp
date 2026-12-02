@@ -27,10 +27,13 @@ typedef void (*CuteQIdentityProxyModelPrivateCall0)(const void *, int *);
 #if QT_CONFIG(itemmodel)
 typedef void (*CuteQIdentityProxyModelPrivateCall1)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQIdentityProxyModelPrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQIdentityProxyModelPrivate : public QIdentityProxyModelPrivate {
 public:
   using QIdentityProxyModelPrivate::QIdentityProxyModelPrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(proxymodel)
@@ -45,6 +48,12 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -73,6 +82,19 @@ public:
     QAbstractItemModelPrivate::executePendingOperations();
   }
 #endif  // QT_CONFIG(itemmodel)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQIdentityProxyModelPrivateCall2 call = reinterpret_cast<CuteQIdentityProxyModelPrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QIdentityProxyModel *QIdentityProxyModelPrivate::q_func()

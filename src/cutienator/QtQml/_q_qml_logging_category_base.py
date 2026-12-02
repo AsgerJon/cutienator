@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum
@@ -270,17 +270,17 @@ class QQmlLoggingCategoryBase(QObject):
     from ..QtCore import QLoggingCategory
     return QLoggingCategory._cuteAt(address)
 
+  @abstract
   def forceCompletion(self) -> None:
     """
-    Calls Qt's 'void QQmlLoggingCategoryBase::forceCompletion()'.
+    Qt's 'void QQmlLoggingCategoryBase::forceCompletion()', an abstract
+    method: a class built on QQmlLoggingCategoryBase writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlloggingcategorybase.html#forceCompletion
     """
-    #  void QQmlLoggingCategoryBase::forceCompletion()
-    self.uglySide.call(
-        'ritual_ZN23QQmlLoggingCategoryBase15forceCompletionEv',
-    )
 
   @staticmethod
   def setCategory(*__, **_) -> Never:

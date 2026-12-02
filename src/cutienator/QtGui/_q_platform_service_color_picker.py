@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -239,15 +239,17 @@ class QPlatformServiceColorPicker(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def pickColor(self) -> None:
     """
-    Calls Qt's 'void QPlatformServiceColorPicker::pickColor()'.
+    Qt's 'void QPlatformServiceColorPicker::pickColor()', an abstract method:
+    a class built on QPlatformServiceColorPicker writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformservicecolorpicker.html#pickColor
     """
-    #  void QPlatformServiceColorPicker::pickColor()
-    self.uglySide.call('ritual_ZN27QPlatformServiceColorPicker9pickColorEv')
 
   @overload(QColor)
   def colorPicked(self, color: QColor) -> None:

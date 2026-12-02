@@ -13,6 +13,7 @@ from ._cute_flags_hook import CuteFlagsHook
 from ._cute_flags_space import CuteFlagsSpace
 from ._meta_cute_flags import MetaCuteFlags
 from ._cute_flags import CuteFlags
+from ._cute_join import CuteJoin
 from ._cute_num_space import CuteNumSpace
 from ._cute import Cute
 from ._cute_num import CuteNum
@@ -36,6 +37,7 @@ __all__ = (
     'CuteFlagsSpace',
     'MetaCuteFlags',
     'CuteFlags',
+    'CuteJoin',
     'CuteNumSpace',
     'Cute',
     'CuteNum',

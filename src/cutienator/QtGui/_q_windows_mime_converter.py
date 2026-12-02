@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -167,10 +167,14 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
 
   @overload(str, int)
   @overload(str, NoneType)
+  @abstract
   def canConvertToMime(self, mimeType: str, pDataObj: Optional[int]) -> bool:
     """
-    Calls Qt's 'bool QWindowsMimeConverter::canConvertToMime(const QString
-    &mimeType, IDataObject *pDataObj) const'.
+    Qt's 'bool QWindowsMimeConverter::canConvertToMime(const QString
+    &mimeType, IDataObject *pDataObj) const', an abstract method: a class
+    built on QWindowsMimeConverter writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwindowsmimeconverter.html#canConvertToMime
@@ -185,16 +189,10 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
       The address of a 'IDataObject', which no cute class stands for, as a
       number: an int, passed on as it is. None is passed on as no address.
     """
-    #  bool QWindowsMimeConverter::canConvertToMime(const QString &mimeType,
-    #      IDataObject *pDataObj) const
-    return self.uglySide.call(
-        'ritual_ZNK21QWindowsMimeConverter16canConvertToMimeERK7QStringP11I'
-        'DataObject',
-        mimeType, pDataObj,
-    )
 
   @overload(str, int, QMetaType)
   @overload(str, NoneType, QMetaType)
+  @abstract
   def convertToMime(
       self,
       mimeType: str,
@@ -202,8 +200,11 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
       preferredType: QMetaType,
   ) -> QVariant:
     """
-    Calls Qt's 'QVariant QWindowsMimeConverter::convertToMime(const QString
-    &mimeType, IDataObject *pDataObj, QMetaType preferredType) const'.
+    Qt's 'QVariant QWindowsMimeConverter::convertToMime(const QString
+    &mimeType, IDataObject *pDataObj, QMetaType preferredType) const', an
+    abstract method: a class built on QWindowsMimeConverter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwindowsmimeconverter.html#convertToMime
@@ -228,15 +229,6 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QWindowsMimeConverter::convertToMime(const QString &mimeType,
-    #      IDataObject *pDataObj, QMetaType preferredType) const
-    address = self.uglySide.call(
-        'ritual_ZNK21QWindowsMimeConverter13convertToMimeERK7QStringP11IDat'
-        'aObject9QMetaType',
-        mimeType, pDataObj, self._valueOf(preferredType),
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

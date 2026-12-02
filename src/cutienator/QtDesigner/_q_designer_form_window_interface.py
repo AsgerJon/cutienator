@@ -10,7 +10,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -676,9 +676,13 @@ class QDesignerFormWindowInterface(QWidget):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def fileName(self) -> str:
     """
-    Calls Qt's 'QString QDesignerFormWindowInterface::fileName() const'.
+    Qt's 'QString QDesignerFormWindowInterface::fileName() const', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#fileName
@@ -689,14 +693,14 @@ class QDesignerFormWindowInterface(QWidget):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerFormWindowInterface::fileName() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface8fileNameEv',
-    )
 
+  @abstract
   def absoluteDir(self) -> QDir:
     """
-    Calls Qt's 'QDir QDesignerFormWindowInterface::absoluteDir() const'.
+    Qt's 'QDir QDesignerFormWindowInterface::absoluteDir() const', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#absoluteDir
@@ -707,16 +711,14 @@ class QDesignerFormWindowInterface(QWidget):
     QDir
       A new cute QDir around the copy Qt gave back. Python owns it.
     """
-    #  QDir QDesignerFormWindowInterface::absoluteDir() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface11absoluteDirEv',
-    )
-    from ..QtCore import QDir
-    return QDir._cuteOwning(address)
 
+  @abstract
   def contents(self) -> str:
     """
-    Calls Qt's 'QString QDesignerFormWindowInterface::contents() const'.
+    Qt's 'QString QDesignerFormWindowInterface::contents() const', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#contents
@@ -727,10 +729,6 @@ class QDesignerFormWindowInterface(QWidget):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerFormWindowInterface::contents() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface8contentsEv',
-    )
 
   def checkContents(self) -> QStringList:
     """
@@ -752,9 +750,13 @@ class QDesignerFormWindowInterface(QWidget):
     )
     return QStringList._cuteOwning(address)
 
+  @abstract
   def features(self) -> Feature:
     """
-    Calls Qt's 'Feature QDesignerFormWindowInterface::features() const'.
+    Qt's 'Feature QDesignerFormWindowInterface::features() const', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#features
@@ -765,16 +767,15 @@ class QDesignerFormWindowInterface(QWidget):
     Feature
       The value standing for the combination Qt gave back.
     """
-    #  Feature QDesignerFormWindowInterface::features() const
-    return QDesignerFormWindowInterface.Feature(self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface8featuresEv',
-    ))
 
   @overload(Feature)
+  @abstract
   def hasFeature(self, f: Feature) -> bool:
     """
-    Calls Qt's 'bool QDesignerFormWindowInterface::hasFeature(Feature f)
-    const'.
+    Qt's 'bool QDesignerFormWindowInterface::hasFeature(Feature f) const', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#hasFeature
@@ -785,16 +786,14 @@ class QDesignerFormWindowInterface(QWidget):
     f : Feature
       Passed on as its number.
     """
-    #  bool QDesignerFormWindowInterface::hasFeature(Feature f) const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface10hasFeatureE6QFlagsINS_11'
-        'FeatureFlagEE',
-        f.value,
-    )
 
+  @abstract
   def author(self) -> str:
     """
-    Calls Qt's 'QString QDesignerFormWindowInterface::author() const'.
+    Qt's 'QString QDesignerFormWindowInterface::author() const', an abstract
+    method: a class built on QDesignerFormWindowInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#author
@@ -805,14 +804,14 @@ class QDesignerFormWindowInterface(QWidget):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerFormWindowInterface::author() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface6authorEv',
-    )
 
+  @abstract
   def comment(self) -> str:
     """
-    Calls Qt's 'QString QDesignerFormWindowInterface::comment() const'.
+    Qt's 'QString QDesignerFormWindowInterface::comment() const', an abstract
+    method: a class built on QDesignerFormWindowInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#comment
@@ -823,15 +822,14 @@ class QDesignerFormWindowInterface(QWidget):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerFormWindowInterface::comment() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface7commentEv',
-    )
 
+  @abstract
   def pixmapFunction(self) -> str:
     """
-    Calls Qt's 'QString QDesignerFormWindowInterface::pixmapFunction()
-    const'.
+    Qt's 'QString QDesignerFormWindowInterface::pixmapFunction() const', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#pixmapFunction
@@ -842,14 +840,14 @@ class QDesignerFormWindowInterface(QWidget):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerFormWindowInterface::pixmapFunction() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface14pixmapFunctionEv',
-    )
 
+  @abstract
   def exportMacro(self) -> str:
     """
-    Calls Qt's 'QString QDesignerFormWindowInterface::exportMacro() const'.
+    Qt's 'QString QDesignerFormWindowInterface::exportMacro() const', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#exportMacro
@@ -860,10 +858,6 @@ class QDesignerFormWindowInterface(QWidget):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerFormWindowInterface::exportMacro() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface11exportMacroEv',
-    )
 
   def includeHints(self) -> QStringList:
     """
@@ -885,10 +879,14 @@ class QDesignerFormWindowInterface(QWidget):
     )
     return QStringList._cuteOwning(address)
 
+  @abstract
   def resourceFileSaveMode(self) -> ResourceFileSaveMode:
     """
-    Calls Qt's 'ResourceFileSaveMode
-    QDesignerFormWindowInterface::resourceFileSaveMode() const'.
+    Qt's 'ResourceFileSaveMode
+    QDesignerFormWindowInterface::resourceFileSaveMode() const', an abstract
+    method: a class built on QDesignerFormWindowInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html
@@ -901,18 +899,14 @@ class QDesignerFormWindowInterface(QWidget):
       no name it is the member without a name that
       'ResourceFileSaveMode(number)' gives.
     """
-    #  ResourceFileSaveMode
-    #      QDesignerFormWindowInterface::resourceFileSaveMode() const
-    return QDesignerFormWindowInterface.ResourceFileSaveMode(
-        self.uglySide.call(
-            'ritual_ZNK28QDesignerFormWindowInterface20resourceFileSaveMode'
-            'Ev',
-        ))
 
+  @abstract
   def resourceSet(self) -> Optional[QtResourceSet]:
     """
-    Calls Qt's 'QtResourceSet *QDesignerFormWindowInterface::resourceSet()
-    const'.
+    Qt's 'QtResourceSet *QDesignerFormWindowInterface::resourceSet() const',
+    an abstract method: a class built on QDesignerFormWindowInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#resourceSet
@@ -924,12 +918,6 @@ class QDesignerFormWindowInterface(QWidget):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QtResourceSet *QDesignerFormWindowInterface::resourceSet() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface11resourceSetEv',
-    )
-    from . import QtResourceSet
-    return QtResourceSet._cuteAt(address)
 
   def activeResourceFilePaths(self) -> QStringList:
     """
@@ -1000,35 +988,39 @@ class QDesignerFormWindowInterface(QWidget):
     from . import QDesignerFormWindowCursorInterface
     return QDesignerFormWindowCursorInterface._cuteAt(address)
 
+  @abstract
   def toolCount(self) -> int:
     """
-    Calls Qt's 'int QDesignerFormWindowInterface::toolCount() const'.
+    Qt's 'int QDesignerFormWindowInterface::toolCount() const', an abstract
+    method: a class built on QDesignerFormWindowInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#toolCount
     """
-    #  int QDesignerFormWindowInterface::toolCount() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface9toolCountEv',
-    )
 
+  @abstract
   def currentTool(self) -> int:
     """
-    Calls Qt's 'int QDesignerFormWindowInterface::currentTool() const'.
+    Qt's 'int QDesignerFormWindowInterface::currentTool() const', an abstract
+    method: a class built on QDesignerFormWindowInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#currentTool
     """
-    #  int QDesignerFormWindowInterface::currentTool() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface11currentToolEv',
-    )
 
   @overload(int)
+  @abstract
   def tool(self, index: int) -> Optional[QDesignerFormWindowToolInterface]:
     """
-    Calls Qt's 'QDesignerFormWindowToolInterface
-    *QDesignerFormWindowInterface::tool(int index) const'.
+    Qt's 'QDesignerFormWindowToolInterface
+    *QDesignerFormWindowInterface::tool(int index) const', an abstract
+    method: a class built on QDesignerFormWindowInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#tool
@@ -1046,17 +1038,14 @@ class QDesignerFormWindowInterface(QWidget):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QDesignerFormWindowToolInterface
-    #      *QDesignerFormWindowInterface::tool(int index) const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface4toolEi', index,
-    )
-    from . import QDesignerFormWindowToolInterface
-    return QDesignerFormWindowToolInterface._cuteAt(address)
 
+  @abstract
   def grid(self) -> QPoint:
     """
-    Calls Qt's 'QPoint QDesignerFormWindowInterface::grid() const'.
+    Qt's 'QPoint QDesignerFormWindowInterface::grid() const', an abstract
+    method: a class built on QDesignerFormWindowInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#grid
@@ -1067,17 +1056,14 @@ class QDesignerFormWindowInterface(QWidget):
     QPoint
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
-    #  QPoint QDesignerFormWindowInterface::grid() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface4gridEv',
-    )
-    from ..QtCore import QPoint
-    return QPoint._cuteOwning(address)
 
+  @abstract
   def mainContainer(self) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *QDesignerFormWindowInterface::mainContainer()
-    const'.
+    Qt's 'QWidget *QDesignerFormWindowInterface::mainContainer() const', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#mainContainer
@@ -1089,16 +1075,14 @@ class QDesignerFormWindowInterface(QWidget):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerFormWindowInterface::mainContainer() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface13mainContainerEv',
-    )
-    return QWidget._cuteAt(address)
 
+  @abstract
   def formContainer(self) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *QDesignerFormWindowInterface::formContainer()
-    const'.
+    Qt's 'QWidget *QDesignerFormWindowInterface::formContainer() const', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#formContainer
@@ -1110,18 +1094,16 @@ class QDesignerFormWindowInterface(QWidget):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerFormWindowInterface::formContainer() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface13formContainerEv',
-    )
-    return QWidget._cuteAt(address)
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def isManaged(self, widget: Optional[QWidget]) -> bool:
     """
-    Calls Qt's 'bool QDesignerFormWindowInterface::isManaged(QWidget *widget)
-    const'.
+    Qt's 'bool QDesignerFormWindowInterface::isManaged(QWidget *widget)
+    const', an abstract method: a class built on QDesignerFormWindowInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#isManaged
@@ -1133,28 +1115,26 @@ class QDesignerFormWindowInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QDesignerFormWindowInterface::isManaged(QWidget *widget) const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface9isManagedEP7QWidget',
-        self._addressOf(widget),
-    )
 
+  @abstract
   def isDirty(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerFormWindowInterface::isDirty() const'.
+    Qt's 'bool QDesignerFormWindowInterface::isDirty() const', an abstract
+    method: a class built on QDesignerFormWindowInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#isDirty
     """
-    #  bool QDesignerFormWindowInterface::isDirty() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface7isDirtyEv',
-    )
 
+  @abstract
   def commandHistory(self) -> Optional[QUndoStack]:
     """
-    Calls Qt's 'QUndoStack *QDesignerFormWindowInterface::commandHistory()
-    const'.
+    Qt's 'QUndoStack *QDesignerFormWindowInterface::commandHistory() const',
+    an abstract method: a class built on QDesignerFormWindowInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#commandHistory
@@ -1166,12 +1146,6 @@ class QDesignerFormWindowInterface(QWidget):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QUndoStack *QDesignerFormWindowInterface::commandHistory() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface14commandHistoryEv',
-    )
-    from ..QtGui import QUndoStack
-    return QUndoStack._cuteAt(address)
 
   def resourceFiles(self) -> QStringList:
     """
@@ -1197,20 +1171,22 @@ class QDesignerFormWindowInterface(QWidget):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QIODevice)
-  @overload(NoneType)
   @overload(QIODevice, QString)
   @overload(QIODevice, NoneType)
   @overload(NoneType, QString)
   @overload(NoneType, NoneType)
+  @abstract
   def setContents(
       self,
       dev: Optional[QIODevice],
-      errorMessage: Optional[QString] = None,
+      errorMessage: Optional[QString],
   ) -> bool:
     """
-    Calls Qt's 'bool QDesignerFormWindowInterface::setContents(QIODevice
-    *dev, QString *errorMessage)'.
+    Qt's 'bool QDesignerFormWindowInterface::setContents(QIODevice *dev,
+    QString *errorMessage)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setContents
@@ -1224,21 +1200,18 @@ class QDesignerFormWindowInterface(QWidget):
 
     errorMessage : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
     """
-    #  bool QDesignerFormWindowInterface::setContents(QIODevice *dev, QString
-    #      *errorMessage)
-    return self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface11setContentsEP9QIODeviceP7'
-        'QString',
-        self._addressOf(dev), self._addressOf(errorMessage),
-    )
 
   @overload(str)
+  @abstract
   def setContents(self, contents: str) -> bool:
     """
-    Calls Qt's 'bool QDesignerFormWindowInterface::setContents(const QString
-    &contents)'.
+    Qt's 'bool QDesignerFormWindowInterface::setContents(const QString
+    &contents)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setContents
@@ -1249,18 +1222,16 @@ class QDesignerFormWindowInterface(QWidget):
     contents : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QDesignerFormWindowInterface::setContents(const QString
-    #      &contents)
-    return self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface11setContentsERK7QString',
-        contents,
-    )
 
   @overload(str)
+  @abstract
   def setAuthor(self, author: str) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setAuthor(const QString
-    &author)'.
+    Qt's 'void QDesignerFormWindowInterface::setAuthor(const QString
+    &author)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setAuthor
@@ -1271,17 +1242,16 @@ class QDesignerFormWindowInterface(QWidget):
     author : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerFormWindowInterface::setAuthor(const QString &author)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface9setAuthorERK7QString',
-        author,
-    )
 
   @overload(str)
+  @abstract
   def setComment(self, comment: str) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setComment(const QString
-    &comment)'.
+    Qt's 'void QDesignerFormWindowInterface::setComment(const QString
+    &comment)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setComment
@@ -1292,17 +1262,16 @@ class QDesignerFormWindowInterface(QWidget):
     comment : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerFormWindowInterface::setComment(const QString &comment)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface10setCommentERK7QString',
-        comment,
-    )
 
   @overload(int, int)
+  @abstract
   def setLayoutDefault(self, margin: int, spacing: int) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setLayoutDefault(int
-    margin, int spacing)'.
+    Qt's 'void QDesignerFormWindowInterface::setLayoutDefault(int margin, int
+    spacing)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setLayoutDefault
@@ -1316,18 +1285,16 @@ class QDesignerFormWindowInterface(QWidget):
     spacing : int
       Passed on as it is.
     """
-    #  void QDesignerFormWindowInterface::setLayoutDefault(int margin, int
-    #      spacing)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface16setLayoutDefaultEii',
-        margin, spacing,
-    )
 
   @overload(str, str)
+  @abstract
   def setLayoutFunction(self, margin: str, spacing: str) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setLayoutFunction(const
-    QString &margin, const QString &spacing)'.
+    Qt's 'void QDesignerFormWindowInterface::setLayoutFunction(const QString
+    &margin, const QString &spacing)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html
@@ -1341,19 +1308,16 @@ class QDesignerFormWindowInterface(QWidget):
     spacing : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerFormWindowInterface::setLayoutFunction(const QString
-    #      &margin, const QString &spacing)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface17setLayoutFunctionERK7QStr'
-        'ingS2_',
-        margin, spacing,
-    )
 
   @overload(str)
+  @abstract
   def setPixmapFunction(self, pixmapFunction: str) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setPixmapFunction(const
-    QString &pixmapFunction)'.
+    Qt's 'void QDesignerFormWindowInterface::setPixmapFunction(const QString
+    &pixmapFunction)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html
@@ -1364,19 +1328,16 @@ class QDesignerFormWindowInterface(QWidget):
     pixmapFunction : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerFormWindowInterface::setPixmapFunction(const QString
-    #      &pixmapFunction)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface17setPixmapFunctionERK7QStr'
-        'ing',
-        pixmapFunction,
-    )
 
   @overload(str)
+  @abstract
   def setExportMacro(self, exportMacro: str) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setExportMacro(const
-    QString &exportMacro)'.
+    Qt's 'void QDesignerFormWindowInterface::setExportMacro(const QString
+    &exportMacro)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setExportMacro
@@ -1387,12 +1348,6 @@ class QDesignerFormWindowInterface(QWidget):
     exportMacro : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerFormWindowInterface::setExportMacro(const QString
-    #      &exportMacro)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface14setExportMacroERK7QString',
-        exportMacro,
-    )
 
   @overload(QStringList)
   def setIncludeHints(self, includeHints: QStringList) -> None:
@@ -1420,10 +1375,14 @@ class QDesignerFormWindowInterface(QWidget):
     )
 
   @overload(ResourceFileSaveMode)
+  @abstract
   def setResourceFileSaveMode(self, behaviour: ResourceFileSaveMode) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setResourceFileSaveMode(
-    ResourceFileSaveMode behaviour)'.
+    Qt's 'void QDesignerFormWindowInterface::setResourceFileSaveMode(
+    ResourceFileSaveMode behaviour)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html
@@ -1434,21 +1393,17 @@ class QDesignerFormWindowInterface(QWidget):
     behaviour : ResourceFileSaveMode
       Passed on as its number.
     """
-    #  void QDesignerFormWindowInterface::setResourceFileSaveMode(
-    #      ResourceFileSaveMode behaviour)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface23setResourceFileSaveModeEN'
-        'S_20ResourceFileSaveModeE',
-        behaviour.value,
-    )
 
   @overload(QtResourceSet)
   @overload(NoneType)
+  @abstract
   def setResourceSet(self, resourceSet: Optional[QtResourceSet]) -> None:
     """
-    Calls Qt's 'void
-    QDesignerFormWindowInterface::setResourceSet(QtResourceSet
-    *resourceSet)'.
+    Qt's 'void QDesignerFormWindowInterface::setResourceSet(QtResourceSet
+    *resourceSet)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setResourceSet
@@ -1460,19 +1415,15 @@ class QDesignerFormWindowInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerFormWindowInterface::setResourceSet(QtResourceSet
-    #      *resourceSet)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface14setResourceSetEP13QtResou'
-        'rceSet',
-        self._addressOf(resourceSet),
-    )
 
   @overload(int)
+  @abstract
   def setCurrentTool(self, index: int) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setCurrentTool(int
-    index)'.
+    Qt's 'void QDesignerFormWindowInterface::setCurrentTool(int index)', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setCurrentTool
@@ -1483,17 +1434,17 @@ class QDesignerFormWindowInterface(QWidget):
     index : int
       Passed on as it is.
     """
-    #  void QDesignerFormWindowInterface::setCurrentTool(int index)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface14setCurrentToolEi', index,
-    )
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def setMainContainer(self, mainContainer: Optional[QWidget]) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setMainContainer(QWidget
-    *mainContainer)'.
+    Qt's 'void QDesignerFormWindowInterface::setMainContainer(QWidget
+    *mainContainer)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setMainContainer
@@ -1505,18 +1456,15 @@ class QDesignerFormWindowInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerFormWindowInterface::setMainContainer(QWidget
-    #      *mainContainer)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface16setMainContainerEP7QWidge'
-        't',
-        self._addressOf(mainContainer),
-    )
 
   @overload(Feature)
+  @abstract
   def setFeatures(self, f: Feature) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setFeatures(Feature f)'.
+    Qt's 'void QDesignerFormWindowInterface::setFeatures(Feature f)', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setFeatures
@@ -1527,17 +1475,15 @@ class QDesignerFormWindowInterface(QWidget):
     f : Feature
       Passed on as its number.
     """
-    #  void QDesignerFormWindowInterface::setFeatures(Feature f)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface11setFeaturesE6QFlagsINS_11'
-        'FeatureFlagEE',
-        f.value,
-    )
 
   @overload(bool)
+  @abstract
   def setDirty(self, dirty: bool) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setDirty(bool dirty)'.
+    Qt's 'void QDesignerFormWindowInterface::setDirty(bool dirty)', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setDirty
@@ -1548,16 +1494,15 @@ class QDesignerFormWindowInterface(QWidget):
     dirty : bool
       Passed on as it is.
     """
-    #  void QDesignerFormWindowInterface::setDirty(bool dirty)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface8setDirtyEb', dirty,
-    )
 
   @overload(QPoint)
+  @abstract
   def setGrid(self, grid: QPoint) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setGrid(const QPoint
-    &grid)'.
+    Qt's 'void QDesignerFormWindowInterface::setGrid(const QPoint &grid)', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setGrid
@@ -1569,17 +1514,16 @@ class QDesignerFormWindowInterface(QWidget):
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
-    #  void QDesignerFormWindowInterface::setGrid(const QPoint &grid)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface7setGridERK6QPoint',
-        self._valueOf(grid),
-    )
 
   @overload(str)
+  @abstract
   def setFileName(self, fileName: str) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setFileName(const QString
-    &fileName)'.
+    Qt's 'void QDesignerFormWindowInterface::setFileName(const QString
+    &fileName)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setFileName
@@ -1590,12 +1534,6 @@ class QDesignerFormWindowInterface(QWidget):
     fileName : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerFormWindowInterface::setFileName(const QString
-    #      &fileName)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface11setFileNameERK7QString',
-        fileName,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1673,14 +1611,18 @@ class QDesignerFormWindowInterface(QWidget):
   @overload(QString, NoneType)
   @overload(NoneType, QString)
   @overload(NoneType, NoneType)
+  @abstract
   def layoutFunction(
       self,
       margin: Optional[QString],
       spacing: Optional[QString],
   ) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::layoutFunction(QString
-    *margin, QString *spacing)'.
+    Qt's 'void QDesignerFormWindowInterface::layoutFunction(QString *margin,
+    QString *spacing)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#layoutFunction
@@ -1696,23 +1638,20 @@ class QDesignerFormWindowInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerFormWindowInterface::layoutFunction(QString *margin,
-    #      QString *spacing)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface14layoutFunctionEP7QStringS'
-        '1_',
-        self._addressOf(margin), self._addressOf(spacing),
-    )
 
   @overload(QDesignerFormWindowToolInterface)
   @overload(NoneType)
+  @abstract
   def registerTool(
       self,
       tool: Optional[QDesignerFormWindowToolInterface],
   ) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::registerTool(
-    QDesignerFormWindowToolInterface *tool)'.
+    Qt's 'void QDesignerFormWindowInterface::registerTool(
+    QDesignerFormWindowToolInterface *tool)', an abstract method: a class
+    built on QDesignerFormWindowInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#registerTool
@@ -1724,19 +1663,16 @@ class QDesignerFormWindowInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerFormWindowInterface::registerTool(
-    #      QDesignerFormWindowToolInterface *tool)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface12registerToolEP32QDesigner'
-        'FormWindowToolInterface',
-        self._addressOf(tool),
-    )
 
   @overload(str)
+  @abstract
   def beginCommand(self, description: str) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::beginCommand(const QString
-    &description)'.
+    Qt's 'void QDesignerFormWindowInterface::beginCommand(const QString
+    &description)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#beginCommand
@@ -1747,31 +1683,28 @@ class QDesignerFormWindowInterface(QWidget):
     description : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerFormWindowInterface::beginCommand(const QString
-    #      &description)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface12beginCommandERK7QString',
-        description,
-    )
 
+  @abstract
   def endCommand(self) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::endCommand()'.
+    Qt's 'void QDesignerFormWindowInterface::endCommand()', an abstract
+    method: a class built on QDesignerFormWindowInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#endCommand
     """
-    #  void QDesignerFormWindowInterface::endCommand()
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface10endCommandEv',
-    )
 
   @overload(object)
+  @abstract
   def simplifySelection(self, widgets: object) -> None:
     """
-    Calls Qt's 'void
-    QDesignerFormWindowInterface::simplifySelection(QList<QWidget *>
-    *widgets) const'.
+    Qt's 'void QDesignerFormWindowInterface::simplifySelection(QList<QWidget
+    *> *widgets) const', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html
@@ -1786,32 +1719,28 @@ class QDesignerFormWindowInterface(QWidget):
       it begins. An int is taken as an address and passed on as it is, and
       None as no address.
     """
-    #  void QDesignerFormWindowInterface::simplifySelection(QList<QWidget *>
-    #      *widgets) const
-    widgets = self._memoryOf(widgets, ctypes.c_void_p, True)
-    self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface17simplifySelectionEP5QLis'
-        'tIP7QWidgetE',
-        widgets[0],
-    )
 
+  @abstract
   def emitSelectionChanged(self) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::emitSelectionChanged()'.
+    Qt's 'void QDesignerFormWindowInterface::emitSelectionChanged()', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html
     """
-    #  void QDesignerFormWindowInterface::emitSelectionChanged()
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface20emitSelectionChangedEv',
-    )
 
   @overload(str)
+  @abstract
   def addResourceFile(self, path: str) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::addResourceFile(const
-    QString &path)'.
+    Qt's 'void QDesignerFormWindowInterface::addResourceFile(const QString
+    &path)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#addResourceFile
@@ -1822,19 +1751,16 @@ class QDesignerFormWindowInterface(QWidget):
     path : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerFormWindowInterface::addResourceFile(const QString
-    #      &path)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface15addResourceFileERK7QStrin'
-        'g',
-        path,
-    )
 
   @overload(str)
+  @abstract
   def removeResourceFile(self, path: str) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::removeResourceFile(const
-    QString &path)'.
+    Qt's 'void QDesignerFormWindowInterface::removeResourceFile(const QString
+    &path)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html
@@ -1845,20 +1771,17 @@ class QDesignerFormWindowInterface(QWidget):
     path : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerFormWindowInterface::removeResourceFile(const QString
-    #      &path)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface18removeResourceFileERK7QSt'
-        'ring',
-        path,
-    )
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def ensureUniqueObjectName(self, object: Optional[QObject]) -> None:
     """
-    Calls Qt's 'void
-    QDesignerFormWindowInterface::ensureUniqueObjectName(QObject *object)'.
+    Qt's 'void QDesignerFormWindowInterface::ensureUniqueObjectName(QObject
+    *object)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html
@@ -1870,20 +1793,16 @@ class QDesignerFormWindowInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerFormWindowInterface::ensureUniqueObjectName(QObject
-    #      *object)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface22ensureUniqueObjectNameEP7'
-        'QObject',
-        self._addressOf(object, 'QObject'),
-    )
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def manageWidget(self, widget: Optional[QWidget]) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::manageWidget(QWidget
-    *widget)'.
+    Qt's 'void QDesignerFormWindowInterface::manageWidget(QWidget *widget)',
+    an abstract method: a class built on QDesignerFormWindowInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#manageWidget
@@ -1895,18 +1814,17 @@ class QDesignerFormWindowInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerFormWindowInterface::manageWidget(QWidget *widget)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface12manageWidgetEP7QWidget',
-        self._addressOf(widget),
-    )
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def unmanageWidget(self, widget: Optional[QWidget]) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::unmanageWidget(QWidget
-    *widget)'.
+    Qt's 'void QDesignerFormWindowInterface::unmanageWidget(QWidget
+    *widget)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#unmanageWidget
@@ -1918,18 +1836,16 @@ class QDesignerFormWindowInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerFormWindowInterface::unmanageWidget(QWidget *widget)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface14unmanageWidgetEP7QWidget',
-        self._addressOf(widget),
-    )
 
-  @overload()
   @overload(bool)
-  def clearSelection(self, changePropertyDisplay: bool = True) -> None:
+  @abstract
+  def clearSelection(self, changePropertyDisplay: bool) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::clearSelection(bool
-    changePropertyDisplay)'.
+    Qt's 'void QDesignerFormWindowInterface::clearSelection(bool
+    changePropertyDisplay)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#clearSelection
@@ -1938,23 +1854,19 @@ class QDesignerFormWindowInterface(QWidget):
     ----------
 
     changePropertyDisplay : bool
-      Passed on as it is. May be left out, as in Qt: it is then True.
+      Passed on as it is.
     """
-    #  void QDesignerFormWindowInterface::clearSelection(bool
-    #      changePropertyDisplay)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface14clearSelectionEb',
-        changePropertyDisplay,
-    )
 
-  @overload(QWidget)
-  @overload(NoneType)
   @overload(QWidget, bool)
   @overload(NoneType, bool)
-  def selectWidget(self, w: Optional[QWidget], select: bool = True) -> None:
+  @abstract
+  def selectWidget(self, w: Optional[QWidget], select: bool) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::selectWidget(QWidget *w,
-    bool select)'.
+    Qt's 'void QDesignerFormWindowInterface::selectWidget(QWidget *w, bool
+    select)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#selectWidget
@@ -1967,26 +1879,20 @@ class QDesignerFormWindowInterface(QWidget):
       object.
 
     select : bool
-      Passed on as it is. May be left out, as in Qt: it is then True.
+      Passed on as it is.
     """
-    #  void QDesignerFormWindowInterface::selectWidget(QWidget *w, bool
-    #      select)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface12selectWidgetEP7QWidgetb',
-        self._addressOf(w), select,
-    )
 
+  @abstract
   def editWidgets(self) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::editWidgets()'.
+    Qt's 'void QDesignerFormWindowInterface::editWidgets()', an abstract
+    method: a class built on QDesignerFormWindowInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#editWidgets
     """
-    #  void QDesignerFormWindowInterface::editWidgets()
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface11editWidgetsEv',
-    )
 
   @overload(QStringList)
   @overload(QStringList, QString)

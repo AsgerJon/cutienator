@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -73,14 +73,14 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   'hasMarkerStart', 'markerMidId', 'setMarkerMidId', 'hasMarkerMid',
   'markerEndId', 'setMarkerEndId', 'hasMarkerEnd', 'hasAnyMarker',
   'requiresGroupRendering', 'shouldDrawNode', 'style', 'filterRegion',
-  'strokeWidth', 'initPainter', 'boundsOnStroke'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QSvgNode that Python can read are attributes, 17
-  in all: 'm_animatedStyle', 'm_parent', 'm_requiredFeatures',
-  'm_requiredExtensions', 'm_requiredLanguages', 'm_requiredFormats',
-  'm_requiredFonts', 'm_id', 'm_class', 'm_maskId', 'm_filterId',
-  'm_markerStartId', 'm_markerMidId', 'm_markerEndId', 'm_cachedBounds',
-  'm_displayMode', 'm_visible'; see the section 'NAMESPACE'.
+  'strokeWidth', 'initPainter', 'boundsOnStroke'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QSvgNode that Python can
+  read are attributes, 17 in all: 'm_animatedStyle', 'm_parent',
+  'm_requiredFeatures', 'm_requiredExtensions', 'm_requiredLanguages',
+  'm_requiredFormats', 'm_requiredFonts', 'm_id', 'm_class', 'm_maskId',
+  'm_filterId', 'm_markerStartId', 'm_markerMidId', 'm_markerEndId',
+  'm_cachedBounds', 'm_displayMode', 'm_visible'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,10 +91,8 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 72 functions Qt declares: 2 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open; 1 the compiler refuses its ritual as it would be
-  written here.
+  3 of the 72 functions Qt declares: 2 forbidden; 1 the compiler refuses its
+  ritual as it would be written here.
 
   What to expect
   --------------
@@ -106,7 +104,7 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgNode.
-  - Each name of Qt's QSvgNode that has no cute function yet, '__init__',
+  - Each name of Qt's QSvgNode that has no cute function yet,
     'appendStyleProperty', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -293,36 +291,6 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSvgNode'
 
-  #  The functions Qt calls itself that QSvgNode is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'drawCommand': (
-          'void QSvgNode::drawCommand(QPainter *, QSvgExtraStates &)',
-      ),
-      'internalFastBounds': (
-          'QRectF QSvgNode::internalFastBounds(QPainter *, QSvgExtraStates '
-          '&) const',
-      ),
-      'internalBounds': (
-          'QRectF QSvgNode::internalBounds(QPainter *, QSvgExtraStates &) '
-          'const',
-      ),
-      'decoratedInternalBounds': (
-          'QRectF QSvgNode::decoratedInternalBounds(QPainter *, '
-          'QSvgExtraStates &) const',
-      ),
-      'decoratedBounds': (
-          'QRectF QSvgNode::decoratedBounds(QPainter *, QSvgExtraStates &) '
-          'const',
-      ),
-      'shouldDrawNode': (
-          'bool QSvgNode::shouldDrawNode(QPainter *, QSvgExtraStates &) '
-          'const',
-      ),
-  }
-
   #  The functions Qt calls itself that QSvgNode is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
@@ -337,15 +305,64 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
                ('address', 'value', 'QtSvg:QSvgExtraStates'),
            )),
       ),
+      'drawCommand': (
+          ('_ZN8QSvgNode11drawCommandEP8QPainterR15QSvgExtraStates',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QPainter'),
+               ('address', 'address', 'QtSvg:QSvgExtraStates'),
+           )),
+      ),
       'type': (
           ('_ZNK8QSvgNode4typeEv',
            ('int', 'enum', 'QtSvg:QSvgNode.Type'),
            ()),
       ),
+      'internalFastBounds': (
+          ('_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExtraStates',
+           ('address', 'value', 'QtCore:QRectF'),
+           (
+               ('address', 'address', 'QtGui:QPainter'),
+               ('address', 'address', 'QtSvg:QSvgExtraStates'),
+           )),
+      ),
+      'internalBounds': (
+          ('_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates',
+           ('address', 'value', 'QtCore:QRectF'),
+           (
+               ('address', 'address', 'QtGui:QPainter'),
+               ('address', 'address', 'QtSvg:QSvgExtraStates'),
+           )),
+      ),
+      'decoratedInternalBounds': (
+          ('_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QSvgExtraSt'
+           'ates',
+           ('address', 'value', 'QtCore:QRectF'),
+           (
+               ('address', 'address', 'QtGui:QPainter'),
+               ('address', 'address', 'QtSvg:QSvgExtraStates'),
+           )),
+      ),
+      'decoratedBounds': (
+          ('_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates',
+           ('address', 'value', 'QtCore:QRectF'),
+           (
+               ('address', 'address', 'QtGui:QPainter'),
+               ('address', 'address', 'QtSvg:QSvgExtraStates'),
+           )),
+      ),
       'requiresGroupRendering': (
           ('_ZNK8QSvgNode22requiresGroupRenderingEv',
            ('bool', 'number', ''),
            ()),
+      ),
+      'shouldDrawNode': (
+          ('_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtGui:QPainter'),
+               ('address', 'address', 'QtSvg:QSvgExtraStates'),
+           )),
       ),
   }
 
@@ -674,9 +691,12 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     from . import QSvgDocument
     return QSvgDocument._cuteAt(address)
 
+  @abstract
   def type(self) -> Type:
     """
-    Calls Qt's 'Type QSvgNode::type() const'.
+    Qt's 'Type QSvgNode::type() const', an abstract method: a class built on
+    QSvgNode writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#type
 
@@ -687,8 +707,6 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Type(number)' gives.
     """
-    #  Type QSvgNode::type() const
-    return QSvgNode.Type(self.uglySide.call('ritual_ZNK8QSvgNode4typeEv'))
 
   def typeName(self) -> QLatin1String:
     """
@@ -739,10 +757,15 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     """
     #  QRectF QSvgNode::internalFastBounds(QPainter *p, QSvgExtraStates
     #      &states) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExtraStat'
-        'es',
-        self._addressOf(p), self._addressOf(states),
+        'es')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExt'
+          'raStates')
+    address = self.uglySide.call(
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -779,9 +802,14 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     """
     #  QRectF QSvgNode::internalBounds(QPainter *p, QSvgExtraStates &states)
     #      const
+    ritual = (
+        'ritual_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraSt'
+          'ates')
     address = self.uglySide.call(
-        'ritual_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -881,10 +909,15 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     """
     #  QRectF QSvgNode::decoratedInternalBounds(QPainter *p, QSvgExtraStates
     #      &states) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QSvgExtr'
-        'aStates',
-        self._addressOf(p), self._addressOf(states),
+        'aStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QS'
+          'vgExtraStates')
+    address = self.uglySide.call(
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -921,9 +954,14 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     """
     #  QRectF QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates &states)
     #      const
+    ritual = (
+        'ritual_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraS'
+          'tates')
     address = self.uglySide.call(
-        'ritual_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -1234,9 +1272,14 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSvgNode::shouldDrawNode(QPainter *p, QSvgExtraStates &states)
     #      const
+    ritual = (
+        'ritual_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraSt'
+          'ates')
     return self.uglySide.call(
-        'ritual_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
+        ritual, self._addressOf(p), self._addressOf(states),
     )
 
   def style(self) -> Optional[QSvgStaticStyle]:
@@ -1783,18 +1826,27 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(THIS)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QSvgNode] = None) -> None:
     """
-    Qt's 'QSvgNode::QSvgNode(QSvgNode *parent)': the class is abstract, so
-    C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QSvgNode::QSvgNode(QSvgNode *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#QSvgNode
+
+    Parameters
+    ----------
+
+    parent : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QSvgNode.__init__' has no cute function yet. Qt's "
-        "'QSvgNode::QSvgNode(QSvgNode *parent)': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  QSvgNode::QSvgNode(QSvgNode *parent)
+    self._noteCreation(QSvgNode, lambda: Rituals.call(
+        'ritual_ZN8QSvgNodeC1EPS_', self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1843,14 +1895,17 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
 
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)
+  @abstract
   def drawCommand(
       self,
       p: Optional[QPainter],
       states: QSvgExtraStates,
   ) -> None:
     """
-    Calls Qt's 'void QSvgNode::drawCommand(QPainter *p, QSvgExtraStates
-    &states)'.
+    Qt's 'void QSvgNode::drawCommand(QPainter *p, QSvgExtraStates &states)',
+    an abstract method: a class built on QSvgNode writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#drawCommand
 
@@ -1865,11 +1920,6 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QSvgNode::drawCommand(QPainter *p, QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN8QSvgNode11drawCommandEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
 
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)

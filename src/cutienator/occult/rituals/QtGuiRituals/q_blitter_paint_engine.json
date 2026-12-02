@@ -207,6 +207,12 @@
     ],
     "ritual_listed_ZN19QBlitterPaintEngine10drawPointsEPK6QPointi": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN19QBlitterPaintEngine4fillERK11QVectorPathRK6QBrush": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN19QBlitterPaintEngine6strokeERK11QVectorPathRK4QPen": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

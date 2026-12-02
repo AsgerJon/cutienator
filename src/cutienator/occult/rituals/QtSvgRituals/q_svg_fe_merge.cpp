@@ -25,12 +25,18 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef int (*CuteQSvgFeMergeCall0)(const void *, int *);
 typedef bool (*CuteQSvgFeMergeCall1)(const void *, int *);
-typedef bool (*CuteQSvgFeMergeCall2)(const void *, const QPainter *, const QSvgExtraStates *, int *);
-typedef bool (*CuteQSvgFeMergeCall3)(const void *, int *);
+typedef void (*CuteQSvgFeMergeCall2)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgFeMergeCall3)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgFeMergeCall4)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgFeMergeCall5)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgFeMergeCall6)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgFeMergeCall7)(const void *, const QPainter *, const QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgFeMergeCall8)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgFeMergeCall9)(const void *, int *);
 class CuteQSvgFeMerge : public QSvgFeMerge {
 public:
   using QSvgFeMerge::QSvgFeMerge;
-  void *taken[4] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
@@ -41,12 +47,36 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
+    if (!std::strcmp(key, "_ZN8QSvgNode11drawCommandEP8QPainterR15QSvgExtraStates")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates")) {
       taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[8] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+      taken[9] = call;
       return true;
     }
     return false;
@@ -74,25 +104,103 @@ public:
     return QSvgFeMerge::requiresSourceAlpha();
   }
 
+  //  void QSvgFeFilterPrimitive::drawCommand(QPainter *a0, QSvgExtraStates
+  //      &a1)
+  void drawCommand(QPainter *a0, QSvgExtraStates &a1) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQSvgFeMergeCall2 call = reinterpret_cast<CuteQSvgFeMergeCall2>(taken[2]);
+      call(this, a0, &a1, &handled);
+      if (handled) return;
+    }
+    QSvgFeFilterPrimitive::drawCommand(a0, a1);
+  }
+
+  //  bool QSvgFeFilterPrimitive::shouldDrawNode(QPainter *a0,
+  //      QSvgExtraStates &a1) const
+  bool shouldDrawNode(QPainter *a0, QSvgExtraStates &a1) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQSvgFeMergeCall3 call = reinterpret_cast<CuteQSvgFeMergeCall3>(taken[3]);
+      bool given = call(this, a0, &a1, &handled);
+      if (handled) return given;
+    }
+    return QSvgFeFilterPrimitive::shouldDrawNode(a0, a1);
+  }
+
+  //  QRectF QSvgFeFilterPrimitive::internalFastBounds(QPainter *a0,
+  //      QSvgExtraStates &a1) const
+  QRectF internalFastBounds(
+      QPainter *a0,
+      QSvgExtraStates &a1) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQSvgFeMergeCall4 call = reinterpret_cast<CuteQSvgFeMergeCall4>(taken[4]);
+      const QRectF * given = call(this, a0, &a1, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgFeFilterPrimitive::internalFastBounds(a0, a1);
+  }
+
+  //  QRectF QSvgFeFilterPrimitive::internalBounds(QPainter *a0,
+  //      QSvgExtraStates &a1) const
+  QRectF internalBounds(QPainter *a0, QSvgExtraStates &a1) const override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQSvgFeMergeCall5 call = reinterpret_cast<CuteQSvgFeMergeCall5>(taken[5]);
+      const QRectF * given = call(this, a0, &a1, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgFeFilterPrimitive::internalBounds(a0, a1);
+  }
+
+  //  QRectF QSvgStructureNode::decoratedInternalBounds(QPainter *p,
+  //      QSvgExtraStates &states) const
+  QRectF decoratedInternalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQSvgFeMergeCall6 call = reinterpret_cast<CuteQSvgFeMergeCall6>(taken[6]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgStructureNode::decoratedInternalBounds(p, states);
+  }
+
   //  bool QSvgNode::separateFillStroke(const QPainter *a0, const
   //      QSvgExtraStates &a1) const
   bool separateFillStroke(
       const QPainter *a0,
       const QSvgExtraStates &a1) const override {
-    if (taken[2]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQSvgFeMergeCall2 call = reinterpret_cast<CuteQSvgFeMergeCall2>(taken[2]);
+      CuteQSvgFeMergeCall7 call = reinterpret_cast<CuteQSvgFeMergeCall7>(taken[7]);
       bool given = call(this, a0, &a1, &handled);
       if (handled) return given;
     }
     return QSvgNode::separateFillStroke(a0, a1);
   }
 
+  //  QRectF QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF decoratedBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQSvgFeMergeCall8 call = reinterpret_cast<CuteQSvgFeMergeCall8>(taken[8]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgNode::decoratedBounds(p, states);
+  }
+
   //  bool QSvgNode::requiresGroupRendering() const
   bool requiresGroupRendering() const override {
-    if (taken[3]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQSvgFeMergeCall3 call = reinterpret_cast<CuteQSvgFeMergeCall3>(taken[3]);
+      CuteQSvgFeMergeCall9 call = reinterpret_cast<CuteQSvgFeMergeCall9>(taken[9]);
       bool given = call(this, &handled);
       if (handled) return given;
     }

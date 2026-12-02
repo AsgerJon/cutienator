@@ -16,7 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList, QStringList
@@ -258,10 +258,13 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
+  @abstract
   def isEqual(self, other: X509Certificate) -> bool:
     """
-    Calls Qt's 'bool QTlsPrivate::X509Certificate::isEqual(const
-    X509Certificate &other) const'.
+    Qt's 'bool QTlsPrivate::X509Certificate::isEqual(const X509Certificate
+    &other) const', an abstract method: a class built on X509Certificate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#isEqual
@@ -273,40 +276,38 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  bool QTlsPrivate::X509Certificate::isEqual(const X509Certificate
-    #      &other) const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate7isEqualERKS0_',
-        self._addressOf(other),
-    )
 
+  @abstract
   def isNull(self) -> bool:
     """
-    Calls Qt's 'bool QTlsPrivate::X509Certificate::isNull() const'.
+    Qt's 'bool QTlsPrivate::X509Certificate::isNull() const', an abstract
+    method: a class built on X509Certificate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#isNull
     """
-    #  bool QTlsPrivate::X509Certificate::isNull() const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate6isNullEv',
-    )
 
+  @abstract
   def isSelfSigned(self) -> bool:
     """
-    Calls Qt's 'bool QTlsPrivate::X509Certificate::isSelfSigned() const'.
+    Qt's 'bool QTlsPrivate::X509Certificate::isSelfSigned() const', an
+    abstract method: a class built on X509Certificate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#isSelfSigned
     """
-    #  bool QTlsPrivate::X509Certificate::isSelfSigned() const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate12isSelfSignedEv',
-    )
 
+  @abstract
   def version(self) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QTlsPrivate::X509Certificate::version() const'.
+    Qt's 'QByteArray QTlsPrivate::X509Certificate::version() const', an
+    abstract method: a class built on X509Certificate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#version
@@ -317,17 +318,14 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QTlsPrivate::X509Certificate::version() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate7versionEv',
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
+  @abstract
   def serialNumber(self) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QTlsPrivate::X509Certificate::serialNumber()
-    const'.
+    Qt's 'QByteArray QTlsPrivate::X509Certificate::serialNumber() const', an
+    abstract method: a class built on X509Certificate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#serialNumber
@@ -338,12 +336,6 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QTlsPrivate::X509Certificate::serialNumber() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate12serialNumberEv',
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   @overload(QSslCertificate.SubjectInfo)
   def issuerInfo(self, subject: QSslCertificate.SubjectInfo) -> QStringList:
@@ -514,10 +506,13 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
+  @abstract
   def effectiveDate(self) -> QDateTime:
     """
-    Calls Qt's 'QDateTime QTlsPrivate::X509Certificate::effectiveDate()
-    const'.
+    Qt's 'QDateTime QTlsPrivate::X509Certificate::effectiveDate() const', an
+    abstract method: a class built on X509Certificate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#effectiveDate
@@ -528,16 +523,14 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QDateTime
       A new cute QDateTime around the copy Qt gave back. Python owns it.
     """
-    #  QDateTime QTlsPrivate::X509Certificate::effectiveDate() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate13effectiveDateEv',
-    )
-    from ..QtCore import QDateTime
-    return QDateTime._cuteOwning(address)
 
+  @abstract
   def expiryDate(self) -> QDateTime:
     """
-    Calls Qt's 'QDateTime QTlsPrivate::X509Certificate::expiryDate() const'.
+    Qt's 'QDateTime QTlsPrivate::X509Certificate::expiryDate() const', an
+    abstract method: a class built on X509Certificate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#expiryDate
@@ -548,12 +541,6 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QDateTime
       A new cute QDateTime around the copy Qt gave back. Python owns it.
     """
-    #  QDateTime QTlsPrivate::X509Certificate::expiryDate() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate10expiryDateEv',
-    )
-    from ..QtCore import QDateTime
-    return QDateTime._cuteOwning(address)
 
   def publicKey(self) -> Optional[QTlsPrivate.TlsKey]:
     """
@@ -576,24 +563,26 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(ritual)
     return QTlsPrivate.TlsKey._cuteAt(address)
 
+  @abstract
   def numberOfExtensions(self) -> int:
     """
-    Calls Qt's 'qsizetype QTlsPrivate::X509Certificate::numberOfExtensions()
-    const'.
+    Qt's 'qsizetype QTlsPrivate::X509Certificate::numberOfExtensions()
+    const', an abstract method: a class built on X509Certificate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html
     """
-    #  qsizetype QTlsPrivate::X509Certificate::numberOfExtensions() const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate18numberOfExtensionsEv',
-    )
 
   @overload(int)
+  @abstract
   def oidForExtension(self, i: int) -> str:
     """
-    Calls Qt's 'QString
-    QTlsPrivate::X509Certificate::oidForExtension(qsizetype i) const'.
+    Qt's 'QString QTlsPrivate::X509Certificate::oidForExtension(qsizetype i)
+    const', an abstract method: a class built on X509Certificate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#oidForExtension
@@ -610,17 +599,15 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QTlsPrivate::X509Certificate::oidForExtension(qsizetype i)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate15oidForExtensionEx', i,
-    )
 
   @overload(int)
+  @abstract
   def nameForExtension(self, i: int) -> str:
     """
-    Calls Qt's 'QString
-    QTlsPrivate::X509Certificate::nameForExtension(qsizetype i) const'.
+    Qt's 'QString QTlsPrivate::X509Certificate::nameForExtension(qsizetype i)
+    const', an abstract method: a class built on X509Certificate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#nameForExtension
@@ -637,17 +624,15 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QTlsPrivate::X509Certificate::nameForExtension(qsizetype i)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate16nameForExtensionEx', i,
-    )
 
   @overload(int)
+  @abstract
   def valueForExtension(self, i: int) -> QVariant:
     """
-    Calls Qt's 'QVariant
-    QTlsPrivate::X509Certificate::valueForExtension(qsizetype i) const'.
+    Qt's 'QVariant QTlsPrivate::X509Certificate::valueForExtension(qsizetype
+    i) const', an abstract method: a class built on X509Certificate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#valueForExtension
@@ -664,19 +649,15 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QTlsPrivate::X509Certificate::valueForExtension(qsizetype i)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate17valueForExtensionEx', i,
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def isExtensionCritical(self, i: int) -> bool:
     """
-    Calls Qt's 'bool
-    QTlsPrivate::X509Certificate::isExtensionCritical(qsizetype i) const'.
+    Qt's 'bool QTlsPrivate::X509Certificate::isExtensionCritical(qsizetype i)
+    const', an abstract method: a class built on X509Certificate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html
@@ -687,17 +668,15 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     i : int
       Passed on as it is.
     """
-    #  bool QTlsPrivate::X509Certificate::isExtensionCritical(qsizetype i)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate19isExtensionCriticalEx', i,
-    )
 
   @overload(int)
+  @abstract
   def isExtensionSupported(self, i: int) -> bool:
     """
-    Calls Qt's 'bool
-    QTlsPrivate::X509Certificate::isExtensionSupported(qsizetype i) const'.
+    Qt's 'bool QTlsPrivate::X509Certificate::isExtensionSupported(qsizetype
+    i) const', an abstract method: a class built on X509Certificate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html
@@ -708,16 +687,14 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     i : int
       Passed on as it is.
     """
-    #  bool QTlsPrivate::X509Certificate::isExtensionSupported(qsizetype i)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate20isExtensionSupportedEx',
-        i,
-    )
 
+  @abstract
   def toPem(self) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QTlsPrivate::X509Certificate::toPem() const'.
+    Qt's 'QByteArray QTlsPrivate::X509Certificate::toPem() const', an
+    abstract method: a class built on X509Certificate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#toPem
@@ -728,16 +705,14 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QTlsPrivate::X509Certificate::toPem() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate5toPemEv',
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
+  @abstract
   def toDer(self) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QTlsPrivate::X509Certificate::toDer() const'.
+    Qt's 'QByteArray QTlsPrivate::X509Certificate::toDer() const', an
+    abstract method: a class built on X509Certificate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#toDer
@@ -748,16 +723,14 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QTlsPrivate::X509Certificate::toDer() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate5toDerEv',
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
+  @abstract
   def toText(self) -> str:
     """
-    Calls Qt's 'QString QTlsPrivate::X509Certificate::toText() const'.
+    Qt's 'QString QTlsPrivate::X509Certificate::toText() const', an abstract
+    method: a class built on X509Certificate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#toText
@@ -768,14 +741,14 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QTlsPrivate::X509Certificate::toText() const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate6toTextEv',
-    )
 
+  @abstract
   def handle(self) -> Optional[int]:
     """
-    Calls Qt's 'Qt::HANDLE QTlsPrivate::X509Certificate::handle() const'.
+    Qt's 'Qt::HANDLE QTlsPrivate::X509Certificate::handle() const', an
+    abstract method: a class built on X509Certificate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#handle
@@ -787,16 +760,15 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
       gave back no address.
     """
-    #  Qt::HANDLE QTlsPrivate::X509Certificate::handle() const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate6handleEv',
-    )
 
   @overload(int)
+  @abstract
   def hash(self, seed: int) -> int:
     """
-    Calls Qt's 'size_t QTlsPrivate::X509Certificate::hash(size_t seed)
-    const'.
+    Qt's 'size_t QTlsPrivate::X509Certificate::hash(size_t seed) const', an
+    abstract method: a class built on X509Certificate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#hash
@@ -807,10 +779,6 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     seed : int
       Passed on as it is.
     """
-    #  size_t QTlsPrivate::X509Certificate::hash(size_t seed) const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate4hashEm', seed,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -63,10 +63,13 @@ typedef void (*CuteQGuiApplicationPrivateCall15)(const void *, const QDrag *, in
 #if !defined(QT_NO_QOBJECT)
 typedef bool (*CuteQGuiApplicationPrivateCall16)(const void *, QEvent *, QObject *, QPostEventList *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQGuiApplicationPrivateCall17)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQGuiApplicationPrivate : public QGuiApplicationPrivate {
 public:
   using QGuiApplicationPrivate::QGuiApplicationPrivate;
-  void *taken[17] = {};
+  void *taken[18] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_QOBJECT)
@@ -155,6 +158,12 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[17] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -373,6 +382,19 @@ public:
     return QCoreApplicationPrivate::compressEvent(event, receiver, postedEvents);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[17]) {
+      int handled = 0;
+      CuteQGuiApplicationPrivateCall17 call = reinterpret_cast<CuteQGuiApplicationPrivateCall17>(taken[17]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QGuiApplication *QGuiApplicationPrivate::q_func()

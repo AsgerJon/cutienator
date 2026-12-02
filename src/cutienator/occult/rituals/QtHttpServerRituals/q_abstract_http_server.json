@@ -50,6 +50,10 @@
     "ritual_take_QAbstractHttpServer": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_drop_QAbstractHttpServer__QList_quint16": ["nothing", "address"]
+    "ritual_drop_QAbstractHttpServer__QList_quint16": ["nothing", "address"],
+    "ritual_ZN19QAbstractHttpServerC1EP7QObject": ["address", "address"],
+    "ritual_ZN19QAbstractHttpServerC1ER26QAbstractHttpServerPrivateP7QObject": [
+      "address", "address", "address"
+    ]
   }
 }

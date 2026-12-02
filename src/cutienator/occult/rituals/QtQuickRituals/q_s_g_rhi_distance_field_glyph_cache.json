@@ -102,6 +102,15 @@
     ],
     "ritual_set_29QSGRhiDistanceFieldGlyphCache15m_areaAllocator": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN29QSGRhiDistanceFieldGlyphCache13requestGlyphsERK4QSetIjE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN29QSGRhiDistanceFieldGlyphCache15referenceGlyphsERK4QSetIjE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN29QSGRhiDistanceFieldGlyphCache13releaseGlyphsERK4QSetIjE": [
+      "nothing", "address", "address"
     ]
   }
 }

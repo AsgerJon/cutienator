@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -249,9 +249,13 @@ class QQmlThread(CuteMixin, metaclass=MetaCute):
 
     @overload(QQmlThread)
     @overload(NoneType)
+    @abstract
     def call(self, a0: Optional[QQmlThread]) -> None:
       """
-      Calls Qt's 'void QQmlThread::Message::call(QQmlThread *a0)'.
+      Qt's 'void QQmlThread::Message::call(QQmlThread *a0)', an abstract
+      method: a class built on QQmlThread.Message writes it, and Qt calls
+      what it wrote. worktoy's '@abstract' makes no object of a class that
+      leaves it unwritten.
 
       Qt's own words: https://doc.qt.io/qt-6/qqmlthread-message.html#call
 
@@ -262,10 +266,6 @@ class QQmlThread(CuteMixin, metaclass=MetaCute):
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
-      #  void QQmlThread::Message::call(QQmlThread *a0)
-      self.uglySide.call(
-          'ritual_ZN10QQmlThread7Message4callEPS_', self._addressOf(a0),
-      )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -440,9 +440,13 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_16QCalendarBackend4m_id')
     return QCalendar.SystemId._cuteInside(address, self)
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QCalendarBackend::name() const'.
+    Qt's 'QString QCalendarBackend::name() const', an abstract method: a
+    class built on QCalendarBackend writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcalendarbackend.html#name
 
@@ -452,8 +456,6 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QCalendarBackend::name() const
-    return self.uglySide.call('ritual_ZNK16QCalendarBackend4nameEv')
 
   def names(self) -> QStringList:
     """
@@ -511,10 +513,13 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     return QCalendar.SystemId._cuteOwning(address)
 
   @overload(int, int)
+  @abstract
   def daysInMonth(self, month: int, year: int) -> int:
     """
-    Calls Qt's 'int QCalendarBackend::daysInMonth(int month, int year)
-    const'.
+    Qt's 'int QCalendarBackend::daysInMonth(int month, int year) const', an
+    abstract method: a class built on QCalendarBackend writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcalendarbackend.html#daysInMonth
 
@@ -527,10 +532,6 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     year : int
       Passed on as it is.
     """
-    #  int QCalendarBackend::daysInMonth(int month, int year) const
-    return self.uglySide.call(
-        'ritual_ZNK16QCalendarBackend11daysInMonthEii', month, year,
-    )
 
   @overload(int)
   def daysInYear(self, year: int) -> int:
@@ -597,9 +598,13 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(ritual, year, month, day)
 
   @overload(int)
+  @abstract
   def isLeapYear(self, year: int) -> bool:
     """
-    Calls Qt's 'bool QCalendarBackend::isLeapYear(int year) const'.
+    Qt's 'bool QCalendarBackend::isLeapYear(int year) const', an abstract
+    method: a class built on QCalendarBackend writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcalendarbackend.html#isLeapYear
 
@@ -609,37 +614,39 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     year : int
       Passed on as it is.
     """
-    #  bool QCalendarBackend::isLeapYear(int year) const
-    return self.uglySide.call(
-        'ritual_ZNK16QCalendarBackend10isLeapYearEi', year,
-    )
 
+  @abstract
   def isLunar(self) -> bool:
     """
-    Calls Qt's 'bool QCalendarBackend::isLunar() const'.
+    Qt's 'bool QCalendarBackend::isLunar() const', an abstract method: a
+    class built on QCalendarBackend writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcalendarbackend.html#isLunar
     """
-    #  bool QCalendarBackend::isLunar() const
-    return self.uglySide.call('ritual_ZNK16QCalendarBackend7isLunarEv')
 
+  @abstract
   def isLuniSolar(self) -> bool:
     """
-    Calls Qt's 'bool QCalendarBackend::isLuniSolar() const'.
+    Qt's 'bool QCalendarBackend::isLuniSolar() const', an abstract method: a
+    class built on QCalendarBackend writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcalendarbackend.html#isLuniSolar
     """
-    #  bool QCalendarBackend::isLuniSolar() const
-    return self.uglySide.call('ritual_ZNK16QCalendarBackend11isLuniSolarEv')
 
+  @abstract
   def isSolar(self) -> bool:
     """
-    Calls Qt's 'bool QCalendarBackend::isSolar() const'.
+    Qt's 'bool QCalendarBackend::isSolar() const', an abstract method: a
+    class built on QCalendarBackend writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcalendarbackend.html#isSolar
     """
-    #  bool QCalendarBackend::isSolar() const
-    return self.uglySide.call('ritual_ZNK16QCalendarBackend7isSolarEv')
 
   def isProleptic(self) -> bool:
     """
@@ -746,10 +753,13 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     return given, jd.value
 
   @overload(int)
+  @abstract
   def julianDayToDate(self, jd: int) -> QCalendar.YearMonthDay:
     """
-    Calls Qt's 'QCalendar::YearMonthDay
-    QCalendarBackend::julianDayToDate(qint64 jd) const'.
+    Qt's 'QCalendar::YearMonthDay QCalendarBackend::julianDayToDate(qint64
+    jd) const', an abstract method: a class built on QCalendarBackend writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcalendarbackend.html#julianDayToDate
@@ -767,12 +777,6 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
       A new cute QCalendar::YearMonthDay around the copy Qt gave back. Python
       owns it.
     """
-    #  QCalendar::YearMonthDay QCalendarBackend::julianDayToDate(qint64 jd)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK16QCalendarBackend15julianDayToDateEx', jd,
-    )
-    return QCalendar.YearMonthDay._cuteOwning(address)
 
   @overload(int)
   def dayOfWeek(self, jd: int) -> int:
@@ -1079,10 +1083,13 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     #  bool QCalendarBackend::isGregorian() const
     return self.uglySide.call('ritual_ZNK16QCalendarBackend11isGregorianEv')
 
+  @abstract
   def localeMonthIndexData(self) -> Optional[QCalendarLocale]:
     """
-    Calls Qt's 'const QCalendarLocale
-    *QCalendarBackend::localeMonthIndexData() const'.
+    Qt's 'const QCalendarLocale *QCalendarBackend::localeMonthIndexData()
+    const', an abstract method: a class built on QCalendarBackend writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcalendarbackend.html#localeMonthIndexData
@@ -1094,16 +1101,14 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QCalendarLocale *QCalendarBackend::localeMonthIndexData() const
-    address = self.uglySide.call(
-        'ritual_ZNK16QCalendarBackend20localeMonthIndexDataEv',
-    )
-    from . import QCalendarLocale
-    return QCalendarLocale._cuteAt(address)
 
+  @abstract
   def localeMonthData(self) -> Optional[int]:
     """
-    Calls Qt's 'const char16_t *QCalendarBackend::localeMonthData() const'.
+    Qt's 'const char16_t *QCalendarBackend::localeMonthData() const', an
+    abstract method: a class built on QCalendarBackend writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcalendarbackend.html#localeMonthData
@@ -1115,10 +1120,6 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'const char16_t *', as a number; None when
       Qt gave back no address.
     """
-    #  const char16_t *QCalendarBackend::localeMonthData() const
-    return self.uglySide.call(
-        'ritual_ZNK16QCalendarBackend15localeMonthDataEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

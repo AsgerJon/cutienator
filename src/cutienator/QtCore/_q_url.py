@@ -4,9 +4,13 @@ QUrl binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qurl.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save '_formattingOf', 'url',
+#  'toString', 'toDisplayString', 'adjusted', 'toEncoded', 'matches',
+#  'toStringList', written by hand on 2026-12-01 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -14,7 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT, CuteJoin
 from ..occult import Rituals
 from . import QList, QStringList
 
@@ -1341,6 +1345,34 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _formattingOf(options: Any) -> ctypes.c_uint:
+    """
+    Gives Qt's 'QUrl::FormattingOptions' as C++ holds it, one number with
+    the bits of every option in it, made of a member of 'UrlFormattingOption'
+    or 'ComponentFormattingOption', or of their join, as
+    'UrlFormattingOption.RemoveScheme | ComponentFormattingOption.
+    FullyDecoded' gives, see 'CuteJoin'; None is 'PrettyDecoded', Qt's
+    default. A ritual takes its address; the caller keeps it until the call
+    is done: the one place a number is made of the options. Written by
+    hand: the class generator has no way to hand over Qt's 'QUrlTwoFlags'.
+
+    Raises
+    ------
+
+    TypeError
+      The options are none of these: a bare number among them.
+    """
+    if options is None:
+      return ctypes.c_uint(0)
+    if isinstance(options, (QUrl.UrlFormattingOption,
+                            QUrl.ComponentFormattingOption, CuteJoin)):
+      return ctypes.c_uint(options.value)
+    infoSpec = """The options of a QUrl are a member of
+    'QUrl.UrlFormattingOption' or 'QUrl.ComponentFormattingOption', or
+    members of them joined by '|', not %r."""
+    raise TypeError(' '.join((infoSpec % (options,)).split()))
+
   def __copy__(self) -> QUrl:
     """
     Gives a new QUrl made by Qt's copy constructor: a C++ QUrl of its own,
@@ -1646,16 +1678,31 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     #  void QUrl::detachToClear()
     self.uglySide.call('ritual_ZN4QUrl13detachToClearEv')
 
-  @staticmethod
-  def adjusted(*__, **_) -> Never:
+  def adjusted(self, options: Any) -> QUrl:
     """
-    Qt's 'QUrl QUrl::adjusted(FormattingOptions options) const': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'QUrl QUrl::adjusted(FormattingOptions options) const'.
+    Written by hand, see '_formattingOf'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qurl.html#adjusted
+
+    Parameters
+    ----------
+
+    options : Any
+      As for 'toString'.
+
+    Returns
+    -------
+
+    QUrl
+      A new cute QUrl around the copy Qt gave back. Python owns it.
     """
-    raise NotImplementedError(
-        "'QUrl.adjusted' has no cute function yet. Qt's 'QUrl "
-        "QUrl::adjusted(FormattingOptions options) const': takes a type "
-        "Python has no way to hand over yet.")
+    formatting = QUrl._formattingOf(options)
+    address = self.uglySide.call(
+        'ritual_ZNK4QUrl8adjustedE12QUrlTwoFlagsINS_19UrlFormattingOptionENS'
+        '_25ComponentFormattingOptionEE', ctypes.addressof(formatting),
+    )
+    return QUrl._cuteOwning(address)
 
   @staticmethod
   def data_ptr(*__, **_) -> Never:
@@ -1668,72 +1715,196 @@ class QUrl(CuteMixin, metaclass=MetaCute):
         "&QUrl::data_ptr()': gives 'QUrlPrivate *', which has no cute class "
         "yet.")
 
-  @staticmethod
-  def matches(*__, **_) -> Never:
+  def matches(self, url: QUrl, options: Any) -> bool:
     """
-    Qt's 'bool QUrl::matches(const QUrl &url, FormattingOptions options)
-    const': takes a type Python has no way to hand over yet.
+    Calls Qt's 'bool QUrl::matches(const QUrl &url, FormattingOptions
+    options) const'. Written by hand, see '_formattingOf'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qurl.html#matches
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as the address of its C++ object.
+
+    options : Any
+      As for 'toString'.
+
+    Returns
+    -------
+
+    bool
+      What Qt gave back.
+
+    Raises
+    ------
+
+    TypeError
+      The url is no QUrl.
     """
-    raise NotImplementedError(
-        "'QUrl.matches' has no cute function yet. Qt's 'bool "
-        "QUrl::matches(const QUrl &url, FormattingOptions options) const': "
-        "takes a type Python has no way to hand over yet.")
+    if not isinstance(url, QUrl):
+      raise TypeError('QUrl.matches takes a QUrl, not %r.' % (url,))
+    formatting = QUrl._formattingOf(options)
+    return self.uglySide.call(
+        'ritual_ZNK4QUrl7matchesERKS_12QUrlTwoFlagsINS_19UrlFormattingOptio'
+        'nENS_25ComponentFormattingOptionEE',
+        self._valueOf(url), ctypes.addressof(formatting),
+    )
+
+  def toDisplayString(self, options: Any = None) -> str:
+    """
+    Calls Qt's 'QString QUrl::toDisplayString(FormattingOptions options)
+    const'. Written by hand, see '_formattingOf'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qurl.html#toDisplayString
+
+    Parameters
+    ----------
+
+    options : Any
+      As for 'toString'. Qt leaves the password out in any case.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    formatting = QUrl._formattingOf(options)
+    return self.uglySide.call(
+        'ritual_ZNK4QUrl15toDisplayStringE12QUrlTwoFlagsINS_19UrlFormattingO'
+        'ptionENS_25ComponentFormattingOptionEE',
+        ctypes.addressof(formatting),
+    )
+
+  def toEncoded(self, options: Any = None) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QUrl::toEncoded(FormattingOptions options)
+    const'. Written by hand, see '_formattingOf'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qurl.html#toEncoded
+
+    Parameters
+    ----------
+
+    options : Any
+      As for 'toString'. May be left out, as in Qt: it is then
+      'FullyEncoded'.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    if options is None:
+      options = QUrl.ComponentFormattingOption.FullyEncoded
+    formatting = QUrl._formattingOf(options)
+    address = self.uglySide.call(
+        'ritual_ZNK4QUrl9toEncodedE12QUrlTwoFlagsINS_19UrlFormattingOptionEN'
+        'S_25ComponentFormattingOptionEE', ctypes.addressof(formatting),
+    )
+    from . import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  def toString(self, options: Any = None) -> str:
+    """
+    Calls Qt's 'QString QUrl::toString(FormattingOptions options) const'.
+    Written by hand, see '_formattingOf'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qurl.html#toString
+
+    Parameters
+    ----------
+
+    options : Any
+      A member of 'UrlFormattingOption' or 'ComponentFormattingOption', or
+      members of them joined by '|'. May be left out, as in Qt: it is then
+      'PrettyDecoded'.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    formatting = QUrl._formattingOf(options)
+    return self.uglySide.call(
+        'ritual_ZNK4QUrl8toStringE12QUrlTwoFlagsINS_19UrlFormattingOptionENS'
+        '_25ComponentFormattingOptionEE', ctypes.addressof(formatting),
+    )
 
   @staticmethod
-  def toDisplayString(*__, **_) -> Never:
+  def toStringList(uris: Any, options: Any = None) -> QStringList:
     """
-    Qt's 'QString QUrl::toDisplayString(FormattingOptions options) const':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QUrl.toDisplayString' has no cute function yet. Qt's 'QString "
-        "QUrl::toDisplayString(FormattingOptions options) const': takes a "
-        "type Python has no way to hand over yet.")
+    Calls Qt's 'QStringList QUrl::toStringList(const QList<QUrl> &uris,
+    FormattingOptions options)'. Written by hand, see '_formattingOf'.
 
-  @staticmethod
-  def toEncoded(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QUrl::toEncoded(FormattingOptions options) const': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QUrl.toEncoded' has no cute function yet. Qt's 'QByteArray "
-        "QUrl::toEncoded(FormattingOptions options) const': takes a type "
-        "Python has no way to hand over yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qurl.html#toStringList
 
-  @staticmethod
-  def toString(*__, **_) -> Never:
-    """
-    Qt's 'QString QUrl::toString(FormattingOptions options) const': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QUrl.toString' has no cute function yet. Qt's 'QString "
-        "QUrl::toString(FormattingOptions options) const': takes a type "
-        "Python has no way to hand over yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def toStringList(*__, **_) -> Never:
-    """
-    Qt's 'QStringList QUrl::toStringList(const QList<QUrl> &uris,
-    FormattingOptions options)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QUrl.toStringList' has no cute function yet. Qt's 'QStringList "
-        "QUrl::toStringList(const QList<QUrl> &uris, FormattingOptions "
-        "options)': takes a type Python has no way to hand over yet.")
+    uris : Any
+      A 'QList[QUrl]', or a list or tuple of QUrl, which is made into one
+      first.
 
-  @staticmethod
-  def url(*__, **_) -> Never:
+    options : Any
+      As for 'toString'. May be left out, as in Qt: it is then
+      'PrettyDecoded'.
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      The uris are no list of QUrl.
     """
-    Qt's 'QString QUrl::url(FormattingOptions options) const': takes a type
-    Python has no way to hand over yet.
+    if isinstance(uris, (list, tuple)):
+      uris = QList[QUrl](uris)
+    if not isinstance(uris, QList[QUrl]):
+      raise TypeError('QUrl.toStringList takes a list of QUrl, not %r.' % (
+          uris,))
+    formatting = QUrl._formattingOf(options)
+    address = Rituals.call(
+        'ritual_ZN4QUrl12toStringListERK5QListIS_E12QUrlTwoFlagsINS_19UrlFor'
+        'mattingOptionENS_25ComponentFormattingOptionEE',
+        CuteMixin._valueOf(uris), ctypes.addressof(formatting),
+    )
+    return QStringList._cuteOwning(address)
+
+  def url(self, options: Any = None) -> str:
     """
-    raise NotImplementedError(
-        "'QUrl.url' has no cute function yet. Qt's 'QString "
-        "QUrl::url(FormattingOptions options) const': takes a type Python "
-        "has no way to hand over yet.")
+    Calls Qt's 'QString QUrl::url(FormattingOptions options) const'.
+    Written by hand, see '_formattingOf'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qurl.html#url
+
+    Parameters
+    ----------
+
+    options : Any
+      A member of 'UrlFormattingOption' or 'ComponentFormattingOption', or
+      members of them joined by '|'. May be left out, as in Qt: it is then
+      'PrettyDecoded'.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    formatting = QUrl._formattingOf(options)
+    return self.uglySide.call(
+        'ritual_ZNK4QUrl3urlE12QUrlTwoFlagsINS_19UrlFormattingOptionENS_25'
+        'ComponentFormattingOptionEE', ctypes.addressof(formatting),
+    )
 
 
 #  Qt's 'QList<QUrl>': the list of QUrl, which 'QList[QUrl]' gives. It is

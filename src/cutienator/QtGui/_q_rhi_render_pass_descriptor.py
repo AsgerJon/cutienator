@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from . import QRhiResource
 
@@ -158,10 +158,14 @@ class QRhiRenderPassDescriptor(QRhiResource):
 
   @overload(THIS)
   @overload(NoneType)
+  @abstract
   def isCompatible(self, other: Optional[QRhiRenderPassDescriptor]) -> bool:
     """
-    Calls Qt's 'bool QRhiRenderPassDescriptor::isCompatible(const
-    QRhiRenderPassDescriptor *other) const'.
+    Qt's 'bool QRhiRenderPassDescriptor::isCompatible(const
+    QRhiRenderPassDescriptor *other) const', an abstract method: a class
+    built on QRhiRenderPassDescriptor writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhirenderpassdescriptor.html#isCompatible
@@ -173,19 +177,17 @@ class QRhiRenderPassDescriptor(QRhiResource):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QRhiRenderPassDescriptor::isCompatible(const
-    #      QRhiRenderPassDescriptor *other) const
-    return self.uglySide.call(
-        'ritual_ZNK24QRhiRenderPassDescriptor12isCompatibleEPKS_',
-        self._addressOf(other),
-    )
 
+  @abstract
   def newCompatibleRenderPassDescriptor(
       self,
   ) -> Optional[QRhiRenderPassDescriptor]:
     """
-    Calls Qt's 'QRhiRenderPassDescriptor
-    *QRhiRenderPassDescriptor::newCompatibleRenderPassDescriptor() const'.
+    Qt's 'QRhiRenderPassDescriptor
+    *QRhiRenderPassDescriptor::newCompatibleRenderPassDescriptor() const', an
+    abstract method: a class built on QRhiRenderPassDescriptor writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhirenderpassdescriptor.html
@@ -197,14 +199,6 @@ class QRhiRenderPassDescriptor(QRhiResource):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiRenderPassDescriptor
-    #      *QRhiRenderPassDescriptor::newCompatibleRenderPassDescriptor()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK24QRhiRenderPassDescriptor33newCompatibleRenderPassDescr'
-        'iptorEv',
-    )
-    return QRhiRenderPassDescriptor._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

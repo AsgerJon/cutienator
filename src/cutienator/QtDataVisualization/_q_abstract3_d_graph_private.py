@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -513,10 +513,13 @@ class QAbstract3DGraphPrivate(QObject):
 
   @overload(QAbstract3DAxis)
   @overload(NoneType)
+  @abstract
   def handleAxisXChanged(self, axis: Optional[QAbstract3DAxis]) -> None:
     """
-    Calls Qt's 'void
-    QAbstract3DGraphPrivate::handleAxisXChanged(QAbstract3DAxis *axis)'.
+    Qt's 'void QAbstract3DGraphPrivate::handleAxisXChanged(QAbstract3DAxis
+    *axis)', an abstract method: a class built on QAbstract3DGraphPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstract3dgraphprivate.html#handleAxisXChanged
@@ -528,20 +531,16 @@ class QAbstract3DGraphPrivate(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstract3DGraphPrivate::handleAxisXChanged(QAbstract3DAxis
-    #      *axis)
-    self.uglySide.call(
-        'ritual_ZN23QAbstract3DGraphPrivate18handleAxisXChangedEP15QAbstrac'
-        't3DAxis',
-        self._addressOf(axis),
-    )
 
   @overload(QAbstract3DAxis)
   @overload(NoneType)
+  @abstract
   def handleAxisYChanged(self, axis: Optional[QAbstract3DAxis]) -> None:
     """
-    Calls Qt's 'void
-    QAbstract3DGraphPrivate::handleAxisYChanged(QAbstract3DAxis *axis)'.
+    Qt's 'void QAbstract3DGraphPrivate::handleAxisYChanged(QAbstract3DAxis
+    *axis)', an abstract method: a class built on QAbstract3DGraphPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstract3dgraphprivate.html#handleAxisYChanged
@@ -553,20 +552,16 @@ class QAbstract3DGraphPrivate(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstract3DGraphPrivate::handleAxisYChanged(QAbstract3DAxis
-    #      *axis)
-    self.uglySide.call(
-        'ritual_ZN23QAbstract3DGraphPrivate18handleAxisYChangedEP15QAbstrac'
-        't3DAxis',
-        self._addressOf(axis),
-    )
 
   @overload(QAbstract3DAxis)
   @overload(NoneType)
+  @abstract
   def handleAxisZChanged(self, axis: Optional[QAbstract3DAxis]) -> None:
     """
-    Calls Qt's 'void
-    QAbstract3DGraphPrivate::handleAxisZChanged(QAbstract3DAxis *axis)'.
+    Qt's 'void QAbstract3DGraphPrivate::handleAxisZChanged(QAbstract3DAxis
+    *axis)', an abstract method: a class built on QAbstract3DGraphPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstract3dgraphprivate.html#handleAxisZChanged
@@ -578,13 +573,6 @@ class QAbstract3DGraphPrivate(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstract3DGraphPrivate::handleAxisZChanged(QAbstract3DAxis
-    #      *axis)
-    self.uglySide.call(
-        'ritual_ZN23QAbstract3DGraphPrivate18handleAxisZChangedEP15QAbstrac'
-        't3DAxis',
-        self._addressOf(axis),
-    )
 
   @staticmethod
   def renderToImage(*__, **_) -> Never:

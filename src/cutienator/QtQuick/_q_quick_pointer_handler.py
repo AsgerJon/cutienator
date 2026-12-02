@@ -221,18 +221,6 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
   __take_ritual__ = 'ritual_take_QQuickPointerHandler'
 
   #  The functions Qt calls itself that QQuickPointerHandler is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'onGrabChanged': (
-          'void QQuickPointerHandler::onGrabChanged(QQuickPointerHandler '
-          '*, QPointingDevice::GrabTransition, QPointerEvent *, '
-          'QEventPoint &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QQuickPointerHandler is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -272,6 +260,17 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
           ('_ZN20QQuickPointerHandler15onActiveChangedEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'onGrabChanged': (
+          ('_ZN20QQuickPointerHandler13onGrabChangedEPS_N15QPointingDevice1'
+           '4GrabTransitionEP13QPointerEventR11QEventPoint',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtQuick:QQuickPointerHandler'),
+               ('int', 'enum', 'QtGui:QPointingDevice.GrabTransition'),
+               ('address', 'address', 'QtGui:QPointerEvent'),
+               ('address', 'address', 'QtGui:QEventPoint'),
+           )),
       ),
       'canGrab': (
           ('_ZN20QQuickPointerHandler7canGrabEP13QPointerEventRK11QEventPoi'
@@ -1303,9 +1302,15 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
     #  void QQuickPointerHandler::onGrabChanged(QQuickPointerHandler
     #      *grabber, QPointingDevice::GrabTransition transition,
     #      QPointerEvent *event, QEventPoint &point)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN20QQuickPointerHandler13onGrabChangedEPS_N15QPointingDevi'
-        'ce14GrabTransitionEP13QPointerEventR11QEventPoint',
+        'ce14GrabTransitionEP13QPointerEventR11QEventPoint')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QQuickPointerHandler13onGrabChangedEPS_N15QPointi'
+          'ngDevice14GrabTransitionEP13QPointerEventR11QEventPoint')
+    self.uglySide.call(
+        ritual,
         self._addressOf(grabber), transition.value, self._addressOf(event),
         self._addressOf(point),
     )

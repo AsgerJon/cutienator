@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -167,10 +167,13 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
         'ritual_get_27QDesignerExtraInfoExtension18m_workingDirectory',
     )
 
+  @abstract
   def core(self) -> Optional[QDesignerFormEditorInterface]:
     """
-    Calls Qt's 'QDesignerFormEditorInterface
-    *QDesignerExtraInfoExtension::core() const'.
+    Qt's 'QDesignerFormEditorInterface *QDesignerExtraInfoExtension::core()
+    const', an abstract method: a class built on QDesignerExtraInfoExtension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerextrainfoextension.html#core
@@ -182,17 +185,14 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QDesignerFormEditorInterface *QDesignerExtraInfoExtension::core()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK27QDesignerExtraInfoExtension4coreEv',
-    )
-    from . import QDesignerFormEditorInterface
-    return QDesignerFormEditorInterface._cuteAt(address)
 
+  @abstract
   def widget(self) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *QDesignerExtraInfoExtension::widget() const'.
+    Qt's 'QWidget *QDesignerExtraInfoExtension::widget() const', an abstract
+    method: a class built on QDesignerExtraInfoExtension writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerextrainfoextension.html#widget
@@ -204,12 +204,6 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerExtraInfoExtension::widget() const
-    address = self.uglySide.call(
-        'ritual_ZNK27QDesignerExtraInfoExtension6widgetEv',
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
 
   def workingDirectory(self) -> str:
     """
@@ -322,10 +316,13 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
 
   @overload(DomUI)
   @overload(NoneType)
+  @abstract
   def saveUiExtraInfo(self, ui: Optional[DomUI]) -> bool:
     """
-    Calls Qt's 'bool QDesignerExtraInfoExtension::saveUiExtraInfo(DomUI
-    *ui)'.
+    Qt's 'bool QDesignerExtraInfoExtension::saveUiExtraInfo(DomUI *ui)', an
+    abstract method: a class built on QDesignerExtraInfoExtension writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerextrainfoextension.html#saveUiExtraInfo
@@ -337,18 +334,16 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QDesignerExtraInfoExtension::saveUiExtraInfo(DomUI *ui)
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerExtraInfoExtension15saveUiExtraInfoEP5DomUI',
-        self._addressOf(ui),
-    )
 
   @overload(DomUI)
   @overload(NoneType)
+  @abstract
   def loadUiExtraInfo(self, ui: Optional[DomUI]) -> bool:
     """
-    Calls Qt's 'bool QDesignerExtraInfoExtension::loadUiExtraInfo(DomUI
-    *ui)'.
+    Qt's 'bool QDesignerExtraInfoExtension::loadUiExtraInfo(DomUI *ui)', an
+    abstract method: a class built on QDesignerExtraInfoExtension writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerextrainfoextension.html#loadUiExtraInfo
@@ -360,18 +355,17 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QDesignerExtraInfoExtension::loadUiExtraInfo(DomUI *ui)
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerExtraInfoExtension15loadUiExtraInfoEP5DomUI',
-        self._addressOf(ui),
-    )
 
   @overload(DomWidget)
   @overload(NoneType)
+  @abstract
   def saveWidgetExtraInfo(self, ui_widget: Optional[DomWidget]) -> bool:
     """
-    Calls Qt's 'bool
-    QDesignerExtraInfoExtension::saveWidgetExtraInfo(DomWidget *ui_widget)'.
+    Qt's 'bool QDesignerExtraInfoExtension::saveWidgetExtraInfo(DomWidget
+    *ui_widget)', an abstract method: a class built on
+    QDesignerExtraInfoExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerextrainfoextension.html
@@ -383,20 +377,17 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QDesignerExtraInfoExtension::saveWidgetExtraInfo(DomWidget
-    #      *ui_widget)
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerExtraInfoExtension19saveWidgetExtraInfoEP9DomW'
-        'idget',
-        self._addressOf(ui_widget),
-    )
 
   @overload(DomWidget)
   @overload(NoneType)
+  @abstract
   def loadWidgetExtraInfo(self, ui_widget: Optional[DomWidget]) -> bool:
     """
-    Calls Qt's 'bool
-    QDesignerExtraInfoExtension::loadWidgetExtraInfo(DomWidget *ui_widget)'.
+    Qt's 'bool QDesignerExtraInfoExtension::loadWidgetExtraInfo(DomWidget
+    *ui_widget)', an abstract method: a class built on
+    QDesignerExtraInfoExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerextrainfoextension.html
@@ -408,10 +399,3 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QDesignerExtraInfoExtension::loadWidgetExtraInfo(DomWidget
-    #      *ui_widget)
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerExtraInfoExtension19loadWidgetExtraInfoEP9DomW'
-        'idget',
-        self._addressOf(ui_widget),
-    )

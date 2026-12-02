@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -321,15 +321,17 @@ class EditableAxisLabel(QGraphicsTextItem):
         'ritual_ZN17EditableAxisLabel11setEditableEb', editable,
     )
 
+  @abstract
   def setInitialEditValue(self) -> None:
     """
-    Calls Qt's 'void EditableAxisLabel::setInitialEditValue()'.
+    Qt's 'void EditableAxisLabel::setInitialEditValue()', an abstract method:
+    a class built on EditableAxisLabel writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/editableaxislabel.html#setInitialEditValue
     """
-    #  void EditableAxisLabel::setInitialEditValue()
-    self.uglySide.call('ritual_ZN17EditableAxisLabel19setInitialEditValueEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,27 +469,29 @@ class EditableAxisLabel(QGraphicsTextItem):
         'ritual_ZN17EditableAxisLabel23reloadBeforeEditContentEv',
     )
 
+  @abstract
   def finishEditing(self) -> None:
     """
-    Calls Qt's 'void EditableAxisLabel::finishEditing()'.
+    Qt's 'void EditableAxisLabel::finishEditing()', an abstract method: a
+    class built on EditableAxisLabel writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/editableaxislabel.html#finishEditing
     """
-    #  void EditableAxisLabel::finishEditing()
-    self.uglySide.call('ritual_ZN17EditableAxisLabel13finishEditingEv')
 
+  @abstract
   def resetBeforeEditValue(self) -> None:
     """
-    Calls Qt's 'void EditableAxisLabel::resetBeforeEditValue()'.
+    Qt's 'void EditableAxisLabel::resetBeforeEditValue()', an abstract
+    method: a class built on EditableAxisLabel writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/editableaxislabel.html#resetBeforeEditValue
     """
-    #  void EditableAxisLabel::resetBeforeEditValue()
-    self.uglySide.call(
-        'ritual_ZN17EditableAxisLabel20resetBeforeEditValueEv',
-    )
 
   @overload(QKeyEvent)
   @overload(NoneType)

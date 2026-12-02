@@ -1338,22 +1338,50 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
   #  QSGMaterialShader is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QSGMaterialShaderPrivate',)
 
+  #  A C++ QSGMaterialShader Python makes is of a C++ class of ours, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QSGMaterialShader'
+
   #  The functions Qt calls itself that QSGMaterialShader is the first to
   #  declare and that cannot be handed to Python yet, each as Qt declares it.
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'updateUniformData': (
-          'bool QSGMaterialShader::updateUniformData(RenderState &, '
-          'QSGMaterial *, QSGMaterial *)',
-      ),
       'updateSampledImage': (
           'void QSGMaterialShader::updateSampledImage(RenderState &, int, '
           'QSGTexture **, QSGMaterial *, QSGMaterial *)',
       ),
+  }
+
+  #  The functions Qt calls itself that QSGMaterialShader is the first to
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
+      'updateUniformData': (
+          ('_ZN17QSGMaterialShader17updateUniformDataERNS_11RenderStateEP11'
+           'QSGMaterialS3_',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address',
+                'QtQuick:QSGMaterialShader.RenderState'),
+               ('address', 'address', 'QtQuick:QSGMaterial'),
+               ('address', 'address', 'QtQuick:QSGMaterial'),
+           )),
+      ),
       'updateGraphicsPipelineState': (
-          'bool QSGMaterialShader::updateGraphicsPipelineState(RenderState '
-          '&, GraphicsPipelineState *, QSGMaterial *, QSGMaterial *)',
+          ('_ZN17QSGMaterialShader27updateGraphicsPipelineStateERNS_11Rende'
+           'rStateEPNS_21GraphicsPipelineStateEP11QSGMaterialS5_',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address',
+                'QtQuick:QSGMaterialShader.RenderState'),
+               ('address', 'address',
+                'QtQuick:QSGMaterialShader.GraphicsPipelineState'),
+               ('address', 'address', 'QtQuick:QSGMaterial'),
+               ('address', 'address', 'QtQuick:QSGMaterial'),
+           )),
       ),
   }
 
@@ -1640,9 +1668,15 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSGMaterialShader::updateUniformData(RenderState &state,
     #      QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN17QSGMaterialShader17updateUniformDataERNS_11RenderStateE'
-        'P11QSGMaterialS3_',
+        'P11QSGMaterialS3_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QSGMaterialShader17updateUniformDataERNS_11Render'
+          'StateEP11QSGMaterialS3_')
+    return self.uglySide.call(
+        ritual,
         self._addressOf(state), self._addressOf(newMaterial),
         self._addressOf(oldMaterial),
     )
@@ -1749,9 +1783,15 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     #  bool QSGMaterialShader::updateGraphicsPipelineState(RenderState
     #      &state, GraphicsPipelineState *ps, QSGMaterial *newMaterial,
     #      QSGMaterial *oldMaterial)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN17QSGMaterialShader27updateGraphicsPipelineStateERNS_11Re'
-        'nderStateEPNS_21GraphicsPipelineStateEP11QSGMaterialS5_',
+        'nderStateEPNS_21GraphicsPipelineStateEP11QSGMaterialS5_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QSGMaterialShader27updateGraphicsPipelineStateERN'
+          'S_11RenderStateEPNS_21GraphicsPipelineStateEP11QSGMaterialS5_')
+    return self.uglySide.call(
+        ritual,
         self._addressOf(state), self._addressOf(ps),
         self._addressOf(newMaterial), self._addressOf(oldMaterial),
     )

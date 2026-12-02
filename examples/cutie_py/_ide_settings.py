@@ -84,6 +84,11 @@ class IdeSettings:
   shown those kept before each question, at most 'aiHistoryChars'
   letters of them, fewer where the context of the model CutiePy runs
   has no room; see 'AiMemory' and 'HistoryLibrary'.
+  'aiChatModel', the model the panel AI Chat asks: '', the model of the
+  completion, which is a base model and answers poorly; or one of
+  'ManagedPins.CHAT_MODELS', an instruct model CutiePy runs in a server
+  of its own, beside the completion's, on the GPU with 'aiGpu', which
+  is downloaded at the first question once chosen.
   'aiPackages', the model shown the packages the project imports and
   the names they offer, before the suggestions kept: in full for a big
   model, a few names of each for a small one; see 'DependencyFinder'.
@@ -257,6 +262,7 @@ class IdeSettings:
       'aiMode': ('managed', ('managed', 'external')),
       'aiManagedModel': ('qwen2.5-coder-1.5b', tuple(ManagedPins.MODELS)),
       'aiGpu': (True,),
+      'aiChatModel': ('', ('',) + tuple(ManagedPins.CHAT_MODELS)),
       'aiServer': ('http://127.0.0.1:1234/v1',),
       'aiModel': ('',),
       'aiDelay': (400, 100, 5000),

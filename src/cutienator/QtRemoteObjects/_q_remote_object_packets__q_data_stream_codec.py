@@ -353,9 +353,15 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     #      deserializePropertyChangePacket(QDataStream &in, int &index,
     #      QVariant &value)
     index = ctypes.c_int(index)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN20QRemoteObjectPackets16QDataStreamCodec31deserializeProp'
-        'ertyChangePacketER11QDataStreamRiR8QVariant',
+        'ertyChangePacketER11QDataStreamRiR8QVariant')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QRemoteObjectPackets16QDataStreamCodec31deseriali'
+          'zePropertyChangePacketER11QDataStreamRiR8QVariant')
+    self.uglySide.call(
+        ritual,
         self._addressOf(in_), ctypes.addressof(index),
         self._addressOf(value),
     )
@@ -651,10 +657,15 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     #  void QRemoteObjectPackets::QDataStreamCodec::
     #      deserializeAddObjectPacket(QDataStream &a0, bool &isDynamic)
     isDynamic = ctypes.c_bool(isDynamic)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN20QRemoteObjectPackets16QDataStreamCodec26deserializeAddO'
-        'bjectPacketER11QDataStreamRb',
-        self._addressOf(ds), ctypes.addressof(isDynamic),
+        'bjectPacketER11QDataStreamRb')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QRemoteObjectPackets16QDataStreamCodec26deseriali'
+          'zeAddObjectPacketER11QDataStreamRb')
+    self.uglySide.call(
+        ritual, self._addressOf(ds), ctypes.addressof(isDynamic),
     )
     return isDynamic.value
 
@@ -698,9 +709,15 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     #      deserializeInvokeReplyPacket(QDataStream &in, int &ackedSerialId,
     #      QVariant &value)
     ackedSerialId = ctypes.c_int(ackedSerialId)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN20QRemoteObjectPackets16QDataStreamCodec28deserializeInvo'
-        'keReplyPacketER11QDataStreamRiR8QVariant',
+        'keReplyPacketER11QDataStreamRiR8QVariant')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QRemoteObjectPackets16QDataStreamCodec28deseriali'
+          'zeInvokeReplyPacketER11QDataStreamRiR8QVariant')
+    self.uglySide.call(
+        ritual,
         self._addressOf(in_), ctypes.addressof(ackedSerialId),
         self._addressOf(value),
     )

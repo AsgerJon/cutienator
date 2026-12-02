@@ -98,6 +98,11 @@ class QOAuth2AuthorizationCodeFlowPrivate(QAbstractOAuth2Private):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOAuth2AuthorizationCodeFlowPrivate'
 
+  #  A C++ QOAuth2AuthorizationCodeFlowPrivate Python makes is of a C++ class
+  #  of ours, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QOAuth2AuthorizationCodeFlowPrivate'
+
   #  Fallback Variables
 
   #  Private Variables

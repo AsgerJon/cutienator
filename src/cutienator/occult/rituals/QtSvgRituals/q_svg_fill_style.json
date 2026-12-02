@@ -72,6 +72,12 @@
     "ritual_get_13QSvgFillStyle9m_fillSet": ["unsigned int", "address"],
     "ritual_set_13QSvgFillStyle9m_fillSet": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_own_ZN13QSvgFillStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN13QSvgFillStyle6revertEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

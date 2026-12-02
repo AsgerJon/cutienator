@@ -81,10 +81,13 @@ typedef void * (*CuteQQuickFontDialogImplPrivateCall19)(const void *, int *);
 typedef void (*CuteQQuickFontDialogImplPrivateCall20)(const void *, QQuickItem *, int *);
 typedef const QPalette * (*CuteQQuickFontDialogImplPrivateCall21)(const void *, int *);
 typedef void (*CuteQQuickFontDialogImplPrivateCall22)(const void *, const QPalette *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickFontDialogImplPrivateCall23)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickFontDialogImplPrivate : public QQuickFontDialogImplPrivate {
 public:
   using QQuickFontDialogImplPrivate::QQuickFontDialogImplPrivate;
-  void *taken[23] = {};
+  void *taken[24] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN19QQuickDialogPrivate12handleAcceptEv")) {
@@ -181,6 +184,12 @@ public:
       taken[22] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[23] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -455,6 +464,19 @@ public:
     }
     QQuickPopupPrivate::updateChildrenPalettes(parentPalette);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[23]) {
+      int handled = 0;
+      CuteQQuickFontDialogImplPrivateCall23 call = reinterpret_cast<CuteQQuickFontDialogImplPrivateCall23>(taken[23]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickFontDialogImpl *QQuickFontDialogImplPrivate::q_func()

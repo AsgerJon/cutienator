@@ -221,10 +221,13 @@ typedef void (*CuteQScrollBarPrivateCall15)(const void *, int *);
 typedef void (*CuteQScrollBarPrivateCall16)(const void *, int *);
 typedef bool (*CuteQScrollBarPrivateCall17)(const void *, int *);
 typedef bool (*CuteQScrollBarPrivateCall18)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQScrollBarPrivateCall19)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQScrollBarPrivate : public QScrollBarPrivate {
 public:
   using QScrollBarPrivate::QScrollBarPrivate;
-  void *taken[19] = {};
+  void *taken[20] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(abstractslider)
@@ -305,6 +308,12 @@ public:
       taken[18] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[19] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -518,6 +527,19 @@ public:
     }
     return QWidgetPrivate::toggleStereoTargetBuffer();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[19]) {
+      int handled = 0;
+      CuteQScrollBarPrivateCall19 call = reinterpret_cast<CuteQScrollBarPrivateCall19>(taken[19]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QScrollBar *QScrollBarPrivate::q_func()

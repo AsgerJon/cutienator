@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -2909,15 +2909,17 @@ class Abstract3DController(QObject):
       ritual = 'ritual_own_ZN20Abstract3DController6renderEj'
     self.uglySide.call(ritual, defaultFboHandle)
 
+  @abstract
   def initializeOpenGL(self) -> None:
     """
-    Calls Qt's 'void Abstract3DController::initializeOpenGL()'.
+    Qt's 'void Abstract3DController::initializeOpenGL()', an abstract method:
+    a class built on Abstract3DController writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstract3dcontroller.html#initializeOpenGL
     """
-    #  void Abstract3DController::initializeOpenGL()
-    self.uglySide.call('ritual_ZN20Abstract3DController16initializeOpenGLEv')
 
   @overload(QAbstract3DSeries)
   @overload(NoneType)
@@ -3449,15 +3451,17 @@ class Abstract3DController(QObject):
     #  void Abstract3DController::emitNeedRender()
     self.uglySide.call('ritual_ZN20Abstract3DController14emitNeedRenderEv')
 
+  @abstract
   def clearSelection(self) -> None:
     """
-    Calls Qt's 'void Abstract3DController::clearSelection()'.
+    Qt's 'void Abstract3DController::clearSelection()', an abstract method: a
+    class built on Abstract3DController writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstract3dcontroller.html#clearSelection
     """
-    #  void Abstract3DController::clearSelection()
-    self.uglySide.call('ritual_ZN20Abstract3DController14clearSelectionEv')
 
   @overload(QMouseEvent)
   @overload(NoneType)
@@ -3804,15 +3808,19 @@ class Abstract3DController(QObject):
     self.uglySide.call(ritual, self._addressOf(sender, 'QObject'))
 
   @overload(QAbstract3DAxis.AxisOrientation, bool)
+  @abstract
   def handleAxisAutoAdjustRangeChangedInOrientation(
       self,
       orientation: QAbstract3DAxis.AxisOrientation,
       autoAdjust: bool,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     Abstract3DController::handleAxisAutoAdjustRangeChangedInOrientation(
-    QAbstract3DAxis::AxisOrientation orientation, bool autoAdjust)'.
+    QAbstract3DAxis::AxisOrientation orientation, bool autoAdjust)', an
+    abstract method: a class built on Abstract3DController writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstract3dcontroller.html
@@ -3826,14 +3834,6 @@ class Abstract3DController(QObject):
     autoAdjust : bool
       Passed on as it is.
     """
-    #  void Abstract3DController::
-    #      handleAxisAutoAdjustRangeChangedInOrientation(QAbstract3DAxis::
-    #      AxisOrientation orientation, bool autoAdjust)
-    self.uglySide.call(
-        'ritual_ZN20Abstract3DController45handleAxisAutoAdjustRangeChangedI'
-        'nOrientationEN15QAbstract3DAxis15AxisOrientationEb',
-        orientation.value, autoAdjust,
-    )
 
   @overload(QObject)
   @overload(NoneType)
@@ -4089,15 +4089,17 @@ class Abstract3DController(QObject):
           'ueryEv')
     self.uglySide.call(ritual)
 
+  @abstract
   def adjustAxisRanges(self) -> None:
     """
-    Calls Qt's 'void Abstract3DController::adjustAxisRanges()'.
+    Qt's 'void Abstract3DController::adjustAxisRanges()', an abstract method:
+    a class built on Abstract3DController writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstract3dcontroller.html#adjustAxisRanges
     """
-    #  void Abstract3DController::adjustAxisRanges()
-    self.uglySide.call('ritual_ZN20Abstract3DController16adjustAxisRangesEv')
 
   def markSeriesItemLabelsDirty(self) -> None:
     """

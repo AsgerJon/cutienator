@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -309,9 +309,13 @@ class QPlatformDrag(CuteMixin, metaclass=MetaCute):
 
   @overload(QDrag)
   @overload(NoneType)
+  @abstract
   def drag(self, m_drag: Optional[QDrag]) -> Qt.DropAction:
     """
-    Calls Qt's 'Qt::DropAction QPlatformDrag::drag(QDrag *m_drag)'.
+    Qt's 'Qt::DropAction QPlatformDrag::drag(QDrag *m_drag)', an abstract
+    method: a class built on QPlatformDrag writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformdrag.html#drag
 
@@ -330,10 +334,6 @@ class QPlatformDrag(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'Qt.DropAction(number)'
       gives.
     """
-    #  Qt::DropAction QPlatformDrag::drag(QDrag *m_drag)
-    return Qt.DropAction(self.uglySide.call(
-        'ritual_ZN13QPlatformDrag4dragEP5QDrag', self._addressOf(m_drag),
-    ))
 
   def cancelDrag(self) -> None:
     """

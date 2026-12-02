@@ -59,6 +59,9 @@
     ],
     "ritual_own_ZN17QNetworkReplyImpl15ignoreSslErrorsEv": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK17QNetworkReplyImpl30sslConfigurationImplementationER17QSslConfiguration": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -10,7 +10,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -473,10 +473,13 @@ class QScxmlDataModel(QObject):
     return QScxmlStateMachine._cuteAt(address)
 
   @overload(str)
+  @abstract
   def scxmlProperty(self, name: str) -> QVariant:
     """
-    Calls Qt's 'QVariant QScxmlDataModel::scxmlProperty(const QString &name)
-    const'.
+    Qt's 'QVariant QScxmlDataModel::scxmlProperty(const QString &name)
+    const', an abstract method: a class built on QScxmlDataModel writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmldatamodel.html#scxmlProperty
 
@@ -492,18 +495,15 @@ class QScxmlDataModel(QObject):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QScxmlDataModel::scxmlProperty(const QString &name) const
-    address = self.uglySide.call(
-        'ritual_ZNK15QScxmlDataModel13scxmlPropertyERK7QString', name,
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   @overload(str)
+  @abstract
   def hasScxmlProperty(self, name: str) -> bool:
     """
-    Calls Qt's 'bool QScxmlDataModel::hasScxmlProperty(const QString &name)
-    const'.
+    Qt's 'bool QScxmlDataModel::hasScxmlProperty(const QString &name) const',
+    an abstract method: a class built on QScxmlDataModel writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#hasScxmlProperty
@@ -514,10 +514,6 @@ class QScxmlDataModel(QObject):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QScxmlDataModel::hasScxmlProperty(const QString &name) const
-    return self.uglySide.call(
-        'ritual_ZNK15QScxmlDataModel16hasScxmlPropertyERK7QString', name,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,10 +547,13 @@ class QScxmlDataModel(QObject):
     )
 
   @overload(QScxmlEvent)
+  @abstract
   def setScxmlEvent(self, event: QScxmlEvent) -> None:
     """
-    Calls Qt's 'void QScxmlDataModel::setScxmlEvent(const QScxmlEvent
-    &event)'.
+    Qt's 'void QScxmlDataModel::setScxmlEvent(const QScxmlEvent &event)', an
+    abstract method: a class built on QScxmlDataModel writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmldatamodel.html#setScxmlEvent
 
@@ -565,13 +564,9 @@ class QScxmlDataModel(QObject):
       Passed on as a value: Qt reads the C++ QScxmlEvent, which stays
       Python's own.
     """
-    #  void QScxmlDataModel::setScxmlEvent(const QScxmlEvent &event)
-    self.uglySide.call(
-        'ritual_ZN15QScxmlDataModel13setScxmlEventERK11QScxmlEvent',
-        self._valueOf(event),
-    )
 
   @overload(str, QVariant, str)
+  @abstract
   def setScxmlProperty(
       self,
       name: str,
@@ -579,8 +574,10 @@ class QScxmlDataModel(QObject):
       context: str,
   ) -> bool:
     """
-    Calls Qt's 'bool QScxmlDataModel::setScxmlProperty(const QString &name,
-    const QVariant &value, const QString &context)'.
+    Qt's 'bool QScxmlDataModel::setScxmlProperty(const QString &name, const
+    QVariant &value, const QString &context)', an abstract method: a class
+    built on QScxmlDataModel writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#setScxmlProperty
@@ -598,13 +595,6 @@ class QScxmlDataModel(QObject):
     context : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QScxmlDataModel::setScxmlProperty(const QString &name, const
-    #      QVariant &value, const QString &context)
-    return self.uglySide.call(
-        'ritual_ZN15QScxmlDataModel16setScxmlPropertyERK7QStringRK8QVariant'
-        'S2_',
-        name, self._valueOf(value), context,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -193,7 +193,9 @@ class QSvgVideo(QSvgNode):
       change: the change is seen in the object.
     """
     #  void QSvgVideo::drawCommand(QPainter *a0, QSvgExtraStates &a1)
-    self.uglySide.call(
-        'ritual_ZN9QSvgVideo11drawCommandEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = 'ritual_ZN9QSvgVideo11drawCommandEP8QPainterR15QSvgExtraStates'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9QSvgVideo11drawCommandEP8QPainterR15QSvgExtraState'
+          's')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))

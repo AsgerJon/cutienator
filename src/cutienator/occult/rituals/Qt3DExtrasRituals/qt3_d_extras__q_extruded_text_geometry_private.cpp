@@ -105,10 +105,13 @@ inline void QExtrudedTextGeometryPrivate::init()
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQt3DExtras_QExtrudedTextGeometryPrivateCall0)(const void *, int *);
 typedef void (*CuteQt3DExtras_QExtrudedTextGeometryPrivateCall1)(const void *, Qt3DCore::QScene *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQt3DExtras_QExtrudedTextGeometryPrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQt3DExtras_QExtrudedTextGeometryPrivate : public Qt3DExtras::QExtrudedTextGeometryPrivate {
 public:
   using Qt3DExtras::QExtrudedTextGeometryPrivate::QExtrudedTextGeometryPrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN8Qt3DCore12QNodePrivate6updateEv")) {
@@ -119,6 +122,12 @@ public:
       taken[1] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -143,6 +152,19 @@ public:
     }
     Qt3DCore::QGeometryPrivate::setScene(scene);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQt3DExtras_QExtrudedTextGeometryPrivateCall2 call = reinterpret_cast<CuteQt3DExtras_QExtrudedTextGeometryPrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  void Qt3DExtras::QExtrudedTextGeometryPrivate::init()

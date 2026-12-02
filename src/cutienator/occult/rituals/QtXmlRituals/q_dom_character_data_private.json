@@ -29,6 +29,16 @@
     "ritual_take_QDomCharacterDataPrivate": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK24QDomCharacterDataPrivate8nodeTypeEv": ["int", "address"]
+    "ritual_own_ZNK24QDomCharacterDataPrivate8nodeTypeEv": ["int", "address"],
+    "ritual_ZN24QDomCharacterDataPrivateC1EP19QDomDocumentPrivateP15QDomNodePrivateRK7QString": [
+      "address", "address", "address", "text"
+    ],
+    "ritual_ZN24QDomCharacterDataPrivateC1EPS_b": [
+      "address", "address", "bool"
+    ],
+    "ritual_ZN24QDomCharacterDataPrivateC1ERKS_": ["address", "address"],
+    "ritual_own_ZN24QDomCharacterDataPrivate9cloneNodeEb": [
+      "address", "address", "bool"
+    ]
   }
 }

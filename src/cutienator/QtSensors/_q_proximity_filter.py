@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from . import QSensorFilter
@@ -157,9 +157,13 @@ class QProximityFilter(QSensorFilter):
 
   @overload(QProximityReading)
   @overload(NoneType)
+  @abstract
   def filter(self, reading: Optional[QProximityReading]) -> bool:
     """
-    Calls Qt's 'bool QProximityFilter::filter(QProximityReading *reading)'.
+    Qt's 'bool QProximityFilter::filter(QProximityReading *reading)', an
+    abstract method: a class built on QProximityFilter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qproximityfilter.html#filter
 
@@ -170,11 +174,6 @@ class QProximityFilter(QSensorFilter):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QProximityFilter::filter(QProximityReading *reading)
-    return self.uglySide.call(
-        'ritual_ZN16QProximityFilter6filterEP17QProximityReading',
-        self._addressOf(reading),
-    )
 
   @overload(QSensorReading)
   def filter(self, reading: Optional[QSensorReading]) -> bool:

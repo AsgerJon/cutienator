@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
@@ -247,9 +247,13 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def graphicsApi(self) -> GraphicsApi:
     """
-    Calls Qt's 'GraphicsApi QSGRendererInterface::graphicsApi() const'.
+    Qt's 'GraphicsApi QSGRendererInterface::graphicsApi() const', an abstract
+    method: a class built on QSGRendererInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrendererinterface.html#graphicsApi
@@ -262,11 +266,6 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'GraphicsApi(number)'
       gives.
     """
-    #  GraphicsApi QSGRendererInterface::graphicsApi() const
-    return QSGRendererInterface.GraphicsApi(self._callAs(
-        'QSGRendererInterface',
-        'ritual_ZNK20QSGRendererInterface11graphicsApiEv',
-    ))
 
   @overload(QQuickWindow, Resource)
   @overload(NoneType, Resource)
@@ -354,9 +353,13 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
         self._addressOf(window), self._bytesOf(resource),
     )
 
+  @abstract
   def shaderType(self) -> ShaderType:
     """
-    Calls Qt's 'ShaderType QSGRendererInterface::shaderType() const'.
+    Qt's 'ShaderType QSGRendererInterface::shaderType() const', an abstract
+    method: a class built on QSGRendererInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrendererinterface.html#shaderType
@@ -369,16 +372,15 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'ShaderType(number)'
       gives.
     """
-    #  ShaderType QSGRendererInterface::shaderType() const
-    return QSGRendererInterface.ShaderType(self._callAs(
-        'QSGRendererInterface',
-        'ritual_ZNK20QSGRendererInterface10shaderTypeEv',
-    ))
 
+  @abstract
   def shaderCompilationType(self) -> ShaderCompilationTypes:
     """
-    Calls Qt's 'ShaderCompilationTypes
-    QSGRendererInterface::shaderCompilationType() const'.
+    Qt's 'ShaderCompilationTypes
+    QSGRendererInterface::shaderCompilationType() const', an abstract method:
+    a class built on QSGRendererInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrendererinterface.html#shaderCompilationType
@@ -389,17 +391,14 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
     ShaderCompilationTypes
       The value standing for the combination Qt gave back.
     """
-    #  ShaderCompilationTypes QSGRendererInterface::shaderCompilationType()
-    #      const
-    return QSGRendererInterface.ShaderCompilationTypes(self._callAs(
-        'QSGRendererInterface',
-        'ritual_ZNK20QSGRendererInterface21shaderCompilationTypeEv',
-    ))
 
+  @abstract
   def shaderSourceType(self) -> ShaderSourceTypes:
     """
-    Calls Qt's 'ShaderSourceTypes QSGRendererInterface::shaderSourceType()
-    const'.
+    Qt's 'ShaderSourceTypes QSGRendererInterface::shaderSourceType() const',
+    an abstract method: a class built on QSGRendererInterface writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrendererinterface.html#shaderSourceType
@@ -410,11 +409,6 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
     ShaderSourceTypes
       The value standing for the combination Qt gave back.
     """
-    #  ShaderSourceTypes QSGRendererInterface::shaderSourceType() const
-    return QSGRendererInterface.ShaderSourceTypes(self._callAs(
-        'QSGRendererInterface',
-        'ritual_ZNK20QSGRendererInterface16shaderSourceTypeEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

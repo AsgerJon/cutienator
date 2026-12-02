@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -197,9 +197,13 @@ class QQmlDebugServer(QQmlDebugConnector):
 
   @overload(QIODevice)
   @overload(NoneType)
+  @abstract
   def setDevice(self, socket: Optional[QIODevice]) -> None:
     """
-    Calls Qt's 'void QQmlDebugServer::setDevice(QIODevice *socket)'.
+    Qt's 'void QQmlDebugServer::setDevice(QIODevice *socket)', an abstract
+    method: a class built on QQmlDebugServer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmldebugserver.html#setDevice
 
@@ -210,11 +214,6 @@ class QQmlDebugServer(QQmlDebugConnector):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlDebugServer::setDevice(QIODevice *socket)
-    self.uglySide.call(
-        'ritual_ZN15QQmlDebugServer9setDeviceEP9QIODevice',
-        self._addressOf(socket),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -270,17 +270,6 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlBinding'
 
-  #  The functions Qt calls itself that QQmlBinding is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'doUpdate': (
-          'void QQmlBinding::doUpdate(const DeleteWatcher &, '
-          'QQmlPropertyData::WriteFlags, QV4::Scope &)',
-      ),
-  }
-
   #  The functions Qt calls itself that QQmlBinding is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
@@ -290,6 +279,17 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
           ('_ZNK11QQmlBinding15hasDependenciesEv',
            ('bool', 'number', ''),
            ()),
+      ),
+      'doUpdate': (
+          ('_ZN11QQmlBinding8doUpdateERKN24QQmlJavaScriptExpression13Delete'
+           'WatcherE6QFlagsIN16QQmlPropertyData9WriteFlagEERN3QV45ScopeE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value',
+                'QtQml:QQmlJavaScriptExpression.DeleteWatcher'),
+               ('int', 'flags', 'QtQml:QQmlPropertyData.WriteFlag'),
+               ('address', 'address', 'QtQml:QV4.Scope'),
+           )),
       ),
       'write': (
           ('_ZN11QQmlBinding5writeERKN3QV45ValueEb6QFlagsIN16QQmlPropertyDa'
@@ -773,13 +773,20 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     """
     #  void QQmlBinding::doUpdate(const DeleteWatcher &watcher,
     #      QQmlPropertyData::WriteFlags flags, QV4::Scope &scope)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN11QQmlBinding8doUpdateERKN24QQmlJavaScriptExpression13Del'
-        'eteWatcherE6QFlagsIN16QQmlPropertyData9WriteFlagEERN3QV45ScopeE',
-        self._valueOf(watcher), flags.value, self._addressOf(scope),
+        'eteWatcherE6QFlagsIN16QQmlPropertyData9WriteFlagEERN3QV45ScopeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN11QQmlBinding8doUpdateERKN24QQmlJavaScriptExpressio'
+          'n13DeleteWatcherE6QFlagsIN16QQmlPropertyData9WriteFlagEERN3QV45S'
+          'copeE')
+    self.uglySide.call(
+        ritual, self._valueOf(watcher), flags.value, self._addressOf(scope),
     )
 
   @overload(WAIT['QV4.Value'], bool, QQmlPropertyData.WriteFlags)
+  @abstract
   def write(
       self,
       result: QV4.Value,
@@ -787,8 +794,10 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
       flags: QQmlPropertyData.WriteFlags,
   ) -> bool:
     """
-    Calls Qt's 'bool QQmlBinding::write(const QV4::Value &result, bool
-    isUndefined, QQmlPropertyData::WriteFlags flags)'.
+    Qt's 'bool QQmlBinding::write(const QV4::Value &result, bool isUndefined,
+    QQmlPropertyData::WriteFlags flags)', an abstract method: a class built
+    on QQmlBinding writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlbinding.html#write
 
@@ -805,15 +814,9 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     flags : QQmlPropertyData.WriteFlags
       Passed on as its number.
     """
-    #  bool QQmlBinding::write(const QV4::Value &result, bool isUndefined,
-    #      QQmlPropertyData::WriteFlags flags)
-    return self.uglySide.call(
-        'ritual_ZN11QQmlBinding5writeERKN3QV45ValueEb6QFlagsIN16QQmlPropert'
-        'yData9WriteFlagEE',
-        self._valueOf(result), isUndefined, flags.value,
-    )
 
   @overload(object, QMetaType, bool, QQmlPropertyData.WriteFlags)
+  @abstract
   def write(
       self,
       result: object,
@@ -822,8 +825,11 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
       flags: QQmlPropertyData.WriteFlags,
   ) -> bool:
     """
-    Calls Qt's 'bool QQmlBinding::write(void *result, QMetaType type, bool
-    isUndefined, QQmlPropertyData::WriteFlags flags)'.
+    Qt's 'bool QQmlBinding::write(void *result, QMetaType type, bool
+    isUndefined, QQmlPropertyData::WriteFlags flags)', an abstract method: a
+    class built on QQmlBinding writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlbinding.html#write
 
@@ -847,14 +853,6 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     flags : QQmlPropertyData.WriteFlags
       Passed on as its number.
     """
-    #  bool QQmlBinding::write(void *result, QMetaType type, bool
-    #      isUndefined, QQmlPropertyData::WriteFlags flags)
-    result = self._memoryOf(result, None, True)
-    return self.uglySide.call(
-        'ritual_ZN11QQmlBinding5writeEPv9QMetaTypeb6QFlagsIN16QQmlPropertyD'
-        'ata9WriteFlagEE',
-        result[0], self._valueOf(type), isUndefined, flags.value,
-    )
 
   @overload(
       QQmlPropertyData, QQmlPropertyData, WAIT['QV4.Value'], bool,

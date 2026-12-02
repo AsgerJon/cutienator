@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -314,9 +314,13 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
         'ritual_get_14QGeoProjection19m_qsgTransformDirty',
     )
 
+  @abstract
   def cameraData(self) -> QGeoCameraData:
     """
-    Calls Qt's 'QGeoCameraData QGeoProjection::cameraData() const'.
+    Qt's 'QGeoCameraData QGeoProjection::cameraData() const', an abstract
+    method: a class built on QGeoProjection writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoprojection.html#cameraData
 
@@ -326,25 +330,26 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
     QGeoCameraData
       A new cute QGeoCameraData around the copy Qt gave back. Python owns it.
     """
-    #  QGeoCameraData QGeoProjection::cameraData() const
-    address = self.uglySide.call('ritual_ZNK14QGeoProjection10cameraDataEv')
-    from . import QGeoCameraData
-    return QGeoCameraData._cuteOwning(address)
 
+  @abstract
   def minimumZoom(self) -> float:
     """
-    Calls Qt's 'double QGeoProjection::minimumZoom() const'.
+    Qt's 'double QGeoProjection::minimumZoom() const', an abstract method: a
+    class built on QGeoProjection writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoprojection.html#minimumZoom
     """
-    #  double QGeoProjection::minimumZoom() const
-    return self.uglySide.call('ritual_ZNK14QGeoProjection11minimumZoomEv')
 
   @overload(QGeoCameraData)
+  @abstract
   def maximumCenterLatitudeAtZoom(self, cameraData: QGeoCameraData) -> float:
     """
-    Calls Qt's 'double QGeoProjection::maximumCenterLatitudeAtZoom(const
-    QGeoCameraData &cameraData) const'.
+    Qt's 'double QGeoProjection::maximumCenterLatitudeAtZoom(const
+    QGeoCameraData &cameraData) const', an abstract method: a class built on
+    QGeoProjection writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoprojection.html#maximumCenterLatitudeAtZoom
@@ -356,19 +361,15 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QGeoCameraData, which stays
       Python's own.
     """
-    #  double QGeoProjection::maximumCenterLatitudeAtZoom(const
-    #      QGeoCameraData &cameraData) const
-    return self.uglySide.call(
-        'ritual_ZNK14QGeoProjection27maximumCenterLatitudeAtZoomERK14QGeoCa'
-        'meraData',
-        self._valueOf(cameraData),
-    )
 
   @overload(QGeoCameraData)
+  @abstract
   def minimumCenterLatitudeAtZoom(self, cameraData: QGeoCameraData) -> float:
     """
-    Calls Qt's 'double QGeoProjection::minimumCenterLatitudeAtZoom(const
-    QGeoCameraData &cameraData) const'.
+    Qt's 'double QGeoProjection::minimumCenterLatitudeAtZoom(const
+    QGeoCameraData &cameraData) const', an abstract method: a class built on
+    QGeoProjection writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoprojection.html#minimumCenterLatitudeAtZoom
@@ -380,24 +381,20 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QGeoCameraData, which stays
       Python's own.
     """
-    #  double QGeoProjection::minimumCenterLatitudeAtZoom(const
-    #      QGeoCameraData &cameraData) const
-    return self.uglySide.call(
-        'ritual_ZNK14QGeoProjection27minimumCenterLatitudeAtZoomERK14QGeoCa'
-        'meraData',
-        self._valueOf(cameraData),
-    )
 
-  @overload(QDoubleVector2D)
   @overload(QDoubleVector2D, bool)
+  @abstract
   def itemPositionToCoordinate(
       self,
       pos: QDoubleVector2D,
-      clipToViewport: bool = True,
+      clipToViewport: bool,
   ) -> QGeoCoordinate:
     """
-    Calls Qt's 'QGeoCoordinate QGeoProjection::itemPositionToCoordinate(const
-    QDoubleVector2D &pos, bool clipToViewport) const'.
+    Qt's 'QGeoCoordinate QGeoProjection::itemPositionToCoordinate(const
+    QDoubleVector2D &pos, bool clipToViewport) const', an abstract method: a
+    class built on QGeoProjection writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoprojection.html#itemPositionToCoordinate
@@ -410,7 +407,7 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
       Python's own.
 
     clipToViewport : bool
-      Passed on as it is. May be left out, as in Qt: it is then True.
+      Passed on as it is.
 
     Returns
     -------
@@ -418,27 +415,20 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
     QGeoCoordinate
       A new cute QGeoCoordinate around the copy Qt gave back. Python owns it.
     """
-    #  QGeoCoordinate QGeoProjection::itemPositionToCoordinate(const
-    #      QDoubleVector2D &pos, bool clipToViewport) const
-    address = self.uglySide.call(
-        'ritual_ZNK14QGeoProjection24itemPositionToCoordinateERK15QDoubleVe'
-        'ctor2Db',
-        self._valueOf(pos), clipToViewport,
-    )
-    from ..QtPositioning import QGeoCoordinate
-    return QGeoCoordinate._cuteOwning(address)
 
-  @overload(QGeoCoordinate)
   @overload(QGeoCoordinate, bool)
+  @abstract
   def coordinateToItemPosition(
       self,
       coordinate: QGeoCoordinate,
-      clipToViewport: bool = True,
+      clipToViewport: bool,
   ) -> QDoubleVector2D:
     """
-    Calls Qt's 'QDoubleVector2D
-    QGeoProjection::coordinateToItemPosition(const QGeoCoordinate
-    &coordinate, bool clipToViewport) const'.
+    Qt's 'QDoubleVector2D QGeoProjection::coordinateToItemPosition(const
+    QGeoCoordinate &coordinate, bool clipToViewport) const', an abstract
+    method: a class built on QGeoProjection writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoprojection.html#coordinateToItemPosition
@@ -451,7 +441,7 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
       Python's own.
 
     clipToViewport : bool
-      Passed on as it is. May be left out, as in Qt: it is then True.
+      Passed on as it is.
 
     Returns
     -------
@@ -460,19 +450,14 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
       A new cute QDoubleVector2D around the copy Qt gave back. Python owns
       it.
     """
-    #  QDoubleVector2D QGeoProjection::coordinateToItemPosition(const
-    #      QGeoCoordinate &coordinate, bool clipToViewport) const
-    address = self.uglySide.call(
-        'ritual_ZNK14QGeoProjection24coordinateToItemPositionERK14QGeoCoord'
-        'inateb',
-        self._valueOf(coordinate), clipToViewport,
-    )
-    from ..QtPositioning import QDoubleVector2D
-    return QDoubleVector2D._cuteOwning(address)
 
+  @abstract
   def projectionGroup(self) -> ProjectionGroup:
     """
-    Calls Qt's 'ProjectionGroup QGeoProjection::projectionGroup() const'.
+    Qt's 'ProjectionGroup QGeoProjection::projectionGroup() const', an
+    abstract method: a class built on QGeoProjection writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoprojection.html#projectionGroup
@@ -485,14 +470,13 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'ProjectionGroup(number)'
       gives.
     """
-    #  ProjectionGroup QGeoProjection::projectionGroup() const
-    return QGeoProjection.ProjectionGroup(self.uglySide.call(
-        'ritual_ZNK14QGeoProjection15projectionGroupEv',
-    ))
 
+  @abstract
   def datum(self) -> Datum:
     """
-    Calls Qt's 'Datum QGeoProjection::datum() const'.
+    Qt's 'Datum QGeoProjection::datum() const', an abstract method: a class
+    built on QGeoProjection writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoprojection.html#datum
 
@@ -503,14 +487,14 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Datum(number)' gives.
     """
-    #  Datum QGeoProjection::datum() const
-    return QGeoProjection.Datum(self.uglySide.call(
-        'ritual_ZNK14QGeoProjection5datumEv',
-    ))
 
+  @abstract
   def projectionType(self) -> ProjectionType:
     """
-    Calls Qt's 'ProjectionType QGeoProjection::projectionType() const'.
+    Qt's 'ProjectionType QGeoProjection::projectionType() const', an abstract
+    method: a class built on QGeoProjection writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoprojection.html#projectionType
 
@@ -522,10 +506,6 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'ProjectionType(number)'
       gives.
     """
-    #  ProjectionType QGeoProjection::projectionType() const
-    return QGeoProjection.ProjectionType(self.uglySide.call(
-        'ritual_ZNK14QGeoProjection14projectionTypeEv',
-    ))
 
   @overload(QGeoCoordinate, QPointF)
   def anchorCoordinateToPoint(
@@ -593,9 +573,13 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
     from ..QtPositioning import QGeoShape
     return QGeoShape._cuteOwning(address)
 
+  @abstract
   def projectionTransformation(self) -> QMatrix4x4:
     """
-    Calls Qt's 'QMatrix4x4 QGeoProjection::projectionTransformation() const'.
+    Qt's 'QMatrix4x4 QGeoProjection::projectionTransformation() const', an
+    abstract method: a class built on QGeoProjection writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoprojection.html#projectionTransformation
@@ -606,17 +590,14 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
     QMatrix4x4
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
-    #  QMatrix4x4 QGeoProjection::projectionTransformation() const
-    address = self.uglySide.call(
-        'ritual_ZNK14QGeoProjection24projectionTransformationEv',
-    )
-    from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteOwning(address)
 
+  @abstract
   def projectionTransformation_centered(self) -> QMatrix4x4:
     """
-    Calls Qt's 'QMatrix4x4
-    QGeoProjection::projectionTransformation_centered() const'.
+    Qt's 'QMatrix4x4 QGeoProjection::projectionTransformation_centered()
+    const', an abstract method: a class built on QGeoProjection writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoprojection.html
@@ -627,16 +608,14 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
     QMatrix4x4
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
-    #  QMatrix4x4 QGeoProjection::projectionTransformation_centered() const
-    address = self.uglySide.call(
-        'ritual_ZNK14QGeoProjection33projectionTransformation_centeredEv',
-    )
-    from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteOwning(address)
 
+  @abstract
   def qsgTransform(self) -> QMatrix4x4:
     """
-    Calls Qt's 'const QMatrix4x4 &QGeoProjection::qsgTransform() const'.
+    Qt's 'const QMatrix4x4 &QGeoProjection::qsgTransform() const', an
+    abstract method: a class built on QGeoProjection writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoprojection.html#qsgTransform
 
@@ -646,16 +625,14 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
     QMatrix4x4
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
-    #  const QMatrix4x4 &QGeoProjection::qsgTransform() const
-    address = self.uglySide.call(
-        'ritual_ZNK14QGeoProjection12qsgTransformEv',
-    )
-    from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteOwning(address)
 
+  @abstract
   def centerMercator(self) -> QDoubleVector3D:
     """
-    Calls Qt's 'QDoubleVector3D QGeoProjection::centerMercator() const'.
+    Qt's 'QDoubleVector3D QGeoProjection::centerMercator() const', an
+    abstract method: a class built on QGeoProjection writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoprojection.html#centerMercator
 
@@ -666,12 +643,6 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
       A new cute QDoubleVector3D around the copy Qt gave back. Python owns
       it.
     """
-    #  QDoubleVector3D QGeoProjection::centerMercator() const
-    address = self.uglySide.call(
-        'ritual_ZNK14QGeoProjection14centerMercatorEv',
-    )
-    from ..QtPositioning import QDoubleVector3D
-    return QDoubleVector3D._cuteOwning(address)
 
   def itemToWindowTransform(self) -> QTransform:
     """
@@ -729,10 +700,13 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRectF)
+  @abstract
   def setVisibleArea(self, visibleArea: QRectF) -> None:
     """
-    Calls Qt's 'void QGeoProjection::setVisibleArea(const QRectF
-    &visibleArea)'.
+    Qt's 'void QGeoProjection::setVisibleArea(const QRectF &visibleArea)', an
+    abstract method: a class built on QGeoProjection writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoprojection.html#setVisibleArea
 
@@ -743,16 +717,15 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QGeoProjection::setVisibleArea(const QRectF &visibleArea)
-    self.uglySide.call(
-        'ritual_ZN14QGeoProjection14setVisibleAreaERK6QRectF',
-        self._valueOf(visibleArea),
-    )
 
   @overload(QSize)
+  @abstract
   def setViewportSize(self, size: QSize) -> None:
     """
-    Calls Qt's 'void QGeoProjection::setViewportSize(const QSize &size)'.
+    Qt's 'void QGeoProjection::setViewportSize(const QSize &size)', an
+    abstract method: a class built on QGeoProjection writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoprojection.html#setViewportSize
@@ -763,22 +736,15 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
     size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
-    #  void QGeoProjection::setViewportSize(const QSize &size)
-    self.uglySide.call(
-        'ritual_ZN14QGeoProjection15setViewportSizeERK5QSize',
-        self._valueOf(size),
-    )
 
-  @overload(QGeoCameraData)
   @overload(QGeoCameraData, bool)
-  def setCameraData(
-      self,
-      cameraData: QGeoCameraData,
-      force: bool = True,
-  ) -> None:
+  @abstract
+  def setCameraData(self, cameraData: QGeoCameraData, force: bool) -> None:
     """
-    Calls Qt's 'void QGeoProjection::setCameraData(const QGeoCameraData
-    &cameraData, bool force)'.
+    Qt's 'void QGeoProjection::setCameraData(const QGeoCameraData
+    &cameraData, bool force)', an abstract method: a class built on
+    QGeoProjection writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoprojection.html#setCameraData
 
@@ -790,14 +756,8 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
       Python's own.
 
     force : bool
-      Passed on as it is. May be left out, as in Qt: it is then True.
+      Passed on as it is.
     """
-    #  void QGeoProjection::setCameraData(const QGeoCameraData &cameraData,
-    #      bool force)
-    self.uglySide.call(
-        'ritual_ZN14QGeoProjection13setCameraDataERK14QGeoCameraDatab',
-        self._valueOf(cameraData), force,
-    )
 
   @overload(float, QGeoCoordinate)
   def setBearing(self, bearing: float, coordinate: QGeoCoordinate) -> bool:

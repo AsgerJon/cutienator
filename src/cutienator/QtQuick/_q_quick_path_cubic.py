@@ -633,11 +633,14 @@ class QQuickPathCubic(QQuickCurve):
     """
     #  void QQuickPathCubic::addToPath(QPainterPath &path, const
     #      QQuickPathData &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN15QQuickPathCubic9addToPathER12QPainterPathRK14QQuickPath'
-        'Data',
-        self._addressOf(path), self._valueOf(data),
-    )
+        'Data')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QQuickPathCubic9addToPathER12QPainterPathRK14QQui'
+          'ckPathData')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(data))
 
   def control1XChanged(self) -> None:
     """

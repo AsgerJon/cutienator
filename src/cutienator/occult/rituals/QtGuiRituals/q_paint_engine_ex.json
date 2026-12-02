@@ -246,6 +246,16 @@
     ],
     "ritual_listed_ZN14QPaintEngineEx19drawPixmapFragmentsEPKN8QPainter14PixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE": [
       "nothing", "address", "address", "address", "int"
+    ],
+    "ritual_ZN14QPaintEngineExC1Ev": ["address"],
+    "ritual_ZN14QPaintEngineExC1ER21QPaintEngineExPrivate": [
+      "address", "address"
+    ],
+    "ritual_own_ZN14QPaintEngineEx4drawERK11QVectorPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN14QPaintEngineEx6strokeERK11QVectorPathRK4QPen": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

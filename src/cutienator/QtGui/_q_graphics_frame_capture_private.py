@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -343,29 +343,29 @@ class QGraphicsFrameCapturePrivate(CuteMixin, metaclass=MetaCute):
     )
     return QStringList._cuteOwning(address)
 
+  @abstract
   def initialized(self) -> bool:
     """
-    Calls Qt's 'bool QGraphicsFrameCapturePrivate::initialized() const'.
+    Qt's 'bool QGraphicsFrameCapturePrivate::initialized() const', an
+    abstract method: a class built on QGraphicsFrameCapturePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicsframecaptureprivate.html#initialized
     """
-    #  bool QGraphicsFrameCapturePrivate::initialized() const
-    return self.uglySide.call(
-        'ritual_ZNK28QGraphicsFrameCapturePrivate11initializedEv',
-    )
 
+  @abstract
   def isCapturing(self) -> bool:
     """
-    Calls Qt's 'bool QGraphicsFrameCapturePrivate::isCapturing() const'.
+    Qt's 'bool QGraphicsFrameCapturePrivate::isCapturing() const', an
+    abstract method: a class built on QGraphicsFrameCapturePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicsframecaptureprivate.html#isCapturing
     """
-    #  bool QGraphicsFrameCapturePrivate::isCapturing() const
-    return self.uglySide.call(
-        'ritual_ZNK28QGraphicsFrameCapturePrivate11isCapturingEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,9 +453,13 @@ class QGraphicsFrameCapturePrivate(CuteMixin, metaclass=MetaCute):
 
   @overload(QRhi)
   @overload(NoneType)
+  @abstract
   def setRhi(self, rhi: Optional[QRhi]) -> None:
     """
-    Calls Qt's 'void QGraphicsFrameCapturePrivate::setRhi(QRhi *rhi)'.
+    Qt's 'void QGraphicsFrameCapturePrivate::setRhi(QRhi *rhi)', an abstract
+    method: a class built on QGraphicsFrameCapturePrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicsframecaptureprivate.html#setRhi
@@ -467,11 +471,6 @@ class QGraphicsFrameCapturePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QGraphicsFrameCapturePrivate::setRhi(QRhi *rhi)
-    self.uglySide.call(
-        'ritual_ZN28QGraphicsFrameCapturePrivate6setRhiEP4QRhi',
-        self._addressOf(rhi),
-    )
 
   @overload(str)
   def setCapturePath(self, path: str) -> None:
@@ -570,38 +569,38 @@ class QGraphicsFrameCapturePrivate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def startCaptureFrame(self) -> None:
     """
-    Calls Qt's 'void QGraphicsFrameCapturePrivate::startCaptureFrame()'.
+    Qt's 'void QGraphicsFrameCapturePrivate::startCaptureFrame()', an
+    abstract method: a class built on QGraphicsFrameCapturePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicsframecaptureprivate.html
     """
-    #  void QGraphicsFrameCapturePrivate::startCaptureFrame()
-    self.uglySide.call(
-        'ritual_ZN28QGraphicsFrameCapturePrivate17startCaptureFrameEv',
-    )
 
+  @abstract
   def endCaptureFrame(self) -> None:
     """
-    Calls Qt's 'void QGraphicsFrameCapturePrivate::endCaptureFrame()'.
+    Qt's 'void QGraphicsFrameCapturePrivate::endCaptureFrame()', an abstract
+    method: a class built on QGraphicsFrameCapturePrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicsframecaptureprivate.html#endCaptureFrame
     """
-    #  void QGraphicsFrameCapturePrivate::endCaptureFrame()
-    self.uglySide.call(
-        'ritual_ZN28QGraphicsFrameCapturePrivate15endCaptureFrameEv',
-    )
 
+  @abstract
   def openCapture(self) -> None:
     """
-    Calls Qt's 'void QGraphicsFrameCapturePrivate::openCapture()'.
+    Qt's 'void QGraphicsFrameCapturePrivate::openCapture()', an abstract
+    method: a class built on QGraphicsFrameCapturePrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicsframecaptureprivate.html#openCapture
     """
-    #  void QGraphicsFrameCapturePrivate::openCapture()
-    self.uglySide.call(
-        'ritual_ZN28QGraphicsFrameCapturePrivate11openCaptureEv',
-    )

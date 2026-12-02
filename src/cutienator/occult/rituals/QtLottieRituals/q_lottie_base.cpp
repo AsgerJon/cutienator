@@ -23,12 +23,13 @@ typedef int (*CuteQLottieBaseCall2)(const void *, const QJsonObject *, int *);
 typedef bool (*CuteQLottieBaseCall3)(const void *, int, int *);
 typedef void * (*CuteQLottieBaseCall4)(const void *, const QString *, int *);
 typedef void (*CuteQLottieBaseCall5)(const void *, int, int *);
-typedef const QSize * (*CuteQLottieBaseCall6)(const void *, int *);
+typedef void (*CuteQLottieBaseCall6)(const void *, QLottieRenderer *, int *);
+typedef const QSize * (*CuteQLottieBaseCall7)(const void *, int *);
 class CuteQLottieBase : public QLottieBase {
 public:
   using QLottieBase::QLottieBase;
   CuteQLottieBase(const QLottieBase & other) : QLottieBase(other) {}
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QLottieBase5cloneEv")) {
@@ -55,8 +56,12 @@ public:
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6renderER15QLottieRenderer")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+      taken[7] = call;
       return true;
     }
     return false;
@@ -131,11 +136,22 @@ public:
     QLottieBase::updateProperties(frame);
   }
 
-  //  QSize QLottieBase::layerSize() const
-  QSize layerSize() const override {
+  //  void QLottieBase::render(QLottieRenderer &renderer) const
+  void render(QLottieRenderer &renderer) const override {
     if (taken[6]) {
       int handled = 0;
       CuteQLottieBaseCall6 call = reinterpret_cast<CuteQLottieBaseCall6>(taken[6]);
+      call(this, &renderer, &handled);
+      if (handled) return;
+    }
+    QLottieBase::render(renderer);
+  }
+
+  //  QSize QLottieBase::layerSize() const
+  QSize layerSize() const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQLottieBaseCall7 call = reinterpret_cast<CuteQLottieBaseCall7>(taken[7]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -588,4 +604,16 @@ void ritual_set_11QLottieBase9m_topRoot(
     QLottieBase *self,
     QLottieBase *value) {
   self->m_topRoot = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QLottieBase::render(QLottieRenderer &renderer) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK11QLottieBase6renderER15QLottieRenderer(
+    const QLottieBase *self,
+    QLottieRenderer *renderer) {
+  self->QLottieBase::render(*renderer);
 }

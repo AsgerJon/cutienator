@@ -729,6 +729,14 @@ class SettingsDialog(QDialog):
         ManagedPins.MODELS[name][0] for name in ManagedPins.MODELS])
     self._addCheck(form, 'aiGpu', 'Run it on the GPU, where there is one; '
                    'else it runs light, on the processor')
+    self._addChoice(form, 'aiChatModel', 'AI Chat asks:', [
+        'The model of the completion'] + [
+        ManagedPins.CHAT_MODELS[name][0] for name in
+        ManagedPins.CHAT_MODELS])
+    self._addNote(form, 'The models of the completion fill in code and '
+                  'answer a chat poorly; an instruct model, chosen for AI '
+                  'Chat, runs in a server of its own, and is downloaded at '
+                  'the first question.')
     note = QLabel('')
     note.setWordWrap(True)
     self.__runtime_note__ = note

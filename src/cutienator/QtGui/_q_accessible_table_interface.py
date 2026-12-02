@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList
@@ -237,10 +237,13 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def caption(self) -> Optional[QAccessibleInterface]:
     """
-    Calls Qt's 'QAccessibleInterface *QAccessibleTableInterface::caption()
-    const'.
+    Qt's 'QAccessibleInterface *QAccessibleTableInterface::caption() const',
+    an abstract method: a class built on QAccessibleTableInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#caption
@@ -252,17 +255,14 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAccessibleInterface *QAccessibleTableInterface::caption() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QAccessibleTableInterface7captionEv',
-    )
-    from . import QAccessibleInterface
-    return QAccessibleInterface._cuteAt(address)
 
+  @abstract
   def summary(self) -> Optional[QAccessibleInterface]:
     """
-    Calls Qt's 'QAccessibleInterface *QAccessibleTableInterface::summary()
-    const'.
+    Qt's 'QAccessibleInterface *QAccessibleTableInterface::summary() const',
+    an abstract method: a class built on QAccessibleTableInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#summary
@@ -274,18 +274,16 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAccessibleInterface *QAccessibleTableInterface::summary() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QAccessibleTableInterface7summaryEv',
-    )
-    from . import QAccessibleInterface
-    return QAccessibleInterface._cuteAt(address)
 
   @overload(int, int)
+  @abstract
   def cellAt(self, row: int, column: int) -> Optional[QAccessibleInterface]:
     """
-    Calls Qt's 'QAccessibleInterface *QAccessibleTableInterface::cellAt(int
-    row, int column) const'.
+    Qt's 'QAccessibleInterface *QAccessibleTableInterface::cellAt(int row,
+    int column) const', an abstract method: a class built on
+    QAccessibleTableInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#cellAt
@@ -306,25 +304,18 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAccessibleInterface *QAccessibleTableInterface::cellAt(int row, int
-    #      column) const
-    address = self.uglySide.call(
-        'ritual_ZNK25QAccessibleTableInterface6cellAtEii', row, column,
-    )
-    from . import QAccessibleInterface
-    return QAccessibleInterface._cuteAt(address)
 
+  @abstract
   def selectedCellCount(self) -> int:
     """
-    Calls Qt's 'int QAccessibleTableInterface::selectedCellCount() const'.
+    Qt's 'int QAccessibleTableInterface::selectedCellCount() const', an
+    abstract method: a class built on QAccessibleTableInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#selectedCellCount
     """
-    #  int QAccessibleTableInterface::selectedCellCount() const
-    return self.uglySide.call(
-        'ritual_ZNK25QAccessibleTableInterface17selectedCellCountEv',
-    )
 
   def selectedCells(self) -> QList[QAccessibleInterface]:
     """
@@ -349,10 +340,13 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     return QList[QAccessibleInterface]._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def columnDescription(self, column: int) -> str:
     """
-    Calls Qt's 'QString QAccessibleTableInterface::columnDescription(int
-    column) const'.
+    Qt's 'QString QAccessibleTableInterface::columnDescription(int column)
+    const', an abstract method: a class built on QAccessibleTableInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#columnDescription
@@ -369,16 +363,15 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QAccessibleTableInterface::columnDescription(int column) const
-    return self.uglySide.call(
-        'ritual_ZNK25QAccessibleTableInterface17columnDescriptionEi', column,
-    )
 
   @overload(int)
+  @abstract
   def rowDescription(self, row: int) -> str:
     """
-    Calls Qt's 'QString QAccessibleTableInterface::rowDescription(int row)
-    const'.
+    Qt's 'QString QAccessibleTableInterface::rowDescription(int row) const',
+    an abstract method: a class built on QAccessibleTableInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#rowDescription
@@ -395,58 +388,54 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QAccessibleTableInterface::rowDescription(int row) const
-    return self.uglySide.call(
-        'ritual_ZNK25QAccessibleTableInterface14rowDescriptionEi', row,
-    )
 
+  @abstract
   def selectedColumnCount(self) -> int:
     """
-    Calls Qt's 'int QAccessibleTableInterface::selectedColumnCount() const'.
+    Qt's 'int QAccessibleTableInterface::selectedColumnCount() const', an
+    abstract method: a class built on QAccessibleTableInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#selectedColumnCount
     """
-    #  int QAccessibleTableInterface::selectedColumnCount() const
-    return self.uglySide.call(
-        'ritual_ZNK25QAccessibleTableInterface19selectedColumnCountEv',
-    )
 
+  @abstract
   def selectedRowCount(self) -> int:
     """
-    Calls Qt's 'int QAccessibleTableInterface::selectedRowCount() const'.
+    Qt's 'int QAccessibleTableInterface::selectedRowCount() const', an
+    abstract method: a class built on QAccessibleTableInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#selectedRowCount
     """
-    #  int QAccessibleTableInterface::selectedRowCount() const
-    return self.uglySide.call(
-        'ritual_ZNK25QAccessibleTableInterface16selectedRowCountEv',
-    )
 
+  @abstract
   def columnCount(self) -> int:
     """
-    Calls Qt's 'int QAccessibleTableInterface::columnCount() const'.
+    Qt's 'int QAccessibleTableInterface::columnCount() const', an abstract
+    method: a class built on QAccessibleTableInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#columnCount
     """
-    #  int QAccessibleTableInterface::columnCount() const
-    return self.uglySide.call(
-        'ritual_ZNK25QAccessibleTableInterface11columnCountEv',
-    )
 
+  @abstract
   def rowCount(self) -> int:
     """
-    Calls Qt's 'int QAccessibleTableInterface::rowCount() const'.
+    Qt's 'int QAccessibleTableInterface::rowCount() const', an abstract
+    method: a class built on QAccessibleTableInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#rowCount
     """
-    #  int QAccessibleTableInterface::rowCount() const
-    return self.uglySide.call(
-        'ritual_ZNK25QAccessibleTableInterface8rowCountEv',
-    )
 
   def selectedColumns(self) -> QList[int]:
     """
@@ -488,10 +477,13 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     return QList[int]._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def isColumnSelected(self, column: int) -> bool:
     """
-    Calls Qt's 'bool QAccessibleTableInterface::isColumnSelected(int column)
-    const'.
+    Qt's 'bool QAccessibleTableInterface::isColumnSelected(int column)
+    const', an abstract method: a class built on QAccessibleTableInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#isColumnSelected
@@ -502,16 +494,15 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     column : int
       Passed on as it is.
     """
-    #  bool QAccessibleTableInterface::isColumnSelected(int column) const
-    return self.uglySide.call(
-        'ritual_ZNK25QAccessibleTableInterface16isColumnSelectedEi', column,
-    )
 
   @overload(int)
+  @abstract
   def isRowSelected(self, row: int) -> bool:
     """
-    Calls Qt's 'bool QAccessibleTableInterface::isRowSelected(int row)
-    const'.
+    Qt's 'bool QAccessibleTableInterface::isRowSelected(int row) const', an
+    abstract method: a class built on QAccessibleTableInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#isRowSelected
@@ -522,10 +513,6 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     row : int
       Passed on as it is.
     """
-    #  bool QAccessibleTableInterface::isRowSelected(int row) const
-    return self.uglySide.call(
-        'ritual_ZNK25QAccessibleTableInterface13isRowSelectedEi', row,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -577,9 +564,13 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def selectRow(self, row: int) -> bool:
     """
-    Calls Qt's 'bool QAccessibleTableInterface::selectRow(int row)'.
+    Qt's 'bool QAccessibleTableInterface::selectRow(int row)', an abstract
+    method: a class built on QAccessibleTableInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#selectRow
@@ -590,15 +581,15 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     row : int
       Passed on as it is.
     """
-    #  bool QAccessibleTableInterface::selectRow(int row)
-    return self.uglySide.call(
-        'ritual_ZN25QAccessibleTableInterface9selectRowEi', row,
-    )
 
   @overload(int)
+  @abstract
   def selectColumn(self, column: int) -> bool:
     """
-    Calls Qt's 'bool QAccessibleTableInterface::selectColumn(int column)'.
+    Qt's 'bool QAccessibleTableInterface::selectColumn(int column)', an
+    abstract method: a class built on QAccessibleTableInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#selectColumn
@@ -609,15 +600,15 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     column : int
       Passed on as it is.
     """
-    #  bool QAccessibleTableInterface::selectColumn(int column)
-    return self.uglySide.call(
-        'ritual_ZN25QAccessibleTableInterface12selectColumnEi', column,
-    )
 
   @overload(int)
+  @abstract
   def unselectRow(self, row: int) -> bool:
     """
-    Calls Qt's 'bool QAccessibleTableInterface::unselectRow(int row)'.
+    Qt's 'bool QAccessibleTableInterface::unselectRow(int row)', an abstract
+    method: a class built on QAccessibleTableInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#unselectRow
@@ -628,15 +619,15 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     row : int
       Passed on as it is.
     """
-    #  bool QAccessibleTableInterface::unselectRow(int row)
-    return self.uglySide.call(
-        'ritual_ZN25QAccessibleTableInterface11unselectRowEi', row,
-    )
 
   @overload(int)
+  @abstract
   def unselectColumn(self, column: int) -> bool:
     """
-    Calls Qt's 'bool QAccessibleTableInterface::unselectColumn(int column)'.
+    Qt's 'bool QAccessibleTableInterface::unselectColumn(int column)', an
+    abstract method: a class built on QAccessibleTableInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#unselectColumn
@@ -647,21 +638,20 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     column : int
       Passed on as it is.
     """
-    #  bool QAccessibleTableInterface::unselectColumn(int column)
-    return self.uglySide.call(
-        'ritual_ZN25QAccessibleTableInterface14unselectColumnEi', column,
-    )
 
   @overload(QAccessibleTableModelChangeEvent)
   @overload(NoneType)
+  @abstract
   def modelChange(
       self,
       event: Optional[QAccessibleTableModelChangeEvent],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QAccessibleTableInterface::modelChange(QAccessibleTableModelChangeEvent
-    *event)'.
+    *event)', an abstract method: a class built on QAccessibleTableInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletableinterface.html#modelChange
@@ -673,10 +663,3 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAccessibleTableInterface::modelChange(
-    #      QAccessibleTableModelChangeEvent *event)
-    self.uglySide.call(
-        'ritual_ZN25QAccessibleTableInterface11modelChangeEP32QAccessibleTa'
-        'bleModelChangeEvent',
-        self._addressOf(event),
-    )

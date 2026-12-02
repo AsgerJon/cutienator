@@ -306,10 +306,11 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     """
     #  void QBlitterPaintEngine::fill(const QVectorPath &path, const QBrush
     #      &brush)
-    self.uglySide.call(
-        'ritual_ZN19QBlitterPaintEngine4fillERK11QVectorPathRK6QBrush',
-        self._addressOf(path), self._valueOf(brush),
-    )
+    ritual = 'ritual_ZN19QBlitterPaintEngine4fillERK11QVectorPathRK6QBrush'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QBlitterPaintEngine4fillERK11QVectorPathRK6QBrush')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(brush))
 
   @overload(QRectF, QBrush)
   def fillRect(self, rect: QRectF, brush: QBrush) -> None:
@@ -1146,10 +1147,11 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     """
     #  void QBlitterPaintEngine::stroke(const QVectorPath &path, const QPen
     #      &pen)
-    self.uglySide.call(
-        'ritual_ZN19QBlitterPaintEngine6strokeERK11QVectorPathRK4QPen',
-        self._addressOf(path), self._valueOf(pen),
-    )
+    ritual = 'ritual_ZN19QBlitterPaintEngine6strokeERK11QVectorPathRK4QPen'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QBlitterPaintEngine6strokeERK11QVectorPathRK4QPen')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(pen))
 
   @overload(QStaticTextItem)
   @overload(NoneType)

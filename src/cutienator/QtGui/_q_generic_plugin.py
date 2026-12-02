@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -236,10 +236,13 @@ class QGenericPlugin(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, str)
+  @abstract
   def create(self, name: str, spec: str) -> Optional[QObject]:
     """
-    Calls Qt's 'QObject *QGenericPlugin::create(const QString &name, const
-    QString &spec)'.
+    Qt's 'QObject *QGenericPlugin::create(const QString &name, const QString
+    &spec)', an abstract method: a class built on QGenericPlugin writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgenericplugin.html#create
 
@@ -259,9 +262,3 @@ class QGenericPlugin(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QObject *QGenericPlugin::create(const QString &name, const QString
-    #      &spec)
-    address = self.uglySide.call(
-        'ritual_ZN14QGenericPlugin6createERK7QStringS2_', name, spec,
-    )
-    return QObject._cuteAt(address)

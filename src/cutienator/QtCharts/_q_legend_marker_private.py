@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -451,9 +451,13 @@ class QLegendMarkerPrivate(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def series(self) -> Optional[QAbstractSeries]:
     """
-    Calls Qt's 'QAbstractSeries *QLegendMarkerPrivate::series()'.
+    Qt's 'QAbstractSeries *QLegendMarkerPrivate::series()', an abstract
+    method: a class built on QLegendMarkerPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlegendmarkerprivate.html#series
 
@@ -464,14 +468,14 @@ class QLegendMarkerPrivate(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAbstractSeries *QLegendMarkerPrivate::series()
-    address = self.uglySide.call('ritual_ZN20QLegendMarkerPrivate6seriesEv')
-    from . import QAbstractSeries
-    return QAbstractSeries._cuteAt(address)
 
+  @abstract
   def relatedObject(self) -> Optional[QObject]:
     """
-    Calls Qt's 'QObject *QLegendMarkerPrivate::relatedObject()'.
+    Qt's 'QObject *QLegendMarkerPrivate::relatedObject()', an abstract
+    method: a class built on QLegendMarkerPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlegendmarkerprivate.html#relatedObject
@@ -483,11 +487,6 @@ class QLegendMarkerPrivate(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QObject *QLegendMarkerPrivate::relatedObject()
-    address = self.uglySide.call(
-        'ritual_ZN20QLegendMarkerPrivate13relatedObjectEv',
-    )
-    return QObject._cuteAt(address)
 
   def invalidateLegend(self) -> None:
     """
@@ -511,14 +510,16 @@ class QLegendMarkerPrivate(QObject):
         'ritual_ZN20QLegendMarkerPrivate18invalidateAllItemsEv',
     )
 
+  @abstract
   def updated(self) -> None:
     """
-    Calls Qt's 'void QLegendMarkerPrivate::updated()'.
+    Qt's 'void QLegendMarkerPrivate::updated()', an abstract method: a class
+    built on QLegendMarkerPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlegendmarkerprivate.html#updated
     """
-    #  void QLegendMarkerPrivate::updated()
-    self.uglySide.call('ritual_ZN20QLegendMarkerPrivate7updatedEv')
 
   def handleShapeChange(self) -> None:
     """

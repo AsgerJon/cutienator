@@ -342,12 +342,17 @@ class CuteName:
     Says where the cute class or enum this name stands for is found,
     when Qt hands it to a function as 'how' says, as 'QtGui:QPaintEvent'
     or 'QtCore:Qt.FocusPolicy', for the function that receives it from
-    C++. Gives '' for a number and None when there is no cute class or
-    enum for it.
+    C++. Gives '' for a number and for text, the type of C for a number
+    Qt hands to change, as 'int', and None when there is no cute class
+    or enum for it.
     """
     viewer, what = self.getViewer(), self.getName()
-    if how in ('number', 'nothing', 'text'):
+    if how in ('number', 'nothing', 'text', 'text reference'):
       return ''
+    if how == 'number reference':
+      #  The type of C of the number, which Python reads and writes it
+      #  by; see 'ReferenceExpert.handOver'.
+      return what
     #  The combinations of an enum are values of the class of the enum.
     listed = how in ('enum', 'flags')
     holder = what.rpartition('::')[0] if listed else what

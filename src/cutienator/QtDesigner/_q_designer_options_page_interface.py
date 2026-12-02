@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -124,9 +124,13 @@ class QDesignerOptionsPageInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QDesignerOptionsPageInterface::name() const'.
+    Qt's 'QString QDesignerOptionsPageInterface::name() const', an abstract
+    method: a class built on QDesignerOptionsPageInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneroptionspageinterface.html#name
@@ -137,10 +141,6 @@ class QDesignerOptionsPageInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerOptionsPageInterface::name() const
-    return self.uglySide.call(
-        'ritual_ZNK29QDesignerOptionsPageInterface4nameEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,10 +195,14 @@ class QDesignerOptionsPageInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def createPage(self, parent: Optional[QWidget]) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *QDesignerOptionsPageInterface::createPage(QWidget
-    *parent)'.
+    Qt's 'QWidget *QDesignerOptionsPageInterface::createPage(QWidget
+    *parent)', an abstract method: a class built on
+    QDesignerOptionsPageInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneroptionspageinterface.html#createPage
@@ -217,33 +221,30 @@ class QDesignerOptionsPageInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerOptionsPageInterface::createPage(QWidget *parent)
-    address = self.uglySide.call(
-        'ritual_ZN29QDesignerOptionsPageInterface10createPageEP7QWidget',
-        self._addressOf(parent),
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
 
+  @abstract
   def apply(self) -> None:
     """
-    Calls Qt's 'void QDesignerOptionsPageInterface::apply()'.
+    Qt's 'void QDesignerOptionsPageInterface::apply()', an abstract method: a
+    class built on QDesignerOptionsPageInterface writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneroptionspageinterface.html#apply
     """
-    #  void QDesignerOptionsPageInterface::apply()
-    self.uglySide.call('ritual_ZN29QDesignerOptionsPageInterface5applyEv')
 
+  @abstract
   def finish(self) -> None:
     """
-    Calls Qt's 'void QDesignerOptionsPageInterface::finish()'.
+    Qt's 'void QDesignerOptionsPageInterface::finish()', an abstract method:
+    a class built on QDesignerOptionsPageInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneroptionspageinterface.html#finish
     """
-    #  void QDesignerOptionsPageInterface::finish()
-    self.uglySide.call('ritual_ZN29QDesignerOptionsPageInterface6finishEv')
 
 
 #  Qt's 'QList<QDesignerOptionsPageInterface *>': the list of

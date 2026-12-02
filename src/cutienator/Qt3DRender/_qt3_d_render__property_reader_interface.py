@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -151,10 +151,13 @@ class PropertyReaderInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
+  @abstract
   def readProperty(self, v: QVariant) -> QVariant:
     """
-    Calls Qt's 'QVariant
-    Qt3DRender::PropertyReaderInterface::readProperty(const QVariant &v)'.
+    Qt's 'QVariant Qt3DRender::PropertyReaderInterface::readProperty(const
+    QVariant &v)', an abstract method: a class built on
+    PropertyReaderInterface writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-propertyreaderinterface.html
@@ -172,12 +175,3 @@ class PropertyReaderInterface(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant Qt3DRender::PropertyReaderInterface::readProperty(const
-    #      QVariant &v)
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender23PropertyReaderInterface12readPropertyERK8QV'
-        'ariant',
-        self._valueOf(v),
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)

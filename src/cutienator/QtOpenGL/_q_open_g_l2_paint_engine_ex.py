@@ -775,10 +775,12 @@ class QOpenGL2PaintEngineEx(QPaintEngineEx):
     """
     #  void QOpenGL2PaintEngineEx::fill(const QVectorPath &path, const QBrush
     #      &brush)
-    self.uglySide.call(
-        'ritual_ZN21QOpenGL2PaintEngineEx4fillERK11QVectorPathRK6QBrush',
-        self._addressOf(path), self._valueOf(brush),
-    )
+    ritual = 'ritual_ZN21QOpenGL2PaintEngineEx4fillERK11QVectorPathRK6QBrush'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QOpenGL2PaintEngineEx4fillERK11QVectorPathRK6QBru'
+          'sh')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(brush))
 
   @overload(QVectorPath, QPen)
   def stroke(self, path: QVectorPath, pen: QPen) -> None:
@@ -800,10 +802,12 @@ class QOpenGL2PaintEngineEx(QPaintEngineEx):
     """
     #  void QOpenGL2PaintEngineEx::stroke(const QVectorPath &path, const QPen
     #      &pen)
-    self.uglySide.call(
-        'ritual_ZN21QOpenGL2PaintEngineEx6strokeERK11QVectorPathRK4QPen',
-        self._addressOf(path), self._valueOf(pen),
-    )
+    ritual = 'ritual_ZN21QOpenGL2PaintEngineEx6strokeERK11QVectorPathRK4QPen'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QOpenGL2PaintEngineEx6strokeERK11QVectorPathRK4QP'
+          'en')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(pen))
 
   @overload(QVectorPath, Qt.ClipOperation)
   def clip(self, path: QVectorPath, op: Qt.ClipOperation) -> None:
@@ -825,11 +829,14 @@ class QOpenGL2PaintEngineEx(QPaintEngineEx):
     """
     #  void QOpenGL2PaintEngineEx::clip(const QVectorPath &path,
     #      Qt::ClipOperation op)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN21QOpenGL2PaintEngineEx4clipERK11QVectorPathN2Qt13ClipOpe'
-        'rationE',
-        self._addressOf(path), op.value,
-    )
+        'rationE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QOpenGL2PaintEngineEx4clipERK11QVectorPathN2Qt13C'
+          'lipOperationE')
+    self.uglySide.call(ritual, self._addressOf(path), op.value)
 
   @overload(QStaticTextItem)
   @overload(NoneType)

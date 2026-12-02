@@ -774,10 +774,13 @@ typedef void (*CuteQPlainTextEditPrivateCall17)(const void *, int *);
 typedef void (*CuteQPlainTextEditPrivateCall18)(const void *, int *);
 typedef bool (*CuteQPlainTextEditPrivateCall19)(const void *, int *);
 typedef bool (*CuteQPlainTextEditPrivateCall20)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQPlainTextEditPrivateCall21)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQPlainTextEditPrivate : public QPlainTextEditPrivate {
 public:
   using QPlainTextEditPrivate::QPlainTextEditPrivate;
-  void *taken[21] = {};
+  void *taken[22] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(scrollarea)
@@ -870,6 +873,12 @@ public:
       taken[20] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[21] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -1114,6 +1123,19 @@ public:
     }
     return QWidgetPrivate::toggleStereoTargetBuffer();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[21]) {
+      int handled = 0;
+      CuteQPlainTextEditPrivateCall21 call = reinterpret_cast<CuteQPlainTextEditPrivateCall21>(taken[21]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QPlainTextEdit *QPlainTextEditPrivate::q_func()

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum
@@ -209,9 +209,13 @@ class QQmlImageProviderBase(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def imageType(self) -> ImageType:
     """
-    Calls Qt's 'ImageType QQmlImageProviderBase::imageType() const'.
+    Qt's 'ImageType QQmlImageProviderBase::imageType() const', an abstract
+    method: a class built on QQmlImageProviderBase writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlimageproviderbase.html#imageType
@@ -223,14 +227,14 @@ class QQmlImageProviderBase(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'ImageType(number)' gives.
     """
-    #  ImageType QQmlImageProviderBase::imageType() const
-    return QQmlImageProviderBase.ImageType(self.uglySide.call(
-        'ritual_ZNK21QQmlImageProviderBase9imageTypeEv',
-    ))
 
+  @abstract
   def flags(self) -> Flags:
     """
-    Calls Qt's 'Flags QQmlImageProviderBase::flags() const'.
+    Qt's 'Flags QQmlImageProviderBase::flags() const', an abstract method: a
+    class built on QQmlImageProviderBase writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlimageproviderbase.html#flags
 
@@ -240,10 +244,6 @@ class QQmlImageProviderBase(QObject):
     Flags
       The value standing for the combination Qt gave back.
     """
-    #  Flags QQmlImageProviderBase::flags() const
-    return QQmlImageProviderBase.Flags(self.uglySide.call(
-        'ritual_ZNK21QQmlImageProviderBase5flagsEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

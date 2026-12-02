@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -266,10 +266,14 @@ class QWaylandCompositorExtension(QWaylandObject):
         'ritual_ZNK27QWaylandCompositorExtension13isInitializedEv',
     )
 
+  @abstract
   def extensionInterface(self) -> Optional[int]:
     """
-    Calls Qt's 'const struct wl_interface
-    *QWaylandCompositorExtension::extensionInterface() const'.
+    Qt's 'const struct wl_interface
+    *QWaylandCompositorExtension::extensionInterface() const', an abstract
+    method: a class built on QWaylandCompositorExtension writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandcompositorextension.html
@@ -281,11 +285,6 @@ class QWaylandCompositorExtension(QWaylandObject):
       The address Qt gave back, a 'const struct wl_interface *', as a number;
       None when Qt gave back no address.
     """
-    #  const struct wl_interface
-    #      *QWaylandCompositorExtension::extensionInterface() const
-    return self.uglySide.call(
-        'ritual_ZNK27QWaylandCompositorExtension18extensionInterfaceEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

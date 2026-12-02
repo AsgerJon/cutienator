@@ -16,18 +16,19 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef bool (*CuteQPlatformMediaRecorderCall0)(const void *, const QUrl *, int *);
 typedef int (*CuteQPlatformMediaRecorderCall1)(const void *, int *);
-typedef void (*CuteQPlatformMediaRecorderCall2)(const void *, int *);
+typedef void (*CuteQPlatformMediaRecorderCall2)(const void *, QMediaEncoderSettings *, int *);
 typedef void (*CuteQPlatformMediaRecorderCall3)(const void *, int *);
 typedef void (*CuteQPlatformMediaRecorderCall4)(const void *, int *);
-typedef qint64 (*CuteQPlatformMediaRecorderCall5)(const void *, int *);
-typedef void (*CuteQPlatformMediaRecorderCall6)(const void *, const QMediaMetaData *, int *);
-typedef const QMediaMetaData * (*CuteQPlatformMediaRecorderCall7)(const void *, int *);
-typedef void (*CuteQPlatformMediaRecorderCall8)(const void *, const QUrl *, int *);
-typedef void (*CuteQPlatformMediaRecorderCall9)(const void *, int *);
+typedef void (*CuteQPlatformMediaRecorderCall5)(const void *, int *);
+typedef qint64 (*CuteQPlatformMediaRecorderCall6)(const void *, int *);
+typedef void (*CuteQPlatformMediaRecorderCall7)(const void *, const QMediaMetaData *, int *);
+typedef const QMediaMetaData * (*CuteQPlatformMediaRecorderCall8)(const void *, int *);
+typedef void (*CuteQPlatformMediaRecorderCall9)(const void *, const QUrl *, int *);
+typedef void (*CuteQPlatformMediaRecorderCall10)(const void *, int *);
 class CuteQPlatformMediaRecorder : public QPlatformMediaRecorder {
 public:
   using QPlatformMediaRecorder::QPlatformMediaRecorder;
-  void *taken[10] = {};
+  void *taken[11] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK22QPlatformMediaRecorder18isLocationWritableERK4QUrl")) {
@@ -38,36 +39,40 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder5pauseEv")) {
+    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder6recordER21QMediaEncoderSettings")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder6resumeEv")) {
+    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder5pauseEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder4stopEv")) {
+    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder6resumeEv")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK22QPlatformMediaRecorder8durationEv")) {
+    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder4stopEv")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder11setMetaDataERK14QMediaMetaData")) {
+    if (!std::strcmp(key, "_ZNK22QPlatformMediaRecorder8durationEv")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK22QPlatformMediaRecorder8metaDataEv")) {
+    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder11setMetaDataERK14QMediaMetaData")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder17setOutputLocationERK4QUrl")) {
+    if (!std::strcmp(key, "_ZNK22QPlatformMediaRecorder8metaDataEv")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder14updateAutoStopEv")) {
+    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder17setOutputLocationERK4QUrl")) {
       taken[9] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN22QPlatformMediaRecorder14updateAutoStopEv")) {
+      taken[10] = call;
       return true;
     }
     return false;
@@ -82,7 +87,7 @@ public:
       bool given = call(this, &location, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  QMediaRecorder::RecorderState QPlatformMediaRecorder::state() const
@@ -96,11 +101,21 @@ public:
     return QPlatformMediaRecorder::state();
   }
 
-  //  void QPlatformMediaRecorder::pause()
-  void pause() override {
+  //  void QPlatformMediaRecorder::record(QMediaEncoderSettings &settings)
+  void record(QMediaEncoderSettings &settings) override {
     if (taken[2]) {
       int handled = 0;
       CuteQPlatformMediaRecorderCall2 call = reinterpret_cast<CuteQPlatformMediaRecorderCall2>(taken[2]);
+      call(this, &settings, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void QPlatformMediaRecorder::pause()
+  void pause() override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQPlatformMediaRecorderCall3 call = reinterpret_cast<CuteQPlatformMediaRecorderCall3>(taken[3]);
       call(this, &handled);
       if (handled) return;
     }
@@ -109,9 +124,9 @@ public:
 
   //  void QPlatformMediaRecorder::resume()
   void resume() override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQPlatformMediaRecorderCall3 call = reinterpret_cast<CuteQPlatformMediaRecorderCall3>(taken[3]);
+      CuteQPlatformMediaRecorderCall4 call = reinterpret_cast<CuteQPlatformMediaRecorderCall4>(taken[4]);
       call(this, &handled);
       if (handled) return;
     }
@@ -120,9 +135,9 @@ public:
 
   //  void QPlatformMediaRecorder::stop()
   void stop() override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQPlatformMediaRecorderCall4 call = reinterpret_cast<CuteQPlatformMediaRecorderCall4>(taken[4]);
+      CuteQPlatformMediaRecorderCall5 call = reinterpret_cast<CuteQPlatformMediaRecorderCall5>(taken[5]);
       call(this, &handled);
       if (handled) return;
     }
@@ -130,9 +145,9 @@ public:
 
   //  qint64 QPlatformMediaRecorder::duration() const
   qint64 duration() const override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQPlatformMediaRecorderCall5 call = reinterpret_cast<CuteQPlatformMediaRecorderCall5>(taken[5]);
+      CuteQPlatformMediaRecorderCall6 call = reinterpret_cast<CuteQPlatformMediaRecorderCall6>(taken[6]);
       qint64 given = call(this, &handled);
       if (handled) return given;
     }
@@ -141,9 +156,9 @@ public:
 
   //  void QPlatformMediaRecorder::setMetaData(const QMediaMetaData &a0)
   void setMetaData(const QMediaMetaData &a0) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQPlatformMediaRecorderCall6 call = reinterpret_cast<CuteQPlatformMediaRecorderCall6>(taken[6]);
+      CuteQPlatformMediaRecorderCall7 call = reinterpret_cast<CuteQPlatformMediaRecorderCall7>(taken[7]);
       call(this, &a0, &handled);
       if (handled) return;
     }
@@ -152,9 +167,9 @@ public:
 
   //  QMediaMetaData QPlatformMediaRecorder::metaData() const
   QMediaMetaData metaData() const override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQPlatformMediaRecorderCall7 call = reinterpret_cast<CuteQPlatformMediaRecorderCall7>(taken[7]);
+      CuteQPlatformMediaRecorderCall8 call = reinterpret_cast<CuteQPlatformMediaRecorderCall8>(taken[8]);
       const QMediaMetaData * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -163,9 +178,9 @@ public:
 
   //  void QPlatformMediaRecorder::setOutputLocation(const QUrl &location)
   void setOutputLocation(const QUrl &location) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQPlatformMediaRecorderCall8 call = reinterpret_cast<CuteQPlatformMediaRecorderCall8>(taken[8]);
+      CuteQPlatformMediaRecorderCall9 call = reinterpret_cast<CuteQPlatformMediaRecorderCall9>(taken[9]);
       call(this, &location, &handled);
       if (handled) return;
     }
@@ -174,9 +189,9 @@ public:
 
   //  void QPlatformMediaRecorder::updateAutoStop()
   void updateAutoStop() override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQPlatformMediaRecorderCall9 call = reinterpret_cast<CuteQPlatformMediaRecorderCall9>(taken[9]);
+      CuteQPlatformMediaRecorderCall10 call = reinterpret_cast<CuteQPlatformMediaRecorderCall10>(taken[10]);
       call(this, &handled);
       if (handled) return;
     }
@@ -533,4 +548,15 @@ void ritual_set_22QPlatformMediaRecorder7m_state(
     QPlatformMediaRecorder *self,
     QMediaRecorder::RecorderState value) {
   self->m_state = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QPlatformMediaRecorder::QPlatformMediaRecorder(QMediaRecorder *parent)
+extern "C" Q_DECL_EXPORT
+QPlatformMediaRecorder *ritual_ZN22QPlatformMediaRecorderC1EP14QMediaRecorder(
+    QMediaRecorder *parent) {
+  return new CuteQPlatformMediaRecorder(parent);
 }

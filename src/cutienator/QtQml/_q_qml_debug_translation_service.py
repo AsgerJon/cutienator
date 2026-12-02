@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -267,14 +267,17 @@ class QQmlDebugTranslationService(QQmlDebugService):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(TranslationBindingInformation)
+  @abstract
   def foundTranslationBinding(
       self,
       translationBindingInformation: TranslationBindingInformation,
   ) -> None:
     """
-    Calls Qt's 'void
-    QQmlDebugTranslationService::foundTranslationBinding(const
-    TranslationBindingInformation &translationBindingInformation)'.
+    Qt's 'void QQmlDebugTranslationService::foundTranslationBinding(const
+    TranslationBindingInformation &translationBindingInformation)', an
+    abstract method: a class built on QQmlDebugTranslationService writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugtranslationservice.html
@@ -286,10 +289,3 @@ class QQmlDebugTranslationService(QQmlDebugService):
       Passed on as a value: Qt reads the C++ TranslationBindingInformation,
       which stays Python's own.
     """
-    #  void QQmlDebugTranslationService::foundTranslationBinding(const
-    #      TranslationBindingInformation &translationBindingInformation)
-    self.uglySide.call(
-        'ritual_ZN27QQmlDebugTranslationService23foundTranslationBindingERK'
-        '29TranslationBindingInformation',
-        self._valueOf(translationBindingInformation),
-    )

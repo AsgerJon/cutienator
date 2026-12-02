@@ -4,7 +4,9 @@ QLocale binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qlocale.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qlocale.h, Qt 6.12.0. Changes made here are lost, save
+#  '_takeTerritory', 'territory', 'codeToTerritory', written by hand on
+#  2026-12-01 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3658,6 +3660,19 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _takeTerritory(address: int) -> QLocale.Country:
+    """
+    Gives the member of 'Country' a ritual gave the address of, made for
+    Python with 'new', and removes it. Written by hand: Qt's 'Territory' is
+    'Country' by another name, which the generator took for a class.
+    """
+    try:
+      number = ctypes.c_ushort.from_address(address).value
+    finally:
+      Rituals.call('ritual_drop_QLocale__QLocale_Territory', address)
+    return QLocale.Country(number)
+
   def __copy__(self) -> QLocale:
     """
     Gives a new QLocale made by Qt's copy constructor: a C++ QLocale of its
@@ -3900,26 +3915,54 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN7QLocale4swapERS_', self._addressOf(other))
 
   @staticmethod
-  def codeToTerritory(*__, **_) -> Never:
+  def codeToTerritory(territoryCode: str) -> QLocale.Country:
     """
-    Qt's 'Territory QLocale::codeToTerritory(QStringView territoryCode)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QLocale.codeToTerritory' has no cute function yet. Qt's "
-        "'Territory QLocale::codeToTerritory(QStringView territoryCode)': "
-        "gives a type Python has no way to take yet.")
+    Calls Qt's 'Territory QLocale::codeToTerritory(QStringView
+    territoryCode)', 'Territory' being 'Country'. Written by hand, see
+    '_takeTerritory'.
 
-  @staticmethod
-  def territory(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#codeToTerritory
+
+    Parameters
+    ----------
+
+    territoryCode : str
+      The code of two or three letters, as 'DK'.
+
+    Returns
+    -------
+
+    Country
+      The member standing for the number Qt gave back; 'AnyTerritory' for a
+      code Qt does not know.
+
+    Raises
+    ------
+
+    TypeError
+      The code is no text.
     """
-    Qt's 'Territory QLocale::territory() const': gives a type Python has no
-    way to take yet.
+    if not isinstance(territoryCode, str):
+      raise TypeError('A code of a territory is a text, not %r.' % (
+          territoryCode,))
+    return QLocale._takeTerritory(Rituals.call(
+        'ritual_ZN7QLocale15codeToTerritoryE11QStringView', territoryCode))
+
+  def territory(self) -> QLocale.Country:
     """
-    raise NotImplementedError(
-        "'QLocale.territory' has no cute function yet. Qt's 'Territory "
-        "QLocale::territory() const': gives a type Python has no way to "
-        "take yet.")
+    Calls Qt's 'Territory QLocale::territory() const', 'Territory' being
+    'Country'. Written by hand, see '_takeTerritory'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#territory
+
+    Returns
+    -------
+
+    Country
+      The member standing for the number Qt gave back.
+    """
+    return QLocale._takeTerritory(
+        self.uglySide.call('ritual_ZNK7QLocale9territoryEv'))
 
   @staticmethod
   def weekdays(*__, **_) -> Never:

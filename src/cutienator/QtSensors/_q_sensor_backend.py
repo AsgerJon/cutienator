@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -414,23 +414,25 @@ class QSensorBackend(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def start(self) -> None:
     """
-    Calls Qt's 'void QSensorBackend::start()'.
+    Qt's 'void QSensorBackend::start()', an abstract method: a class built on
+    QSensorBackend writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsensorbackend.html#start
     """
-    #  void QSensorBackend::start()
-    self.uglySide.call('ritual_ZN14QSensorBackend5startEv')
 
+  @abstract
   def stop(self) -> None:
     """
-    Calls Qt's 'void QSensorBackend::stop()'.
+    Qt's 'void QSensorBackend::stop()', an abstract method: a class built on
+    QSensorBackend writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsensorbackend.html#stop
     """
-    #  void QSensorBackend::stop()
-    self.uglySide.call('ritual_ZN14QSensorBackend4stopEv')
 
   @overload(float, float)
   def addDataRate(self, min: float, max: float) -> None:

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -138,9 +138,13 @@ class QOpenGLCompositorWindow(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def sourceWindow(self) -> Optional[QWindow]:
     """
-    Calls Qt's 'QWindow *QOpenGLCompositorWindow::sourceWindow() const'.
+    Qt's 'QWindow *QOpenGLCompositorWindow::sourceWindow() const', an
+    abstract method: a class built on QOpenGLCompositorWindow writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglcompositorwindow.html#sourceWindow
@@ -152,17 +156,14 @@ class QOpenGLCompositorWindow(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWindow *QOpenGLCompositorWindow::sourceWindow() const
-    address = self.uglySide.call(
-        'ritual_ZNK23QOpenGLCompositorWindow12sourceWindowEv',
-    )
-    from ..QtGui import QWindow
-    return QWindow._cuteAt(address)
 
+  @abstract
   def textures(self) -> Optional[QPlatformTextureList]:
     """
-    Calls Qt's 'const QPlatformTextureList
-    *QOpenGLCompositorWindow::textures() const'.
+    Qt's 'const QPlatformTextureList *QOpenGLCompositorWindow::textures()
+    const', an abstract method: a class built on QOpenGLCompositorWindow
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglcompositorwindow.html#textures
@@ -174,17 +175,15 @@ class QOpenGLCompositorWindow(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QPlatformTextureList *QOpenGLCompositorWindow::textures() const
-    address = self.uglySide.call(
-        'ritual_ZNK23QOpenGLCompositorWindow8texturesEv',
-    )
-    from ..QtGui import QPlatformTextureList
-    return QPlatformTextureList._cuteAt(address)
 
+  @abstract
   def backingStore(self) -> Optional[QOpenGLCompositorBackingStore]:
     """
-    Calls Qt's 'QOpenGLCompositorBackingStore
-    *QOpenGLCompositorWindow::backingStore() const'.
+    Qt's 'QOpenGLCompositorBackingStore
+    *QOpenGLCompositorWindow::backingStore() const', an abstract method: a
+    class built on QOpenGLCompositorWindow writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglcompositorwindow.html#backingStore
@@ -196,13 +195,6 @@ class QOpenGLCompositorWindow(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QOpenGLCompositorBackingStore *QOpenGLCompositorWindow::backingStore()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK23QOpenGLCompositorWindow12backingStoreEv',
-    )
-    from . import QOpenGLCompositorBackingStore
-    return QOpenGLCompositorBackingStore._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,14 +202,17 @@ class QOpenGLCompositorWindow(CuteMixin, metaclass=MetaCute):
 
   @overload(QOpenGLCompositorBackingStore)
   @overload(NoneType)
+  @abstract
   def setBackingStore(
       self,
       backingStore: Optional[QOpenGLCompositorBackingStore],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QOpenGLCompositorWindow::setBackingStore(QOpenGLCompositorBackingStore
-    *backingStore)'.
+    *backingStore)', an abstract method: a class built on
+    QOpenGLCompositorWindow writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglcompositorwindow.html#setBackingStore
@@ -229,13 +224,6 @@ class QOpenGLCompositorWindow(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QOpenGLCompositorWindow::setBackingStore(
-    #      QOpenGLCompositorBackingStore *backingStore)
-    self.uglySide.call(
-        'ritual_ZN23QOpenGLCompositorWindow15setBackingStoreEP29QOpenGLComp'
-        'ositorBackingStore',
-        self._addressOf(backingStore),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

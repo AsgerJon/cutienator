@@ -99,6 +99,12 @@
     "ritual_get_19LogXLogYPolarDomain10m_logBaseY": ["double", "address"],
     "ritual_set_19LogXLogYPolarDomain10m_logBaseY": [
       "nothing", "address", "double"
+    ],
+    "ritual_own_ZNK19LogXLogYPolarDomain19toAngularCoordinateEdRb": [
+      "double", "address", "double", "address"
+    ],
+    "ritual_own_ZNK19LogXLogYPolarDomain18toRadialCoordinateEdRb": [
+      "double", "address", "double", "address"
     ]
   }
 }

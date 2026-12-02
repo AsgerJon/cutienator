@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -157,12 +157,6 @@ class OwnPropertyKeyIterator(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(WAIT['QV4.Object'])
-  @overload(NoneType)
-  @overload(WAIT['QV4.Object'], WAIT['QV4.Property'])
-  @overload(WAIT['QV4.Object'], NoneType)
-  @overload(NoneType, WAIT['QV4.Property'])
-  @overload(NoneType, NoneType)
   @overload(
       WAIT['QV4.Object'], WAIT['QV4.Property'],
       WAIT['QV4.PropertyAttributes'],
@@ -174,15 +168,19 @@ class OwnPropertyKeyIterator(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, WAIT['QV4.Property'], NoneType)
   @overload(NoneType, NoneType, WAIT['QV4.PropertyAttributes'])
   @overload(NoneType, NoneType, NoneType)
+  @abstract
   def next(
       self,
       o: Optional[QV4.Object],
-      p: Optional[QV4.Property] = None,
-      attrs: Optional[QV4.PropertyAttributes] = None,
+      p: Optional[QV4.Property],
+      attrs: Optional[QV4.PropertyAttributes],
   ) -> QV4.PropertyKey:
     """
-    Calls Qt's 'PropertyKey QV4::OwnPropertyKeyIterator::next(const Object
-    *o, Property *p, PropertyAttributes *attrs)'.
+    Qt's 'PropertyKey QV4::OwnPropertyKeyIterator::next(const Object *o,
+    Property *p, PropertyAttributes *attrs)', an abstract method: a class
+    built on OwnPropertyKeyIterator writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-ownpropertykeyiterator.html#next
@@ -196,11 +194,11 @@ class OwnPropertyKeyIterator(CuteMixin, metaclass=MetaCute):
 
     p : Optional[QV4.Property]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     attrs : Optional[QV4.PropertyAttributes]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     Returns
     -------
@@ -209,11 +207,3 @@ class OwnPropertyKeyIterator(CuteMixin, metaclass=MetaCute):
       A new cute QV4::PropertyKey around the copy Qt gave back. Python owns
       it.
     """
-    #  PropertyKey QV4::OwnPropertyKeyIterator::next(const Object *o,
-    #      Property *p, PropertyAttributes *attrs)
-    address = self.uglySide.call(
-        'ritual_ZN3QV422OwnPropertyKeyIterator4nextEPKNS_6ObjectEPNS_8Prope'
-        'rtyEPNS_18PropertyAttributesE',
-        self._addressOf(o), self._addressOf(p), self._addressOf(attrs),
-    )
-    return QV4.PropertyKey._cuteOwning(address)

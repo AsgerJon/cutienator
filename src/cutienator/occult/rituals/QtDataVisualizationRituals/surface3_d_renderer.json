@@ -386,6 +386,12 @@
     ],
     "ritual_set_17Surface3DRenderer20m_flipHorizontalGrid": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN17Surface3DRenderer15fixCameraTargetER9QVector3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN17Surface3DRenderer20getVisibleItemBoundsER9QVector3DS1_": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

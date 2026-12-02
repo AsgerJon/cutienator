@@ -74,6 +74,17 @@
     ],
     "ritual_set_26QCanvasImagePatternPrivate12serialNumber": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN26QCanvasImagePatternPrivateC1ERKS_": ["address", "address"],
+    "ritual_ZN26QCanvasImagePatternPrivateC1Ev": ["address"],
+    "ritual_own_ZN26QCanvasImagePatternPrivate5cloneEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK26QCanvasImagePatternPrivate6equalsERK19QCanvasBrushPrivate": [
+      "bool", "address", "address"
+    ],
+    "ritual_own_ZNK26QCanvasImagePatternPrivate11createPaintEP14QCanvasPainter": [
+      "address", "address", "address"
     ]
   }
 }

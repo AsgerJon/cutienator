@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..QtCore import QList
@@ -148,10 +148,14 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DCore.QNodeId'])
+  @abstract
   def lookupNode(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QNode]:
     """
-    Calls Qt's 'QNode
-    *Qt3DCore::QAbstractFrontEndNodeManager::lookupNode(QNodeId id) const'.
+    Qt's 'QNode *Qt3DCore::QAbstractFrontEndNodeManager::lookupNode(QNodeId
+    id) const', an abstract method: a class built on
+    QAbstractFrontEndNodeManager writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qabstractfrontendnodemanager.html
@@ -170,15 +174,6 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QNode *Qt3DCore::QAbstractFrontEndNodeManager::lookupNode(QNodeId id)
-    #      const
-    address = self._callAs(
-        'Qt3DCore::QAbstractFrontEndNodeManager',
-        'ritual_ZNK8Qt3DCore28QAbstractFrontEndNodeManager10lookupNodeENS_7'
-        'QNodeIdE',
-        self._valueOf(id),
-    )
-    return Qt3DCore.QNode._cuteAt(address)
 
   @overload(QList[WAIT['Qt3DCore.QNodeId']])
   def lookupNodes(

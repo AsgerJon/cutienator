@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -305,14 +305,17 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
 
   @overload(QMimeTypeXMLData, QString)
   @overload(QMimeTypeXMLData, NoneType)
+  @abstract
   def process(
       self,
       t: QMimeTypeXMLData,
       errorMessage: Optional[QString],
   ) -> bool:
     """
-    Calls Qt's 'bool QMimeTypeParserBase::process(const QMimeTypeXMLData &t,
-    QString *errorMessage)'.
+    Qt's 'bool QMimeTypeParserBase::process(const QMimeTypeXMLData &t,
+    QString *errorMessage)', an abstract method: a class built on
+    QMimeTypeParserBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmimetypeparserbase.html#process
 
@@ -327,24 +330,20 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QMimeTypeParserBase::process(const QMimeTypeXMLData &t, QString
-    #      *errorMessage)
-    return self.uglySide.call(
-        'ritual_ZN19QMimeTypeParserBase7processERK16QMimeTypeXMLDataP7QStri'
-        'ng',
-        self._valueOf(t), self._addressOf(errorMessage),
-    )
 
   @overload(QMimeGlobPattern, QString)
   @overload(QMimeGlobPattern, NoneType)
+  @abstract
   def process(
       self,
       t: QMimeGlobPattern,
       errorMessage: Optional[QString],
   ) -> bool:
     """
-    Calls Qt's 'bool QMimeTypeParserBase::process(const QMimeGlobPattern &t,
-    QString *errorMessage)'.
+    Qt's 'bool QMimeTypeParserBase::process(const QMimeGlobPattern &t,
+    QString *errorMessage)', an abstract method: a class built on
+    QMimeTypeParserBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmimetypeparserbase.html#process
 
@@ -359,19 +358,15 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QMimeTypeParserBase::process(const QMimeGlobPattern &t, QString
-    #      *errorMessage)
-    return self.uglySide.call(
-        'ritual_ZN19QMimeTypeParserBase7processERK16QMimeGlobPatternP7QStri'
-        'ng',
-        self._valueOf(t), self._addressOf(errorMessage),
-    )
 
   @overload(str, str)
+  @abstract
   def processParent(self, child: str, parent: str) -> None:
     """
-    Calls Qt's 'void QMimeTypeParserBase::processParent(const QString &child,
-    const QString &parent)'.
+    Qt's 'void QMimeTypeParserBase::processParent(const QString &child, const
+    QString &parent)', an abstract method: a class built on
+    QMimeTypeParserBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmimetypeparserbase.html#processParent
@@ -385,18 +380,15 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
     parent : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QMimeTypeParserBase::processParent(const QString &child, const
-    #      QString &parent)
-    self.uglySide.call(
-        'ritual_ZN19QMimeTypeParserBase13processParentERK7QStringS2_',
-        child, parent,
-    )
 
   @overload(str, str)
+  @abstract
   def processAlias(self, alias: str, name: str) -> None:
     """
-    Calls Qt's 'void QMimeTypeParserBase::processAlias(const QString &alias,
-    const QString &name)'.
+    Qt's 'void QMimeTypeParserBase::processAlias(const QString &alias, const
+    QString &name)', an abstract method: a class built on QMimeTypeParserBase
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmimetypeparserbase.html#processAlias
@@ -410,18 +402,15 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QMimeTypeParserBase::processAlias(const QString &alias, const
-    #      QString &name)
-    self.uglySide.call(
-        'ritual_ZN19QMimeTypeParserBase12processAliasERK7QStringS2_',
-        alias, name,
-    )
 
   @overload(QMimeMagicRuleMatcher)
+  @abstract
   def processMagicMatcher(self, matcher: QMimeMagicRuleMatcher) -> None:
     """
-    Calls Qt's 'void QMimeTypeParserBase::processMagicMatcher(const
-    QMimeMagicRuleMatcher &matcher)'.
+    Qt's 'void QMimeTypeParserBase::processMagicMatcher(const
+    QMimeMagicRuleMatcher &matcher)', an abstract method: a class built on
+    QMimeTypeParserBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmimetypeparserbase.html#processMagicMatcher
@@ -433,13 +422,6 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QMimeMagicRuleMatcher, which
       stays Python's own.
     """
-    #  void QMimeTypeParserBase::processMagicMatcher(const
-    #      QMimeMagicRuleMatcher &matcher)
-    self.uglySide.call(
-        'ritual_ZN19QMimeTypeParserBase19processMagicMatcherERK21QMimeMagic'
-        'RuleMatcher',
-        self._valueOf(matcher),
-    )
 
   @staticmethod
   def parse(*__, **_) -> Never:

@@ -1242,11 +1242,14 @@ class QQuickPathRectangle(QQuickCurve):
     """
     #  void QQuickPathRectangle::addToPath(QPainterPath &path, const
     #      QQuickPathData &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN19QQuickPathRectangle9addToPathER12QPainterPathRK14QQuick'
-        'PathData',
-        self._addressOf(path), self._valueOf(data),
-    )
+        'PathData')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QQuickPathRectangle9addToPathER12QPainterPathRK14'
+          'QQuickPathData')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(data))
 
   def widthChanged(self) -> None:
     """

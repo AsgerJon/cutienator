@@ -555,11 +555,14 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
     """
     #  void QLogValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter
     #      &copy) const
-    self.uglySide.call(
+    ritual = (
         'ritual_ZNK24QLogValue3DAxisFormatter12populateCopyER21QValue3DAxis'
-        'Formatter',
-        self._addressOf(copy),
-    )
+        'Formatter')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK24QLogValue3DAxisFormatter12populateCopyER21QValue'
+          '3DAxisFormatter')
+    self.uglySide.call(ritual, self._addressOf(copy))
 
   def dptr(self) -> Optional[QLogValue3DAxisFormatterPrivate]:
     """

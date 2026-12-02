@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -270,10 +270,13 @@ class TlsCryptograph(QObject):
     from . import QSslError
     return QList[QSslError]._cuteOwning(address)
 
+  @abstract
   def sessionCipher(self) -> QSslCipher:
     """
-    Calls Qt's 'QSslCipher QTlsPrivate::TlsCryptograph::sessionCipher()
-    const'.
+    Qt's 'QSslCipher QTlsPrivate::TlsCryptograph::sessionCipher() const', an
+    abstract method: a class built on TlsCryptograph writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-tlscryptograph.html#sessionCipher
@@ -284,17 +287,14 @@ class TlsCryptograph(QObject):
     QSslCipher
       A new cute QSslCipher around the copy Qt gave back. Python owns it.
     """
-    #  QSslCipher QTlsPrivate::TlsCryptograph::sessionCipher() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate14TlsCryptograph13sessionCipherEv',
-    )
-    from . import QSslCipher
-    return QSslCipher._cuteOwning(address)
 
+  @abstract
   def sessionProtocol(self) -> QSsl.SslProtocol:
     """
-    Calls Qt's 'QSsl::SslProtocol
-    QTlsPrivate::TlsCryptograph::sessionProtocol() const'.
+    Qt's 'QSsl::SslProtocol QTlsPrivate::TlsCryptograph::sessionProtocol()
+    const', an abstract method: a class built on TlsCryptograph writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-tlscryptograph.html#sessionProtocol
@@ -307,10 +307,6 @@ class TlsCryptograph(QObject):
       no name it is the member without a name that 'QSsl.SslProtocol(number)'
       gives.
     """
-    #  QSsl::SslProtocol QTlsPrivate::TlsCryptograph::sessionProtocol() const
-    return QSsl.SslProtocol(self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate14TlsCryptograph15sessionProtocolEv',
-    ))
 
   def hasUndecryptedData(self) -> bool:
     """
@@ -441,14 +437,17 @@ class TlsCryptograph(QObject):
   @overload(QSslSocket, NoneType)
   @overload(NoneType, QSslSocketPrivate)
   @overload(NoneType, NoneType)
+  @abstract
   def init(
       self,
       q: Optional[QSslSocket],
       d: Optional[QSslSocketPrivate],
   ) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::TlsCryptograph::init(QSslSocket *q,
-    QSslSocketPrivate *d)'.
+    Qt's 'void QTlsPrivate::TlsCryptograph::init(QSslSocket *q,
+    QSslSocketPrivate *d)', an abstract method: a class built on
+    TlsCryptograph writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-tlscryptograph.html#init
@@ -464,49 +463,42 @@ class TlsCryptograph(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QTlsPrivate::TlsCryptograph::init(QSslSocket *q,
-    #      QSslSocketPrivate *d)
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate14TlsCryptograph4initEP10QSslSocketP17QSslSo'
-        'cketPrivate',
-        self._addressOf(q), self._addressOf(d),
-    )
 
+  @abstract
   def startClientEncryption(self) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::TlsCryptograph::startClientEncryption()'.
+    Qt's 'void QTlsPrivate::TlsCryptograph::startClientEncryption()', an
+    abstract method: a class built on TlsCryptograph writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-tlscryptograph.html
     """
-    #  void QTlsPrivate::TlsCryptograph::startClientEncryption()
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate14TlsCryptograph21startClientEncryptionEv',
-    )
 
+  @abstract
   def startServerEncryption(self) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::TlsCryptograph::startServerEncryption()'.
+    Qt's 'void QTlsPrivate::TlsCryptograph::startServerEncryption()', an
+    abstract method: a class built on TlsCryptograph writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-tlscryptograph.html
     """
-    #  void QTlsPrivate::TlsCryptograph::startServerEncryption()
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate14TlsCryptograph21startServerEncryptionEv',
-    )
 
+  @abstract
   def continueHandshake(self) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::TlsCryptograph::continueHandshake()'.
+    Qt's 'void QTlsPrivate::TlsCryptograph::continueHandshake()', an abstract
+    method: a class built on TlsCryptograph writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-tlscryptograph.html#continueHandshake
     """
-    #  void QTlsPrivate::TlsCryptograph::continueHandshake()
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate14TlsCryptograph17continueHandshakeEv',
-    )
 
   def enableHandshakeContinuation(self) -> None:
     """
@@ -526,29 +518,29 @@ class TlsCryptograph(QObject):
           'nuationEv')
     self.uglySide.call(ritual)
 
+  @abstract
   def disconnectFromHost(self) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::TlsCryptograph::disconnectFromHost()'.
+    Qt's 'void QTlsPrivate::TlsCryptograph::disconnectFromHost()', an
+    abstract method: a class built on TlsCryptograph writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-tlscryptograph.html#disconnectFromHost
     """
-    #  void QTlsPrivate::TlsCryptograph::disconnectFromHost()
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate14TlsCryptograph18disconnectFromHostEv',
-    )
 
+  @abstract
   def disconnected(self) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::TlsCryptograph::disconnected()'.
+    Qt's 'void QTlsPrivate::TlsCryptograph::disconnected()', an abstract
+    method: a class built on TlsCryptograph writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-tlscryptograph.html#disconnected
     """
-    #  void QTlsPrivate::TlsCryptograph::disconnected()
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate14TlsCryptograph12disconnectedEv',
-    )
 
   def cancelCAFetch(self) -> None:
     """
@@ -563,15 +555,17 @@ class TlsCryptograph(QObject):
       ritual = 'ritual_own_ZN11QTlsPrivate14TlsCryptograph13cancelCAFetchEv'
     self.uglySide.call(ritual)
 
+  @abstract
   def transmit(self) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::TlsCryptograph::transmit()'.
+    Qt's 'void QTlsPrivate::TlsCryptograph::transmit()', an abstract method:
+    a class built on TlsCryptograph writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-tlscryptograph.html#transmit
     """
-    #  void QTlsPrivate::TlsCryptograph::transmit()
-    self.uglySide.call('ritual_ZN11QTlsPrivate14TlsCryptograph8transmitEv')
 
   @staticmethod
   def checkSettingSslContext(*__, **_) -> Never:

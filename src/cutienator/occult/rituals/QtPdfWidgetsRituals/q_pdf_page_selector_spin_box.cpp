@@ -61,6 +61,13 @@ inline void QPdfPageSelectorSpinBox::documentStatusChanged()
         setValue(0);
     }
 }
+
+//  from ../qtwebengine/src/pdfwidgets/qpdfpageselector.cpp, line 162, as _ZNK23QPdfPageSelectorSpinBox8validateER7QStringRi
+inline QValidator::State QPdfPageSelectorSpinBox::validate(QString &text, int &pos) const
+{
+    Q_UNUSED(pos);
+    return valueFromText(text) >= 0 ? QValidator::Acceptable : QValidator::Intermediate;
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QPdfPageSelectorSpinBox may call these functions of it.
@@ -68,6 +75,7 @@ inline void QPdfPageSelectorSpinBox::documentStatusChanged()
 struct OwnQPdfPageSelectorSpinBox : QPdfPageSelectorSpinBox {
   using QPdfPageSelectorSpinBox::valueFromText;
   using QPdfPageSelectorSpinBox::textFromValue;
+  using QPdfPageSelectorSpinBox::validate;
 };
 
 //  A QPdfPageSelectorSpinBox that Python can take functions over in. Every QPdfPageSelectorSpinBox
@@ -79,140 +87,146 @@ typedef int (*CuteQPdfPageSelectorSpinBoxCall0)(const void *, const QString *, i
 #if QT_CONFIG(spinbox)
 typedef QString * (*CuteQPdfPageSelectorSpinBoxCall1)(const void *, int, int *);
 #endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+typedef int (*CuteQPdfPageSelectorSpinBoxCall2)(const void *, QString *, int *, int *);
+#endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
-typedef bool (*CuteQPdfPageSelectorSpinBoxCall2)(const void *, QEvent *, int *);
+typedef bool (*CuteQPdfPageSelectorSpinBoxCall3)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
-typedef const QSize * (*CuteQPdfPageSelectorSpinBoxCall3)(const void *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall4)(const void *, QString *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef const QSize * (*CuteQPdfPageSelectorSpinBoxCall4)(const void *, int *);
+typedef const QSize * (*CuteQPdfPageSelectorSpinBoxCall5)(const void *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef const QVariant * (*CuteQPdfPageSelectorSpinBoxCall5)(const void *, int, int *);
+typedef const QSize * (*CuteQPdfPageSelectorSpinBoxCall6)(const void *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall6)(const void *, int, int *);
+typedef const QVariant * (*CuteQPdfPageSelectorSpinBoxCall7)(const void *, int, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall7)(const void *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall8)(const void *, int, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall8)(const void *, QResizeEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall9)(const void *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall9)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall10)(const void *, QResizeEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall10)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall11)(const void *, QKeyEvent *, int *);
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+typedef void (*CuteQPdfPageSelectorSpinBoxCall12)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(wheelevent)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall11)(const void *, QWheelEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall13)(const void *, QWheelEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(wheelevent)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall12)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall14)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall13)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall15)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(spinbox)
 #if QT_CONFIG(contextmenu)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall14)(const void *, QContextMenuEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall16)(const void *, QContextMenuEvent *, int *);
 #endif  // QT_CONFIG(contextmenu)
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall15)(const void *, QEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall17)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall16)(const void *, QCloseEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall18)(const void *, QCloseEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall17)(const void *, QHideEvent *, int *);
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall18)(const void *, QMouseEvent *, int *);
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall19)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall19)(const void *, QHideEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
 typedef void (*CuteQPdfPageSelectorSpinBoxCall20)(const void *, QMouseEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+typedef void (*CuteQPdfPageSelectorSpinBoxCall21)(const void *, QMouseEvent *, int *);
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+typedef void (*CuteQPdfPageSelectorSpinBoxCall22)(const void *, QMouseEvent *, int *);
+#endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall21)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall23)(const void *, QTimerEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall22)(const void *, QPaintEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall24)(const void *, QPaintEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall23)(const void *, QShowEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall25)(const void *, QShowEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall24)(const void *, QStyleOptionSpinBox *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall26)(const void *, QStyleOptionSpinBox *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef int (*CuteQPdfPageSelectorSpinBoxCall25)(const void *, int *);
+typedef int (*CuteQPdfPageSelectorSpinBoxCall27)(const void *, int *);
 #endif  // QT_CONFIG(spinbox)
-typedef int (*CuteQPdfPageSelectorSpinBoxCall26)(const void *, int *);
-typedef void (*CuteQPdfPageSelectorSpinBoxCall27)(const void *, bool, int *);
-typedef int (*CuteQPdfPageSelectorSpinBoxCall28)(const void *, int, int *);
-typedef bool (*CuteQPdfPageSelectorSpinBoxCall29)(const void *, int *);
-typedef void * (*CuteQPdfPageSelectorSpinBoxCall30)(const void *, int *);
-typedef void (*CuteQPdfPageSelectorSpinBoxCall31)(const void *, QMouseEvent *, int *);
-typedef void (*CuteQPdfPageSelectorSpinBoxCall32)(const void *, QEnterEvent *, int *);
-typedef void (*CuteQPdfPageSelectorSpinBoxCall33)(const void *, QEvent *, int *);
-typedef void (*CuteQPdfPageSelectorSpinBoxCall34)(const void *, QMoveEvent *, int *);
+typedef int (*CuteQPdfPageSelectorSpinBoxCall28)(const void *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall29)(const void *, bool, int *);
+typedef int (*CuteQPdfPageSelectorSpinBoxCall30)(const void *, int, int *);
+typedef bool (*CuteQPdfPageSelectorSpinBoxCall31)(const void *, int *);
+typedef void * (*CuteQPdfPageSelectorSpinBoxCall32)(const void *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall33)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall34)(const void *, QEnterEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall35)(const void *, QEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall36)(const void *, QMoveEvent *, int *);
 #if QT_CONFIG(tabletevent)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall35)(const void *, QTabletEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall37)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall36)(const void *, QActionEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall38)(const void *, QActionEvent *, int *);
 #endif  // !defined(QT_NO_ACTION)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall37)(const void *, QDragEnterEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall39)(const void *, QDragEnterEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall38)(const void *, QDragMoveEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall40)(const void *, QDragMoveEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall39)(const void *, QDragLeaveEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall41)(const void *, QDragLeaveEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall40)(const void *, QDropEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall42)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
-typedef int (*CuteQPdfPageSelectorSpinBoxCall41)(const void *, int, int *);
-typedef void (*CuteQPdfPageSelectorSpinBoxCall42)(const void *, QPainter *, int *);
-typedef void * (*CuteQPdfPageSelectorSpinBoxCall43)(const void *, QPoint *, int *);
-typedef void * (*CuteQPdfPageSelectorSpinBoxCall44)(const void *, int *);
-typedef void (*CuteQPdfPageSelectorSpinBoxCall45)(const void *, QInputMethodEvent *, int *);
-typedef bool (*CuteQPdfPageSelectorSpinBoxCall46)(const void *, bool, int *);
+typedef int (*CuteQPdfPageSelectorSpinBoxCall43)(const void *, int, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall44)(const void *, QPainter *, int *);
+typedef void * (*CuteQPdfPageSelectorSpinBoxCall45)(const void *, QPoint *, int *);
+typedef void * (*CuteQPdfPageSelectorSpinBoxCall46)(const void *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall47)(const void *, QInputMethodEvent *, int *);
+typedef bool (*CuteQPdfPageSelectorSpinBoxCall48)(const void *, bool, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPdfPageSelectorSpinBoxCall47)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQPdfPageSelectorSpinBoxCall49)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall48)(const void *, QChildEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall50)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall49)(const void *, QEvent *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall51)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall50)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall52)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPdfPageSelectorSpinBoxCall51)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPdfPageSelectorSpinBoxCall53)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQPdfPageSelectorSpinBox : public QPdfPageSelectorSpinBox {
 public:
   using QPdfPageSelectorSpinBox::QPdfPageSelectorSpinBox;
-  void *taken[52] = {};
+  void *taken[54] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(spinbox)
@@ -227,79 +241,91 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox8validateER7QStringRi")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[2] = call;
+      taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK7QWidget8sizeHintEv")) {
-      taken[3] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK7QWidget15minimumSizeHintEv")) {
+    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox5fixupER7QString")) {
       taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZNK7QWidget8sizeHintEv")) {
       taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN16QAbstractSpinBox6stepByEi")) {
+    if (!std::strcmp(key, "_ZNK7QWidget15minimumSizeHintEv")) {
       taken[6] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN16QAbstractSpinBox5clearEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget11resizeEventEP12QResizeEvent")) {
+    if (!std::strcmp(key, "_ZN16QAbstractSpinBox6stepByEi")) {
       taken[8] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget13keyPressEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN16QAbstractSpinBox5clearEv")) {
       taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget11resizeEventEP12QResizeEvent")) {
       taken[10] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN7QWidget13keyPressEventEP9QKeyEvent")) {
+      taken[11] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
+      taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(wheelevent)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QWidget10wheelEventEP11QWheelEvent")) {
-      taken[11] = call;
+      taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(wheelevent)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QWidget12focusInEventEP11QFocusEvent")) {
-      taken[12] = call;
+      taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QWidget13focusOutEventEP11QFocusEvent")) {
-      taken[13] = call;
+      taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
@@ -307,7 +333,7 @@ public:
 #if QT_CONFIG(spinbox)
 #if QT_CONFIG(contextmenu)
     if (!std::strcmp(key, "_ZN7QWidget16contextMenuEventEP17QContextMenuEvent")) {
-      taken[14] = call;
+      taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(contextmenu)
@@ -315,195 +341,195 @@ public:
 #endif  // !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
-      taken[15] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
-      taken[16] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget15mousePressEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget17mouseReleaseEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget14mouseMoveEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget15mousePressEventEP11QMouseEvent")) {
       taken[20] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN7QWidget17mouseReleaseEventEP11QMouseEvent")) {
+      taken[21] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN7QWidget14mouseMoveEventEP11QMouseEvent")) {
+      taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[21] = call;
+      taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QWidget10paintEventEP11QPaintEvent")) {
-      taken[22] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget9showEventEP10QShowEvent")) {
-      taken[23] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox15initStyleOptionEP19QStyleOptionSpinBox")) {
       taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox11stepEnabledEv")) {
+    if (!std::strcmp(key, "_ZN7QWidget9showEventEP10QShowEvent")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox15initStyleOptionEP19QStyleOptionSpinBox")) {
       taken[26] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox11stepEnabledEv")) {
       taken[27] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
+#endif  // QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
       taken[28] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
+    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
       taken[29] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
       taken[30] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
       taken[31] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
       taken[34] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
+      taken[35] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
+      taken[36] = call;
       return true;
     }
 #if QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWidget11tabletEventEP12QTabletEvent")) {
-      taken[35] = call;
+      taken[37] = call;
       return true;
     }
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
     if (!std::strcmp(key, "_ZN7QWidget11actionEventEP12QActionEvent")) {
-      taken[36] = call;
+      taken[38] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ACTION)
 #if QT_CONFIG(draganddrop)
     if (!std::strcmp(key, "_ZN7QWidget14dragEnterEventEP15QDragEnterEvent")) {
-      taken[37] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(draganddrop)
-#if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget13dragMoveEventEP14QDragMoveEvent")) {
-      taken[38] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(draganddrop)
-#if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget14dragLeaveEventEP15QDragLeaveEvent")) {
       taken[39] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget9dropEventEP10QDropEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget13dragMoveEventEP14QDragMoveEvent")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+#if QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN7QWidget14dragLeaveEventEP15QDragLeaveEvent")) {
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+#endif  // QT_CONFIG(draganddrop)
+#if QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN7QWidget9dropEventEP10QDropEvent")) {
       taken[42] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+#endif  // QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[43] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[44] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[45] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
       taken[46] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+      taken[47] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+      taken[48] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[47] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[48] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[49] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[50] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[51] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[52] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[53] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -540,13 +566,27 @@ public:
   }
 #endif  // QT_CONFIG(spinbox)
 
+#if QT_CONFIG(spinbox)
+  //  QValidator::State QPdfPageSelectorSpinBox::validate(QString &text,
+  //      int &pos) const
+  QValidator::State validate(QString &text, int &pos) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQPdfPageSelectorSpinBoxCall2 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall2>(taken[2]);
+      int given = call(this, &text, &pos, &handled);
+      if (handled) return static_cast<QValidator::State>(given);
+    }
+    return QPdfPageSelectorSpinBox::validate(text, pos);
+  }
+#endif  // QT_CONFIG(spinbox)
+
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
   //  bool QSpinBox::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall2 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall2>(taken[2]);
+      CuteQPdfPageSelectorSpinBoxCall3 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall3>(taken[3]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -556,11 +596,24 @@ public:
 #endif  // !defined(QT_NO_QOBJECT)
 
 #if QT_CONFIG(spinbox)
+  //  void QSpinBox::fixup(QString &str) const
+  void fixup(QString &str) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQPdfPageSelectorSpinBoxCall4 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall4>(taken[4]);
+      call(this, &str, &handled);
+      if (handled) return;
+    }
+    QSpinBox::fixup(str);
+  }
+#endif  // QT_CONFIG(spinbox)
+
+#if QT_CONFIG(spinbox)
   //  QSize QAbstractSpinBox::sizeHint() const
   QSize sizeHint() const override {
-    if (taken[3]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall3 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall3>(taken[3]);
+      CuteQPdfPageSelectorSpinBoxCall5 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall5>(taken[5]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -571,9 +624,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  QSize QAbstractSpinBox::minimumSizeHint() const
   QSize minimumSizeHint() const override {
-    if (taken[4]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall4 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall4>(taken[4]);
+      CuteQPdfPageSelectorSpinBoxCall6 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall6>(taken[6]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -585,9 +638,9 @@ public:
   //  QVariant QAbstractSpinBox::inputMethodQuery(Qt::InputMethodQuery a0)
   //      const
   QVariant inputMethodQuery(Qt::InputMethodQuery a0) const override {
-    if (taken[5]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall5 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall5>(taken[5]);
+      CuteQPdfPageSelectorSpinBoxCall7 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall7>(taken[7]);
       const QVariant * given = call(this, static_cast<int>(a0), &handled);
       if (handled && given) return *given;
     }
@@ -598,9 +651,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::stepBy(int steps)
   void stepBy(int steps) override {
-    if (taken[6]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall6 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall6>(taken[6]);
+      CuteQPdfPageSelectorSpinBoxCall8 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall8>(taken[8]);
       call(this, steps, &handled);
       if (handled) return;
     }
@@ -611,9 +664,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::clear()
   void clear() override {
-    if (taken[7]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall7 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall7>(taken[7]);
+      CuteQPdfPageSelectorSpinBoxCall9 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall9>(taken[9]);
       call(this, &handled);
       if (handled) return;
     }
@@ -624,9 +677,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::resizeEvent(QResizeEvent *event)
   void resizeEvent(QResizeEvent *event) override {
-    if (taken[8]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall8 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall8>(taken[8]);
+      CuteQPdfPageSelectorSpinBoxCall10 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall10>(taken[10]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -637,9 +690,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
-    if (taken[9]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall9 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall9>(taken[9]);
+      CuteQPdfPageSelectorSpinBoxCall11 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -650,9 +703,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[10]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall10 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall10>(taken[10]);
+      CuteQPdfPageSelectorSpinBoxCall12 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -664,9 +717,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
-    if (taken[11]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall11 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall11>(taken[11]);
+      CuteQPdfPageSelectorSpinBoxCall13 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall13>(taken[13]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -678,9 +731,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
-    if (taken[12]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall12 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall12>(taken[12]);
+      CuteQPdfPageSelectorSpinBoxCall14 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall14>(taken[14]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -691,9 +744,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
-    if (taken[13]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall13 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall13>(taken[13]);
+      CuteQPdfPageSelectorSpinBoxCall15 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall15>(taken[15]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -706,9 +759,9 @@ public:
 #if QT_CONFIG(contextmenu)
   //  void QAbstractSpinBox::contextMenuEvent(QContextMenuEvent *event)
   void contextMenuEvent(QContextMenuEvent *event) override {
-    if (taken[14]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall14 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall14>(taken[14]);
+      CuteQPdfPageSelectorSpinBoxCall16 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall16>(taken[16]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -721,9 +774,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::changeEvent(QEvent *event)
   void changeEvent(QEvent *event) override {
-    if (taken[15]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall15 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall15>(taken[15]);
+      CuteQPdfPageSelectorSpinBoxCall17 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall17>(taken[17]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -734,9 +787,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
-    if (taken[16]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall16 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall16>(taken[16]);
+      CuteQPdfPageSelectorSpinBoxCall18 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall18>(taken[18]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -747,9 +800,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
-    if (taken[17]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall17 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall17>(taken[17]);
+      CuteQPdfPageSelectorSpinBoxCall19 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall19>(taken[19]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -760,9 +813,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
-    if (taken[18]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall18 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall18>(taken[18]);
+      CuteQPdfPageSelectorSpinBoxCall20 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall20>(taken[20]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -773,9 +826,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
-    if (taken[19]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall19 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall19>(taken[19]);
+      CuteQPdfPageSelectorSpinBoxCall21 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall21>(taken[21]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -786,9 +839,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
-    if (taken[20]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall20 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall20>(taken[20]);
+      CuteQPdfPageSelectorSpinBoxCall22 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall22>(taken[22]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -800,9 +853,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[21]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall21 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall21>(taken[21]);
+      CuteQPdfPageSelectorSpinBoxCall23 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall23>(taken[23]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -814,9 +867,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::paintEvent(QPaintEvent *event)
   void paintEvent(QPaintEvent *event) override {
-    if (taken[22]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall22 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall22>(taken[22]);
+      CuteQPdfPageSelectorSpinBoxCall24 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall24>(taken[24]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -827,9 +880,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
-    if (taken[23]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall23 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall23>(taken[23]);
+      CuteQPdfPageSelectorSpinBoxCall25 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall25>(taken[25]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -841,9 +894,9 @@ public:
   //  void QAbstractSpinBox::initStyleOption(QStyleOptionSpinBox *option)
   //      const
   void initStyleOption(QStyleOptionSpinBox *option) const override {
-    if (taken[24]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall24 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall24>(taken[24]);
+      CuteQPdfPageSelectorSpinBoxCall26 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall26>(taken[26]);
       call(this, option, &handled);
       if (handled) return;
     }
@@ -854,9 +907,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  StepEnabled QAbstractSpinBox::stepEnabled() const
   QAbstractSpinBox::StepEnabled stepEnabled() const override {
-    if (taken[25]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall25 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall25>(taken[25]);
+      CuteQPdfPageSelectorSpinBoxCall27 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall27>(taken[27]);
       int given = call(this, &handled);
       if (handled) return QFlags<QAbstractSpinBox::StepEnabledFlag>::fromInt(given);
     }
@@ -866,9 +919,9 @@ public:
 
   //  int QWidget::devType() const
   int devType() const override {
-    if (taken[26]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall26 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall26>(taken[26]);
+      CuteQPdfPageSelectorSpinBoxCall28 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall28>(taken[28]);
       int given = call(this, &handled);
       if (handled) return given;
     }
@@ -877,9 +930,9 @@ public:
 
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
-    if (taken[27]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall27 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall27>(taken[27]);
+      CuteQPdfPageSelectorSpinBoxCall29 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall29>(taken[29]);
       call(this, visible, &handled);
       if (handled) return;
     }
@@ -888,9 +941,9 @@ public:
 
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
-    if (taken[28]) {
+    if (taken[30]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall28 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall28>(taken[28]);
+      CuteQPdfPageSelectorSpinBoxCall30 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall30>(taken[30]);
       int given = call(this, a0, &handled);
       if (handled) return given;
     }
@@ -899,9 +952,9 @@ public:
 
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
-    if (taken[29]) {
+    if (taken[31]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall29 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall29>(taken[29]);
+      CuteQPdfPageSelectorSpinBoxCall31 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall31>(taken[31]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -910,9 +963,9 @@ public:
 
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
-    if (taken[30]) {
+    if (taken[32]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall30 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall30>(taken[30]);
+      CuteQPdfPageSelectorSpinBoxCall32 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall32>(taken[32]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPaintEngine *>(given);
     }
@@ -921,9 +974,9 @@ public:
 
   //  void QWidget::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
-    if (taken[31]) {
+    if (taken[33]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall31 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall31>(taken[31]);
+      CuteQPdfPageSelectorSpinBoxCall33 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall33>(taken[33]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -932,9 +985,9 @@ public:
 
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
-    if (taken[32]) {
+    if (taken[34]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall32 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall32>(taken[32]);
+      CuteQPdfPageSelectorSpinBoxCall34 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall34>(taken[34]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -943,9 +996,9 @@ public:
 
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
-    if (taken[33]) {
+    if (taken[35]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall33 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall33>(taken[33]);
+      CuteQPdfPageSelectorSpinBoxCall35 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall35>(taken[35]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -954,9 +1007,9 @@ public:
 
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
-    if (taken[34]) {
+    if (taken[36]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall34 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall34>(taken[34]);
+      CuteQPdfPageSelectorSpinBoxCall36 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall36>(taken[36]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -966,9 +1019,9 @@ public:
 #if QT_CONFIG(tabletevent)
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
-    if (taken[35]) {
+    if (taken[37]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall35 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall35>(taken[35]);
+      CuteQPdfPageSelectorSpinBoxCall37 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall37>(taken[37]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -979,9 +1032,9 @@ public:
 #if !defined(QT_NO_ACTION)
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
-    if (taken[36]) {
+    if (taken[38]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall36 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall36>(taken[36]);
+      CuteQPdfPageSelectorSpinBoxCall38 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall38>(taken[38]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -992,9 +1045,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
-    if (taken[37]) {
+    if (taken[39]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall37 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall37>(taken[37]);
+      CuteQPdfPageSelectorSpinBoxCall39 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall39>(taken[39]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1005,9 +1058,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
-    if (taken[38]) {
+    if (taken[40]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall38 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall38>(taken[38]);
+      CuteQPdfPageSelectorSpinBoxCall40 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall40>(taken[40]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1018,9 +1071,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
-    if (taken[39]) {
+    if (taken[41]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall39 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall39>(taken[39]);
+      CuteQPdfPageSelectorSpinBoxCall41 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall41>(taken[41]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1031,9 +1084,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
-    if (taken[40]) {
+    if (taken[42]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall40 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall40>(taken[40]);
+      CuteQPdfPageSelectorSpinBoxCall42 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall42>(taken[42]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1043,9 +1096,9 @@ public:
 
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[41]) {
+    if (taken[43]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall41 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall41>(taken[41]);
+      CuteQPdfPageSelectorSpinBoxCall43 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall43>(taken[43]);
       int given = call(this, static_cast<int>(a0), &handled);
       if (handled) return given;
     }
@@ -1054,9 +1107,9 @@ public:
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[42]) {
+    if (taken[44]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall42 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall42>(taken[42]);
+      CuteQPdfPageSelectorSpinBoxCall44 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall44>(taken[44]);
       call(this, painter, &handled);
       if (handled) return;
     }
@@ -1065,9 +1118,9 @@ public:
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[43]) {
+    if (taken[45]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall43 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall43>(taken[43]);
+      CuteQPdfPageSelectorSpinBoxCall45 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall45>(taken[45]);
       void * given = call(this, offset, &handled);
       if (handled) return static_cast<QPaintDevice *>(given);
     }
@@ -1076,9 +1129,9 @@ public:
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[44]) {
+    if (taken[46]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall44 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall44>(taken[44]);
+      CuteQPdfPageSelectorSpinBoxCall46 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall46>(taken[46]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPainter *>(given);
     }
@@ -1087,9 +1140,9 @@ public:
 
   //  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[45]) {
+    if (taken[47]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall45 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall45>(taken[45]);
+      CuteQPdfPageSelectorSpinBoxCall47 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall47>(taken[47]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -1098,9 +1151,9 @@ public:
 
   //  bool QWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[46]) {
+    if (taken[48]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall46 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall46>(taken[46]);
+      CuteQPdfPageSelectorSpinBoxCall48 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall48>(taken[48]);
       bool given = call(this, next, &handled);
       if (handled) return given;
     }
@@ -1110,9 +1163,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[47]) {
+    if (taken[49]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall47 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall47>(taken[47]);
+      CuteQPdfPageSelectorSpinBoxCall49 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall49>(taken[49]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -1123,9 +1176,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[48]) {
+    if (taken[50]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall48 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall48>(taken[48]);
+      CuteQPdfPageSelectorSpinBoxCall50 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall50>(taken[50]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1136,9 +1189,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[49]) {
+    if (taken[51]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall49 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall49>(taken[49]);
+      CuteQPdfPageSelectorSpinBoxCall51 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall51>(taken[51]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1149,9 +1202,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[50]) {
+    if (taken[52]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall50 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall50>(taken[50]);
+      CuteQPdfPageSelectorSpinBoxCall52 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall52>(taken[52]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1162,9 +1215,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[51]) {
+    if (taken[53]) {
       int handled = 0;
-      CuteQPdfPageSelectorSpinBoxCall51 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall51>(taken[51]);
+      CuteQPdfPageSelectorSpinBoxCall53 call = reinterpret_cast<CuteQPdfPageSelectorSpinBoxCall53>(taken[53]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1322,4 +1375,20 @@ void ritual_set_23QPdfPageSelectorSpinBox33m_documentStatusChangedConnection(
     QPdfPageSelectorSpinBox *self,
     const QMetaObject::Connection *value) {
   self->m_documentStatusChangedConnection = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QValidator::State QPdfPageSelectorSpinBox::validate(QString &text, int
+//      &pos) const
+extern "C" Q_DECL_EXPORT
+QValidator::State ritual_own_ZNK23QPdfPageSelectorSpinBox8validateER7QStringRi(
+    const QPdfPageSelectorSpinBox *self,
+    QString *text,
+    int *pos) {
+  return static_cast<const OwnQPdfPageSelectorSpinBox *>(self)->OwnQPdfPageSelectorSpinBox::validate(
+      *text,
+      *pos);
 }

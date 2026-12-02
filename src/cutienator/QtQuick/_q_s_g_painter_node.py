@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -206,9 +206,13 @@ class QSGPainterNode(QSGVisitableNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def toImage(self) -> QImage:
     """
-    Calls Qt's 'QImage QSGPainterNode::toImage() const'.
+    Qt's 'QImage QSGPainterNode::toImage() const', an abstract method: a
+    class built on QSGPainterNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgpainternode.html#toImage
 
@@ -218,14 +222,14 @@ class QSGPainterNode(QSGVisitableNode):
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
     """
-    #  QImage QSGPainterNode::toImage() const
-    address = self.uglySide.call('ritual_ZNK14QSGPainterNode7toImageEv')
-    from ..QtGui import QImage
-    return QImage._cuteOwning(address)
 
+  @abstract
   def texture(self) -> Optional[QSGTexture]:
     """
-    Calls Qt's 'QSGTexture *QSGPainterNode::texture() const'.
+    Qt's 'QSGTexture *QSGPainterNode::texture() const', an abstract method: a
+    class built on QSGPainterNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgpainternode.html#texture
 
@@ -236,24 +240,23 @@ class QSGPainterNode(QSGVisitableNode):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGTexture *QSGPainterNode::texture() const
-    address = self.uglySide.call('ritual_ZNK14QSGPainterNode7textureEv')
-    from . import QSGTexture
-    return QSGTexture._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQuickPaintedItem.RenderTarget)
+  @abstract
   def setPreferredRenderTarget(
       self,
       target: QQuickPaintedItem.RenderTarget,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QSGPainterNode::setPreferredRenderTarget(QQuickPaintedItem::RenderTarget
-    target)'.
+    target)', an abstract method: a class built on QSGPainterNode writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgpainternode.html#setPreferredRenderTarget
@@ -264,18 +267,15 @@ class QSGPainterNode(QSGVisitableNode):
     target : QQuickPaintedItem.RenderTarget
       Passed on as its number.
     """
-    #  void QSGPainterNode::setPreferredRenderTarget(QQuickPaintedItem::
-    #      RenderTarget target)
-    self.uglySide.call(
-        'ritual_ZN14QSGPainterNode24setPreferredRenderTargetEN17QQuickPaint'
-        'edItem12RenderTargetE',
-        target.value,
-    )
 
   @overload(QSize)
+  @abstract
   def setSize(self, size: QSize) -> None:
     """
-    Calls Qt's 'void QSGPainterNode::setSize(const QSize &size)'.
+    Qt's 'void QSGPainterNode::setSize(const QSize &size)', an abstract
+    method: a class built on QSGPainterNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgpainternode.html#setSize
 
@@ -285,39 +285,33 @@ class QSGPainterNode(QSGVisitableNode):
     size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
-    #  void QSGPainterNode::setSize(const QSize &size)
-    self.uglySide.call(
-        'ritual_ZN14QSGPainterNode7setSizeERK5QSize', self._valueOf(size),
-    )
 
-  @overload()
   @overload(QRect)
-  def setDirty(self, dirtyRect: Optional[QRect] = None) -> None:
+  @abstract
+  def setDirty(self, dirtyRect: QRect) -> None:
     """
-    Calls Qt's 'void QSGPainterNode::setDirty(const QRect &dirtyRect)'.
+    Qt's 'void QSGPainterNode::setDirty(const QRect &dirtyRect)', an abstract
+    method: a class built on QSGPainterNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgpainternode.html#setDirty
 
     Parameters
     ----------
 
-    dirtyRect : Optional[QRect]
+    dirtyRect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
-      May be left out, as in Qt: a new 'QRect()' is then passed on.
     """
-    #  void QSGPainterNode::setDirty(const QRect &dirtyRect)
-    if dirtyRect is None:
-      from ..QtCore import QRect
-      dirtyRect = QRect()
-    self.uglySide.call(
-        'ritual_ZN14QSGPainterNode8setDirtyERK5QRect',
-        self._valueOf(dirtyRect),
-    )
 
   @overload(bool)
+  @abstract
   def setOpaquePainting(self, opaque: bool) -> None:
     """
-    Calls Qt's 'void QSGPainterNode::setOpaquePainting(bool opaque)'.
+    Qt's 'void QSGPainterNode::setOpaquePainting(bool opaque)', an abstract
+    method: a class built on QSGPainterNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgpainternode.html#setOpaquePainting
@@ -328,16 +322,15 @@ class QSGPainterNode(QSGVisitableNode):
     opaque : bool
       Passed on as it is.
     """
-    #  void QSGPainterNode::setOpaquePainting(bool opaque)
-    self.uglySide.call(
-        'ritual_ZN14QSGPainterNode17setOpaquePaintingEb', opaque,
-    )
 
   @overload(bool)
+  @abstract
   def setLinearFiltering(self, linearFiltering: bool) -> None:
     """
-    Calls Qt's 'void QSGPainterNode::setLinearFiltering(bool
-    linearFiltering)'.
+    Qt's 'void QSGPainterNode::setLinearFiltering(bool linearFiltering)', an
+    abstract method: a class built on QSGPainterNode writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgpainternode.html#setLinearFiltering
@@ -348,15 +341,15 @@ class QSGPainterNode(QSGVisitableNode):
     linearFiltering : bool
       Passed on as it is.
     """
-    #  void QSGPainterNode::setLinearFiltering(bool linearFiltering)
-    self.uglySide.call(
-        'ritual_ZN14QSGPainterNode18setLinearFilteringEb', linearFiltering,
-    )
 
   @overload(bool)
+  @abstract
   def setMipmapping(self, mipmapping: bool) -> None:
     """
-    Calls Qt's 'void QSGPainterNode::setMipmapping(bool mipmapping)'.
+    Qt's 'void QSGPainterNode::setMipmapping(bool mipmapping)', an abstract
+    method: a class built on QSGPainterNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgpainternode.html#setMipmapping
 
@@ -366,15 +359,15 @@ class QSGPainterNode(QSGVisitableNode):
     mipmapping : bool
       Passed on as it is.
     """
-    #  void QSGPainterNode::setMipmapping(bool mipmapping)
-    self.uglySide.call(
-        'ritual_ZN14QSGPainterNode13setMipmappingEb', mipmapping,
-    )
 
   @overload(bool)
+  @abstract
   def setSmoothPainting(self, s: bool) -> None:
     """
-    Calls Qt's 'void QSGPainterNode::setSmoothPainting(bool s)'.
+    Qt's 'void QSGPainterNode::setSmoothPainting(bool s)', an abstract
+    method: a class built on QSGPainterNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgpainternode.html#setSmoothPainting
@@ -385,13 +378,15 @@ class QSGPainterNode(QSGVisitableNode):
     s : bool
       Passed on as it is.
     """
-    #  void QSGPainterNode::setSmoothPainting(bool s)
-    self.uglySide.call('ritual_ZN14QSGPainterNode17setSmoothPaintingEb', s)
 
   @overload(QColor)
+  @abstract
   def setFillColor(self, c: QColor) -> None:
     """
-    Calls Qt's 'void QSGPainterNode::setFillColor(const QColor &c)'.
+    Qt's 'void QSGPainterNode::setFillColor(const QColor &c)', an abstract
+    method: a class built on QSGPainterNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgpainternode.html#setFillColor
 
@@ -402,16 +397,15 @@ class QSGPainterNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QSGPainterNode::setFillColor(const QColor &c)
-    self.uglySide.call(
-        'ritual_ZN14QSGPainterNode12setFillColorERK6QColor',
-        self._valueOf(c),
-    )
 
   @overload(float)
+  @abstract
   def setContentsScale(self, s: float) -> None:
     """
-    Calls Qt's 'void QSGPainterNode::setContentsScale(qreal s)'.
+    Qt's 'void QSGPainterNode::setContentsScale(qreal s)', an abstract
+    method: a class built on QSGPainterNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgpainternode.html#setContentsScale
@@ -422,13 +416,15 @@ class QSGPainterNode(QSGVisitableNode):
     s : float
       Passed on as it is.
     """
-    #  void QSGPainterNode::setContentsScale(qreal s)
-    self.uglySide.call('ritual_ZN14QSGPainterNode16setContentsScaleEd', s)
 
   @overload(bool)
+  @abstract
   def setFastFBOResizing(self, dynamic: bool) -> None:
     """
-    Calls Qt's 'void QSGPainterNode::setFastFBOResizing(bool dynamic)'.
+    Qt's 'void QSGPainterNode::setFastFBOResizing(bool dynamic)', an abstract
+    method: a class built on QSGPainterNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgpainternode.html#setFastFBOResizing
@@ -439,15 +435,15 @@ class QSGPainterNode(QSGVisitableNode):
     dynamic : bool
       Passed on as it is.
     """
-    #  void QSGPainterNode::setFastFBOResizing(bool dynamic)
-    self.uglySide.call(
-        'ritual_ZN14QSGPainterNode18setFastFBOResizingEb', dynamic,
-    )
 
   @overload(QSize)
+  @abstract
   def setTextureSize(self, size: QSize) -> None:
     """
-    Calls Qt's 'void QSGPainterNode::setTextureSize(const QSize &size)'.
+    Qt's 'void QSGPainterNode::setTextureSize(const QSize &size)', an
+    abstract method: a class built on QSGPainterNode writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgpainternode.html#setTextureSize
 
@@ -457,11 +453,6 @@ class QSGPainterNode(QSGVisitableNode):
     size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
-    #  void QSGPainterNode::setTextureSize(const QSize &size)
-    self.uglySide.call(
-        'ritual_ZN14QSGPainterNode14setTextureSizeERK5QSize',
-        self._valueOf(size),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -508,14 +499,15 @@ class QSGPainterNode(QSGVisitableNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def update(self) -> None:
     """
-    Calls Qt's 'void QSGPainterNode::update()'.
+    Qt's 'void QSGPainterNode::update()', an abstract method: a class built
+    on QSGPainterNode writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgpainternode.html#update
     """
-    #  void QSGPainterNode::update()
-    self.uglySide.call('ritual_ZN14QSGPainterNode6updateEv')
 
   @overload(QSGNodeVisitorEx)
   @overload(NoneType)

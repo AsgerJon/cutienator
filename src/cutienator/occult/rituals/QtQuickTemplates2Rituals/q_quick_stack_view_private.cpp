@@ -606,6 +606,391 @@ inline void QQuickStackViewPrivate::depthChange(int newDepth, int oldDepth)
     if (newDepth == 0 || oldDepth == 0)
         emit q->emptyChanged();
 }
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstacktransition.cpp, line 45, as local:qquickstacktransition.cpp:enterTransition
+static QQuickStackTransition enterTransition(QQuickStackView::Operation operation, QQuickStackElement *element, QQuickStackView *view)
+{
+    QQuickStackTransition st;
+    st.status = QQuickStackView::Activating;
+    st.element = element;
+
+    const QQuickItemViewTransitioner *transitioner = QQuickStackViewPrivate::get(view)->transitioner;
+
+    switch (operation) {
+    case QQuickStackView::PushTransition:
+        st.target = true;
+        st.type = QQuickItemViewTransitioner::AddTransition;
+        st.viewBounds = view->boundingRect();
+        if (transitioner)
+            st.transition = transitioner->addTransition;
+        break;
+    case QQuickStackView::ReplaceTransition:
+        st.target = true;
+        st.type = QQuickItemViewTransitioner::MoveTransition;
+        st.viewBounds = view->boundingRect();
+        if (transitioner)
+            st.transition = transitioner->moveTransition;
+        break;
+    case QQuickStackView::PopTransition:
+        st.type = QQuickItemViewTransitioner::RemoveTransition;
+        if (transitioner)
+            st.transition = transitioner->removeDisplacedTransition;
+        break;
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+
+    return st;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackview_p.cpp, line 180, as local:qquickstackview_p.cpp:resolvedUrl@180
+static QString resolvedUrl(const QString &str, const QQmlRefPointer<QQmlContextData> &context)
+{
+    QUrl url(str);
+    if (url.isRelative())
+        return context->resolvedUrl(url).toString();
+    return str;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackelement.cpp, line 115, as _ZN18QQuickStackElement10fromObjectEP7QObjectP15QQuickStackViewP7QString
+inline QQuickStackElement *QQuickStackElement::fromObject(QObject *object, QQuickStackView *view, QString *error)
+{
+    Q_UNUSED(view);
+    QQmlComponent *component = qobject_cast<QQmlComponent *>(object);
+    QQuickItem *item = qobject_cast<QQuickItem *>(object);
+    if (!component && !item) {
+        *error = QQmlMetaType::prettyTypeName(object) + QStringLiteral(" is not supported. Must be Item or Component.");
+        return nullptr;
+    }
+
+    QQuickStackElement *element = new QQuickStackElement;
+    element->component = qobject_cast<QQmlComponent *>(object);
+#if QT_CONFIG(quick_viewtransitions)
+    element->item = qobject_cast<QQuickItem *>(object);
+    if (element->item)
+        element->originalParent = element->item->parentItem();
+#endif
+    return element;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackelement.cpp, line 97, as _ZN18QQuickStackElement10fromStringEP10QQmlEngineRK7QStringP15QQuickStackViewPS2_
+inline QQuickStackElement *QQuickStackElement::fromString(
+        QQmlEngine *engine, const QString &str, QQuickStackView *view, QString *error)
+{
+    QUrl url(str);
+    if (!url.isValid()) {
+        *error = QStringLiteral("invalid url: ") + str;
+        return nullptr;
+    }
+
+    if (url.isRelative())
+        url = qmlContext(view)->resolvedUrl(url);
+
+    QQuickStackElement *element = new QQuickStackElement;
+    element->component = new QQmlComponent(engine, url, view);
+    element->ownComponent = true;
+    return element;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackelement.cpp, line 246, as _ZN18QQuickStackElement8setIndexEi
+inline void QQuickStackElement::setIndex(int value)
+{
+    if (index == value)
+        return;
+
+    index = value;
+#if QT_CONFIG(quick_viewtransitions)
+    QQuickStackViewAttached *attached = attachedStackObject(this);
+    if (attached)
+        emit attached->indexChanged();
+#endif
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackelement.cpp, line 272, as _ZN18QQuickStackElement9setStatusEN15QQuickStackView6StatusE
+inline void QQuickStackElement::setStatus(QQuickStackView::Status value)
+{
+    if (status == value)
+        return;
+
+    status = value;
+#if QT_CONFIG(quick_viewtransitions)
+    QQuickStackViewAttached *attached = attachedStackObject(this);
+    if (!attached)
+        return;
+
+    switch (value) {
+    case QQuickStackView::Inactive:
+        emit attached->deactivated();
+        break;
+    case QQuickStackView::Deactivating:
+        emit attached->deactivating();
+        break;
+    case QQuickStackView::Activating:
+        emit attached->activating();
+        break;
+    case QQuickStackView::Active:
+        emit attached->activated();
+        break;
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+
+    emit attached->statusChanged();
+#endif
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstacktransition.cpp, line 93, as _ZN21QQuickStackTransition8popEnterEN15QQuickStackView9OperationEP18QQuickStackElementPS0_
+inline QQuickStackTransition QQuickStackTransition::popEnter(QQuickStackView::Operation operation, QQuickStackElement *element, QQuickStackView *view)
+{
+    return enterTransition(operationTransition(operation, QQuickStackView::PopTransition), element, view);
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackview_p.cpp, line 67, as _ZN22QQuickStackViewPrivate13parseElementsEiP14QQmlV4FunctionP5QListI7QStringE
+inline QList<QQuickStackElement *> QQuickStackViewPrivate::parseElements(int from, QQmlV4FunctionPtr args, QStringList *errors)
+{
+    QV4::ExecutionEngine *v4 = args->v4engine();
+    auto context = v4->callingQmlContext();
+    QV4::Scope scope(v4);
+
+    QList<QQuickStackElement *> elements;
+
+    int argc = args->length();
+    for (int i = from; i < argc; ++i) {
+        QV4::ScopedValue arg(scope, (*args)[i]);
+        if (QV4::ArrayObject *array = arg->as<QV4::ArrayObject>()) {
+            const uint len = uint(array->getLength());
+            for (uint j = 0; j < len; ++j) {
+                QString error;
+                QV4::ScopedValue value(scope, array->get(j));
+                QQuickStackElement *element = createElement(value, context, &error);
+                if (element) {
+                    if (j < len - 1) {
+                        QV4::ScopedValue props(scope, array->get(j + 1));
+                        if (initProperties(element, props, args))
+                            ++j;
+                    }
+                    elements += element;
+                } else if (!error.isEmpty()) {
+                    *errors += error;
+                }
+            }
+        } else {
+            QString error;
+            QQuickStackElement *element = createElement(arg, context, &error);
+            if (element) {
+                if (i < argc - 1) {
+                    QV4::ScopedValue props(scope, (*args)[i + 1]);
+                    if (initProperties(element, props, args))
+                        ++i;
+                }
+                elements += element;
+            } else if (!error.isEmpty()) {
+                *errors += error;
+            }
+        }
+    }
+    return elements;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackview_p.cpp, line 188, as _ZN22QQuickStackViewPrivate13createElementERKN3QV45ValueERK14QQmlRefPointerI15QQmlContextDataEP7QString
+inline QQuickStackElement *QQuickStackViewPrivate::createElement(
+        const QV4::Value &value, const QQmlRefPointer<QQmlContextData> &context, QString *error)
+{
+    Q_Q(QQuickStackView);
+    if (const QV4::String *s = value.as<QV4::String>())
+        return QQuickStackElement::fromString(
+                s->engine()->qmlEngine(), resolvedUrl(s->toQString(), context), q, error);
+    if (const QV4::QObjectWrapper *o = value.as<QV4::QObjectWrapper>())
+        return QQuickStackElement::fromObject(o->object(), q, error);
+    if (const QV4::UrlObject *u = value.as<QV4::UrlObject>())
+        return QQuickStackElement::fromString(
+                u->engine()->qmlEngine(), resolvedUrl(u->href(), context), q, error);
+
+    if (const QV4::Object *o = value.as<QV4::Object>()) {
+        const QVariant data = QV4::ExecutionEngine::toVariant(value, QMetaType::fromType<QUrl>());
+        if (data.typeId() == QMetaType::QUrl) {
+            return QQuickStackElement::fromString(
+                    o->engine()->qmlEngine(), resolvedUrl(data.toUrl(), context).toString(), q,
+                    error);
+        }
+    }
+
+    return nullptr;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackview_p.cpp, line 213, as _ZN22QQuickStackViewPrivate12pushElementsEPN3QV415ExecutionEngineERK5QListIP18QQuickStackElementE
+inline bool QQuickStackViewPrivate::pushElements(
+        QV4::ExecutionEngine *v4, const QList<QQuickStackElement *> &elems)
+{
+    Q_Q(QQuickStackView);
+    if (!elems.isEmpty()) {
+        for (QQuickStackElement *e : elems) {
+            e->setIndex(elements.size());
+            elements += e;
+        }
+        return elements.top()->load(v4, q);
+    }
+    return false;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackview_p.cpp, line 227, as _ZN22QQuickStackViewPrivate11pushElementEPN3QV415ExecutionEngineEP18QQuickStackElement
+inline bool QQuickStackViewPrivate::pushElement(QV4::ExecutionEngine *v4, QQuickStackElement *element)
+{
+    if (element)
+        return pushElements(v4, QList<QQuickStackElement *>() << element);
+    return false;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackview_p.cpp, line 245, as _ZN22QQuickStackViewPrivate15replaceElementsEPN3QV415ExecutionEngineEP18QQuickStackElementRK5QListIS4_E
+inline bool QQuickStackViewPrivate::replaceElements(
+        QV4::ExecutionEngine *v4, QQuickStackElement *target,
+        const QList<QQuickStackElement *> &elems)
+{
+    if (target) {
+        while (!elements.isEmpty()) {
+            QQuickStackElement* top = elements.pop();
+            delete top;
+            if (top == target)
+                break;
+        }
+    }
+    return pushElements(v4, elems);
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackview_p.cpp, line 260, as _ZN22QQuickStackViewPrivate9popToItemEPN3QV415ExecutionEngineEP10QQuickItemN15QQuickStackView9OperationENS_17CurrentItemPolicyE
+inline QQuickItem *QQuickStackViewPrivate::popToItem(
+        QV4::ExecutionEngine *v4, QQuickItem *item, QQuickStackView::Operation operation,
+        CurrentItemPolicy currentItemPolicy)
+{
+    const QString operationName = QStringLiteral("pop");
+    if (modifyingElements) {
+        warnOfInterruption(operationName);
+        return nullptr;
+    }
+
+    QScopedValueRollback<bool> modifyingElementsRollback(modifyingElements, true);
+    QScopedValueRollback<QString> operationNameRollback(this->operation, operationName);
+    if (elements.isEmpty()) {
+        warn(QStringLiteral("no items to pop"));
+        return nullptr;
+    }
+
+    if (!item) {
+        warn(QStringLiteral("item cannot be null"));
+        return nullptr;
+    }
+
+    const int oldDepth = elements.size();
+    QQuickStackElement *exit = elements.pop();
+    // top() here will be the item below the previously current item, since we just popped above.
+    QQuickStackElement *enter = elements.top();
+
+    bool nothingToDo = false;
+    if (item != currentItem) {
+        if (!item) {
+            // Popping down to the first item.
+            enter = elements.value(0);
+        } else {
+            // Popping down to an arbitrary item.
+            enter = findElement(item);
+            if (!enter) {
+                warn(QStringLiteral("can't find item to pop: ") + QDebug::toString(item));
+                nothingToDo = true;
+            }
+        }
+    } else {
+        if (currentItemPolicy == CurrentItemPolicy::DoNotPop) {
+            // popToItem was called with the currentItem, which means there are no items
+            // to pop because it's already at the top.
+            nothingToDo = true;
+        }
+        // else: popToItem was called by popCurrentItem, and so we _should_ pop.
+    }
+    if (nothingToDo) {
+        // Restore the element we popped earlier.
+        elements.push(exit);
+        return nullptr;
+    }
+
+    QQuickItem *previousItem = nullptr;
+    if (popElements(v4, enter)) {
+        if (exit) {
+            exit->removal = true;
+            removing.insert(exit);
+            previousItem = exit->item;
+        }
+        depthChange(elements.size(), oldDepth);
+#if QT_CONFIG(quick_viewtransitions)
+        Q_Q(QQuickStackView);
+        startTransition(QQuickStackTransition::popExit(operation, exit, q),
+            QQuickStackTransition::popEnter(operation, enter, q),
+            operation == QQuickStackView::Immediate);
+#else
+        Q_UNUSED(operation);
+#endif
+        setCurrentItem(enter);
+    }
+    return previousItem;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackview_p.cpp, line 344, as _ZN22QQuickStackViewPrivate15startTransitionERK21QQuickStackTransitionS2_b
+#if QT_CONFIG(quick_viewtransitions)
+inline void QQuickStackViewPrivate::startTransition(const QQuickStackTransition &first, const QQuickStackTransition &second, bool immediate)
+{
+    if (first.element)
+        first.element->transitionNextReposition(transitioner, first.type, first.target);
+    if (second.element)
+        second.element->transitionNextReposition(transitioner, second.type, second.target);
+
+    if (first.element) {
+        // Let the check for immediate happen after prepareTransition() is
+        // called, because we need the prepared transition in both branches.
+        // Same for the second element.
+        if (!first.element->item || !first.element->prepareTransition(transitioner, first.viewBounds) || immediate)
+            completeTransition(first.element, first.transition, first.status);
+        else
+            first.element->startTransition(transitioner, first.status);
+    }
+    if (second.element) {
+        if (!second.element->item || !second.element->prepareTransition(transitioner, second.viewBounds) || immediate)
+            completeTransition(second.element, second.transition, second.status);
+        else
+            second.element->startTransition(transitioner, second.status);
+    }
+
+    if (transitioner) {
+        setBusy(!transitioner->runningJobs.isEmpty());
+        transitioner->resetTargetLists();
+    }
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackview_p.cpp, line 373, as _ZN22QQuickStackViewPrivate18completeTransitionEP18QQuickStackElementP16QQuickTransitionN15QQuickStackView6StatusE
+#if QT_CONFIG(quick_viewtransitions)
+inline void QQuickStackViewPrivate::completeTransition(QQuickStackElement *element, QQuickTransition *transition, QQuickStackView::Status status)
+{
+    element->setStatus(status);
+    if (transition) {
+        if (element->prepared) {
+            // Here we force reading all the animations, even if the desired
+            // transition type is StackView.Immediate. After that we force
+            // all the animations to complete immediately, without waiting for
+            // the animation timer.
+            // This allows us to correctly restore all the properties affected
+            // by the push/pop animations.
+            ACTION_IF_DELETED(element, element->completeTransition(transition), return);
+        } else if (element->item) {
+            // At least try to move the item to its desired place. This,
+            // however, is only a partly correct solution, because a lot more
+            // properties can be affected by the transition
+            element->item->setPosition(element->nextTransitionTo);
+        }
+    }
+    viewItemTransitionFinished(element);
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
 //  -----------------------------------------------------------------------
 
 //  A QQuickStackViewPrivate that Python can take functions over in. Every QQuickStackViewPrivate
@@ -662,10 +1047,13 @@ typedef void (*CuteQQuickStackViewPrivateCall37)(const void *, bool, int *);
 typedef void * (*CuteQQuickStackViewPrivateCall38)(const void *, int *);
 typedef void (*CuteQQuickStackViewPrivateCall39)(const void *, int *);
 typedef void (*CuteQQuickStackViewPrivateCall40)(const void *, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickStackViewPrivateCall41)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickStackViewPrivate : public QQuickStackViewPrivate {
 public:
   using QQuickStackViewPrivate::QQuickStackViewPrivate;
-  void *taken[41] = {};
+  void *taken[42] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(quick_viewtransitions)
@@ -842,6 +1230,12 @@ public:
       taken[40] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[41] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -1324,6 +1718,19 @@ public:
     }
     QQuickItemPrivate::dumpItemTree(indent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[41]) {
+      int handled = 0;
+      CuteQQuickStackViewPrivateCall41 call = reinterpret_cast<CuteQQuickStackViewPrivateCall41>(taken[41]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickStackView *QQuickStackViewPrivate::q_func()
@@ -1582,5 +1989,28 @@ void ritual_set_22QQuickStackViewPrivate12transitioner(
     QQuickStackViewPrivate *self,
     QQuickItemViewTransitioner *value) {
   self->transitioner = value;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_viewtransitions)
+//  QQuickStackViewPrivate::QQuickStackViewPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickStackViewPrivate *ritual_ZN22QQuickStackViewPrivateC1Ev() {
+  return new CuteQQuickStackViewPrivate();
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+#if QT_CONFIG(quick_viewtransitions)
+//  void QQuickStackViewPrivate::viewItemTransitionFinished(QQuickItemViewTra
+//      nsitionableItem *item)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN22QQuickStackViewPrivate26viewItemTransitionFinishedEP32QQuickItemViewTransitionableItem(
+    QQuickStackViewPrivate *self,
+    QQuickItemViewTransitionableItem *item) {
+  self->QQuickStackViewPrivate::viewItemTransitionFinished(item);
 }
 #endif  // QT_CONFIG(quick_viewtransitions)

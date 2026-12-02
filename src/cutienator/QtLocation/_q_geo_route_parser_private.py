@@ -14,11 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 from . import QGeoRouteParser
 
@@ -46,10 +47,10 @@ class QGeoRouteParserPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGeoRouteParserPrivate that has a ritual and that
-  Python can call so far, 2 names in all: 'q_func', 'requestUrl'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QGeoRouteParserPrivate that Python can
-  read are attributes, 1 in all: 'trafficSide'; see the section 'NAMESPACE'.
+  Python can call so far, 2 names in all: 'q_func', 'requestUrl'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGeoRouteParserPrivate that Python can read are attributes, 1 in all:
+  'trafficSide'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,13 +65,6 @@ class QGeoRouteParserPrivate(QObjectPrivate):
     &errorString, const QByteArray &reply) const': names 'QList<QGeoRoute>',
     which has no cute class yet.
 
-  What has no ritual
-  ------------------
-
-  1 of the 6 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
-
   What to expect
   --------------
 
@@ -83,8 +77,8 @@ class QGeoRouteParserPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QGeoRouteParserPrivate.
   - Each name of Qt's QGeoRouteParserPrivate that has no cute function yet,
-    '__init__', 'parseReply', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'parseReply', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,10 +157,14 @@ class QGeoRouteParserPrivate(QObjectPrivate):
     ))
 
   @overload(QGeoRouteRequest, str)
+  @abstract
   def requestUrl(self, request: QGeoRouteRequest, prefix: str) -> QUrl:
     """
-    Calls Qt's 'QUrl QGeoRouteParserPrivate::requestUrl(const
-    QGeoRouteRequest &request, const QString &prefix) const'.
+    Qt's 'QUrl QGeoRouteParserPrivate::requestUrl(const QGeoRouteRequest
+    &request, const QString &prefix) const', an abstract method: a class
+    built on QGeoRouteParserPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeorouteparserprivate.html#requestUrl
@@ -187,15 +185,6 @@ class QGeoRouteParserPrivate(QObjectPrivate):
     QUrl
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
-    #  QUrl QGeoRouteParserPrivate::requestUrl(const QGeoRouteRequest
-    #      &request, const QString &prefix) const
-    address = self.uglySide.call(
-        'ritual_ZNK22QGeoRouteParserPrivate10requestUrlERK16QGeoRouteReques'
-        'tRK7QString',
-        self._valueOf(request), prefix,
-    )
-    from ..QtCore import QUrl
-    return QUrl._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,18 +217,20 @@ class QGeoRouteParserPrivate(QObjectPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QGeoRouteParserPrivate::QGeoRouteParserPrivate()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'QGeoRouteParserPrivate::QGeoRouteParserPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeorouteparserprivate.html#QGeoRouteParserPrivate
     """
-    raise NotImplementedError(
-        "'QGeoRouteParserPrivate.__init__' has no cute function yet. Qt's "
-        "'QGeoRouteParserPrivate::QGeoRouteParserPrivate()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+    #  QGeoRouteParserPrivate::QGeoRouteParserPrivate()
+    self._noteCreation(QGeoRouteParserPrivate, lambda: Rituals.call(
+        'ritual_ZN22QGeoRouteParserPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

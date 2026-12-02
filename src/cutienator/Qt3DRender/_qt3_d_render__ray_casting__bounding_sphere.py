@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..occult import Rituals
 from . import Qt3DRender
@@ -108,10 +108,13 @@ class BoundingSphere(Qt3DRender.RayCasting.QBoundingVolume):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def center(self) -> QVector3D:
     """
-    Calls Qt's 'Vector3D Qt3DRender::RayCasting::BoundingSphere::center()
-    const'.
+    Qt's 'Vector3D Qt3DRender::RayCasting::BoundingSphere::center() const',
+    an abstract method: a class built on BoundingSphere writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-raycasting-boundingsphere.html#center
@@ -122,25 +125,18 @@ class BoundingSphere(Qt3DRender.RayCasting.QBoundingVolume):
     QVector3D
       A new cute QVector3D around the copy Qt gave back. Python owns it.
     """
-    #  Vector3D Qt3DRender::RayCasting::BoundingSphere::center() const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender10RayCasting14BoundingSphere6centerEv',
-    )
-    from ..QtGui import QVector3D
-    return QVector3D._cuteOwning(address)
 
+  @abstract
   def radius(self) -> float:
     """
-    Calls Qt's 'float Qt3DRender::RayCasting::BoundingSphere::radius()
-    const'.
+    Qt's 'float Qt3DRender::RayCasting::BoundingSphere::radius() const', an
+    abstract method: a class built on BoundingSphere writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-raycasting-boundingsphere.html#radius
     """
-    #  float Qt3DRender::RayCasting::BoundingSphere::radius() const
-    return self.uglySide.call(
-        'ritual_ZNK10Qt3DRender10RayCasting14BoundingSphere6radiusEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

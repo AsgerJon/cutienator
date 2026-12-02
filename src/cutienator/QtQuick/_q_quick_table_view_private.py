@@ -5290,11 +5290,14 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     """
     #  void QQuickTableViewPrivate::fixup(AxisData &data, qreal minExtent,
     #      qreal maxExtent)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN22QQuickTableViewPrivate5fixupERN22QQuickFlickablePrivate'
-        '8AxisDataEdd',
-        self._addressOf(data), minExtent, maxExtent,
-    )
+        '8AxisDataEdd')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN22QQuickTableViewPrivate5fixupERN22QQuickFlickableP'
+          'rivate8AxisDataEdd')
+    self.uglySide.call(ritual, self._addressOf(data), minExtent, maxExtent)
 
   def init(self) -> None:
     """

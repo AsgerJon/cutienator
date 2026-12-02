@@ -34,31 +34,32 @@ typedef void (*CuteQWebViewPrivateCall16)(const void *, const QString *, const Q
 typedef void (*CuteQWebViewPrivateCall17)(const void *, const QString *, const QString *, int *);
 typedef void (*CuteQWebViewPrivateCall18)(const void *, int *);
 typedef void * (*CuteQWebViewPrivateCall19)(const void *, int *);
+typedef void (*CuteQWebViewPrivateCall20)(const void *, const QString *, const std::function<void (const QVariant &)> *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQWebViewPrivateCall20)(const void *, QEvent *, int *);
+typedef bool (*CuteQWebViewPrivateCall21)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQWebViewPrivateCall21)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQWebViewPrivateCall22)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWebViewPrivateCall22)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQWebViewPrivateCall23)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWebViewPrivateCall23)(const void *, QChildEvent *, int *);
+typedef void (*CuteQWebViewPrivateCall24)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWebViewPrivateCall24)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWebViewPrivateCall25)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQWebViewPrivateCall25)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQWebViewPrivateCall26)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQWebViewPrivateCall27)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQWebViewPrivate : public QWebViewPrivate {
 public:
   using QWebViewPrivate::QWebViewPrivate;
-  void *taken[27] = {};
+  void *taken[28] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN15QWebViewPrivate10initializeEP7QObject")) {
@@ -141,45 +142,49 @@ public:
       taken[19] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN15QWebViewPrivate13runJavaScriptERK7QStringRKSt8functionIFvRK8QVariantEE")) {
       taken[20] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[22] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[24] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[25] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[26] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -204,7 +209,7 @@ public:
       void * given = call(this, &handled);
       if (handled) return static_cast<QWebViewSettingsPrivate *>(given);
     }
-    return {};
+    return nullptr;
   }
 
   //  QString QWebViewPrivate::httpUserAgent() const
@@ -219,7 +224,7 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QWebViewPrivate::setHttpUserAgent(const QString &httpUserAgent)
@@ -250,7 +255,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QWebViewPrivate::canGoForward() const
@@ -261,7 +266,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  QString QWebViewPrivate::title() const
@@ -276,7 +281,7 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QUrl QWebViewPrivate::url() const
@@ -287,7 +292,7 @@ public:
       const QUrl * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QUrl();
   }
 
   //  int QWebViewPrivate::loadProgress() const
@@ -298,7 +303,7 @@ public:
       int given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return int();
   }
 
   //  bool QWebViewPrivate::isLoading() const
@@ -309,7 +314,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  void QWebViewPrivate::goBack()
@@ -406,15 +411,28 @@ public:
       void * given = call(this, &handled);
       if (handled) return static_cast<QWindow *>(given);
     }
-    return {};
+    return nullptr;
+  }
+
+  //  void QWebViewPrivate::runJavaScript(const QString &script, const
+  //      std::function<void (const QVariant &)> &resultCallback)
+  void runJavaScript(
+      const QString &script,
+      const std::function<void (const QVariant &)> &resultCallback) override {
+    if (taken[20]) {
+      int handled = 0;
+      CuteQWebViewPrivateCall20 call = reinterpret_cast<CuteQWebViewPrivateCall20>(taken[20]);
+      call(this, &script, &resultCallback, &handled);
+      if (handled) return;
+    }
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[20]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQWebViewPrivateCall20 call = reinterpret_cast<CuteQWebViewPrivateCall20>(taken[20]);
+      CuteQWebViewPrivateCall21 call = reinterpret_cast<CuteQWebViewPrivateCall21>(taken[21]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -425,9 +443,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[21]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQWebViewPrivateCall21 call = reinterpret_cast<CuteQWebViewPrivateCall21>(taken[21]);
+      CuteQWebViewPrivateCall22 call = reinterpret_cast<CuteQWebViewPrivateCall22>(taken[22]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -438,9 +456,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[22]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQWebViewPrivateCall22 call = reinterpret_cast<CuteQWebViewPrivateCall22>(taken[22]);
+      CuteQWebViewPrivateCall23 call = reinterpret_cast<CuteQWebViewPrivateCall23>(taken[23]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -451,9 +469,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[23]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQWebViewPrivateCall23 call = reinterpret_cast<CuteQWebViewPrivateCall23>(taken[23]);
+      CuteQWebViewPrivateCall24 call = reinterpret_cast<CuteQWebViewPrivateCall24>(taken[24]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -464,9 +482,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[24]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQWebViewPrivateCall24 call = reinterpret_cast<CuteQWebViewPrivateCall24>(taken[24]);
+      CuteQWebViewPrivateCall25 call = reinterpret_cast<CuteQWebViewPrivateCall25>(taken[25]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -477,9 +495,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[25]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQWebViewPrivateCall25 call = reinterpret_cast<CuteQWebViewPrivateCall25>(taken[25]);
+      CuteQWebViewPrivateCall26 call = reinterpret_cast<CuteQWebViewPrivateCall26>(taken[26]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -490,9 +508,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[26]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQWebViewPrivateCall26 call = reinterpret_cast<CuteQWebViewPrivateCall26>(taken[26]);
+      CuteQWebViewPrivateCall27 call = reinterpret_cast<CuteQWebViewPrivateCall27>(taken[27]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -680,4 +698,14 @@ void ritual_set_15QWebViewPrivate5q_ptr(
     QWebViewPrivate *self,
     QWebView *value) {
   self->q_ptr = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QWebViewPrivate::QWebViewPrivate(QWebView *view)
+extern "C" Q_DECL_EXPORT
+QWebViewPrivate *ritual_ZN15QWebViewPrivateC1EP8QWebView(QWebView *view) {
+  return new CuteQWebViewPrivate(view);
 }

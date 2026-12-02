@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -277,15 +277,17 @@ class AbstractAxisInput(Qt3DInput.Input.BackendNode):
 
   @overload(WAIT['Qt3DInput.Input.InputHandler'], int)
   @overload(NoneType, int)
+  @abstract
   def process(
       self,
       inputHandler: Optional[Qt3DInput.Input.InputHandler],
       currentTime: int,
   ) -> float:
     """
-    Calls Qt's 'float
-    Qt3DInput::Input::AbstractAxisInput::process(InputHandler *inputHandler,
-    qint64 currentTime)'.
+    Qt's 'float Qt3DInput::Input::AbstractAxisInput::process(InputHandler
+    *inputHandler, qint64 currentTime)', an abstract method: a class built on
+    AbstractAxisInput writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dinput-input-abstractaxisinput.html#process
@@ -300,10 +302,3 @@ class AbstractAxisInput(Qt3DInput.Input.BackendNode):
     currentTime : int
       Passed on as it is.
     """
-    #  float Qt3DInput::Input::AbstractAxisInput::process(InputHandler
-    #      *inputHandler, qint64 currentTime)
-    return self.uglySide.call(
-        'ritual_ZN9Qt3DInput5Input17AbstractAxisInput7processEPNS0_12InputH'
-        'andlerEx',
-        self._addressOf(inputHandler), currentTime,
-    )

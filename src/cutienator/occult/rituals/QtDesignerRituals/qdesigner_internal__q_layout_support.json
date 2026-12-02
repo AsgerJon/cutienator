@@ -163,6 +163,9 @@
     ],
     "ritual_set_18qdesigner_internal14QLayoutSupport19m_currentInsertMode": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN18qdesigner_internal14QLayoutSupportC1EP28QDesignerFormWindowInterfaceP7QWidgetPNS_12LayoutHelperEP7QObject": [
+      "address", "address", "address", "address", "address"
     ]
   }
 }

@@ -200,10 +200,13 @@ typedef void (*CuteQQuickPagePrivateCall38)(const void *, bool, int *);
 typedef void * (*CuteQQuickPagePrivateCall39)(const void *, int *);
 typedef void (*CuteQQuickPagePrivateCall40)(const void *, int *);
 typedef void (*CuteQQuickPagePrivateCall41)(const void *, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickPagePrivateCall42)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickPagePrivate : public QQuickPagePrivate {
 public:
   using QQuickPagePrivate::QQuickPagePrivate;
-  void *taken[42] = {};
+  void *taken[43] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QQuickControlPrivate13resizeContentEv")) {
@@ -382,6 +385,12 @@ public:
       taken[41] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[42] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -870,6 +879,19 @@ public:
     }
     QQuickItemPrivate::dumpItemTree(indent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[42]) {
+      int handled = 0;
+      CuteQQuickPagePrivateCall42 call = reinterpret_cast<CuteQQuickPagePrivateCall42>(taken[42]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickPage *QQuickPagePrivate::q_func()

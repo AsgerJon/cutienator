@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -222,10 +222,14 @@ class QQuickDeliveryAgent(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @overload(QPointF)
+    @abstract
     def map(self, point: QPointF) -> QPointF:
       """
-      Calls Qt's 'QPointF QQuickDeliveryAgent::Transform::map(const QPointF
-      &point)'.
+      Qt's 'QPointF QQuickDeliveryAgent::Transform::map(const QPointF
+      &point)', an abstract method: a class built on
+      QQuickDeliveryAgent.Transform writes it, and Qt calls what it wrote.
+      worktoy's '@abstract' makes no object of a class that leaves it
+      unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qquickdeliveryagent-transform.html#map
@@ -243,13 +247,6 @@ class QQuickDeliveryAgent(QObject):
       QPointF
         A new cute QPointF around the copy Qt gave back. Python owns it.
       """
-      #  QPointF QQuickDeliveryAgent::Transform::map(const QPointF &point)
-      address = self.uglySide.call(
-          'ritual_ZN19QQuickDeliveryAgent9Transform3mapERK7QPointF',
-          self._valueOf(point, 'QPointF'),
-      )
-      from ..QtCore import QPointF
-      return QPointF._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

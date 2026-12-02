@@ -214,8 +214,11 @@ class QQuickStyleItemCheckDelegate(QQuickStyleItemCheckBox):
     """
     #  void QQuickStyleItemCheckDelegate::initStyleOption(QStyleOptionButton
     #      &styleOption) const
-    self.uglySide.call(
+    ritual = (
         'ritual_ZNK28QQuickStyleItemCheckDelegate15initStyleOptionERN4QQC21'
-        '8QStyleOptionButtonE',
-        self._addressOf(styleOption),
-    )
+        '8QStyleOptionButtonE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK28QQuickStyleItemCheckDelegate15initStyleOptionERN'
+          '4QQC218QStyleOptionButtonE')
+    self.uglySide.call(ritual, self._addressOf(styleOption))

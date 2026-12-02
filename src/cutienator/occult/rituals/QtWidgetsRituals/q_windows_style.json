@@ -107,6 +107,9 @@
     ],
     "ritual_own_ZN13QWindowsStyle11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZN13QWindowsStyle6polishER8QPalette": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -169,14 +169,18 @@ class QQuickCurve(QQuickPathElement):
   #  see 'CuteSpace'.
   __implicit_from__ = ('QObject',)
 
-  #  The functions Qt calls itself that QQuickCurve is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  The functions Qt calls itself that QQuickCurve is the first to declare.
+  #  A class of a program built on it can write one anew, and Qt then calls
+  #  that. For each name: the key C++ knows the function by, what it gives,
+  #  and what it takes.
+  __virtual_functions__ = {
       'addToPath': (
-          'void QQuickCurve::addToPath(QPainterPath &, const '
-          'QQuickPathData &)',
+          ('_ZN11QQuickCurve9addToPathER12QPainterPathRK14QQuickPathData',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QPainterPath'),
+               ('address', 'value', 'QtQuick:QQuickPathData'),
+           )),
       ),
   }
 
@@ -426,10 +430,13 @@ class QQuickCurve(QQuickPathElement):
     """
     #  void QQuickCurve::addToPath(QPainterPath &a0, const QQuickPathData
     #      &a1)
-    self.uglySide.call(
-        'ritual_ZN11QQuickCurve9addToPathER12QPainterPathRK14QQuickPathData',
-        self._addressOf(path), self._valueOf(data),
-    )
+    ritual = (
+        'ritual_ZN11QQuickCurve9addToPathER12QPainterPathRK14QQuickPathData')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN11QQuickCurve9addToPathER12QPainterPathRK14QQuickPa'
+          'thData')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(data))
 
   def xChanged(self) -> None:
     """

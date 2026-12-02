@@ -27,6 +27,19 @@
     "ritual_set_14QQmlScriptBlob9m_scripts": [
       "nothing", "address", "address"
     ],
-    "ritual_get_14QQmlScriptBlob10m_isModule": ["bool", "address"]
+    "ritual_get_14QQmlScriptBlob10m_isModule": ["bool", "address"],
+    "ritual_ZN14QQmlScriptBlobC1ERK4QUrlP14QQmlTypeLoaderNS_10IsESModuleE": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_own_ZN14QQmlScriptBlob12dataReceivedERKN12QQmlDataBlob14SourceCodeDataE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN14QQmlScriptBlob24initializeFromCachedUnitEPKN11QQmlPrivate13CachedQmlUnitE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN14QQmlScriptBlob4doneEv": ["nothing", "address"],
+    "ritual_own_ZN14QQmlScriptBlob14scriptImportedERK14QQmlRefPointerIS_ERKN3QV412CompiledData8LocationERK7QStringSB_": [
+      "nothing", "address", "address", "address", "text", "text"
+    ]
   }
 }

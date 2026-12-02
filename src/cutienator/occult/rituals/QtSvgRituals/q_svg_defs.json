@@ -15,6 +15,12 @@
     ],
     "ritual_ZNK8QSvgDefs4typeEv": ["int", "address"],
     "ritual_take_QSvgDefs": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK8QSvgDefs4typeEv": ["int", "address"]
+    "ritual_own_ZNK8QSvgDefs4typeEv": ["int", "address"],
+    "ritual_own_ZN8QSvgDefs11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZNK8QSvgDefs14shouldDrawNodeEP8QPainterR15QSvgExtraStates": [
+      "bool", "address", "address", "address"
+    ]
   }
 }

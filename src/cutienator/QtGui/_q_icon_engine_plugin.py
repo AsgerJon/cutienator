@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -245,12 +245,14 @@ class QIconEnginePlugin(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
   @overload(str)
-  def create(self, filename: str = '') -> Optional[QIconEngine]:
+  @abstract
+  def create(self, filename: str) -> Optional[QIconEngine]:
     """
-    Calls Qt's 'QIconEngine *QIconEnginePlugin::create(const QString
-    &filename)'.
+    Qt's 'QIconEngine *QIconEnginePlugin::create(const QString &filename)',
+    an abstract method: a class built on QIconEnginePlugin writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qiconengineplugin.html#create
 
@@ -258,8 +260,7 @@ class QIconEnginePlugin(QObject):
     ----------
 
     filename : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     Returns
     -------
@@ -268,9 +269,3 @@ class QIconEnginePlugin(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QIconEngine *QIconEnginePlugin::create(const QString &filename)
-    address = self.uglySide.call(
-        'ritual_ZN17QIconEnginePlugin6createERK7QString', filename,
-    )
-    from . import QIconEngine
-    return QIconEngine._cuteAt(address)

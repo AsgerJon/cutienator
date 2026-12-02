@@ -241,10 +241,13 @@ inline void QTextTablePrivate::update() const
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQTextTablePrivateCall0)(const void *, const QChar *, uint, int *);
 typedef void (*CuteQTextTablePrivateCall1)(const void *, const QChar *, uint, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQTextTablePrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQTextTablePrivate : public QTextTablePrivate {
 public:
   using QTextTablePrivate::QTextTablePrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN17QTextFramePrivate13fragmentAddedE5QCharj")) {
@@ -255,6 +258,12 @@ public:
       taken[1] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -279,6 +288,19 @@ public:
     }
     QTextTablePrivate::fragmentRemoved(type, fragment);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQTextTablePrivateCall2 call = reinterpret_cast<CuteQTextTablePrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QTextTable *QTextTablePrivate::q_func()

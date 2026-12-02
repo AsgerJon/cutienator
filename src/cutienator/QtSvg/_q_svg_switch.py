@@ -277,10 +277,13 @@ class QSvgSwitch(QSvgStructureNode):
       change: the change is seen in the object.
     """
     #  void QSvgSwitch::drawCommand(QPainter *p, QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN10QSvgSwitch11drawCommandEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = (
+        'ritual_ZN10QSvgSwitch11drawCommandEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN10QSvgSwitch11drawCommandEP8QPainterR15QSvgExtraSta'
+          'tes')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))
 
   def init(self) -> None:
     """

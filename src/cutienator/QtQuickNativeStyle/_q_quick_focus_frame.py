@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -278,13 +278,16 @@ class QQuickFocusFrame(QObject):
 
   @overload(QQmlContext)
   @overload(NoneType)
+  @abstract
   def createFocusFrame(
       self,
       context: Optional[QQmlContext],
   ) -> Optional[QQuickItem]:
     """
-    Calls Qt's 'QQuickItem *QQuickFocusFrame::createFocusFrame(QQmlContext
-    *context)'.
+    Qt's 'QQuickItem *QQuickFocusFrame::createFocusFrame(QQmlContext
+    *context)', an abstract method: a class built on QQuickFocusFrame writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickfocusframe.html#createFocusFrame
@@ -303,13 +306,6 @@ class QQuickFocusFrame(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQuickItem *QQuickFocusFrame::createFocusFrame(QQmlContext *context)
-    address = self.uglySide.call(
-        'ritual_ZN16QQuickFocusFrame16createFocusFrameEP11QQmlContext',
-        self._addressOf(context),
-    )
-    from ..QtQuick import QQuickItem
-    return QQuickItem._cuteAt(address)
 
   @overload(QQuickItem)
   @overload(NoneType)

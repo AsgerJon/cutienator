@@ -229,24 +229,25 @@ class QAbstractSpinBox(QWidget):
   __take_ritual__ = 'ritual_take_QAbstractSpinBox'
 
   #  The functions Qt calls itself that QAbstractSpinBox is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'validate': (
-          'QValidator::State QAbstractSpinBox::validate(QString &, int &) '
-          'const',
-      ),
-      'fixup': (
-          'void QAbstractSpinBox::fixup(QString &) const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QAbstractSpinBox is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'validate': (
+          ('_ZNK16QAbstractSpinBox8validateER7QStringRi',
+           ('int', 'enum', 'QtGui:QValidator.State'),
+           (
+               ('address', 'text reference', ''),
+               ('address', 'number reference', 'int'),
+           )),
+      ),
+      'fixup': (
+          ('_ZNK16QAbstractSpinBox5fixupER7QString',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'text reference', ''),
+           )),
+      ),
       'stepBy': (
           ('_ZN16QAbstractSpinBox6stepByEi',
            ('nothing', 'nothing', ''),
@@ -580,9 +581,11 @@ class QAbstractSpinBox(QWidget):
     #      const
     input = Rituals.holdText(input)
     pos = ctypes.c_int(pos)
+    ritual = 'ritual_ZNK16QAbstractSpinBox8validateER7QStringRi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QAbstractSpinBox8validateER7QStringRi'
     given = QValidator.State(self.uglySide.call(
-        'ritual_ZNK16QAbstractSpinBox8validateER7QStringRi',
-        input, ctypes.addressof(pos),
+        ritual, input, ctypes.addressof(pos),
     ))
     return given, Rituals.releaseText(input), pos.value
 
@@ -974,7 +977,10 @@ class QAbstractSpinBox(QWidget):
     """
     #  void QAbstractSpinBox::fixup(QString &input) const
     input = Rituals.holdText(input)
-    self.uglySide.call('ritual_ZNK16QAbstractSpinBox5fixupER7QString', input)
+    ritual = 'ritual_ZNK16QAbstractSpinBox5fixupER7QString'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QAbstractSpinBox5fixupER7QString'
+    self.uglySide.call(ritual, input)
     return Rituals.releaseText(input)
 
   @overload(int)

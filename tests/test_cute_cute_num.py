@@ -11,7 +11,7 @@ import pickle
 from worktoy.keenum import Kee
 from worktoy.work_test import BaseTest
 
-from cutienator.cute import CuteFlags, CuteNum, DoorNumber
+from cutienator.cute import CuteFlags, CuteJoin, CuteNum, DoorNumber
 
 
 class _Direction(CuteNum):
@@ -56,13 +56,23 @@ class TestCuteCuteNum(BaseTest):
 
   def test_bits_of_members_and_values(self) -> None:
     """'|', '&' and '^' of a member with a member of any enum, or a
-    value of flags, give a plain number, as C++ does."""
+    value of flags, give a join, never a plain number."""
     for other in (_Direction.Backward, _Rotation.Clockwise, _Option.Wide):
       with self.subTest(other=other):
-        self.assertIs(type(_Direction.Forward | other), int)
-        self.assertEqual(_Direction.Forward | other, 1)
-        self.assertEqual(_Direction.Backward & other, 1)
-        self.assertEqual(_Direction.Backward ^ other, 0)
+        for given in (_Direction.Forward | other, _Direction.Backward & other,
+                      _Direction.Backward ^ other):
+          self.assertIs(type(given), CuteJoin)
+        self.assertEqual((_Direction.Forward | other).value, 1)
+        self.assertEqual((_Direction.Backward & other).value, 1)
+        self.assertEqual((_Direction.Backward ^ other).value, 0)
+
+  def test_three_members_join(self) -> None:
+    """A join joins on with a member, either side, as 'A | B | C'."""
+    joined = _Direction.Backward | _Rotation.Clockwise | _Direction.Forward
+    self.assertIs(type(joined), CuteJoin)
+    self.assertEqual(joined.value, 1)
+    self.assertIs(type(_Option.Wide | (_Direction.Backward | _Direction
+                                       .Forward)), CuteJoin)
 
   def test_bits_with_a_bare_number(self) -> None:
     """Bits of a member with a bare number are refused."""

@@ -66,6 +66,9 @@
     ],
     "ritual_set_28QQuickTableViewResizeHandler18m_columnStartWidth": [
       "nothing", "address", "double"
+    ],
+    "ritual_own_ZN28QQuickTableViewResizeHandler13onGrabChangedEP20QQuickPointerHandlerN15QPointingDevice14GrabTransitionEP13QPointerEventR11QEventPoint": [
+      "nothing", "address", "address", "int", "address", "address"
     ]
   }
 }

@@ -357,11 +357,6 @@ class QPlatformMediaIntegration(QObject):
           'q23::expected<QPlatformVideoSink *, QString> '
           'QPlatformMediaIntegration::createVideoSink(QVideoSink *)',
       ),
-      'convertVideoFrame': (
-          'QVideoFrame '
-          'QPlatformMediaIntegration::convertVideoFrame(QVideoFrame &, '
-          'const QVideoFrameFormat &)',
-      ),
       'createGStreamerVideoSource': (
           'q23::expected<QPlatformCamera *, QString> '
           'QPlatformMediaIntegration::createGStreamerVideoSource(QGStreamer'
@@ -392,6 +387,15 @@ class QPlatformMediaIntegration(QObject):
            ('address', 'address', 'QtMultimedia:QPlatformSurfaceCapture'),
            (
                ('address', 'address', 'QtMultimedia:QWindowCapture'),
+           )),
+      ),
+      'convertVideoFrame': (
+          ('_ZN25QPlatformMediaIntegration17convertVideoFrameER11QVideoFram'
+           'eRK17QVideoFrameFormat',
+           ('address', 'value', 'QtMultimedia:QVideoFrame'),
+           (
+               ('address', 'address', 'QtMultimedia:QVideoFrame'),
+               ('address', 'value', 'QtMultimedia:QVideoFrameFormat'),
            )),
       ),
       'isCameraSwitchingDuringRecordingSupported': (
@@ -829,10 +833,15 @@ class QPlatformMediaIntegration(QObject):
     """
     #  QVideoFrame QPlatformMediaIntegration::convertVideoFrame(QVideoFrame
     #      &a0, const QVideoFrameFormat &a1)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN25QPlatformMediaIntegration17convertVideoFrameER11QVideoF'
-        'rameRK17QVideoFrameFormat',
-        self._addressOf(a0), self._valueOf(a1),
+        'rameRK17QVideoFrameFormat')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QPlatformMediaIntegration17convertVideoFrameER11Q'
+          'VideoFrameRK17QVideoFrameFormat')
+    address = self.uglySide.call(
+        ritual, self._addressOf(a0), self._valueOf(a1),
     )
     from . import QVideoFrame
     return QVideoFrame._cuteOwning(address)

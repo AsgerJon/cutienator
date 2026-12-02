@@ -464,9 +464,15 @@ class QSvgGradientPaint(QSvgPaintServer):
     """
     #  QBrush QSvgGradientPaint::brush(QPainter *a0, const QSvgNode *a1,
     #      QSvgExtraStates &a2)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN17QSvgGradientPaint5brushEP8QPainterPK8QSvgNodeR15QSvgExt'
-        'raStates',
+        'raStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QSvgGradientPaint5brushEP8QPainterPK8QSvgNodeR15Q'
+          'SvgExtraStates')
+    address = self.uglySide.call(
+        ritual,
         self._addressOf(a0), self._addressOf(a1), self._addressOf(a2),
     )
     from ..QtGui import QBrush

@@ -291,9 +291,15 @@ class QSvgPatternPaint(QSvgPaintServer):
     """
     #  QBrush QSvgPatternPaint::brush(QPainter *a0, const QSvgNode *a1,
     #      QSvgExtraStates &a2)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN16QSvgPatternPaint5brushEP8QPainterPK8QSvgNodeR15QSvgExtr'
-        'aStates',
+        'aStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN16QSvgPatternPaint5brushEP8QPainterPK8QSvgNodeR15QS'
+          'vgExtraStates')
+    address = self.uglySide.call(
+        ritual,
         self._addressOf(p), self._addressOf(node), self._addressOf(states),
     )
     from ..QtGui import QBrush

@@ -317,9 +317,10 @@ class Q3DObject(QObject):
       change: the change is seen in the object.
     """
     #  void Q3DObject::copyValuesFrom(const Q3DObject &source)
-    self.uglySide.call(
-        'ritual_ZN9Q3DObject14copyValuesFromERKS_', self._addressOf(source),
-    )
+    ritual = 'ritual_ZN9Q3DObject14copyValuesFromERKS_'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN9Q3DObject14copyValuesFromERKS_'
+    self.uglySide.call(ritual, self._addressOf(source))
 
   def parentScene(self) -> Optional[Q3DScene]:
     """

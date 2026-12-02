@@ -13,16 +13,25 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQQuick3DGeometryPrivateCall0)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuick3DGeometryPrivateCall1)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuick3DGeometryPrivate : public QQuick3DGeometryPrivate {
 public:
   using QQuick3DGeometryPrivate::QQuick3DGeometryPrivate;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN21QQuick3DObjectPrivate12updatePolishEv")) {
       taken[0] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[1] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -36,6 +45,19 @@ public:
     }
     QQuick3DObjectPrivate::updatePolish();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQQuick3DGeometryPrivateCall1 call = reinterpret_cast<CuteQQuick3DGeometryPrivateCall1>(taken[1]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuick3DGeometryPrivate::QQuick3DGeometryPrivate()

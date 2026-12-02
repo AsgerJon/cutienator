@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -448,10 +448,13 @@ class QWaylandWindow(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def surface(self) -> Optional[int]:
     """
-    Calls Qt's 'wl_surface
-    *QNativeInterface::Private::QWaylandWindow::surface() const'.
+    Qt's 'wl_surface *QNativeInterface::Private::QWaylandWindow::surface()
+    const', an abstract method: a class built on QWaylandWindow writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qwaylandwindow.html
@@ -463,21 +466,20 @@ class QWaylandWindow(QObject):
       The address Qt gave back, a 'wl_surface *', as a number; None when Qt
       gave back no address.
     """
-    #  wl_surface *QNativeInterface::Private::QWaylandWindow::surface() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface7Private14QWaylandWindow7surfaceEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QMargins)
+  @abstract
   def setCustomMargins(self, margins: QMargins) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QNativeInterface::Private::QWaylandWindow::setCustomMargins(const
-    QMargins &margins)'.
+    QMargins &margins)', an abstract method: a class built on QWaylandWindow
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qwaylandwindow.html
@@ -489,20 +491,16 @@ class QWaylandWindow(QObject):
       Passed on as a value: Qt reads the C++ QMargins, which stays Python's
       own.
     """
-    #  void QNativeInterface::Private::QWaylandWindow::setCustomMargins(const
-    #      QMargins &margins)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private14QWaylandWindow16setCustomMarg'
-        'insERK8QMargins',
-        self._valueOf(margins, 'QMargins'),
-    )
 
   @overload(str)
+  @abstract
   def setSessionRestoreId(self, role: str) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QNativeInterface::Private::QWaylandWindow::setSessionRestoreId(const
-    QString &role)'.
+    QString &role)', an abstract method: a class built on QWaylandWindow
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qwaylandwindow.html
@@ -513,20 +511,16 @@ class QWaylandWindow(QObject):
     role : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QNativeInterface::Private::QWaylandWindow::setSessionRestoreId(
-    #      const QString &role)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private14QWaylandWindow19setSessionRes'
-        'toreIdERK7QString',
-        role,
-    )
 
   @overload(WindowType)
+  @abstract
   def setExtendedWindowType(self, windowType: WindowType) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QNativeInterface::Private::QWaylandWindow::setExtendedWindowType(
-    WindowType windowType)'.
+    WindowType windowType)', an abstract method: a class built on
+    QWaylandWindow writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qwaylandwindow.html
@@ -537,20 +531,16 @@ class QWaylandWindow(QObject):
     windowType : WindowType
       Passed on as its number.
     """
-    #  void QNativeInterface::Private::QWaylandWindow::setExtendedWindowType(
-    #      WindowType windowType)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private14QWaylandWindow21setExtendedWi'
-        'ndowTypeENS1_10WindowTypeE',
-        windowType.value,
-    )
 
   @overload(QRect)
+  @abstract
   def setParentControlGeometry(self, parentAnchor: QRect) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QNativeInterface::Private::QWaylandWindow::setParentControlGeometry(const
-    QRect &parentAnchor)'.
+    QRect &parentAnchor)', an abstract method: a class built on
+    QWaylandWindow writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qwaylandwindow.html
@@ -561,13 +551,6 @@ class QWaylandWindow(QObject):
     parentAnchor : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
-    #  void QNativeInterface::Private::QWaylandWindow::
-    #      setParentControlGeometry(const QRect &parentAnchor)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private14QWaylandWindow24setParentCont'
-        'rolGeometryERK5QRect',
-        self._valueOf(parentAnchor),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -616,11 +599,14 @@ class QWaylandWindow(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def requestXdgActivationToken(self, serial: int) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QNativeInterface::Private::QWaylandWindow::requestXdgActivationToken(uint
-    serial)'.
+    serial)', an abstract method: a class built on QWaylandWindow writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qwaylandwindow.html
@@ -631,13 +617,6 @@ class QWaylandWindow(QObject):
     serial : int
       Passed on as it is.
     """
-    #  void QNativeInterface::Private::QWaylandWindow::
-    #      requestXdgActivationToken(uint serial)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private14QWaylandWindow25requestXdgAct'
-        'ivationTokenEj',
-        serial,
-    )
 
   def surfaceCreated(self) -> None:
     """

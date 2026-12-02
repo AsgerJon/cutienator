@@ -340,6 +340,405 @@ inline bool QQuickAnchorsPrivate::checkVValid() const
 
     return true;
 }
+
+//  from ../qtdeclarative/src/quick/items/qquickanchors.cpp, line 67, as local:qquickanchors.cpp:position
+static inline qreal position(const QQuickItem *item, QQuickAnchors::Anchor anchorLine)
+{
+    qreal ret = 0.0;
+    switch (anchorLine) {
+    case QQuickAnchors::LeftAnchor:
+        ret = readX(item);
+        break;
+    case QQuickAnchors::RightAnchor:
+        ret = readX(item) + readWidth(item);
+        break;
+    case QQuickAnchors::TopAnchor:
+        ret = readY(item);
+        break;
+    case QQuickAnchors::BottomAnchor:
+        ret = readY(item) + readHeight(item);
+        break;
+    case QQuickAnchors::HCenterAnchor:
+        ret = readX(item) + hcenter(item);
+        break;
+    case QQuickAnchors::VCenterAnchor:
+        ret = readY(item) + vcenter(item);
+        break;
+    case QQuickAnchors::BaselineAnchor:
+        ret = readY(item) + readBaselineOffset(item);
+        break;
+    default:
+        break;
+    }
+
+    return ret;
+}
+
+//  from ../qtdeclarative/src/quick/items/qquickanchors.cpp, line 435, as _ZN20QQuickAnchorsPrivate6updateEv
+inline void QQuickAnchorsPrivate::update()
+{
+    if (!isItemComplete())
+        return;
+
+    if (fill) {
+        fillChanged();
+    } else if (centerIn) {
+        centerInChanged();
+    } else {
+        if (usedAnchors & QQuickAnchors::Horizontal_Mask)
+            updateHorizontalAnchors();
+        if (usedAnchors & QQuickAnchors::Vertical_Mask)
+            updateVerticalAnchors();
+    }
+}
+
+//  from ../qtdeclarative/src/quick/items/qquickanchors.cpp, line 406, as _ZN20QQuickAnchorsPrivate16updateOnCompleteEv
+inline void QQuickAnchorsPrivate::updateOnComplete()
+{
+    //optimization to only set initial dependencies once, at completion time
+    QQuickItem *dependencies[9];
+    dependencies[0] = fill;
+    dependencies[1] = centerIn;
+    dependencies[2] = leftAnchorItem;
+    dependencies[3] = rightAnchorItem;
+    dependencies[4] = hCenterAnchorItem;
+    dependencies[5] = topAnchorItem;
+    dependencies[6] = bottomAnchorItem;
+    dependencies[7] = vCenterAnchorItem;
+    dependencies[8] = baselineAnchorItem;
+
+    std::sort(dependencies, dependencies + 9);
+
+    QQuickItem *lastDependency = nullptr;
+    for (int i = 0; i < 9; ++i) {
+        QQuickItem *dependency = dependencies[i];
+        if (lastDependency != dependency) {
+            addDepend(dependency);
+            lastDependency = dependency;
+        }
+    }
+
+    update();
+}
+
+//  from ../qtdeclarative/src/quick/items/qquickanchors.cpp, line 396, as _ZN20QQuickAnchorsPrivate8updateMeEv
+inline void QQuickAnchorsPrivate::updateMe()
+{
+    if (updatingMe) {
+        updatingMe = false;
+        return;
+    }
+
+    update();
+}
+
+//  from ../qtdeclarative/src/quick/items/qquickanchors.cpp, line 1309, as _ZNK20QQuickAnchorsPrivate17checkHAnchorValidE16QQuickAnchorLine
+inline bool QQuickAnchorsPrivate::checkHAnchorValid(QQuickAnchorLine anchor) const
+{
+    if (!anchor.item) {
+        qmlWarning(item) << QQuickAnchors::tr("Cannot anchor to a null item.");
+        return false;
+    } else if (anchor.anchorLine & QQuickAnchors::Vertical_Mask) {
+        qmlWarning(item) << QQuickAnchors::tr("Cannot anchor a horizontal edge to a vertical edge.");
+        return false;
+    } else if (anchor.item != readParentItem(item)
+               && readParentItem(anchor.item) != readParentItem(item)) {
+        qmlWarning(item) << QQuickAnchors::tr("Cannot anchor to an item that isn't a parent or sibling.");
+        return false;
+    } else if (anchor.item == item) {
+        qmlWarning(item) << QQuickAnchors::tr("Cannot anchor item to self.");
+        return false;
+    }
+
+    return true;
+}
+
+//  from ../qtdeclarative/src/quick/items/qquickanchors.cpp, line 1347, as _ZNK20QQuickAnchorsPrivate17checkVAnchorValidE16QQuickAnchorLine
+inline bool QQuickAnchorsPrivate::checkVAnchorValid(QQuickAnchorLine anchor) const
+{
+    if (!anchor.item) {
+        qmlWarning(item) << QQuickAnchors::tr("Cannot anchor to a null item.");
+        return false;
+    } else if (anchor.anchorLine & QQuickAnchors::Horizontal_Mask) {
+        qmlWarning(item) << QQuickAnchors::tr("Cannot anchor a vertical edge to a horizontal edge.");
+        return false;
+    } else if (anchor.item != readParentItem(item)
+               && readParentItem(anchor.item) != readParentItem(item)) {
+        qmlWarning(item) << QQuickAnchors::tr("Cannot anchor to an item that isn't a parent or sibling.");
+        return false;
+    } else if (anchor.item == item){
+        qmlWarning(item) << QQuickAnchors::tr("Cannot anchor item to self.");
+        return false;
+    }
+
+    return true;
+}
+
+//  from ../qtdeclarative/src/quick/items/qquickanchors.cpp, line 541, as _ZNK20QQuickAnchorsPrivate11calcStretchEP10QQuickItemN13QQuickAnchors6AnchorES1_S3_ddS3_Rd
+inline bool QQuickAnchorsPrivate::calcStretch(QQuickItem *edge1Item,
+                                       QQuickAnchors::Anchor edge1Line,
+                                       QQuickItem *edge2Item,
+                                       QQuickAnchors::Anchor edge2Line,
+                                       qreal offset1,
+                                       qreal offset2,
+                                       QQuickAnchors::Anchor line,
+                                       qreal &stretch) const
+{
+    bool edge1IsParent = (edge1Item == readParentItem(item));
+    bool edge2IsParent = (edge2Item == readParentItem(item));
+    bool edge1IsSibling = (readParentItem(edge1Item) == readParentItem(item));
+    bool edge2IsSibling = (readParentItem(edge2Item) == readParentItem(item));
+
+    bool invalid = false;
+    if ((edge2IsParent && edge1IsParent) || (edge2IsSibling && edge1IsSibling)) {
+        stretch = (position(edge2Item, edge2Line) + offset2)
+                    - (position(edge1Item, edge1Line) + offset1);
+    } else if (edge2IsParent && edge1IsSibling) {
+        stretch = (position(edge2Item, edge2Line) + offset2)
+                    - (position(readParentItem(item), line)
+                    + position(edge1Item, edge1Line) + offset1);
+    } else if (edge2IsSibling && edge1IsParent) {
+        stretch = (position(readParentItem(item), line) + position(edge2Item, edge2Line) + offset2)
+                    - (position(edge1Item, edge1Line) + offset1);
+    } else
+        invalid = true;
+
+    return invalid;
+}
+
+//  from ../qtdeclarative/src/quick/items/qquickanchors.cpp, line 659, as _ZN20QQuickAnchorsPrivate23updateHorizontalAnchorsEv
+inline void QQuickAnchorsPrivate::updateHorizontalAnchors()
+{
+    Q_Q(QQuickAnchors);
+    if (fill || centerIn || !isItemComplete())
+        return;
+
+    if (updatingHorizontalAnchor < 3) {
+        ++updatingHorizontalAnchor;
+        qreal effectiveRightMargin, effectiveLeftMargin, effectiveHorizontalCenterOffset;
+        QQuickItem *effectiveLeftItem, *effectiveRightItem, *effectiveHorizontalCenterItem;
+        QQuickAnchors::Anchor effectiveLeftLine, effectiveRightLine, effectiveHorizontalCenterLine;
+        QQuickAnchors::Anchor effectiveLeftAnchor, effectiveRightAnchor;
+        if (q->mirrored()) {
+            effectiveLeftAnchor = QQuickAnchors::RightAnchor;
+            effectiveRightAnchor = QQuickAnchors::LeftAnchor;
+            effectiveLeftItem = rightAnchorItem;
+            effectiveLeftLine = reverseAnchorLine(rightAnchorLine);
+            effectiveRightItem = leftAnchorItem;
+            effectiveRightLine = reverseAnchorLine(leftAnchorLine);
+            effectiveHorizontalCenterItem = hCenterAnchorItem;
+            effectiveHorizontalCenterLine = reverseAnchorLine(hCenterAnchorLine);
+            effectiveLeftMargin = rightMargin;
+            effectiveRightMargin = leftMargin;
+            effectiveHorizontalCenterOffset = -hCenterOffset;
+        } else {
+            effectiveLeftAnchor = QQuickAnchors::LeftAnchor;
+            effectiveRightAnchor = QQuickAnchors::RightAnchor;
+            effectiveLeftItem = leftAnchorItem;
+            effectiveLeftLine = leftAnchorLine;
+            effectiveRightItem = rightAnchorItem;
+            effectiveRightLine = rightAnchorLine;
+            effectiveHorizontalCenterItem = hCenterAnchorItem;
+            effectiveHorizontalCenterLine = hCenterAnchorLine;
+            effectiveLeftMargin = leftMargin;
+            effectiveRightMargin = rightMargin;
+            effectiveHorizontalCenterOffset = hCenterOffset;
+        }
+
+        if (usedAnchors & effectiveLeftAnchor) {
+            //Handle stretching
+            bool invalid = true;
+            qreal width = 0.0;
+            if (usedAnchors & effectiveRightAnchor) {
+                invalid = calcStretch(effectiveLeftItem, effectiveLeftLine,
+                                      effectiveRightItem, effectiveRightLine,
+                                      effectiveLeftMargin, -effectiveRightMargin,
+                                      QQuickAnchors::LeftAnchor, width);
+            } else if (usedAnchors & QQuickAnchors::HCenterAnchor) {
+                invalid = calcStretch(effectiveLeftItem, effectiveLeftLine,
+                                      effectiveHorizontalCenterItem, effectiveHorizontalCenterLine,
+                                      effectiveLeftMargin, effectiveHorizontalCenterOffset,
+                                      QQuickAnchors::LeftAnchor, width);
+                width *= 2;
+            }
+            if (!invalid)
+                setItemWidth(width);
+
+            //Handle left
+            if (effectiveLeftItem == readParentItem(item)) {
+                setItemX(adjustedPosition(effectiveLeftItem, effectiveLeftLine) + effectiveLeftMargin);
+            } else if (readParentItem(effectiveLeftItem) == readParentItem(item)) {
+                setItemX(position(effectiveLeftItem, effectiveLeftLine) + effectiveLeftMargin);
+            }
+        } else if (usedAnchors & effectiveRightAnchor) {
+            //Handle stretching (left + right case is handled in updateLeftAnchor)
+            if (usedAnchors & QQuickAnchors::HCenterAnchor) {
+                qreal width = 0.0;
+                bool invalid = calcStretch(effectiveHorizontalCenterItem,
+                                           effectiveHorizontalCenterLine,
+                                           effectiveRightItem,  effectiveRightLine,
+                                           effectiveHorizontalCenterOffset, -effectiveRightMargin,
+                                           QQuickAnchors::LeftAnchor, width);
+                if (!invalid)
+                    setItemWidth(width*2);
+            }
+
+            //Handle right
+            if (effectiveRightItem == readParentItem(item)) {
+                setItemX(adjustedPosition(effectiveRightItem, effectiveRightLine)
+                         - readWidth(item) - effectiveRightMargin);
+            } else if (readParentItem(effectiveRightItem) == readParentItem(item)) {
+                setItemX(position(effectiveRightItem, effectiveRightLine)
+                         - readWidth(item) - effectiveRightMargin);
+            }
+        } else if (usedAnchors & QQuickAnchors::HCenterAnchor) {
+            //Handle hCenter
+            if (effectiveHorizontalCenterItem == readParentItem(item)) {
+                setItemX(adjustedPosition(effectiveHorizontalCenterItem, effectiveHorizontalCenterLine) - hcenter(item) + effectiveHorizontalCenterOffset);
+            } else if (readParentItem(effectiveHorizontalCenterItem) == readParentItem(item)) {
+                setItemX(position(effectiveHorizontalCenterItem, effectiveHorizontalCenterLine) - hcenter(item) + effectiveHorizontalCenterOffset);
+            }
+        }
+        --updatingHorizontalAnchor;
+    } else {
+        // ### Make this certain :)
+        qmlWarning(item) << QQuickAnchors::tr("Possible anchor loop detected on horizontal anchor.");
+    }
+}
+
+//  from ../qtdeclarative/src/quick/items/qquickanchors.cpp, line 572, as _ZN20QQuickAnchorsPrivate21updateVerticalAnchorsEv
+inline void QQuickAnchorsPrivate::updateVerticalAnchors()
+{
+    if (fill || centerIn || !isItemComplete())
+        return;
+
+    if (Q_UNLIKELY(updatingVerticalAnchor > 1)) {
+        // ### Make this certain :)
+        qmlWarning(item) << QQuickAnchors::tr("Possible anchor loop detected on vertical anchor.");
+        return;
+    }
+
+    ++updatingVerticalAnchor;
+    if (usedAnchors & QQuickAnchors::TopAnchor) {
+        //Handle stretching
+        bool invalid = true;
+        qreal height = 0.0;
+        if (usedAnchors & QQuickAnchors::BottomAnchor) {
+            invalid = calcStretch(topAnchorItem, topAnchorLine,
+                                  bottomAnchorItem, bottomAnchorLine,
+                                  topMargin, -bottomMargin, QQuickAnchors::TopAnchor, height);
+        } else if (usedAnchors & QQuickAnchors::VCenterAnchor) {
+            invalid = calcStretch(topAnchorItem, topAnchorLine,
+                                  vCenterAnchorItem, vCenterAnchorLine,
+                                  topMargin, vCenterOffset, QQuickAnchors::TopAnchor, height);
+            height *= 2;
+        }
+        if (!invalid)
+            setItemHeight(height);
+
+        //Handle top
+        if (topAnchorItem == readParentItem(item)) {
+            setItemY(adjustedPosition(topAnchorItem, topAnchorLine) + topMargin);
+        } else if (readParentItem(topAnchorItem) == readParentItem(item)) {
+            setItemY(position(topAnchorItem, topAnchorLine) + topMargin);
+        }
+    } else if (usedAnchors & QQuickAnchors::BottomAnchor) {
+        //Handle stretching (top + bottom case is handled above)
+        if (usedAnchors & QQuickAnchors::VCenterAnchor) {
+            qreal height = 0.0;
+            bool invalid = calcStretch(vCenterAnchorItem, vCenterAnchorLine,
+                                       bottomAnchorItem, bottomAnchorLine,
+                                       vCenterOffset, -bottomMargin, QQuickAnchors::TopAnchor,
+                                       height);
+            if (!invalid)
+                setItemHeight(height*2);
+        }
+
+        //Handle bottom
+        if (bottomAnchorItem == readParentItem(item)) {
+            setItemY(adjustedPosition(bottomAnchorItem, bottomAnchorLine) - readHeight(item) - bottomMargin);
+        } else if (readParentItem(bottomAnchorItem) == readParentItem(item)) {
+            setItemY(position(bottomAnchorItem, bottomAnchorLine) - readHeight(item) - bottomMargin);
+        }
+    } else if (usedAnchors & QQuickAnchors::VCenterAnchor) {
+        //(stetching handled above)
+
+        //Handle vCenter
+        if (vCenterAnchorItem == readParentItem(item)) {
+            setItemY(adjustedPosition(vCenterAnchorItem, vCenterAnchorLine)
+                     - vcenter(item) + vCenterOffset);
+        } else if (readParentItem(vCenterAnchorItem) == readParentItem(item)) {
+            setItemY(position(vCenterAnchorItem, vCenterAnchorLine) - vcenter(item) + vCenterOffset);
+        }
+    } else if (usedAnchors & QQuickAnchors::BaselineAnchor) {
+        //Handle baseline
+        if (baselineAnchorItem == readParentItem(item)) {
+            setItemY(adjustedPosition(baselineAnchorItem, baselineAnchorLine)
+                     - readBaselineOffset(item) + baselineOffset);
+        } else if (readParentItem(baselineAnchorItem) == readParentItem(item)) {
+            setItemY(position(baselineAnchorItem, baselineAnchorLine)
+                     - readBaselineOffset(item) + baselineOffset);
+        }
+    }
+    --updatingVerticalAnchor;
+}
+
+//  from ../qtdeclarative/src/quick/items/qquickanchors.cpp, line 152, as _ZN20QQuickAnchorsPrivate11fillChangedEv
+inline void QQuickAnchorsPrivate::fillChanged()
+{
+    Q_Q(QQuickAnchors);
+    if (!fill || !isItemComplete())
+        return;
+
+    if (updatingFill < 2) {
+        ++updatingFill;
+
+        qreal horizontalMargin = q->mirrored() ? rightMargin : leftMargin;
+
+        if (fill == readParentItem(item)) {                         //child-parent
+            setItemPos(QPointF(horizontalMargin, topMargin));
+        } else if (readParentItem(fill) == readParentItem(item)) {   //siblings
+            setItemPos(QPointF(readX(fill)+horizontalMargin, readY(fill) + topMargin));
+        }
+        setItemSize(QSizeF(readWidth(fill) - leftMargin - rightMargin,
+                           readHeight(fill) - topMargin - bottomMargin));
+
+        --updatingFill;
+    } else {
+        // ### Make this certain :)
+        qmlWarning(item) << QQuickAnchors::tr("Possible anchor loop detected on fill.");
+    }
+
+}
+
+//  from ../qtdeclarative/src/quick/items/qquickanchors.cpp, line 179, as _ZN20QQuickAnchorsPrivate15centerInChangedEv
+inline void QQuickAnchorsPrivate::centerInChanged()
+{
+    Q_Q(QQuickAnchors);
+    if (!centerIn || fill || !isItemComplete())
+        return;
+
+    if (updatingCenterIn < 2) {
+        ++updatingCenterIn;
+
+        qreal effectiveHCenterOffset = q->mirrored() ? -hCenterOffset : hCenterOffset;
+        if (centerIn == readParentItem(item)) {
+            QPointF p(hcenter(readParentItem(item)) - hcenter(item) + effectiveHCenterOffset,
+                      vcenter(readParentItem(item)) - vcenter(item) + vCenterOffset);
+            setItemPos(p);
+
+        } else if (readParentItem(centerIn) == readParentItem(item)) {
+            QPointF p(centerIn->x() + hcenter(centerIn) - hcenter(item) + effectiveHCenterOffset,
+                      centerIn->y() + vcenter(centerIn) - vcenter(item) + vCenterOffset);
+            setItemPos(p);
+        }
+
+        --updatingCenterIn;
+    } else {
+        // ### Make this certain :)
+        qmlWarning(item) << QQuickAnchors::tr("Possible anchor loop detected on centerIn.");
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickAnchorsPrivate that Python can take functions over in. Every QQuickAnchorsPrivate
@@ -347,10 +746,13 @@ inline bool QQuickAnchorsPrivate::checkVValid() const
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQQuickAnchorsPrivateCall0)(const void *, QQuickItem *, const QQuickGeometryChange *, const QRectF *, int *);
 typedef void * (*CuteQQuickAnchorsPrivateCall1)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickAnchorsPrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickAnchorsPrivate : public QQuickAnchorsPrivate {
 public:
   using QQuickAnchorsPrivate::QQuickAnchorsPrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QQuickAnchorsPrivate19itemGeometryChangedEP10QQuickItem20QQuickGeometryChangeRK6QRectF")) {
@@ -361,6 +763,12 @@ public:
       taken[1] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -389,6 +797,19 @@ public:
     }
     return QQuickAnchorsPrivate::anchorPrivate();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQQuickAnchorsPrivateCall2 call = reinterpret_cast<CuteQQuickAnchorsPrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickAnchors *QQuickAnchorsPrivate::q_func()
@@ -1134,4 +1555,26 @@ void ritual_set_20QQuickAnchorsPrivate22updatingVerticalAnchor(
     QQuickAnchorsPrivate *self,
     qint8 value) {
   self->updatingVerticalAnchor = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuickAnchorsPrivate::QQuickAnchorsPrivate(QQuickItem *i)
+extern "C" Q_DECL_EXPORT
+QQuickAnchorsPrivate *ritual_ZN20QQuickAnchorsPrivateC1EP10QQuickItem(
+    QQuickItem *i) {
+  return new CuteQQuickAnchorsPrivate(i);
+}
+
+//  void QQuickAnchorsPrivate::itemGeometryChanged(QQuickItem *a0,
+//      QQuickGeometryChange a1, const QRectF &a2)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN20QQuickAnchorsPrivate19itemGeometryChangedEP10QQuickItem20QQuickGeometryChangeRK6QRectF(
+    QQuickAnchorsPrivate *self,
+    QQuickItem *a0,
+    const QQuickGeometryChange *a1,
+    const QRectF *a2) {
+  self->QQuickAnchorsPrivate::itemGeometryChanged(a0, *a1, *a2);
 }

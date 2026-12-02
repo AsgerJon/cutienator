@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -139,30 +139,29 @@ class QDesignerDynamicPropertySheetExtension(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def dynamicPropertiesAllowed(self) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     QDesignerDynamicPropertySheetExtension::dynamicPropertiesAllowed()
-    const'.
+    const', an abstract method: a class built on
+    QDesignerDynamicPropertySheetExtension writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdynamicpropertysheetextension.html
     """
-    #  bool
-    #      QDesignerDynamicPropertySheetExtension::dynamicPropertiesAllowed()
-    #      const
-    return self._callAs(
-        'QDesignerDynamicPropertySheetExtension',
-        'ritual_ZNK38QDesignerDynamicPropertySheetExtension24dynamicPropert'
-        'iesAllowedEv',
-    )
 
   @overload(int)
+  @abstract
   def isDynamicProperty(self, index: int) -> bool:
     """
-    Calls Qt's 'bool
-    QDesignerDynamicPropertySheetExtension::isDynamicProperty(int index)
-    const'.
+    Qt's 'bool QDesignerDynamicPropertySheetExtension::isDynamicProperty(int
+    index) const', an abstract method: a class built on
+    QDesignerDynamicPropertySheetExtension writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdynamicpropertysheetextension.html
@@ -173,21 +172,17 @@ class QDesignerDynamicPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerDynamicPropertySheetExtension::isDynamicProperty(int
-    #      index) const
-    return self._callAs(
-        'QDesignerDynamicPropertySheetExtension',
-        'ritual_ZNK38QDesignerDynamicPropertySheetExtension17isDynamicPrope'
-        'rtyEi',
-        index,
-    )
 
   @overload(str)
+  @abstract
   def canAddDynamicProperty(self, propertyName: str) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     QDesignerDynamicPropertySheetExtension::canAddDynamicProperty(const
-    QString &propertyName) const'.
+    QString &propertyName) const', an abstract method: a class built on
+    QDesignerDynamicPropertySheetExtension writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdynamicpropertysheetextension.html
@@ -198,14 +193,6 @@ class QDesignerDynamicPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     propertyName : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QDesignerDynamicPropertySheetExtension::canAddDynamicProperty(
-    #      const QString &propertyName) const
-    return self._callAs(
-        'QDesignerDynamicPropertySheetExtension',
-        'ritual_ZNK38QDesignerDynamicPropertySheetExtension21canAddDynamicP'
-        'ropertyERK7QString',
-        propertyName,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,11 +248,15 @@ class QDesignerDynamicPropertySheetExtension(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, QVariant)
+  @abstract
   def addDynamicProperty(self, propertyName: str, value: QVariant) -> int:
     """
-    Calls Qt's 'int
+    Qt's 'int
     QDesignerDynamicPropertySheetExtension::addDynamicProperty(const QString
-    &propertyName, const QVariant &value)'.
+    &propertyName, const QVariant &value)', an abstract method: a class built
+    on QDesignerDynamicPropertySheetExtension writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdynamicpropertysheetextension.html
@@ -280,21 +271,17 @@ class QDesignerDynamicPropertySheetExtension(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  int QDesignerDynamicPropertySheetExtension::addDynamicProperty(const
-    #      QString &propertyName, const QVariant &value)
-    return self._callAs(
-        'QDesignerDynamicPropertySheetExtension',
-        'ritual_ZN38QDesignerDynamicPropertySheetExtension18addDynamicPrope'
-        'rtyERK7QStringRK8QVariant',
-        propertyName, self._valueOf(value),
-    )
 
   @overload(int)
+  @abstract
   def removeDynamicProperty(self, index: int) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     QDesignerDynamicPropertySheetExtension::removeDynamicProperty(int
-    index)'.
+    index)', an abstract method: a class built on
+    QDesignerDynamicPropertySheetExtension writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdynamicpropertysheetextension.html
@@ -305,11 +292,3 @@ class QDesignerDynamicPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerDynamicPropertySheetExtension::removeDynamicProperty(int
-    #      index)
-    return self._callAs(
-        'QDesignerDynamicPropertySheetExtension',
-        'ritual_ZN38QDesignerDynamicPropertySheetExtension21removeDynamicPr'
-        'opertyEi',
-        index,
-    )

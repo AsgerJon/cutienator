@@ -31,6 +31,9 @@
     ],
     "ritual_own_ZN18QQuickPointHandler15wantsEventPointEPK13QPointerEventRK11QEventPoint": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZN18QQuickPointHandler16handleEventPointEP13QPointerEventR11QEventPoint": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

@@ -89,6 +89,11 @@ class QQmlConnectionsParser(QQmlCustomParser):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlConnectionsParser'
 
+  #  A C++ QQmlConnectionsParser Python makes is of a C++ class of ours, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QQmlConnectionsParser'
+
   #  Qt's '~QQmlConnectionsParser()'. Naming it makes this a value class:
   #  Python owns every C++ QQmlConnectionsParser behind a cute one, and
   #  removes it by this ritual.

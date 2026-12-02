@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -1036,12 +1036,14 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
         c1x, c1y, c2x, c2y, ex, ey,
     )
 
+  @abstract
   def processCurrentSubpath(self) -> None:
     """
-    Calls Qt's 'void QStrokerOps::processCurrentSubpath()'.
+    Qt's 'void QStrokerOps::processCurrentSubpath()', an abstract method: a
+    class built on QStrokerOps writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstrokerops.html#processCurrentSubpath
     """
-    #  void QStrokerOps::processCurrentSubpath()
-    self.uglySide.call('ritual_ZN11QStrokerOps21processCurrentSubpathEv')

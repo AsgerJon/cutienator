@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -60,12 +60,11 @@ class QPhysicsJoint(QObject):
   'setOrientationB', 'updatePhysXBackend', 'getPhysXBackend', 'bodyAChanged',
   'bodyBChanged', 'positionAChanged', 'positionBChanged',
   'orientationAChanged', 'orientationBChanged', 'setJointProperties',
-  'onBodyDestroyed'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QPhysicsJoint that Python can read are attributes, 9 in all: 'm_bodyA',
-  'm_bodyB', 'm_positionA', 'm_positionB', 'm_orientationA',
-  'm_orientationB', 'm_joint', 'm_needsRebuild', 'm_dirtyProperties'; see the
-  section 'NAMESPACE'.
+  'onBodyDestroyed'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QPhysicsJoint that Python can read are attributes,
+  9 in all: 'm_bodyA', 'm_bodyB', 'm_positionA', 'm_positionB',
+  'm_orientationA', 'm_orientationB', 'm_joint', 'm_needsRebuild',
+  'm_dirtyProperties'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,9 +87,7 @@ class QPhysicsJoint(QObject):
   What has no ritual
   ------------------
 
-  3 of the 32 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 32 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -107,8 +104,8 @@ class QPhysicsJoint(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPhysicsJoint that has no cute function yet,
-    '__init__', 'createPhysxJoint', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'createPhysxJoint', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QPhysicsJoint, each a class in here as in
@@ -720,15 +717,17 @@ class QPhysicsJoint(QObject):
         self._valueOf(newOrientationB),
     )
 
+  @abstract
   def setJointProperties(self) -> None:
     """
-    Calls Qt's 'void QPhysicsJoint::setJointProperties()'.
+    Qt's 'void QPhysicsJoint::setJointProperties()', an abstract method: a
+    class built on QPhysicsJoint writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qphysicsjoint.html#setJointProperties
     """
-    #  void QPhysicsJoint::setJointProperties()
-    self.uglySide.call('ritual_ZN13QPhysicsJoint18setJointPropertiesEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -742,18 +741,18 @@ class QPhysicsJoint(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QPhysicsJoint::QPhysicsJoint()': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QPhysicsJoint::QPhysicsJoint()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qphysicsjoint.html#QPhysicsJoint
     """
-    raise NotImplementedError(
-        "'QPhysicsJoint.__init__' has no cute function yet. Qt's "
-        "'QPhysicsJoint::QPhysicsJoint()': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QPhysicsJoint::QPhysicsJoint()
+    self._noteCreation(QPhysicsJoint, lambda: Rituals.call(
+        'ritual_ZN13QPhysicsJointC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,15 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
+from ..occult import Rituals
 from ..QtCore import Qt, QList
 from . import QPaintEngine, QPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QLine, QLineF, QPoint, QPointF, QRect, QRectF
   from . import QBrush, QColor, QFontEngine, QImage, QPaintEngineExPrivate
@@ -38,6 +39,7 @@ else:
   QImage = WAIT['QImage']
   QLine = WAIT['QLine']
   QLineF = WAIT['QLineF']
+  QPaintEngineExPrivate = WAIT['QPaintEngineExPrivate']
   QPaintEngineState = WAIT['QPaintEngineState']
   QPainterPath = WAIT['QPainterPath']
   QPainterState = WAIT['QPainterState']
@@ -77,9 +79,8 @@ class QPaintEngineEx(QPaintEngine):
   'drawPolygon', 'drawPixmap', 'drawImage', 'drawTiledPixmap',
   'drawPixmapFragments', 'updateState', 'drawStaticTextItem', 'setState',
   'state', 'sync', 'beginNativePainting', 'endNativePainting', 'flags',
-  'requiresPretransformedGlyphPositions', 'shouldDrawCachedGlyphs'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'requiresPretransformedGlyphPositions', 'shouldDrawCachedGlyphs'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,13 +89,6 @@ class QPaintEngineEx(QPaintEngine):
     in Python what 'QPaintEngineExPrivate *QPaintEngineEx::d_func()' takes.
   - Qt's 'const QPainterState *QPaintEngineEx::state() const': takes in
     Python what 'QPainterState *QPaintEngineEx::state()' takes.
-
-  What has no ritual
-  ------------------
-
-  2 of the 51 functions Qt declares: 2 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -107,9 +101,6 @@ class QPaintEngineEx(QPaintEngine):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPaintEngineEx.
-  - Each name of Qt's QPaintEngineEx that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QPaintEngineEx, each a class in here as in
@@ -134,6 +125,12 @@ class QPaintEngineEx(QPaintEngine):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPaintEngineEx'
+
+  #  What C++ makes a QPaintEngineEx of, unasked, where a QPaintEngineEx is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QPaintEngineEx is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPaintEngineExPrivate',)
 
   #  A C++ QPaintEngineEx Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -505,24 +502,40 @@ class QPaintEngineEx(QPaintEngine):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    - Qt's 'QPaintEngineEx::QPaintEngineEx()': the class is abstract, so C++
-      cannot make one, and the C++ class of ours does not fill in every
-      function it leaves open.
-    - Qt's 'QPaintEngineEx::QPaintEngineEx(QPaintEngineExPrivate &data)': the
-      class is abstract, so C++ cannot make one, and the C++ class of ours
-      does not fill in every function it leaves open.
+    Notes what was given, for Qt's 'QPaintEngineEx::QPaintEngineEx()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#QPaintEngineEx
     """
-    raise NotImplementedError(
-        "'QPaintEngineEx.__init__' has no cute function yet. Qt's "
-        "'QPaintEngineEx::QPaintEngineEx()': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
-        "function it leaves open. Qt's "
-        "'QPaintEngineEx::QPaintEngineEx(QPaintEngineExPrivate &data)': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+    #  QPaintEngineEx::QPaintEngineEx()
+    self._noteCreation(QPaintEngineEx, lambda: Rituals.call(
+        'ritual_ZN14QPaintEngineExC1Ev',
+    ))
+
+  @overload(QPaintEngineExPrivate)
+  def __init__(self, data: QPaintEngineExPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPaintEngineEx::QPaintEngineEx(QPaintEngineExPrivate &data)', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#QPaintEngineEx
+
+    Parameters
+    ----------
+
+    data : QPaintEngineExPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QPaintEngineEx::QPaintEngineEx(QPaintEngineExPrivate &data)
+    self._noteCreation(QPaintEngineEx, lambda: Rituals.call(
+        'ritual_ZN14QPaintEngineExC1ER21QPaintEngineExPrivate',
+        self._addressOf(data),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -577,16 +590,19 @@ class QPaintEngineEx(QPaintEngine):
       change: the change is seen in the object.
     """
     #  void QPaintEngineEx::draw(const QVectorPath &path)
-    self.uglySide.call(
-        'ritual_ZN14QPaintEngineEx4drawERK11QVectorPath',
-        self._addressOf(path),
-    )
+    ritual = 'ritual_ZN14QPaintEngineEx4drawERK11QVectorPath'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN14QPaintEngineEx4drawERK11QVectorPath'
+    self.uglySide.call(ritual, self._addressOf(path))
 
   @overload(QVectorPath, QBrush)
+  @abstract
   def fill(self, path: QVectorPath, brush: QBrush) -> None:
     """
-    Calls Qt's 'void QPaintEngineEx::fill(const QVectorPath &path, const
-    QBrush &brush)'.
+    Qt's 'void QPaintEngineEx::fill(const QVectorPath &path, const QBrush
+    &brush)', an abstract method: a class built on QPaintEngineEx writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#fill
 
@@ -601,12 +617,6 @@ class QPaintEngineEx(QPaintEngine):
       Passed on as a value: Qt reads the C++ QBrush, which stays Python's
       own.
     """
-    #  void QPaintEngineEx::fill(const QVectorPath &path, const QBrush
-    #      &brush)
-    self.uglySide.call(
-        'ritual_ZN14QPaintEngineEx4fillERK11QVectorPathRK6QBrush',
-        self._addressOf(path), self._valueOf(brush),
-    )
 
   @overload(QVectorPath, QPen)
   def stroke(self, path: QVectorPath, pen: QPen) -> None:
@@ -627,16 +637,19 @@ class QPaintEngineEx(QPaintEngine):
       Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
     """
     #  void QPaintEngineEx::stroke(const QVectorPath &path, const QPen &pen)
-    self.uglySide.call(
-        'ritual_ZN14QPaintEngineEx6strokeERK11QVectorPathRK4QPen',
-        self._addressOf(path), self._valueOf(pen),
-    )
+    ritual = 'ritual_ZN14QPaintEngineEx6strokeERK11QVectorPathRK4QPen'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN14QPaintEngineEx6strokeERK11QVectorPathRK4QPen'
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(pen))
 
   @overload(QVectorPath, Qt.ClipOperation)
+  @abstract
   def clip(self, path: QVectorPath, op: Qt.ClipOperation) -> None:
     """
-    Calls Qt's 'void QPaintEngineEx::clip(const QVectorPath &path,
-    Qt::ClipOperation op)'.
+    Qt's 'void QPaintEngineEx::clip(const QVectorPath &path,
+    Qt::ClipOperation op)', an abstract method: a class built on
+    QPaintEngineEx writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#clip
 
@@ -650,12 +663,6 @@ class QPaintEngineEx(QPaintEngine):
     op : Qt.ClipOperation
       Passed on as its number.
     """
-    #  void QPaintEngineEx::clip(const QVectorPath &path, Qt::ClipOperation
-    #      op)
-    self.uglySide.call(
-        'ritual_ZN14QPaintEngineEx4clipERK11QVectorPathN2Qt13ClipOperationE',
-        self._addressOf(path), op.value,
-    )
 
   @overload(QRect, Qt.ClipOperation)
   def clip(self, rect: QRect, op: Qt.ClipOperation) -> None:
@@ -736,82 +743,95 @@ class QPaintEngineEx(QPaintEngine):
           'rationE')
     self.uglySide.call(ritual, self._valueOf(path), op.value)
 
+  @abstract
   def clipEnabledChanged(self) -> None:
     """
-    Calls Qt's 'void QPaintEngineEx::clipEnabledChanged()'.
+    Qt's 'void QPaintEngineEx::clipEnabledChanged()', an abstract method: a
+    class built on QPaintEngineEx writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpaintengineex.html#clipEnabledChanged
     """
-    #  void QPaintEngineEx::clipEnabledChanged()
-    self.uglySide.call('ritual_ZN14QPaintEngineEx18clipEnabledChangedEv')
 
+  @abstract
   def penChanged(self) -> None:
     """
-    Calls Qt's 'void QPaintEngineEx::penChanged()'.
+    Qt's 'void QPaintEngineEx::penChanged()', an abstract method: a class
+    built on QPaintEngineEx writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#penChanged
     """
-    #  void QPaintEngineEx::penChanged()
-    self.uglySide.call('ritual_ZN14QPaintEngineEx10penChangedEv')
 
+  @abstract
   def brushChanged(self) -> None:
     """
-    Calls Qt's 'void QPaintEngineEx::brushChanged()'.
+    Qt's 'void QPaintEngineEx::brushChanged()', an abstract method: a class
+    built on QPaintEngineEx writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#brushChanged
     """
-    #  void QPaintEngineEx::brushChanged()
-    self.uglySide.call('ritual_ZN14QPaintEngineEx12brushChangedEv')
 
+  @abstract
   def brushOriginChanged(self) -> None:
     """
-    Calls Qt's 'void QPaintEngineEx::brushOriginChanged()'.
+    Qt's 'void QPaintEngineEx::brushOriginChanged()', an abstract method: a
+    class built on QPaintEngineEx writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpaintengineex.html#brushOriginChanged
     """
-    #  void QPaintEngineEx::brushOriginChanged()
-    self.uglySide.call('ritual_ZN14QPaintEngineEx18brushOriginChangedEv')
 
+  @abstract
   def opacityChanged(self) -> None:
     """
-    Calls Qt's 'void QPaintEngineEx::opacityChanged()'.
+    Qt's 'void QPaintEngineEx::opacityChanged()', an abstract method: a class
+    built on QPaintEngineEx writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#opacityChanged
     """
-    #  void QPaintEngineEx::opacityChanged()
-    self.uglySide.call('ritual_ZN14QPaintEngineEx14opacityChangedEv')
 
+  @abstract
   def compositionModeChanged(self) -> None:
     """
-    Calls Qt's 'void QPaintEngineEx::compositionModeChanged()'.
+    Qt's 'void QPaintEngineEx::compositionModeChanged()', an abstract method:
+    a class built on QPaintEngineEx writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpaintengineex.html#compositionModeChanged
     """
-    #  void QPaintEngineEx::compositionModeChanged()
-    self.uglySide.call('ritual_ZN14QPaintEngineEx22compositionModeChangedEv')
 
+  @abstract
   def renderHintsChanged(self) -> None:
     """
-    Calls Qt's 'void QPaintEngineEx::renderHintsChanged()'.
+    Qt's 'void QPaintEngineEx::renderHintsChanged()', an abstract method: a
+    class built on QPaintEngineEx writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpaintengineex.html#renderHintsChanged
     """
-    #  void QPaintEngineEx::renderHintsChanged()
-    self.uglySide.call('ritual_ZN14QPaintEngineEx18renderHintsChangedEv')
 
+  @abstract
   def transformChanged(self) -> None:
     """
-    Calls Qt's 'void QPaintEngineEx::transformChanged()'.
+    Qt's 'void QPaintEngineEx::transformChanged()', an abstract method: a
+    class built on QPaintEngineEx writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpaintengineex.html#transformChanged
     """
-    #  void QPaintEngineEx::transformChanged()
-    self.uglySide.call('ritual_ZN14QPaintEngineEx16transformChangedEv')
 
   @overload(QRectF, QBrush)
   def fillRect(self, rect: QRectF, brush: QBrush) -> None:

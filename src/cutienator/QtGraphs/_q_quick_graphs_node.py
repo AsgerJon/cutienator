@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -1353,15 +1353,17 @@ class QQuickGraphsNode(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN16QQuickGraphsNode9hasSeriesEP17QAbstract3DSeries')
     return self.uglySide.call(ritual, self._addressOf(series))
 
+  @abstract
   def clearSelection(self) -> None:
     """
-    Calls Qt's 'void QQuickGraphsNode::clearSelection()'.
+    Qt's 'void QQuickGraphsNode::clearSelection()', an abstract method: a
+    class built on QQuickGraphsNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickgraphsnode.html#clearSelection
     """
-    #  void QQuickGraphsNode::clearSelection()
-    self.uglySide.call('ritual_ZN16QQuickGraphsNode14clearSelectionEv')
 
   @overload(QAbstract3DSeries)
   @overload(NoneType)
@@ -1579,9 +1581,13 @@ class QQuickGraphsNode(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(ritual, self._addressOf(item))
 
   @overload(QPointF)
+  @abstract
   def doPicking(self, point: QPointF) -> bool:
     """
-    Calls Qt's 'bool QQuickGraphsNode::doPicking(QPointF point)'.
+    Qt's 'bool QQuickGraphsNode::doPicking(QPointF point)', an abstract
+    method: a class built on QQuickGraphsNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickgraphsnode.html#doPicking
 
@@ -1592,17 +1598,15 @@ class QQuickGraphsNode(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
     """
-    #  bool QQuickGraphsNode::doPicking(QPointF point)
-    return self.uglySide.call(
-        'ritual_ZN16QQuickGraphsNode9doPickingE7QPointF',
-        self._valueOf(point, 'QPointF'),
-    )
 
   @overload(QVector3D, QVector3D)
+  @abstract
   def doRayPicking(self, origin: QVector3D, direction: QVector3D) -> bool:
     """
-    Calls Qt's 'bool QQuickGraphsNode::doRayPicking(const QVector3D &origin,
-    const QVector3D &direction)'.
+    Qt's 'bool QQuickGraphsNode::doRayPicking(const QVector3D &origin, const
+    QVector3D &direction)', an abstract method: a class built on
+    QQuickGraphsNode writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickgraphsnode.html#doRayPicking
 
@@ -1617,12 +1621,6 @@ class QQuickGraphsNode(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
       own.
     """
-    #  bool QQuickGraphsNode::doRayPicking(const QVector3D &origin, const
-    #      QVector3D &direction)
-    return self.uglySide.call(
-        'ritual_ZN16QQuickGraphsNode12doRayPickingERK9QVector3DS2_',
-        self._valueOf(origin), self._valueOf(direction),
-    )
 
   def queriedGraphPositionChanged(self) -> None:
     """

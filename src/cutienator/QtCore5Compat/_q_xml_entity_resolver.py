@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import abstract
+
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -108,9 +110,13 @@ class QXmlEntityResolver(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def errorString(self) -> str:
     """
-    Calls Qt's 'QString QXmlEntityResolver::errorString() const'.
+    Qt's 'QString QXmlEntityResolver::errorString() const', an abstract
+    method: a class built on QXmlEntityResolver writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlentityresolver.html#errorString
@@ -121,11 +127,6 @@ class QXmlEntityResolver(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QXmlEntityResolver::errorString() const
-    return self._callAs(
-        'QXmlEntityResolver',
-        'ritual_ZNK18QXmlEntityResolver11errorStringEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

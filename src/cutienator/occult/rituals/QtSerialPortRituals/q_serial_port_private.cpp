@@ -311,10 +311,13 @@ inline qint64 QSerialPortPrivate::writePerChar(const char *data, qint64 maxSize)
 typedef bool (*CuteQSerialPortPrivateCall0)(const void *, char, int *);
 typedef qint64 (*CuteQSerialPortPrivateCall1)(const void *, char *, qint64, int *);
 typedef const QByteArray * (*CuteQSerialPortPrivateCall2)(const void *, qint64, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQSerialPortPrivateCall3)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQSerialPortPrivate : public QSerialPortPrivate {
 public:
   using QSerialPortPrivate::QSerialPortPrivate;
-  void *taken[3] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN16QIODevicePrivate13putCharHelperEc")) {
@@ -329,6 +332,12 @@ public:
       taken[2] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -364,6 +373,19 @@ public:
     }
     return QIODevicePrivate::peek(maxSize);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQSerialPortPrivateCall3 call = reinterpret_cast<CuteQSerialPortPrivateCall3>(taken[3]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QSerialPort *QSerialPortPrivate::q_func()

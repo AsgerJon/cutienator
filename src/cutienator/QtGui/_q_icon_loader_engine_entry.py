@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -217,6 +217,7 @@ class QIconLoaderEngineEntry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QSize, QIcon.Mode, QIcon.State, float)
+  @abstract
   def pixmap(
       self,
       size: QSize,
@@ -225,8 +226,11 @@ class QIconLoaderEngineEntry(CuteMixin, metaclass=MetaCute):
       scale: float,
   ) -> QPixmap:
     """
-    Calls Qt's 'QPixmap QIconLoaderEngineEntry::pixmap(const QSize &size,
-    QIcon::Mode mode, QIcon::State state, qreal scale)'.
+    Qt's 'QPixmap QIconLoaderEngineEntry::pixmap(const QSize &size,
+    QIcon::Mode mode, QIcon::State state, qreal scale)', an abstract method:
+    a class built on QIconLoaderEngineEntry writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qiconloaderengineentry.html#pixmap
 
@@ -251,12 +255,3 @@ class QIconLoaderEngineEntry(CuteMixin, metaclass=MetaCute):
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
     """
-    #  QPixmap QIconLoaderEngineEntry::pixmap(const QSize &size, QIcon::Mode
-    #      mode, QIcon::State state, qreal scale)
-    address = self.uglySide.call(
-        'ritual_ZN22QIconLoaderEngineEntry6pixmapERK5QSizeN5QIcon4ModeENS3_'
-        '5StateEd',
-        self._valueOf(size), mode.value, state.value, scale,
-    )
-    from . import QPixmap
-    return QPixmap._cuteOwning(address)

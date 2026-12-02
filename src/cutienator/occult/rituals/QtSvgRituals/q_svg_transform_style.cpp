@@ -12,31 +12,67 @@
 //  A QSvgTransformStyle that Python can take functions over in. Every QSvgTransformStyle
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef int (*CuteQSvgTransformStyleCall0)(const void *, int *);
-typedef bool (*CuteQSvgTransformStyleCall1)(const void *, int *);
+typedef void (*CuteQSvgTransformStyleCall0)(const void *, QPainter *, const QSvgNode *, QSvgExtraStates *, int *);
+typedef void (*CuteQSvgTransformStyleCall1)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef int (*CuteQSvgTransformStyleCall2)(const void *, int *);
+typedef bool (*CuteQSvgTransformStyleCall3)(const void *, int *);
 class CuteQSvgTransformStyle : public QSvgTransformStyle {
 public:
   using QSvgTransformStyle::QSvgTransformStyle;
   CuteQSvgTransformStyle(const QSvgTransformStyle & other) : QSvgTransformStyle(other) {}
-  void *taken[2] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK17QSvgStyleProperty4typeEv")) {
+    if (!std::strcmp(key, "_ZN17QSvgStyleProperty5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK17QSvgStyleProperty9isDefaultEv")) {
+    if (!std::strcmp(key, "_ZN17QSvgStyleProperty6revertEP8QPainterR15QSvgExtraStates")) {
       taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK17QSvgStyleProperty4typeEv")) {
+      taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK17QSvgStyleProperty9isDefaultEv")) {
+      taken[3] = call;
       return true;
     }
     return false;
   }
 
-  //  Type QSvgTransformStyle::type() const
-  QSvgStyleProperty::Type type() const override {
+  //  void QSvgTransformStyle::apply(QPainter *p, const QSvgNode *node,
+  //      QSvgExtraStates &states)
+  void apply(
+      QPainter *p,
+      const QSvgNode *node,
+      QSvgExtraStates &states) override {
     if (taken[0]) {
       int handled = 0;
       CuteQSvgTransformStyleCall0 call = reinterpret_cast<CuteQSvgTransformStyleCall0>(taken[0]);
+      call(this, p, node, &states, &handled);
+      if (handled) return;
+    }
+    QSvgTransformStyle::apply(p, node, states);
+  }
+
+  //  void QSvgTransformStyle::revert(QPainter *p, QSvgExtraStates &states)
+  void revert(QPainter *p, QSvgExtraStates &states) override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQSvgTransformStyleCall1 call = reinterpret_cast<CuteQSvgTransformStyleCall1>(taken[1]);
+      call(this, p, &states, &handled);
+      if (handled) return;
+    }
+    QSvgTransformStyle::revert(p, states);
+  }
+
+  //  Type QSvgTransformStyle::type() const
+  QSvgStyleProperty::Type type() const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQSvgTransformStyleCall2 call = reinterpret_cast<CuteQSvgTransformStyleCall2>(taken[2]);
       int given = call(this, &handled);
       if (handled) return static_cast<QSvgStyleProperty::Type>(given);
     }
@@ -45,9 +81,9 @@ public:
 
   //  bool QSvgTransformStyle::isDefault() const
   bool isDefault() const override {
-    if (taken[1]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQSvgTransformStyleCall1 call = reinterpret_cast<CuteQSvgTransformStyleCall1>(taken[1]);
+      CuteQSvgTransformStyleCall3 call = reinterpret_cast<CuteQSvgTransformStyleCall3>(taken[3]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -157,4 +193,28 @@ void ritual_set_18QSvgTransformStyle11m_transform(
     QSvgTransformStyle *self,
     const QTransform *value) {
   self->m_transform = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QSvgTransformStyle::apply(QPainter *p, const QSvgNode *node,
+//      QSvgExtraStates &states)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN18QSvgTransformStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates(
+    QSvgTransformStyle *self,
+    QPainter *p,
+    const QSvgNode *node,
+    QSvgExtraStates *states) {
+  self->QSvgTransformStyle::apply(p, node, *states);
+}
+
+//  void QSvgTransformStyle::revert(QPainter *p, QSvgExtraStates &states)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN18QSvgTransformStyle6revertEP8QPainterR15QSvgExtraStates(
+    QSvgTransformStyle *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  self->QSvgTransformStyle::revert(p, *states);
 }

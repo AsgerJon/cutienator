@@ -14,14 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QtProtobufPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QVariant
   from . import QProtobufMessage
@@ -49,8 +49,8 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
   Python can call so far, 7 names in all: 'serializeMessage',
   'isOneofOrOptionalField', 'serializeMessageField', 'serializeEnum',
   'serializeScalarField', 'serializeMessageFieldBegin',
-  'serializeMessageFieldEnd'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'serializeMessageFieldEnd'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +61,7 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 13 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 13 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -76,9 +74,6 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QProtobufSerializerBase.
-  - Each name of Qt's QProtobufSerializerBase that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,17 +119,6 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QProtobufSerializerBase'
 
   #  The functions Qt calls itself that QProtobufSerializerBase is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'serializeEnum': (
-          'bool QProtobufSerializerBase::serializeEnum(QVariant &, const '
-          'QtProtobufPrivate::QProtobufFieldInfo &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QProtobufSerializerBase is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -145,6 +129,16 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
            ('nothing', 'nothing', ''),
            (
                ('address', 'address', 'QtProtobuf:QProtobufMessage'),
+               ('address', 'value',
+                'QtProtobuf:QtProtobufPrivate.QProtobufFieldInfo'),
+           )),
+      ),
+      'serializeEnum': (
+          ('_ZN23QProtobufSerializerBase13serializeEnumER8QVariantRKN17QtPr'
+           'otobufPrivate18QProtobufFieldInfoE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtCore:QVariant'),
                ('address', 'value',
                 'QtProtobuf:QtProtobufPrivate.QProtobufFieldInfo'),
            )),
@@ -204,18 +198,20 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QProtobufSerializerBase::QProtobufSerializerBase()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'QProtobufSerializerBase::QProtobufSerializerBase()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufserializerbase.html
     """
-    raise NotImplementedError(
-        "'QProtobufSerializerBase.__init__' has no cute function yet. Qt's "
-        "'QProtobufSerializerBase::QProtobufSerializerBase()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+    #  QProtobufSerializerBase::QProtobufSerializerBase()
+    self._noteCreation(QProtobufSerializerBase, lambda: Rituals.call(
+        'ritual_ZN23QProtobufSerializerBaseC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,14 +299,18 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QVariant, WAIT['QtProtobufPrivate.QProtobufFieldInfo'])
+  @abstract
   def serializeEnum(
       self,
       value: QVariant,
       fieldInfo: QtProtobufPrivate.QProtobufFieldInfo,
   ) -> bool:
     """
-    Calls Qt's 'bool QProtobufSerializerBase::serializeEnum(QVariant &value,
-    const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)'.
+    Qt's 'bool QProtobufSerializerBase::serializeEnum(QVariant &value, const
+    QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)', an abstract method: a
+    class built on QProtobufSerializerBase writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprotobufserializerbase.html#serializeEnum
@@ -326,24 +326,20 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++
       QtProtobufPrivate::QProtobufFieldInfo, which stays Python's own.
     """
-    #  bool QProtobufSerializerBase::serializeEnum(QVariant &value, const
-    #      QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
-    return self.uglySide.call(
-        'ritual_ZN23QProtobufSerializerBase13serializeEnumER8QVariantRKN17Q'
-        'tProtobufPrivate18QProtobufFieldInfoE',
-        self._addressOf(value), self._valueOf(fieldInfo),
-    )
 
   @overload(QVariant, WAIT['QtProtobufPrivate.QProtobufFieldInfo'])
+  @abstract
   def serializeScalarField(
       self,
       value: QVariant,
       fieldInfo: QtProtobufPrivate.QProtobufFieldInfo,
   ) -> bool:
     """
-    Calls Qt's 'bool QProtobufSerializerBase::serializeScalarField(const
-    QVariant &value, const QtProtobufPrivate::QProtobufFieldInfo
-    &fieldInfo)'.
+    Qt's 'bool QProtobufSerializerBase::serializeScalarField(const QVariant
+    &value, const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)', an
+    abstract method: a class built on QProtobufSerializerBase writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprotobufserializerbase.html#serializeScalarField
@@ -359,36 +355,33 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++
       QtProtobufPrivate::QProtobufFieldInfo, which stays Python's own.
     """
-    #  bool QProtobufSerializerBase::serializeScalarField(const QVariant
-    #      &value, const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
-    return self.uglySide.call(
-        'ritual_ZN23QProtobufSerializerBase20serializeScalarFieldERK8QVaria'
-        'ntRKN17QtProtobufPrivate18QProtobufFieldInfoE',
-        self._valueOf(value), self._valueOf(fieldInfo),
-    )
 
+  @abstract
   def serializeMessageFieldBegin(self) -> None:
     """
-    Calls Qt's 'void QProtobufSerializerBase::serializeMessageFieldBegin()'.
+    Qt's 'void QProtobufSerializerBase::serializeMessageFieldBegin()', an
+    abstract method: a class built on QProtobufSerializerBase writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprotobufserializerbase.html
     """
-    #  void QProtobufSerializerBase::serializeMessageFieldBegin()
-    self.uglySide.call(
-        'ritual_ZN23QProtobufSerializerBase26serializeMessageFieldBeginEv',
-    )
 
   @overload(QProtobufMessage, WAIT['QtProtobufPrivate.QProtobufFieldInfo'])
   @overload(NoneType, WAIT['QtProtobufPrivate.QProtobufFieldInfo'])
+  @abstract
   def serializeMessageFieldEnd(
       self,
       message: Optional[QProtobufMessage],
       a1: QtProtobufPrivate.QProtobufFieldInfo,
   ) -> None:
     """
-    Calls Qt's 'void QProtobufSerializerBase::serializeMessageFieldEnd(const
-    QProtobufMessage *a0, const QtProtobufPrivate::QProtobufFieldInfo &a1)'.
+    Qt's 'void QProtobufSerializerBase::serializeMessageFieldEnd(const
+    QProtobufMessage *a0, const QtProtobufPrivate::QProtobufFieldInfo &a1)',
+    an abstract method: a class built on QProtobufSerializerBase writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprotobufserializerbase.html
@@ -404,11 +397,3 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++
       QtProtobufPrivate::QProtobufFieldInfo, which stays Python's own.
     """
-    #  void QProtobufSerializerBase::serializeMessageFieldEnd(const
-    #      QProtobufMessage *a0, const QtProtobufPrivate::QProtobufFieldInfo
-    #      &a1)
-    self.uglySide.call(
-        'ritual_ZN23QProtobufSerializerBase24serializeMessageFieldEndEPK16Q'
-        'ProtobufMessageRKN17QtProtobufPrivate18QProtobufFieldInfoE',
-        self._addressOf(message), self._valueOf(a1),
-    )

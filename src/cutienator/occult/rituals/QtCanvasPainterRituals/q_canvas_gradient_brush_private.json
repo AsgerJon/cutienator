@@ -64,6 +64,9 @@
     ],
     "ritual_ZN27QCanvasGradientBrushPrivateC1EN12QCanvasBrush9BrushTypeE": [
       "address", "int"
+    ],
+    "ritual_own_ZNK27QCanvasGradientBrushPrivate6equalsERK19QCanvasBrushPrivate": [
+      "bool", "address", "address"
     ]
   }
 }

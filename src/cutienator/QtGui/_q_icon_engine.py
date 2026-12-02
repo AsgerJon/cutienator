@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -432,12 +432,6 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
   #  of a program that writes one of them anew is refused, since Qt would
   #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'read': (
-          'bool QIconEngine::read(QDataStream &)',
-      ),
-      'write': (
-          'bool QIconEngine::write(QDataStream &) const',
-      ),
       'availableSizes': (
           'QList<QSize> QIconEngine::availableSizes(QIcon::Mode, '
           'QIcon::State)',
@@ -511,6 +505,20 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
            ('address', 'address', 'QtGui:QIconEngine'),
            ()),
       ),
+      'read': (
+          ('_ZN11QIconEngine4readER11QDataStream',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtCore:QDataStream'),
+           )),
+      ),
+      'write': (
+          ('_ZNK11QIconEngine5writeER11QDataStream',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtCore:QDataStream'),
+           )),
+      ),
       'iconName': (
           ('_ZN11QIconEngine8iconNameEv',
            ('address', 'text', ''),
@@ -564,9 +572,13 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK11QIconEngine3keyEv'
     return self.uglySide.call(ritual)
 
+  @abstract
   def clone(self) -> Optional[QIconEngine]:
     """
-    Calls Qt's 'QIconEngine *QIconEngine::clone() const'.
+    Qt's 'QIconEngine *QIconEngine::clone() const', an abstract method: a
+    class built on QIconEngine writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qiconengine.html#clone
 
@@ -577,9 +589,6 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QIconEngine *QIconEngine::clone() const
-    address = self.uglySide.call('ritual_ZNK11QIconEngine5cloneEv')
-    return QIconEngine._cuteAt(address)
 
   @overload(QDataStream)
   def write(self, out: QDataStream) -> bool:
@@ -596,9 +605,10 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  bool QIconEngine::write(QDataStream &out) const
-    return self.uglySide.call(
-        'ritual_ZNK11QIconEngine5writeER11QDataStream', self._addressOf(out),
-    )
+    ritual = 'ritual_ZNK11QIconEngine5writeER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QIconEngine5writeER11QDataStream'
+    return self.uglySide.call(ritual, self._addressOf(out))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -671,6 +681,7 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
 
   @overload(QPainter, QRect, QIcon.Mode, QIcon.State)
   @overload(NoneType, QRect, QIcon.Mode, QIcon.State)
+  @abstract
   def paint(
       self,
       painter: Optional[QPainter],
@@ -679,8 +690,10 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
       state: QIcon.State,
   ) -> None:
     """
-    Calls Qt's 'void QIconEngine::paint(QPainter *painter, const QRect &rect,
-    QIcon::Mode mode, QIcon::State state)'.
+    Qt's 'void QIconEngine::paint(QPainter *painter, const QRect &rect,
+    QIcon::Mode mode, QIcon::State state)', an abstract method: a class built
+    on QIconEngine writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qiconengine.html#paint
 
@@ -700,14 +713,6 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     state : QIcon.State
       Passed on as its number.
     """
-    #  void QIconEngine::paint(QPainter *painter, const QRect &rect,
-    #      QIcon::Mode mode, QIcon::State state)
-    self.uglySide.call(
-        'ritual_ZN11QIconEngine5paintEP8QPainterRK5QRectN5QIcon4ModeENS5_5S'
-        'tateE',
-        self._addressOf(painter), self._valueOf(rect), mode.value,
-        state.value,
-    )
 
   @overload(QSize, QIcon.Mode, QIcon.State)
   def actualSize(
@@ -895,9 +900,10 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  bool QIconEngine::read(QDataStream &in)
-    return self.uglySide.call(
-        'ritual_ZN11QIconEngine4readER11QDataStream', self._addressOf(in_),
-    )
+    ritual = 'ritual_ZN11QIconEngine4readER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QIconEngine4readER11QDataStream'
+    return self.uglySide.call(ritual, self._addressOf(in_))
 
   @overload()
   @overload(QIcon.Mode)

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -106,9 +106,13 @@ class QXmlDTDHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def errorString(self) -> str:
     """
-    Calls Qt's 'QString QXmlDTDHandler::errorString() const'.
+    Qt's 'QString QXmlDTDHandler::errorString() const', an abstract method: a
+    class built on QXmlDTDHandler writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmldtdhandler.html#errorString
 
@@ -118,10 +122,6 @@ class QXmlDTDHandler(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QXmlDTDHandler::errorString() const
-    return self._callAs(
-        'QXmlDTDHandler', 'ritual_ZNK14QXmlDTDHandler11errorStringEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,10 +173,13 @@ class QXmlDTDHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, str, str)
+  @abstract
   def notationDecl(self, name: str, publicId: str, systemId: str) -> bool:
     """
-    Calls Qt's 'bool QXmlDTDHandler::notationDecl(const QString &name, const
-    QString &publicId, const QString &systemId)'.
+    Qt's 'bool QXmlDTDHandler::notationDecl(const QString &name, const
+    QString &publicId, const QString &systemId)', an abstract method: a class
+    built on QXmlDTDHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmldtdhandler.html#notationDecl
 
@@ -192,15 +195,9 @@ class QXmlDTDHandler(CuteMixin, metaclass=MetaCute):
     systemId : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlDTDHandler::notationDecl(const QString &name, const QString
-    #      &publicId, const QString &systemId)
-    return self._callAs(
-        'QXmlDTDHandler',
-        'ritual_ZN14QXmlDTDHandler12notationDeclERK7QStringS2_S2_',
-        name, publicId, systemId,
-    )
 
   @overload(str, str, str, str)
+  @abstract
   def unparsedEntityDecl(
       self,
       name: str,
@@ -209,9 +206,11 @@ class QXmlDTDHandler(CuteMixin, metaclass=MetaCute):
       notationName: str,
   ) -> bool:
     """
-    Calls Qt's 'bool QXmlDTDHandler::unparsedEntityDecl(const QString &name,
-    const QString &publicId, const QString &systemId, const QString
-    &notationName)'.
+    Qt's 'bool QXmlDTDHandler::unparsedEntityDecl(const QString &name, const
+    QString &publicId, const QString &systemId, const QString
+    &notationName)', an abstract method: a class built on QXmlDTDHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmldtdhandler.html#unparsedEntityDecl
@@ -231,11 +230,3 @@ class QXmlDTDHandler(CuteMixin, metaclass=MetaCute):
     notationName : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlDTDHandler::unparsedEntityDecl(const QString &name, const
-    #      QString &publicId, const QString &systemId, const QString
-    #      &notationName)
-    return self._callAs(
-        'QXmlDTDHandler',
-        'ritual_ZN14QXmlDTDHandler18unparsedEntityDeclERK7QStringS2_S2_S2_',
-        name, publicId, systemId, notationName,
-    )

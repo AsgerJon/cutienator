@@ -88,10 +88,13 @@ typedef void (*CuteQt3DExtras_QAbstractSpriteSheetPrivateCall2)(const void *, in
 typedef void (*CuteQt3DExtras_QAbstractSpriteSheetPrivateCall3)(const void *, int *);
 typedef void (*CuteQt3DExtras_QAbstractSpriteSheetPrivateCall4)(const void *, Qt3DCore::QScene *, int *);
 typedef void (*CuteQt3DExtras_QAbstractSpriteSheetPrivateCall5)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQt3DExtras_QAbstractSpriteSheetPrivateCall6)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQt3DExtras_QAbstractSpriteSheetPrivate : public Qt3DExtras::QAbstractSpriteSheetPrivate {
 public:
   using Qt3DExtras::QAbstractSpriteSheetPrivate::QAbstractSpriteSheetPrivate;
-  void *taken[6] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN10Qt3DExtras27QAbstractSpriteSheetPrivate4initEv")) {
@@ -118,6 +121,12 @@ public:
       taken[5] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[6] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -140,7 +149,7 @@ public:
       int given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return int();
   }
 
   //  void Qt3DExtras::QAbstractSpriteSheetPrivate::updateSizes()
@@ -184,6 +193,19 @@ public:
     }
     Qt3DCore::QNodePrivate::update();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQt3DExtras_QAbstractSpriteSheetPrivateCall6 call = reinterpret_cast<CuteQt3DExtras_QAbstractSpriteSheetPrivateCall6>(taken[6]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  Qt3DExtras::QAbstractSpriteSheetPrivate::QAbstractSpriteSheetPrivate()

@@ -24,6 +24,9 @@
     "ritual_own_ZNK17QLottieFillEffect5cloneEv": ["address", "address"],
     "ritual_own_ZN17QLottieFillEffect16updatePropertiesEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZNK17QLottieFillEffect6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

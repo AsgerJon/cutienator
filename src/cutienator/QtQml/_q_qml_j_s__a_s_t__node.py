@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -332,10 +332,13 @@ class Node(QQmlJS.Managed):
         'ritual_ZNK6QQmlJS3AST4Node20ignoreRecursionDepthEv',
     )
 
+  @abstract
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
-    Calls Qt's 'SourceLocation QQmlJS::AST::Node::firstSourceLocation()
-    const'.
+    Qt's 'SourceLocation QQmlJS::AST::Node::firstSourceLocation() const', an
+    abstract method: a class built on Node writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-node.html#firstSourceLocation
@@ -347,16 +350,14 @@ class Node(QQmlJS.Managed):
       A new cute QQmlJS::SourceLocation around the copy Qt gave back. Python
       owns it.
     """
-    #  SourceLocation QQmlJS::AST::Node::firstSourceLocation() const
-    address = self.uglySide.call(
-        'ritual_ZNK6QQmlJS3AST4Node19firstSourceLocationEv',
-    )
-    return QQmlJS.SourceLocation._cuteOwning(address)
 
+  @abstract
   def lastSourceLocation(self) -> QQmlJS.SourceLocation:
     """
-    Calls Qt's 'SourceLocation QQmlJS::AST::Node::lastSourceLocation()
-    const'.
+    Qt's 'SourceLocation QQmlJS::AST::Node::lastSourceLocation() const', an
+    abstract method: a class built on Node writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmljs-ast-node.html#lastSourceLocation
@@ -368,11 +369,6 @@ class Node(QQmlJS.Managed):
       A new cute QQmlJS::SourceLocation around the copy Qt gave back. Python
       owns it.
     """
-    #  SourceLocation QQmlJS::AST::Node::lastSourceLocation() const
-    address = self.uglySide.call(
-        'ritual_ZNK6QQmlJS3AST4Node18lastSourceLocationEv',
-    )
-    return QQmlJS.SourceLocation._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -668,9 +664,13 @@ class Node(QQmlJS.Managed):
 
   @overload(WAIT['QQmlJS.AST.BaseVisitor'])
   @overload(NoneType)
+  @abstract
   def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
     """
-    Calls Qt's 'void QQmlJS::AST::Node::accept0(BaseVisitor *visitor)'.
+    Qt's 'void QQmlJS::AST::Node::accept0(BaseVisitor *visitor)', an abstract
+    method: a class built on Node writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-node.html#accept0
 
@@ -681,8 +681,3 @@ class Node(QQmlJS.Managed):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlJS::AST::Node::accept0(BaseVisitor *visitor)
-    self.uglySide.call(
-        'ritual_ZN6QQmlJS3AST4Node7accept0EPNS0_11BaseVisitorE',
-        self._addressOf(visitor),
-    )

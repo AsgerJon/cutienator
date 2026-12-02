@@ -19,6 +19,9 @@
     "ritual_own_ZNK16QLottieNullLayer5cloneEv": ["address", "address"],
     "ritual_own_ZN16QLottieNullLayer5parseERK11QJsonObject": [
       "int", "address", "address"
+    ],
+    "ritual_own_ZNK16QLottieNullLayer6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -120,10 +120,14 @@ class QGeometryLoaderInterface(QObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def geometry(self) -> Optional[Qt3DCore.QGeometry]:
     """
-    Calls Qt's 'Qt3DCore::QGeometry
-    *Qt3DRender::QGeometryLoaderInterface::geometry() const'.
+    Qt's 'Qt3DCore::QGeometry
+    *Qt3DRender::QGeometryLoaderInterface::geometry() const', an abstract
+    method: a class built on QGeometryLoaderInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qgeometryloaderinterface.html#geometry
@@ -135,12 +139,6 @@ class QGeometryLoaderInterface(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  Qt3DCore::QGeometry *Qt3DRender::QGeometryLoaderInterface::geometry()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender24QGeometryLoaderInterface8geometryEv',
-    )
-    return Qt3DCore.QGeometry._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,14 +191,15 @@ class QGeometryLoaderInterface(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QIODevice)
-  @overload(NoneType)
   @overload(QIODevice, str)
   @overload(NoneType, str)
-  def load(self, ioDev: Optional[QIODevice], subMesh: str = '') -> bool:
+  @abstract
+  def load(self, ioDev: Optional[QIODevice], subMesh: str) -> bool:
     """
-    Calls Qt's 'bool Qt3DRender::QGeometryLoaderInterface::load(QIODevice
-    *ioDev, const QString &subMesh)'.
+    Qt's 'bool Qt3DRender::QGeometryLoaderInterface::load(QIODevice *ioDev,
+    const QString &subMesh)', an abstract method: a class built on
+    QGeometryLoaderInterface writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qgeometryloaderinterface.html#load
@@ -213,13 +212,5 @@ class QGeometryLoaderInterface(QObject):
       object.
 
     subMesh : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
     """
-    #  bool Qt3DRender::QGeometryLoaderInterface::load(QIODevice *ioDev,
-    #      const QString &subMesh)
-    return self.uglySide.call(
-        'ritual_ZN10Qt3DRender24QGeometryLoaderInterface4loadEP9QIODeviceRK'
-        '7QString',
-        self._addressOf(ioDev), subMesh,
-    )

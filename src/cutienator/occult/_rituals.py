@@ -181,6 +181,9 @@ class Rituals:
   __text_size_ritual__ = 'ritual_ZNK7QString4sizeEv'
   __text_data_ritual__ = 'ritual_ZNK7QString9constDataEv'
   __text_drop_ritual__ = 'ritual_ZN7QStringD1Ev'
+  #  The ritual writing a text into a C++ QString that stays Qt's; see
+  #  'writeText'.
+  __text_assign_ritual__ = 'ritual_ZN7QString6assignE14QAnyStringView'
 
   #  How a QString keeps its letters: two bytes for each, in the order
   #  the machine keeps the bytes of a number.
@@ -1400,6 +1403,33 @@ class Rituals:
       'text' is not a 'str'.
     """
     return cls._makeText(text)
+
+  @classmethod
+  def writeText(cls, address: int, text: str) -> None:
+    """
+    Writes a 'str' into a text of Qt that stays Qt's own, as the
+    'QString &' Qt hands 'QValidator::validate' for the function to
+    change: what a Python function called by Qt gave back for it.
+
+    Parameters
+    ----------
+
+    address : int
+      Where the C++ QString is.
+
+    text : str
+      The letters it holds from now on.
+
+    Raises
+    ------
+
+    TypeError
+      'text' is not a 'str'.
+    """
+    if not isinstance(text, str):
+      raise TypeError('A text of Qt is written from a str, not %r.' % (
+          text,))
+    cls.call(cls.__text_assign_ritual__, address, text)
 
   @classmethod
   def holdText(cls, text: str) -> int:

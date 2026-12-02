@@ -22,35 +22,36 @@ typedef void (*CuteLogXYDomainCall1)(const void *, qreal, qreal, qreal, qreal, i
 typedef void (*CuteLogXYDomainCall2)(const void *, const QRectF *, int *);
 typedef void (*CuteLogXYDomainCall3)(const void *, const QRectF *, int *);
 typedef void (*CuteLogXYDomainCall4)(const void *, qreal, qreal, int *);
-typedef const QPointF * (*CuteLogXYDomainCall5)(const void *, const QPointF *, int *);
-typedef bool (*CuteLogXYDomainCall6)(const void *, QAbstractAxis *, int *);
+typedef const QPointF * (*CuteLogXYDomainCall5)(const void *, const QPointF *, bool *, int *);
+typedef const QPointF * (*CuteLogXYDomainCall6)(const void *, const QPointF *, int *);
 typedef bool (*CuteLogXYDomainCall7)(const void *, QAbstractAxis *, int *);
-typedef void (*CuteLogXYDomainCall8)(const void *, const QSizeF *, int *);
+typedef bool (*CuteLogXYDomainCall8)(const void *, QAbstractAxis *, int *);
+typedef void (*CuteLogXYDomainCall9)(const void *, const QSizeF *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteLogXYDomainCall9)(const void *, QEvent *, int *);
+typedef bool (*CuteLogXYDomainCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteLogXYDomainCall10)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteLogXYDomainCall11)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteLogXYDomainCall11)(const void *, QTimerEvent *, int *);
+typedef void (*CuteLogXYDomainCall12)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteLogXYDomainCall12)(const void *, QChildEvent *, int *);
+typedef void (*CuteLogXYDomainCall13)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteLogXYDomainCall13)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteLogXYDomainCall14)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteLogXYDomainCall14)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteLogXYDomainCall15)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteLogXYDomainCall16)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteLogXYDomain : public LogXYDomain {
 public:
   using LogXYDomain::LogXYDomain;
-  void *taken[16] = {};
+  void *taken[17] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN14AbstractDomain4typeEv")) {
@@ -73,61 +74,65 @@ public:
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK14AbstractDomain20calculateDomainPointERK7QPointF")) {
+    if (!std::strcmp(key, "_ZNK14AbstractDomain22calculateGeometryPointERK7QPointFRb")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14AbstractDomain10attachAxisEP13QAbstractAxis")) {
+    if (!std::strcmp(key, "_ZNK14AbstractDomain20calculateDomainPointERK7QPointF")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14AbstractDomain10detachAxisEP13QAbstractAxis")) {
+    if (!std::strcmp(key, "_ZN14AbstractDomain10attachAxisEP13QAbstractAxis")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14AbstractDomain7setSizeERK6QSizeF")) {
+    if (!std::strcmp(key, "_ZN14AbstractDomain10detachAxisEP13QAbstractAxis")) {
       taken[8] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN14AbstractDomain7setSizeERK6QSizeF")) {
+      taken[9] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[9] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[15] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -190,11 +195,25 @@ public:
     LogXYDomain::move(dx, dy);
   }
 
-  //  QPointF LogXYDomain::calculateDomainPoint(const QPointF &point) const
-  QPointF calculateDomainPoint(const QPointF &point) const override {
+  //  QPointF LogXYDomain::calculateGeometryPoint(const QPointF &point,
+  //      bool &ok) const
+  QPointF calculateGeometryPoint(
+      const QPointF &point,
+      bool &ok) const override {
     if (taken[5]) {
       int handled = 0;
       CuteLogXYDomainCall5 call = reinterpret_cast<CuteLogXYDomainCall5>(taken[5]);
+      const QPointF * given = call(this, &point, &ok, &handled);
+      if (handled && given) return *given;
+    }
+    return LogXYDomain::calculateGeometryPoint(point, ok);
+  }
+
+  //  QPointF LogXYDomain::calculateDomainPoint(const QPointF &point) const
+  QPointF calculateDomainPoint(const QPointF &point) const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteLogXYDomainCall6 call = reinterpret_cast<CuteLogXYDomainCall6>(taken[6]);
       const QPointF * given = call(this, &point, &handled);
       if (handled && given) return *given;
     }
@@ -203,9 +222,9 @@ public:
 
   //  bool LogXYDomain::attachAxis(QAbstractAxis *axis)
   bool attachAxis(QAbstractAxis *axis) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteLogXYDomainCall6 call = reinterpret_cast<CuteLogXYDomainCall6>(taken[6]);
+      CuteLogXYDomainCall7 call = reinterpret_cast<CuteLogXYDomainCall7>(taken[7]);
       bool given = call(this, axis, &handled);
       if (handled) return given;
     }
@@ -214,9 +233,9 @@ public:
 
   //  bool LogXYDomain::detachAxis(QAbstractAxis *axis)
   bool detachAxis(QAbstractAxis *axis) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteLogXYDomainCall7 call = reinterpret_cast<CuteLogXYDomainCall7>(taken[7]);
+      CuteLogXYDomainCall8 call = reinterpret_cast<CuteLogXYDomainCall8>(taken[8]);
       bool given = call(this, axis, &handled);
       if (handled) return given;
     }
@@ -225,9 +244,9 @@ public:
 
   //  void AbstractDomain::setSize(const QSizeF &size)
   void setSize(const QSizeF &size) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteLogXYDomainCall8 call = reinterpret_cast<CuteLogXYDomainCall8>(taken[8]);
+      CuteLogXYDomainCall9 call = reinterpret_cast<CuteLogXYDomainCall9>(taken[9]);
       call(this, &size, &handled);
       if (handled) return;
     }
@@ -237,9 +256,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteLogXYDomainCall9 call = reinterpret_cast<CuteLogXYDomainCall9>(taken[9]);
+      CuteLogXYDomainCall10 call = reinterpret_cast<CuteLogXYDomainCall10>(taken[10]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -250,9 +269,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteLogXYDomainCall10 call = reinterpret_cast<CuteLogXYDomainCall10>(taken[10]);
+      CuteLogXYDomainCall11 call = reinterpret_cast<CuteLogXYDomainCall11>(taken[11]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -263,9 +282,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteLogXYDomainCall11 call = reinterpret_cast<CuteLogXYDomainCall11>(taken[11]);
+      CuteLogXYDomainCall12 call = reinterpret_cast<CuteLogXYDomainCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -276,9 +295,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteLogXYDomainCall12 call = reinterpret_cast<CuteLogXYDomainCall12>(taken[12]);
+      CuteLogXYDomainCall13 call = reinterpret_cast<CuteLogXYDomainCall13>(taken[13]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -289,9 +308,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteLogXYDomainCall13 call = reinterpret_cast<CuteLogXYDomainCall13>(taken[13]);
+      CuteLogXYDomainCall14 call = reinterpret_cast<CuteLogXYDomainCall14>(taken[14]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -302,9 +321,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteLogXYDomainCall14 call = reinterpret_cast<CuteLogXYDomainCall14>(taken[14]);
+      CuteLogXYDomainCall15 call = reinterpret_cast<CuteLogXYDomainCall15>(taken[15]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -315,9 +334,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteLogXYDomainCall15 call = reinterpret_cast<CuteLogXYDomainCall15>(taken[15]);
+      CuteLogXYDomainCall16 call = reinterpret_cast<CuteLogXYDomainCall16>(taken[16]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -579,4 +598,18 @@ qreal ritual_get_11LogXYDomain10m_logBaseX(LogXYDomain *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_11LogXYDomain10m_logBaseX(LogXYDomain *self, qreal value) {
   self->m_logBaseX = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QPointF LogXYDomain::calculateGeometryPoint(const QPointF &point, bool
+//      &ok) const
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_own_ZNK11LogXYDomain22calculateGeometryPointERK7QPointFRb(
+    const LogXYDomain *self,
+    const QPointF *point,
+    bool *ok) {
+  return new QPointF(self->LogXYDomain::calculateGeometryPoint(*point, *ok));
 }

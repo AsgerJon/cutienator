@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -118,10 +118,6 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'addFileNameMatches': (
-          'void QMimeProviderBase::addFileNameMatches(const QString &, '
-          'QMimeGlobMatchResult &)',
-      ),
       'addParents': (
           'void QMimeProviderBase::addParents(const QString &, QStringList '
           '&)',
@@ -129,10 +125,6 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
       'addAliases': (
           'void QMimeProviderBase::addAliases(const QString &, QStringList '
           '&)',
-      ),
-      'findByMagic': (
-          'void QMimeProviderBase::findByMagic(const QByteArray &, '
-          'QMimeMagicResult &)',
       ),
       'addAllMimeTypes': (
           'void QMimeProviderBase::addAllMimeTypes(QList<QMimeType> &)',
@@ -168,11 +160,29 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
                ('address', 'text', ''),
            )),
       ),
+      'addFileNameMatches': (
+          ('_ZN17QMimeProviderBase18addFileNameMatchesERK7QStringR20QMimeGl'
+           'obMatchResult',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'text', ''),
+               ('address', 'address', 'QtCore:QMimeGlobMatchResult'),
+           )),
+      ),
       'resolveAlias': (
           ('_ZN17QMimeProviderBase12resolveAliasERK7QString',
            ('address', 'text', ''),
            (
                ('address', 'text', ''),
+           )),
+      ),
+      'findByMagic': (
+          ('_ZN17QMimeProviderBase11findByMagicERK10QByteArrayR16QMimeMagic'
+           'Result',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'address', 'QtCore:QMimeMagicResult'),
            )),
       ),
       'hasGlobDeleteAll': (
@@ -254,17 +264,17 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     )
     return QMimeProviderBase._cuteAt(address)
 
+  @abstract
   def isInternalDatabase(self) -> bool:
     """
-    Calls Qt's 'bool QMimeProviderBase::isInternalDatabase() const'.
+    Qt's 'bool QMimeProviderBase::isInternalDatabase() const', an abstract
+    method: a class built on QMimeProviderBase writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmimeproviderbase.html#isInternalDatabase
     """
-    #  bool QMimeProviderBase::isInternalDatabase() const
-    return self.uglySide.call(
-        'ritual_ZNK17QMimeProviderBase18isInternalDatabaseEv',
-    )
 
   def directory(self) -> str:
     """
@@ -444,19 +454,25 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def isValid(self) -> bool:
     """
-    Calls Qt's 'bool QMimeProviderBase::isValid()'.
+    Qt's 'bool QMimeProviderBase::isValid()', an abstract method: a class
+    built on QMimeProviderBase writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmimeproviderbase.html#isValid
     """
-    #  bool QMimeProviderBase::isValid()
-    return self.uglySide.call('ritual_ZN17QMimeProviderBase7isValidEv')
 
   @overload(str)
+  @abstract
   def knowsMimeType(self, name: str) -> bool:
     """
-    Calls Qt's 'bool QMimeProviderBase::knowsMimeType(const QString &name)'.
+    Qt's 'bool QMimeProviderBase::knowsMimeType(const QString &name)', an
+    abstract method: a class built on QMimeProviderBase writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmimeproviderbase.html#knowsMimeType
@@ -467,20 +483,19 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QMimeProviderBase::knowsMimeType(const QString &name)
-    return self.uglySide.call(
-        'ritual_ZN17QMimeProviderBase13knowsMimeTypeERK7QString', name,
-    )
 
   @overload(str, QMimeGlobMatchResult)
+  @abstract
   def addFileNameMatches(
       self,
       fileName: str,
       result: QMimeGlobMatchResult,
   ) -> None:
     """
-    Calls Qt's 'void QMimeProviderBase::addFileNameMatches(const QString
-    &fileName, QMimeGlobMatchResult &result)'.
+    Qt's 'void QMimeProviderBase::addFileNameMatches(const QString &fileName,
+    QMimeGlobMatchResult &result)', an abstract method: a class built on
+    QMimeProviderBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmimeproviderbase.html#addFileNameMatches
@@ -495,19 +510,15 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QMimeProviderBase::addFileNameMatches(const QString &fileName,
-    #      QMimeGlobMatchResult &result)
-    self.uglySide.call(
-        'ritual_ZN17QMimeProviderBase18addFileNameMatchesERK7QStringR20QMim'
-        'eGlobMatchResult',
-        fileName, self._addressOf(result),
-    )
 
   @overload(str)
+  @abstract
   def resolveAlias(self, name: str) -> str:
     """
-    Calls Qt's 'QString QMimeProviderBase::resolveAlias(const QString
-    &name)'.
+    Qt's 'QString QMimeProviderBase::resolveAlias(const QString &name)', an
+    abstract method: a class built on QMimeProviderBase writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmimeproviderbase.html#resolveAlias
@@ -524,16 +535,15 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QMimeProviderBase::resolveAlias(const QString &name)
-    return self.uglySide.call(
-        'ritual_ZN17QMimeProviderBase12resolveAliasERK7QString', name,
-    )
 
   @overload(QByteArray, QMimeMagicResult)
+  @abstract
   def findByMagic(self, data: QByteArray, result: QMimeMagicResult) -> None:
     """
-    Calls Qt's 'void QMimeProviderBase::findByMagic(const QByteArray &data,
-    QMimeMagicResult &result)'.
+    Qt's 'void QMimeProviderBase::findByMagic(const QByteArray &data,
+    QMimeMagicResult &result)', an abstract method: a class built on
+    QMimeProviderBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmimeproviderbase.html#findByMagic
 
@@ -548,19 +558,15 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QMimeProviderBase::findByMagic(const QByteArray &data,
-    #      QMimeMagicResult &result)
-    self.uglySide.call(
-        'ritual_ZN17QMimeProviderBase11findByMagicERK10QByteArrayR16QMimeMa'
-        'gicResult',
-        self._valueOf(data), self._addressOf(result),
-    )
 
   @overload(str)
+  @abstract
   def hasGlobDeleteAll(self, name: str) -> bool:
     """
-    Calls Qt's 'bool QMimeProviderBase::hasGlobDeleteAll(const QString
-    &name)'.
+    Qt's 'bool QMimeProviderBase::hasGlobDeleteAll(const QString &name)', an
+    abstract method: a class built on QMimeProviderBase writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmimeproviderbase.html#hasGlobDeleteAll
@@ -571,10 +577,6 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QMimeProviderBase::hasGlobDeleteAll(const QString &name)
-    return self.uglySide.call(
-        'ritual_ZN17QMimeProviderBase16hasGlobDeleteAllERK7QString', name,
-    )
 
   @overload(str)
   def globPatterns(self, name: str) -> QStringList:
@@ -604,9 +606,13 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     return QStringList._cuteOwning(address)
 
   @overload(str)
+  @abstract
   def icon(self, name: str) -> str:
     """
-    Calls Qt's 'QString QMimeProviderBase::icon(const QString &name)'.
+    Qt's 'QString QMimeProviderBase::icon(const QString &name)', an abstract
+    method: a class built on QMimeProviderBase writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmimeproviderbase.html#icon
 
@@ -622,15 +628,15 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QMimeProviderBase::icon(const QString &name)
-    return self.uglySide.call(
-        'ritual_ZN17QMimeProviderBase4iconERK7QString', name,
-    )
 
   @overload(str)
+  @abstract
   def genericIcon(self, name: str) -> str:
     """
-    Calls Qt's 'QString QMimeProviderBase::genericIcon(const QString &name)'.
+    Qt's 'QString QMimeProviderBase::genericIcon(const QString &name)', an
+    abstract method: a class built on QMimeProviderBase writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmimeproviderbase.html#genericIcon
 
@@ -646,10 +652,6 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QMimeProviderBase::genericIcon(const QString &name)
-    return self.uglySide.call(
-        'ritual_ZN17QMimeProviderBase11genericIconERK7QString', name,
-    )
 
   def ensureLoaded(self) -> None:
     """

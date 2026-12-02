@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -228,9 +228,13 @@ class QScxmlInvokableService(QObject):
     from . import QScxmlStateMachine
     return QScxmlStateMachine._cuteAt(address)
 
+  @abstract
   def id(self) -> str:
     """
-    Calls Qt's 'QString QScxmlInvokableService::id() const'.
+    Qt's 'QString QScxmlInvokableService::id() const', an abstract method: a
+    class built on QScxmlInvokableService writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmlinvokableservice.html#id
 
@@ -240,12 +244,14 @@ class QScxmlInvokableService(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QScxmlInvokableService::id() const
-    return self.uglySide.call('ritual_ZNK22QScxmlInvokableService2idEv')
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QScxmlInvokableService::name() const'.
+    Qt's 'QString QScxmlInvokableService::name() const', an abstract method:
+    a class built on QScxmlInvokableService writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmlinvokableservice.html#name
 
@@ -255,8 +261,6 @@ class QScxmlInvokableService(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QScxmlInvokableService::name() const
-    return self.uglySide.call('ritual_ZNK22QScxmlInvokableService4nameEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,20 +356,26 @@ class QScxmlInvokableService(QObject):
     from . import QScxmlInvokableServicePrivate
     return QScxmlInvokableServicePrivate._cuteAt(address)
 
+  @abstract
   def start(self) -> bool:
     """
-    Calls Qt's 'bool QScxmlInvokableService::start()'.
+    Qt's 'bool QScxmlInvokableService::start()', an abstract method: a class
+    built on QScxmlInvokableService writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmlinvokableservice.html#start
     """
-    #  bool QScxmlInvokableService::start()
-    return self.uglySide.call('ritual_ZN22QScxmlInvokableService5startEv')
 
   @overload(QScxmlEvent)
   @overload(NoneType)
+  @abstract
   def postEvent(self, event: Optional[QScxmlEvent]) -> None:
     """
-    Calls Qt's 'void QScxmlInvokableService::postEvent(QScxmlEvent *event)'.
+    Qt's 'void QScxmlInvokableService::postEvent(QScxmlEvent *event)', an
+    abstract method: a class built on QScxmlInvokableService writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmlinvokableservice.html#postEvent
@@ -377,11 +387,6 @@ class QScxmlInvokableService(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QScxmlInvokableService::postEvent(QScxmlEvent *event)
-    self.uglySide.call(
-        'ritual_ZN22QScxmlInvokableService9postEventEP11QScxmlEvent',
-        self._addressOf(event),
-    )
 
 
 #  Qt's 'QList<QScxmlInvokableService *>': the list of

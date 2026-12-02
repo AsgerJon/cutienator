@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -411,13 +411,15 @@ class QDesignerWidgetBox(QDesignerWidgetBoxInterface):
         'ritual_ZNK18qdesigner_internal18QDesignerWidgetBox8loadModeEv',
     ))
 
-  @overload(str)
   @overload(str, str)
-  def iconForWidget(self, className: str, category: str = '') -> QIcon:
+  @abstract
+  def iconForWidget(self, className: str, category: str) -> QIcon:
     """
-    Calls Qt's 'QIcon
-    qdesigner_internal::QDesignerWidgetBox::iconForWidget(const QString
-    &className, const QString &category) const'.
+    Qt's 'QIcon qdesigner_internal::QDesignerWidgetBox::iconForWidget(const
+    QString &className, const QString &category) const', an abstract method:
+    a class built on QDesignerWidgetBox writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qdesignerwidgetbox.html
@@ -429,8 +431,7 @@ class QDesignerWidgetBox(QDesignerWidgetBoxInterface):
       Passed on as it is: a QString is made of it for the call.
 
     category : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     Returns
     -------
@@ -438,15 +439,6 @@ class QDesignerWidgetBox(QDesignerWidgetBoxInterface):
     QIcon
       A new cute QIcon around the copy Qt gave back. Python owns it.
     """
-    #  QIcon qdesigner_internal::QDesignerWidgetBox::iconForWidget(const
-    #      QString &className, const QString &category) const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal18QDesignerWidgetBox13iconForWidgetE'
-        'RK7QStringS3_',
-        className, category,
-    )
-    from ..QtGui import QIcon
-    return QIcon._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -539,11 +531,13 @@ class QDesignerWidgetBox(QDesignerWidgetBoxInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def loadContents(self, contents: str) -> bool:
     """
-    Calls Qt's 'bool
-    qdesigner_internal::QDesignerWidgetBox::loadContents(const QString
-    &contents)'.
+    Qt's 'bool qdesigner_internal::QDesignerWidgetBox::loadContents(const
+    QString &contents)', an abstract method: a class built on
+    QDesignerWidgetBox writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qdesignerwidgetbox.html
@@ -554,10 +548,3 @@ class QDesignerWidgetBox(QDesignerWidgetBoxInterface):
     contents : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool qdesigner_internal::QDesignerWidgetBox::loadContents(const
-    #      QString &contents)
-    return self.uglySide.call(
-        'ritual_ZN18qdesigner_internal18QDesignerWidgetBox12loadContentsERK'
-        '7QString',
-        contents,
-    )

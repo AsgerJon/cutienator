@@ -16,7 +16,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
@@ -402,17 +402,20 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
           'h')
     self.uglySide.call(ritual, index, self._addressOf(path))
 
-  @overload(int, QPainterPath)
   @overload(int, QPainterPath, QQuickShapePath.PathHints)
+  @abstract
   def setPath(
       self,
       index: int,
       path: QPainterPath,
-      pathHints: QQuickShapePath.PathHints = QQuickShapePath.PathHints(),
+      pathHints: QQuickShapePath.PathHints,
   ) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setPath(int index, const
-    QPainterPath &path, QQuickShapePath::PathHints pathHints)'.
+    Qt's 'void QQuickAbstractPathRenderer::setPath(int index, const
+    QPainterPath &path, QQuickShapePath::PathHints pathHints)', an abstract
+    method: a class built on QQuickAbstractPathRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setPath
@@ -428,22 +431,18 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       Python's own.
 
     pathHints : QQuickShapePath.PathHints
-      Passed on as its number. May be left out, as in Qt: it is then
-      QQuickShapePath.PathHints().
+      Passed on as its number.
     """
-    #  void QQuickAbstractPathRenderer::setPath(int index, const QPainterPath
-    #      &path, QQuickShapePath::PathHints pathHints)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer7setPathEiRK12QPainterPath6QF'
-        'lagsIN15QQuickShapePath8PathHintEE',
-        index, self._valueOf(path), pathHints.value,
-    )
 
   @overload(int, QColor)
+  @abstract
   def setStrokeColor(self, index: int, color: QColor) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setStrokeColor(int index,
-    const QColor &color)'.
+    Qt's 'void QQuickAbstractPathRenderer::setStrokeColor(int index, const
+    QColor &color)', an abstract method: a class built on
+    QQuickAbstractPathRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setStrokeColor
@@ -458,18 +457,15 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QQuickAbstractPathRenderer::setStrokeColor(int index, const
-    #      QColor &color)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer14setStrokeColorEiRK6QColor',
-        index, self._valueOf(color),
-    )
 
   @overload(int, float)
+  @abstract
   def setStrokeWidth(self, index: int, w: float) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setStrokeWidth(int index,
-    qreal w)'.
+    Qt's 'void QQuickAbstractPathRenderer::setStrokeWidth(int index, qreal
+    w)', an abstract method: a class built on QQuickAbstractPathRenderer
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setStrokeWidth
@@ -483,16 +479,15 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     w : float
       Passed on as it is.
     """
-    #  void QQuickAbstractPathRenderer::setStrokeWidth(int index, qreal w)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer14setStrokeWidthEid', index, w,
-    )
 
   @overload(int, bool)
+  @abstract
   def setCosmeticStroke(self, index: int, c: bool) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setCosmeticStroke(int index,
-    bool c)'.
+    Qt's 'void QQuickAbstractPathRenderer::setCosmeticStroke(int index, bool
+    c)', an abstract method: a class built on QQuickAbstractPathRenderer
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setCosmeticStroke
@@ -506,13 +501,9 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     c : bool
       Passed on as it is.
     """
-    #  void QQuickAbstractPathRenderer::setCosmeticStroke(int index, bool c)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer17setCosmeticStrokeEib',
-        index, c,
-    )
 
   @overload(int, QQuickShapePath.JoinStyle, int)
+  @abstract
   def setJoinStyle(
       self,
       index: int,
@@ -520,8 +511,11 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       miterLimit: int,
   ) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setJoinStyle(int index,
-    QQuickShapePath::JoinStyle joinStyle, int miterLimit)'.
+    Qt's 'void QQuickAbstractPathRenderer::setJoinStyle(int index,
+    QQuickShapePath::JoinStyle joinStyle, int miterLimit)', an abstract
+    method: a class built on QQuickAbstractPathRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setJoinStyle
@@ -538,23 +532,20 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     miterLimit : int
       Passed on as it is.
     """
-    #  void QQuickAbstractPathRenderer::setJoinStyle(int index,
-    #      QQuickShapePath::JoinStyle joinStyle, int miterLimit)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer12setJoinStyleEiN15QQuickShap'
-        'ePath9JoinStyleEi',
-        index, joinStyle.value, miterLimit,
-    )
 
   @overload(int, QQuickShapePath.CapStyle)
+  @abstract
   def setCapStyle(
       self,
       index: int,
       capStyle: QQuickShapePath.CapStyle,
   ) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setCapStyle(int index,
-    QQuickShapePath::CapStyle capStyle)'.
+    Qt's 'void QQuickAbstractPathRenderer::setCapStyle(int index,
+    QQuickShapePath::CapStyle capStyle)', an abstract method: a class built
+    on QQuickAbstractPathRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setCapStyle
@@ -568,13 +559,6 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     capStyle : QQuickShapePath.CapStyle
       Passed on as its number.
     """
-    #  void QQuickAbstractPathRenderer::setCapStyle(int index,
-    #      QQuickShapePath::CapStyle capStyle)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer11setCapStyleEiN15QQuickShape'
-        'Path8CapStyleE',
-        index, capStyle.value,
-    )
 
   @overload(int, QQuickShapePath.StrokeStyle, float, QList[float])
   def setStrokeStyle(
@@ -619,10 +603,14 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int, QColor)
+  @abstract
   def setFillColor(self, index: int, color: QColor) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setFillColor(int index,
-    const QColor &color)'.
+    Qt's 'void QQuickAbstractPathRenderer::setFillColor(int index, const
+    QColor &color)', an abstract method: a class built on
+    QQuickAbstractPathRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setFillColor
@@ -637,22 +625,20 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QQuickAbstractPathRenderer::setFillColor(int index, const QColor
-    #      &color)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer12setFillColorEiRK6QColor',
-        index, self._valueOf(color),
-    )
 
   @overload(int, QQuickShapePath.FillRule)
+  @abstract
   def setFillRule(
       self,
       index: int,
       fillRule: QQuickShapePath.FillRule,
   ) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setFillRule(int index,
-    QQuickShapePath::FillRule fillRule)'.
+    Qt's 'void QQuickAbstractPathRenderer::setFillRule(int index,
+    QQuickShapePath::FillRule fillRule)', an abstract method: a class built
+    on QQuickAbstractPathRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setFillRule
@@ -666,24 +652,21 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     fillRule : QQuickShapePath.FillRule
       Passed on as its number.
     """
-    #  void QQuickAbstractPathRenderer::setFillRule(int index,
-    #      QQuickShapePath::FillRule fillRule)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer11setFillRuleEiN15QQuickShape'
-        'Path8FillRuleE',
-        index, fillRule.value,
-    )
 
   @overload(int, QQuickShapeGradient)
   @overload(int, NoneType)
+  @abstract
   def setFillGradient(
       self,
       index: int,
       gradient: Optional[QQuickShapeGradient],
   ) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setFillGradient(int index,
-    QQuickShapeGradient *gradient)'.
+    Qt's 'void QQuickAbstractPathRenderer::setFillGradient(int index,
+    QQuickShapeGradient *gradient)', an abstract method: a class built on
+    QQuickAbstractPathRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setFillGradient
@@ -698,24 +681,21 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickAbstractPathRenderer::setFillGradient(int index,
-    #      QQuickShapeGradient *gradient)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer15setFillGradientEiP19QQuickS'
-        'hapeGradient',
-        index, self._addressOf(gradient),
-    )
 
   @overload(int, QQuickShapeGradient)
   @overload(int, NoneType)
+  @abstract
   def setStrokeGradient(
       self,
       index: int,
       gradient: Optional[QQuickShapeGradient],
   ) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setStrokeGradient(int index,
-    QQuickShapeGradient *gradient)'.
+    Qt's 'void QQuickAbstractPathRenderer::setStrokeGradient(int index,
+    QQuickShapeGradient *gradient)', an abstract method: a class built on
+    QQuickAbstractPathRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setStrokeGradient
@@ -730,24 +710,21 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickAbstractPathRenderer::setStrokeGradient(int index,
-    #      QQuickShapeGradient *gradient)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer17setStrokeGradientEiP19QQuic'
-        'kShapeGradient',
-        index, self._addressOf(gradient),
-    )
 
   @overload(int, QQuickItem)
   @overload(int, NoneType)
+  @abstract
   def setFillTextureProvider(
       self,
       index: int,
       textureProviderItem: Optional[QQuickItem],
   ) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setFillTextureProvider(int
-    index, QQuickItem *textureProviderItem)'.
+    Qt's 'void QQuickAbstractPathRenderer::setFillTextureProvider(int index,
+    QQuickItem *textureProviderItem)', an abstract method: a class built on
+    QQuickAbstractPathRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html
@@ -762,19 +739,16 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickAbstractPathRenderer::setFillTextureProvider(int index,
-    #      QQuickItem *textureProviderItem)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer22setFillTextureProviderEiP10'
-        'QQuickItem',
-        index, self._addressOf(textureProviderItem),
-    )
 
   @overload(int, QSGTransform)
+  @abstract
   def setFillTransform(self, index: int, transform: QSGTransform) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setFillTransform(int index,
-    const QSGTransform &transform)'.
+    Qt's 'void QQuickAbstractPathRenderer::setFillTransform(int index, const
+    QSGTransform &transform)', an abstract method: a class built on
+    QQuickAbstractPathRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setFillTransform
@@ -789,13 +763,6 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QSGTransform, which stays
       Python's own.
     """
-    #  void QQuickAbstractPathRenderer::setFillTransform(int index, const
-    #      QSGTransform &transform)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer16setFillTransformEiRK12QSGTr'
-        'ansform',
-        index, self._valueOf(transform),
-    )
 
   @overload(int, float)
   def setTriangulationScale(self, index: int, scale: float) -> None:
@@ -901,9 +868,13 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     return countChanged.value
 
   @overload(bool)
+  @abstract
   def endSync(self, async_: bool) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::endSync(bool async)'.
+    Qt's 'void QQuickAbstractPathRenderer::endSync(bool async)', an abstract
+    method: a class built on QQuickAbstractPathRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#endSync
@@ -914,17 +885,17 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     async_ : bool
       Passed on as it is.
     """
-    #  void QQuickAbstractPathRenderer::endSync(bool async)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer7endSyncEb', async_,
-    )
 
   @overload(QQuickWindow)
   @overload(NoneType)
+  @abstract
   def handleSceneChange(self, window: Optional[QQuickWindow]) -> None:
     """
-    Calls Qt's 'void
-    QQuickAbstractPathRenderer::handleSceneChange(QQuickWindow *window)'.
+    Qt's 'void QQuickAbstractPathRenderer::handleSceneChange(QQuickWindow
+    *window)', an abstract method: a class built on
+    QQuickAbstractPathRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#handleSceneChange
@@ -936,20 +907,15 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickAbstractPathRenderer::handleSceneChange(QQuickWindow
-    #      *window)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer17handleSceneChangeEP12QQuick'
-        'Window',
-        self._addressOf(window),
-    )
 
+  @abstract
   def updateNode(self) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::updateNode()'.
+    Qt's 'void QQuickAbstractPathRenderer::updateNode()', an abstract method:
+    a class built on QQuickAbstractPathRenderer writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#updateNode
     """
-    #  void QQuickAbstractPathRenderer::updateNode()
-    self.uglySide.call('ritual_ZN26QQuickAbstractPathRenderer10updateNodeEv')

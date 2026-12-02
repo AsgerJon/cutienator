@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -138,10 +138,13 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def id(self) -> Qt3DCore.QNodeId:
     """
-    Calls Qt's 'Qt3DCore::QNodeId
-    Qt3DRender::RayCasting::QBoundingVolume::id() const'.
+    Qt's 'Qt3DCore::QNodeId Qt3DRender::RayCasting::QBoundingVolume::id()
+    const', an abstract method: a class built on QBoundingVolume writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-raycasting-qboundingvolume.html#id
@@ -153,29 +156,24 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
       A new cute Qt3DCore::QNodeId around the copy Qt gave back. Python owns
       it.
     """
-    #  Qt3DCore::QNodeId Qt3DRender::RayCasting::QBoundingVolume::id() const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender10RayCasting15QBoundingVolume2idEv',
-    )
-    return Qt3DCore.QNodeId._cuteOwning(address)
 
-  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'])
-  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], int)
-  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType)
   @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], int, int)
   @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], int, NoneType)
   @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType, int)
   @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType, NoneType)
+  @abstract
   def intersects(
       self,
       ray: Qt3DRender.RayCasting.QRay3D,
-      q: Optional[int] = None,
-      uvw: Optional[int] = None,
+      q: Optional[int],
+      uvw: Optional[int],
   ) -> bool:
     """
-    Calls Qt's 'bool
-    Qt3DRender::RayCasting::QBoundingVolume::intersects(const QRay3D &ray,
-    Vector3D *q, Vector3D *uvw) const'.
+    Qt's 'bool Qt3DRender::RayCasting::QBoundingVolume::intersects(const
+    QRay3D &ray, Vector3D *q, Vector3D *uvw) const', an abstract method: a
+    class built on QBoundingVolume writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-raycasting-qboundingvolume.html
@@ -190,24 +188,19 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
     q : Optional[int]
       The address of a 'Vector3D', which no cute class stands for, as a
       number: an int, passed on as it is. None is passed on as no address.
-      May be left out, as in Qt: it is then None.
 
     uvw : Optional[int]
       The address of a 'Vector3D', which no cute class stands for, as a
       number: an int, passed on as it is. None is passed on as no address.
-      May be left out, as in Qt: it is then None.
     """
-    #  bool Qt3DRender::RayCasting::QBoundingVolume::intersects(const QRay3D
-    #      &ray, Vector3D *q, Vector3D *uvw) const
-    return self.uglySide.call(
-        'ritual_ZNK10Qt3DRender10RayCasting15QBoundingVolume10intersectsERK'
-        'NS0_6QRay3DEP9QVector3DS6_',
-        self._valueOf(ray), q, uvw,
-    )
 
+  @abstract
   def type(self) -> Type:
     """
-    Calls Qt's 'Type Qt3DRender::RayCasting::QBoundingVolume::type() const'.
+    Qt's 'Type Qt3DRender::RayCasting::QBoundingVolume::type() const', an
+    abstract method: a class built on QBoundingVolume writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-raycasting-qboundingvolume.html#type
@@ -219,10 +212,6 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Type(number)' gives.
     """
-    #  Type Qt3DRender::RayCasting::QBoundingVolume::type() const
-    return QBoundingVolume.Type(self.uglySide.call(
-        'ritual_ZNK10Qt3DRender10RayCasting15QBoundingVolume4typeEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

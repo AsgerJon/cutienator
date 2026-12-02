@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -260,10 +260,14 @@ class QWebEngineUrlSchemeHandler(QObject):
 
   @overload(QWebEngineUrlRequestJob)
   @overload(NoneType)
+  @abstract
   def requestStarted(self, a0: Optional[QWebEngineUrlRequestJob]) -> None:
     """
-    Calls Qt's 'void
-    QWebEngineUrlSchemeHandler::requestStarted(QWebEngineUrlRequestJob *a0)'.
+    Qt's 'void
+    QWebEngineUrlSchemeHandler::requestStarted(QWebEngineUrlRequestJob *a0)',
+    an abstract method: a class built on QWebEngineUrlSchemeHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebengineurlschemehandler.html#requestStarted
@@ -275,11 +279,3 @@ class QWebEngineUrlSchemeHandler(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void
-    #      QWebEngineUrlSchemeHandler::requestStarted(QWebEngineUrlRequestJob
-    #      *a0)
-    self.uglySide.call(
-        'ritual_ZN26QWebEngineUrlSchemeHandler14requestStartedEP23QWebEngin'
-        'eUrlRequestJob',
-        self._addressOf(a0),
-    )

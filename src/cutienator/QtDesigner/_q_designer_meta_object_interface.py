@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -207,9 +207,13 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def className(self) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaObjectInterface::className() const'.
+    Qt's 'QString QDesignerMetaObjectInterface::className() const', an
+    abstract method: a class built on QDesignerMetaObjectInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#className
@@ -220,16 +224,16 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaObjectInterface::className() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface9classNameEv',
-    )
 
   @overload(int)
+  @abstract
   def enumerator(self, index: int) -> Optional[QDesignerMetaEnumInterface]:
     """
-    Calls Qt's 'const QDesignerMetaEnumInterface
-    *QDesignerMetaObjectInterface::enumerator(int index) const'.
+    Qt's 'const QDesignerMetaEnumInterface
+    *QDesignerMetaObjectInterface::enumerator(int index) const', an abstract
+    method: a class built on QDesignerMetaObjectInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#enumerator
@@ -247,43 +251,40 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QDesignerMetaEnumInterface
-    #      *QDesignerMetaObjectInterface::enumerator(int index) const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface10enumeratorEi', index,
-    )
-    from . import QDesignerMetaEnumInterface
-    return QDesignerMetaEnumInterface._cuteAt(address)
 
+  @abstract
   def enumeratorCount(self) -> int:
     """
-    Calls Qt's 'int QDesignerMetaObjectInterface::enumeratorCount() const'.
+    Qt's 'int QDesignerMetaObjectInterface::enumeratorCount() const', an
+    abstract method: a class built on QDesignerMetaObjectInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#enumeratorCount
     """
-    #  int QDesignerMetaObjectInterface::enumeratorCount() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface15enumeratorCountEv',
-    )
 
+  @abstract
   def enumeratorOffset(self) -> int:
     """
-    Calls Qt's 'int QDesignerMetaObjectInterface::enumeratorOffset() const'.
+    Qt's 'int QDesignerMetaObjectInterface::enumeratorOffset() const', an
+    abstract method: a class built on QDesignerMetaObjectInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#enumeratorOffset
     """
-    #  int QDesignerMetaObjectInterface::enumeratorOffset() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface16enumeratorOffsetEv',
-    )
 
   @overload(str)
+  @abstract
   def indexOfEnumerator(self, name: str) -> int:
     """
-    Calls Qt's 'int QDesignerMetaObjectInterface::indexOfEnumerator(const
-    QString &name) const'.
+    Qt's 'int QDesignerMetaObjectInterface::indexOfEnumerator(const QString
+    &name) const', an abstract method: a class built on
+    QDesignerMetaObjectInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html
@@ -294,19 +295,16 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  int QDesignerMetaObjectInterface::indexOfEnumerator(const QString
-    #      &name) const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface17indexOfEnumeratorERK7QSt'
-        'ring',
-        name,
-    )
 
   @overload(str)
+  @abstract
   def indexOfMethod(self, method: str) -> int:
     """
-    Calls Qt's 'int QDesignerMetaObjectInterface::indexOfMethod(const QString
-    &method) const'.
+    Qt's 'int QDesignerMetaObjectInterface::indexOfMethod(const QString
+    &method) const', an abstract method: a class built on
+    QDesignerMetaObjectInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#indexOfMethod
@@ -317,18 +315,16 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
     method : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  int QDesignerMetaObjectInterface::indexOfMethod(const QString &method)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface13indexOfMethodERK7QString',
-        method,
-    )
 
   @overload(str)
+  @abstract
   def indexOfProperty(self, name: str) -> int:
     """
-    Calls Qt's 'int QDesignerMetaObjectInterface::indexOfProperty(const
-    QString &name) const'.
+    Qt's 'int QDesignerMetaObjectInterface::indexOfProperty(const QString
+    &name) const', an abstract method: a class built on
+    QDesignerMetaObjectInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#indexOfProperty
@@ -339,19 +335,16 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  int QDesignerMetaObjectInterface::indexOfProperty(const QString &name)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface15indexOfPropertyERK7QStri'
-        'ng',
-        name,
-    )
 
   @overload(str)
+  @abstract
   def indexOfSignal(self, signal: str) -> int:
     """
-    Calls Qt's 'int QDesignerMetaObjectInterface::indexOfSignal(const QString
-    &signal) const'.
+    Qt's 'int QDesignerMetaObjectInterface::indexOfSignal(const QString
+    &signal) const', an abstract method: a class built on
+    QDesignerMetaObjectInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#indexOfSignal
@@ -362,18 +355,15 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
     signal : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  int QDesignerMetaObjectInterface::indexOfSignal(const QString &signal)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface13indexOfSignalERK7QString',
-        signal,
-    )
 
   @overload(str)
+  @abstract
   def indexOfSlot(self, slot: str) -> int:
     """
-    Calls Qt's 'int QDesignerMetaObjectInterface::indexOfSlot(const QString
-    &slot) const'.
+    Qt's 'int QDesignerMetaObjectInterface::indexOfSlot(const QString &slot)
+    const', an abstract method: a class built on QDesignerMetaObjectInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#indexOfSlot
@@ -384,18 +374,16 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
     slot : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  int QDesignerMetaObjectInterface::indexOfSlot(const QString &slot)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface11indexOfSlotERK7QString',
-        slot,
-    )
 
   @overload(int)
+  @abstract
   def method(self, index: int) -> Optional[QDesignerMetaMethodInterface]:
     """
-    Calls Qt's 'const QDesignerMetaMethodInterface
-    *QDesignerMetaObjectInterface::method(int index) const'.
+    Qt's 'const QDesignerMetaMethodInterface
+    *QDesignerMetaObjectInterface::method(int index) const', an abstract
+    method: a class built on QDesignerMetaObjectInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#method
@@ -413,43 +401,40 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QDesignerMetaMethodInterface
-    #      *QDesignerMetaObjectInterface::method(int index) const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface6methodEi', index,
-    )
-    from . import QDesignerMetaMethodInterface
-    return QDesignerMetaMethodInterface._cuteAt(address)
 
+  @abstract
   def methodCount(self) -> int:
     """
-    Calls Qt's 'int QDesignerMetaObjectInterface::methodCount() const'.
+    Qt's 'int QDesignerMetaObjectInterface::methodCount() const', an abstract
+    method: a class built on QDesignerMetaObjectInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#methodCount
     """
-    #  int QDesignerMetaObjectInterface::methodCount() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface11methodCountEv',
-    )
 
+  @abstract
   def methodOffset(self) -> int:
     """
-    Calls Qt's 'int QDesignerMetaObjectInterface::methodOffset() const'.
+    Qt's 'int QDesignerMetaObjectInterface::methodOffset() const', an
+    abstract method: a class built on QDesignerMetaObjectInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#methodOffset
     """
-    #  int QDesignerMetaObjectInterface::methodOffset() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface12methodOffsetEv',
-    )
 
   @overload(int)
+  @abstract
   def property(self, index: int) -> Optional[QDesignerMetaPropertyInterface]:
     """
-    Calls Qt's 'const QDesignerMetaPropertyInterface
-    *QDesignerMetaObjectInterface::property(int index) const'.
+    Qt's 'const QDesignerMetaPropertyInterface
+    *QDesignerMetaObjectInterface::property(int index) const', an abstract
+    method: a class built on QDesignerMetaObjectInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#property
@@ -467,42 +452,39 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QDesignerMetaPropertyInterface
-    #      *QDesignerMetaObjectInterface::property(int index) const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface8propertyEi', index,
-    )
-    from . import QDesignerMetaPropertyInterface
-    return QDesignerMetaPropertyInterface._cuteAt(address)
 
+  @abstract
   def propertyCount(self) -> int:
     """
-    Calls Qt's 'int QDesignerMetaObjectInterface::propertyCount() const'.
+    Qt's 'int QDesignerMetaObjectInterface::propertyCount() const', an
+    abstract method: a class built on QDesignerMetaObjectInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#propertyCount
     """
-    #  int QDesignerMetaObjectInterface::propertyCount() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface13propertyCountEv',
-    )
 
+  @abstract
   def propertyOffset(self) -> int:
     """
-    Calls Qt's 'int QDesignerMetaObjectInterface::propertyOffset() const'.
+    Qt's 'int QDesignerMetaObjectInterface::propertyOffset() const', an
+    abstract method: a class built on QDesignerMetaObjectInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#propertyOffset
     """
-    #  int QDesignerMetaObjectInterface::propertyOffset() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface14propertyOffsetEv',
-    )
 
+  @abstract
   def superClass(self) -> Optional[QDesignerMetaObjectInterface]:
     """
-    Calls Qt's 'const QDesignerMetaObjectInterface
-    *QDesignerMetaObjectInterface::superClass() const'.
+    Qt's 'const QDesignerMetaObjectInterface
+    *QDesignerMetaObjectInterface::superClass() const', an abstract method: a
+    class built on QDesignerMetaObjectInterface writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#superClass
@@ -514,17 +496,15 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QDesignerMetaObjectInterface
-    #      *QDesignerMetaObjectInterface::superClass() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface10superClassEv',
-    )
-    return QDesignerMetaObjectInterface._cuteAt(address)
 
+  @abstract
   def userProperty(self) -> Optional[QDesignerMetaPropertyInterface]:
     """
-    Calls Qt's 'const QDesignerMetaPropertyInterface
-    *QDesignerMetaObjectInterface::userProperty() const'.
+    Qt's 'const QDesignerMetaPropertyInterface
+    *QDesignerMetaObjectInterface::userProperty() const', an abstract method:
+    a class built on QDesignerMetaObjectInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetaobjectinterface.html#userProperty
@@ -536,13 +516,6 @@ class QDesignerMetaObjectInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QDesignerMetaPropertyInterface
-    #      *QDesignerMetaObjectInterface::userProperty() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaObjectInterface12userPropertyEv',
-    )
-    from . import QDesignerMetaPropertyInterface
-    return QDesignerMetaPropertyInterface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

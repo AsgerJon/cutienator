@@ -144,6 +144,9 @@
     "ritual_set_12QSvgDocument5m_fps": ["nothing", "address", "int"],
     "ritual_get_12QSvgDocument8m_states": ["address", "address"],
     "ritual_set_12QSvgDocument8m_states": ["nothing", "address", "address"],
-    "ritual_get_12QSvgDocument9m_options": ["int", "address"]
+    "ritual_get_12QSvgDocument9m_options": ["int", "address"],
+    "ritual_own_ZN12QSvgDocument11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

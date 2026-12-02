@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -134,13 +134,12 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   What has no ritual
   ------------------
 
-  20 of the 99 functions Qt declares: 7 leans on 'ShaderHelper; 3 leans on
-  'MeshLoader; 2 not a gap; 2 Qt's library has no name for it, and its code
-  in Qt's source does not compile apart from its file; 2 leans on 'Utils; 1
-  the class is abstract, so C++ cannot make one, and the C++ class of ours
-  does not fill in every function it leaves open; 1 cannot be called and
-  cannot be called through the meta-object and cannot be copied; 1 leans on
-  'Abstract3DRenderer; 1 leans on 'Q3DCameraPrivate.
+  20 of the 99 functions Qt declares: 7 leans on 'ShaderHelper; 3 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file; 3 leans on 'MeshLoader; 2 not a gap; 2 leans on
+  'Utils; 1 cannot be called and cannot be called through the meta-object and
+  cannot be copied; 1 leans on 'Abstract3DRenderer; 1 leans on
+  'Q3DCameraPrivate.
 
   What to expect
   --------------
@@ -238,17 +237,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
       'modifiedSeriesList': (
           'void Abstract3DRenderer::modifiedSeriesList(const '
           'QList<QAbstract3DSeries *> &)',
-      ),
-      'fixMeshFileName': (
-          'void Abstract3DRenderer::fixMeshFileName(QString &, '
-          'QAbstract3DSeries::Mesh)',
-      ),
-      'fixCameraTarget': (
-          'void Abstract3DRenderer::fixCameraTarget(QVector3D &)',
-      ),
-      'getVisibleItemBounds': (
-          'void Abstract3DRenderer::getVisibleItemBounds(QVector3D &, '
-          'QVector3D &)',
       ),
   }
 
@@ -551,6 +539,15 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
                ('bool', 'number', ''),
            )),
       ),
+      'fixMeshFileName': (
+          ('_ZN18Abstract3DRenderer15fixMeshFileNameER7QStringN17QAbstract3'
+           'DSeries4MeshE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'text reference', ''),
+               ('int', 'enum', 'QtDataVisualization:QAbstract3DSeries.Mesh'),
+           )),
+      ),
       'addCustomItem': (
           ('_ZN18Abstract3DRenderer13addCustomItemEP13QCustom3DItem',
            ('address', 'address', 'QtDataVisualization:CustomRenderItem'),
@@ -634,6 +631,21 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
           ('_ZN18Abstract3DRenderer18lowerShadowQualityEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'fixCameraTarget': (
+          ('_ZN18Abstract3DRenderer15fixCameraTargetER9QVector3D',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QVector3D'),
+           )),
+      ),
+      'getVisibleItemBounds': (
+          ('_ZN18Abstract3DRenderer20getVisibleItemBoundsER9QVector3DS1_',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QVector3D'),
+               ('address', 'address', 'QtGui:QVector3D'),
+           )),
       ),
   }
 
@@ -2942,15 +2954,16 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'Abstract3DRenderer::Abstract3DRenderer(Abstract3DController
-    *controller)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    *controller)': Qt's library has no name for it, and its code in Qt's
+    source does not compile apart from its file: use of undeclared identifier
+    'discardDebugMsgs'.
     """
     raise NotImplementedError(
         "'Abstract3DRenderer.__init__' has no cute function yet. Qt's "
         "'Abstract3DRenderer::Abstract3DRenderer(Abstract3DController "
-        "*controller)': the class is abstract, so C++ cannot make one, and "
-        "the C++ class of ours does not fill in every function it leaves "
-        "open.")
+        "*controller)': Qt's library has no name for it, and its code in "
+        "Qt's source does not compile apart from its file: use of "
+        "undeclared identifier 'discardDebugMsgs'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2972,14 +2985,16 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def updateData(self) -> None:
     """
-    Calls Qt's 'void Abstract3DRenderer::updateData()'.
+    Qt's 'void Abstract3DRenderer::updateData()', an abstract method: a class
+    built on Abstract3DRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/abstract3drenderer.html#updateData
     """
-    #  void Abstract3DRenderer::updateData()
-    self.uglySide.call('ritual_ZN18Abstract3DRenderer10updateDataEv')
 
   @overload(QList[QAbstract3DSeries])
   def updateSeries(self, seriesList: QList[QAbstract3DSeries]) -> None:
@@ -3251,17 +3266,17 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     #  void Abstract3DRenderer::updateTextures()
     self.uglySide.call('ritual_ZN18Abstract3DRenderer14updateTexturesEv')
 
+  @abstract
   def initSelectionBuffer(self) -> None:
     """
-    Calls Qt's 'void Abstract3DRenderer::initSelectionBuffer()'.
+    Qt's 'void Abstract3DRenderer::initSelectionBuffer()', an abstract
+    method: a class built on Abstract3DRenderer writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstract3drenderer.html#initSelectionBuffer
     """
-    #  void Abstract3DRenderer::initSelectionBuffer()
-    self.uglySide.call(
-        'ritual_ZN18Abstract3DRenderer19initSelectionBufferEv',
-    )
 
   @overload(SelectionState)
   def updateSelectionState(self, state: SelectionState) -> None:
@@ -3288,25 +3303,30 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
           'ectionStateE')
     self.uglySide.call(ritual, state.value)
 
+  @abstract
   def updateDepthBuffer(self) -> None:
     """
-    Calls Qt's 'void Abstract3DRenderer::updateDepthBuffer()'.
+    Qt's 'void Abstract3DRenderer::updateDepthBuffer()', an abstract method:
+    a class built on Abstract3DRenderer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstract3drenderer.html#updateDepthBuffer
     """
-    #  void Abstract3DRenderer::updateDepthBuffer()
-    self.uglySide.call('ritual_ZN18Abstract3DRenderer17updateDepthBufferEv')
 
   @overload(QAbstract3DGraph.ShadowQuality)
+  @abstract
   def updateShadowQuality(
       self,
       quality: QAbstract3DGraph.ShadowQuality,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     Abstract3DRenderer::updateShadowQuality(QAbstract3DGraph::ShadowQuality
-    quality)'.
+    quality)', an abstract method: a class built on Abstract3DRenderer writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstract3drenderer.html#updateShadowQuality
@@ -3317,19 +3337,15 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     quality : QAbstract3DGraph.ShadowQuality
       Passed on as its number.
     """
-    #  void Abstract3DRenderer::updateShadowQuality(QAbstract3DGraph::
-    #      ShadowQuality quality)
-    self.uglySide.call(
-        'ritual_ZN18Abstract3DRenderer19updateShadowQualityEN16QAbstract3DG'
-        'raph13ShadowQualityE',
-        quality.value,
-    )
 
   @overload(str, str)
+  @abstract
   def initShaders(self, vertexShader: str, fragmentShader: str) -> None:
     """
-    Calls Qt's 'void Abstract3DRenderer::initShaders(const QString
-    &vertexShader, const QString &fragmentShader)'.
+    Qt's 'void Abstract3DRenderer::initShaders(const QString &vertexShader,
+    const QString &fragmentShader)', an abstract method: a class built on
+    Abstract3DRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstract3drenderer.html#initShaders
@@ -3343,12 +3359,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     fragmentShader : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void Abstract3DRenderer::initShaders(const QString &vertexShader,
-    #      const QString &fragmentShader)
-    self.uglySide.call(
-        'ritual_ZN18Abstract3DRenderer11initShadersERK7QStringS2_',
-        vertexShader, fragmentShader,
-    )
 
   @overload(str, str)
   def initGradientShaders(
@@ -3430,14 +3440,18 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     )
 
   @overload(str, str)
+  @abstract
   def initBackgroundShaders(
       self,
       vertexShader: str,
       fragmentShader: str,
   ) -> None:
     """
-    Calls Qt's 'void Abstract3DRenderer::initBackgroundShaders(const QString
-    &vertexShader, const QString &fragmentShader)'.
+    Qt's 'void Abstract3DRenderer::initBackgroundShaders(const QString
+    &vertexShader, const QString &fragmentShader)', an abstract method: a
+    class built on Abstract3DRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstract3drenderer.html#initBackgroundShaders
@@ -3451,12 +3465,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     fragmentShader : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void Abstract3DRenderer::initBackgroundShaders(const QString
-    #      &vertexShader, const QString &fragmentShader)
-    self.uglySide.call(
-        'ritual_ZN18Abstract3DRenderer21initBackgroundShadersERK7QStringS2_',
-        vertexShader, fragmentShader,
-    )
 
   @overload(str, str)
   def initCustomItemShaders(
@@ -4088,11 +4096,14 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     #  void Abstract3DRenderer::fixMeshFileName(QString &fileName,
     #      QAbstract3DSeries::Mesh mesh)
     fileName = Rituals.holdText(fileName)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18Abstract3DRenderer15fixMeshFileNameER7QStringN17QAbstra'
-        'ct3DSeries4MeshE',
-        fileName, mesh.value,
-    )
+        'ct3DSeries4MeshE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18Abstract3DRenderer15fixMeshFileNameER7QStringN17Q'
+          'Abstract3DSeries4MeshE')
+    self.uglySide.call(ritual, fileName, mesh.value)
     return Rituals.releaseText(fileName)
 
   @overload(QCustom3DItem)
@@ -4260,15 +4271,17 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     self.uglySide.call(ritual, margin)
 
   @overload(QVector3D, bool)
+  @abstract
   def convertPositionToTranslation(
       self,
       position: QVector3D,
       isAbsolute: bool,
   ) -> QVector3D:
     """
-    Calls Qt's 'QVector3D
-    Abstract3DRenderer::convertPositionToTranslation(const QVector3D
-    &position, bool isAbsolute)'.
+    Qt's 'QVector3D Abstract3DRenderer::convertPositionToTranslation(const
+    QVector3D &position, bool isAbsolute)', an abstract method: a class built
+    on Abstract3DRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstract3drenderer.html
@@ -4289,15 +4302,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     QVector3D
       A new cute QVector3D around the copy Qt gave back. Python owns it.
     """
-    #  QVector3D Abstract3DRenderer::convertPositionToTranslation(const
-    #      QVector3D &position, bool isAbsolute)
-    address = self.uglySide.call(
-        'ritual_ZN18Abstract3DRenderer28convertPositionToTranslationERK9QVe'
-        'ctor3Db',
-        self._valueOf(position), isAbsolute,
-    )
-    from ..QtGui import QVector3D
-    return QVector3D._cuteOwning(address)
 
   def clearClickQueryResolved(self) -> None:
     """
@@ -4576,9 +4580,13 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     )
 
   @overload(QVector3D)
+  @abstract
   def fixCameraTarget(self, target: QVector3D) -> None:
     """
-    Calls Qt's 'void Abstract3DRenderer::fixCameraTarget(QVector3D &target)'.
+    Qt's 'void Abstract3DRenderer::fixCameraTarget(QVector3D &target)', an
+    abstract method: a class built on Abstract3DRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstract3drenderer.html#fixCameraTarget
@@ -4590,11 +4598,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void Abstract3DRenderer::fixCameraTarget(QVector3D &target)
-    self.uglySide.call(
-        'ritual_ZN18Abstract3DRenderer15fixCameraTargetER9QVector3D',
-        self._addressOf(target),
-    )
 
   @overload(CustomRenderItem)
   @overload(NoneType)
@@ -4626,14 +4629,17 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     )
 
   @overload(QVector3D, QVector3D)
+  @abstract
   def getVisibleItemBounds(
       self,
       minBounds: QVector3D,
       maxBounds: QVector3D,
   ) -> None:
     """
-    Calls Qt's 'void Abstract3DRenderer::getVisibleItemBounds(QVector3D
-    &minBounds, QVector3D &maxBounds)'.
+    Qt's 'void Abstract3DRenderer::getVisibleItemBounds(QVector3D &minBounds,
+    QVector3D &maxBounds)', an abstract method: a class built on
+    Abstract3DRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstract3drenderer.html#getVisibleItemBounds
@@ -4649,12 +4655,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void Abstract3DRenderer::getVisibleItemBounds(QVector3D &minBounds,
-    #      QVector3D &maxBounds)
-    self.uglySide.call(
-        'ritual_ZN18Abstract3DRenderer20getVisibleItemBoundsER9QVector3DS1_',
-        self._addressOf(minBounds), self._addressOf(maxBounds),
-    )
 
   @staticmethod
   def calculatePolarXZ(*__, **_) -> Never:

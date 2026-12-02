@@ -702,9 +702,16 @@ class QQuickDragHandler(QQuickMultiPointHandler):
     #  void QQuickDragHandler::onGrabChanged(QQuickPointerHandler *grabber,
     #      QPointingDevice::GrabTransition transition, QPointerEvent *event,
     #      QEventPoint &point)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN17QQuickDragHandler13onGrabChangedEP20QQuickPointerHandle'
-        'rN15QPointingDevice14GrabTransitionEP13QPointerEventR11QEventPoint',
+        'rN15QPointingDevice14GrabTransitionEP13QPointerEventR11QEventPoint')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QQuickDragHandler13onGrabChangedEP20QQuickPointer'
+          'HandlerN15QPointingDevice14GrabTransitionEP13QPointerEventR11QEv'
+          'entPoint')
+    self.uglySide.call(
+        ritual,
         self._addressOf(grabber), transition.value, self._addressOf(event),
         self._addressOf(point),
     )

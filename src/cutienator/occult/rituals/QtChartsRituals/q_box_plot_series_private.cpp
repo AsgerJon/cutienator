@@ -27,36 +27,37 @@
 typedef void (*CuteQBoxPlotSeriesPrivateCall0)(const void *, QGraphicsItem *, int *);
 typedef void (*CuteQBoxPlotSeriesPrivateCall1)(const void *, int *);
 typedef void (*CuteQBoxPlotSeriesPrivateCall2)(const void *, int *);
-typedef void (*CuteQBoxPlotSeriesPrivateCall3)(const void *, int, ChartTheme *, bool, int *);
-typedef int (*CuteQBoxPlotSeriesPrivateCall4)(const void *, int, int *);
-typedef void * (*CuteQBoxPlotSeriesPrivateCall5)(const void *, int, int *);
-typedef void (*CuteQBoxPlotSeriesPrivateCall6)(const void *, AbstractDomain *, int *);
-typedef void (*CuteQBoxPlotSeriesPrivateCall7)(const void *, ChartPresenter *, int *);
+typedef void (*CuteQBoxPlotSeriesPrivateCall3)(const void *, int, int, QEasingCurve *, int *);
+typedef void (*CuteQBoxPlotSeriesPrivateCall4)(const void *, int, ChartTheme *, bool, int *);
+typedef int (*CuteQBoxPlotSeriesPrivateCall5)(const void *, int, int *);
+typedef void * (*CuteQBoxPlotSeriesPrivateCall6)(const void *, int, int *);
+typedef void (*CuteQBoxPlotSeriesPrivateCall7)(const void *, AbstractDomain *, int *);
+typedef void (*CuteQBoxPlotSeriesPrivateCall8)(const void *, ChartPresenter *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQBoxPlotSeriesPrivateCall8)(const void *, QEvent *, int *);
+typedef bool (*CuteQBoxPlotSeriesPrivateCall9)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQBoxPlotSeriesPrivateCall9)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQBoxPlotSeriesPrivateCall10)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQBoxPlotSeriesPrivateCall10)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQBoxPlotSeriesPrivateCall11)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQBoxPlotSeriesPrivateCall11)(const void *, QChildEvent *, int *);
+typedef void (*CuteQBoxPlotSeriesPrivateCall12)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQBoxPlotSeriesPrivateCall12)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQBoxPlotSeriesPrivateCall13)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQBoxPlotSeriesPrivateCall13)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQBoxPlotSeriesPrivateCall14)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQBoxPlotSeriesPrivateCall15)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQBoxPlotSeriesPrivate : public QBoxPlotSeriesPrivate {
 public:
   using QBoxPlotSeriesPrivate::QBoxPlotSeriesPrivate;
-  void *taken[15] = {};
+  void *taken[16] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate18initializeGraphicsEP13QGraphicsItem")) {
@@ -71,65 +72,69 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate15initializeThemeEiP10ChartThemeb")) {
+    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK22QAbstractSeriesPrivate15defaultAxisTypeEN2Qt11OrientationE")) {
+    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate15initializeThemeEiP10ChartThemeb")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK22QAbstractSeriesPrivate17createDefaultAxisEN2Qt11OrientationE")) {
+    if (!std::strcmp(key, "_ZNK22QAbstractSeriesPrivate15defaultAxisTypeEN2Qt11OrientationE")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate9setDomainEP14AbstractDomain")) {
+    if (!std::strcmp(key, "_ZNK22QAbstractSeriesPrivate17createDefaultAxisEN2Qt11OrientationE")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate12setPresenterEP14ChartPresenter")) {
+    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate9setDomainEP14AbstractDomain")) {
       taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN22QAbstractSeriesPrivate12setPresenterEP14ChartPresenter")) {
+      taken[8] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[8] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[14] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -169,12 +174,28 @@ public:
     QBoxPlotSeriesPrivate::initializeAxes();
   }
 
-  //  void QBoxPlotSeriesPrivate::initializeTheme(int index, ChartTheme
-  //      *theme, bool forced)
-  void initializeTheme(int index, ChartTheme *theme, bool forced) override {
+  //  void
+  //      QBoxPlotSeriesPrivate::initializeAnimations(QChart::AnimationOpti
+  //      ons options, int duration, QEasingCurve &curve)
+  void initializeAnimations(
+      QChart::AnimationOptions options,
+      int duration,
+      QEasingCurve &curve) override {
     if (taken[3]) {
       int handled = 0;
       CuteQBoxPlotSeriesPrivateCall3 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall3>(taken[3]);
+      call(this, static_cast<int>(options.toInt()), duration, &curve, &handled);
+      if (handled) return;
+    }
+    QBoxPlotSeriesPrivate::initializeAnimations(options, duration, curve);
+  }
+
+  //  void QBoxPlotSeriesPrivate::initializeTheme(int index, ChartTheme
+  //      *theme, bool forced)
+  void initializeTheme(int index, ChartTheme *theme, bool forced) override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQBoxPlotSeriesPrivateCall4 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall4>(taken[4]);
       call(this, index, theme, forced, &handled);
       if (handled) return;
     }
@@ -186,9 +207,9 @@ public:
   //      orientation) const
   QAbstractAxis::AxisType defaultAxisType(
       Qt::Orientation orientation) const override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQBoxPlotSeriesPrivateCall4 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall4>(taken[4]);
+      CuteQBoxPlotSeriesPrivateCall5 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall5>(taken[5]);
       int given = call(this, static_cast<int>(orientation), &handled);
       if (handled) return static_cast<QAbstractAxis::AxisType>(given);
     }
@@ -200,9 +221,9 @@ public:
   //      orientation) const
   QAbstractAxis *createDefaultAxis(
       Qt::Orientation orientation) const override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQBoxPlotSeriesPrivateCall5 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall5>(taken[5]);
+      CuteQBoxPlotSeriesPrivateCall6 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall6>(taken[6]);
       void * given = call(this, static_cast<int>(orientation), &handled);
       if (handled) return static_cast<QAbstractAxis *>(given);
     }
@@ -211,9 +232,9 @@ public:
 
   //  void QAbstractSeriesPrivate::setDomain(AbstractDomain *domain)
   void setDomain(AbstractDomain *domain) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQBoxPlotSeriesPrivateCall6 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall6>(taken[6]);
+      CuteQBoxPlotSeriesPrivateCall7 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall7>(taken[7]);
       call(this, domain, &handled);
       if (handled) return;
     }
@@ -222,9 +243,9 @@ public:
 
   //  void QAbstractSeriesPrivate::setPresenter(ChartPresenter *presenter)
   void setPresenter(ChartPresenter *presenter) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQBoxPlotSeriesPrivateCall7 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall7>(taken[7]);
+      CuteQBoxPlotSeriesPrivateCall8 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall8>(taken[8]);
       call(this, presenter, &handled);
       if (handled) return;
     }
@@ -234,9 +255,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQBoxPlotSeriesPrivateCall8 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall8>(taken[8]);
+      CuteQBoxPlotSeriesPrivateCall9 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall9>(taken[9]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -247,9 +268,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQBoxPlotSeriesPrivateCall9 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall9>(taken[9]);
+      CuteQBoxPlotSeriesPrivateCall10 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall10>(taken[10]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -260,9 +281,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQBoxPlotSeriesPrivateCall10 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall10>(taken[10]);
+      CuteQBoxPlotSeriesPrivateCall11 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -273,9 +294,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQBoxPlotSeriesPrivateCall11 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall11>(taken[11]);
+      CuteQBoxPlotSeriesPrivateCall12 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -286,9 +307,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQBoxPlotSeriesPrivateCall12 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall12>(taken[12]);
+      CuteQBoxPlotSeriesPrivateCall13 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall13>(taken[13]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -299,9 +320,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQBoxPlotSeriesPrivateCall13 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall13>(taken[13]);
+      CuteQBoxPlotSeriesPrivateCall14 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall14>(taken[14]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -312,9 +333,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQBoxPlotSeriesPrivateCall14 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall14>(taken[14]);
+      CuteQBoxPlotSeriesPrivateCall15 call = reinterpret_cast<CuteQBoxPlotSeriesPrivateCall15>(taken[15]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -784,6 +805,28 @@ void ritual_set_21QBoxPlotSeriesPrivate10m_boxWidth(
     QBoxPlotSeriesPrivate *self,
     qreal value) {
   self->m_boxWidth = value;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  void QBoxPlotSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+//      options, int duration, QEasingCurve &curve)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN21QBoxPlotSeriesPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve(
+    QBoxPlotSeriesPrivate *self,
+    int options,
+    int duration,
+    QEasingCurve *curve) {
+  self->QBoxPlotSeriesPrivate::initializeAnimations(
+      QFlags<QChart::AnimationOption>::fromInt(options),
+      duration,
+      *curve);
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)

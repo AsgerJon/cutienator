@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -133,9 +133,13 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def errorString(self) -> str:
     """
-    Calls Qt's 'QString QXmlLexicalHandler::errorString() const'.
+    Qt's 'QString QXmlLexicalHandler::errorString() const', an abstract
+    method: a class built on QXmlLexicalHandler writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmllexicalhandler.html#errorString
@@ -146,11 +150,6 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QXmlLexicalHandler::errorString() const
-    return self._callAs(
-        'QXmlLexicalHandler',
-        'ritual_ZNK18QXmlLexicalHandler11errorStringEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,10 +203,14 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, str, str)
+  @abstract
   def startDTD(self, name: str, publicId: str, systemId: str) -> bool:
     """
-    Calls Qt's 'bool QXmlLexicalHandler::startDTD(const QString &name, const
-    QString &publicId, const QString &systemId)'.
+    Qt's 'bool QXmlLexicalHandler::startDTD(const QString &name, const
+    QString &publicId, const QString &systemId)', an abstract method: a class
+    built on QXmlLexicalHandler writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllexicalhandler.html#startDTD
 
@@ -223,29 +226,26 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
     systemId : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlLexicalHandler::startDTD(const QString &name, const QString
-    #      &publicId, const QString &systemId)
-    return self._callAs(
-        'QXmlLexicalHandler',
-        'ritual_ZN18QXmlLexicalHandler8startDTDERK7QStringS2_S2_',
-        name, publicId, systemId,
-    )
 
+  @abstract
   def endDTD(self) -> bool:
     """
-    Calls Qt's 'bool QXmlLexicalHandler::endDTD()'.
+    Qt's 'bool QXmlLexicalHandler::endDTD()', an abstract method: a class
+    built on QXmlLexicalHandler writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllexicalhandler.html#endDTD
     """
-    #  bool QXmlLexicalHandler::endDTD()
-    return self._callAs(
-        'QXmlLexicalHandler', 'ritual_ZN18QXmlLexicalHandler6endDTDEv',
-    )
 
   @overload(str)
+  @abstract
   def startEntity(self, name: str) -> bool:
     """
-    Calls Qt's 'bool QXmlLexicalHandler::startEntity(const QString &name)'.
+    Qt's 'bool QXmlLexicalHandler::startEntity(const QString &name)', an
+    abstract method: a class built on QXmlLexicalHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmllexicalhandler.html#startEntity
@@ -256,17 +256,15 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlLexicalHandler::startEntity(const QString &name)
-    return self._callAs(
-        'QXmlLexicalHandler',
-        'ritual_ZN18QXmlLexicalHandler11startEntityERK7QString',
-        name,
-    )
 
   @overload(str)
+  @abstract
   def endEntity(self, name: str) -> bool:
     """
-    Calls Qt's 'bool QXmlLexicalHandler::endEntity(const QString &name)'.
+    Qt's 'bool QXmlLexicalHandler::endEntity(const QString &name)', an
+    abstract method: a class built on QXmlLexicalHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllexicalhandler.html#endEntity
 
@@ -276,39 +274,37 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlLexicalHandler::endEntity(const QString &name)
-    return self._callAs(
-        'QXmlLexicalHandler',
-        'ritual_ZN18QXmlLexicalHandler9endEntityERK7QString',
-        name,
-    )
 
+  @abstract
   def startCDATA(self) -> bool:
     """
-    Calls Qt's 'bool QXmlLexicalHandler::startCDATA()'.
+    Qt's 'bool QXmlLexicalHandler::startCDATA()', an abstract method: a class
+    built on QXmlLexicalHandler writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllexicalhandler.html#startCDATA
     """
-    #  bool QXmlLexicalHandler::startCDATA()
-    return self._callAs(
-        'QXmlLexicalHandler', 'ritual_ZN18QXmlLexicalHandler10startCDATAEv',
-    )
 
+  @abstract
   def endCDATA(self) -> bool:
     """
-    Calls Qt's 'bool QXmlLexicalHandler::endCDATA()'.
+    Qt's 'bool QXmlLexicalHandler::endCDATA()', an abstract method: a class
+    built on QXmlLexicalHandler writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllexicalhandler.html#endCDATA
     """
-    #  bool QXmlLexicalHandler::endCDATA()
-    return self._callAs(
-        'QXmlLexicalHandler', 'ritual_ZN18QXmlLexicalHandler8endCDATAEv',
-    )
 
   @overload(str)
+  @abstract
   def comment(self, ch: str) -> bool:
     """
-    Calls Qt's 'bool QXmlLexicalHandler::comment(const QString &ch)'.
+    Qt's 'bool QXmlLexicalHandler::comment(const QString &ch)', an abstract
+    method: a class built on QXmlLexicalHandler writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllexicalhandler.html#comment
 
@@ -318,9 +314,3 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
     ch : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlLexicalHandler::comment(const QString &ch)
-    return self._callAs(
-        'QXmlLexicalHandler',
-        'ritual_ZN18QXmlLexicalHandler7commentERK7QString',
-        ch,
-    )

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -108,10 +108,13 @@ class AbstractSourceResolver(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl)
+  @abstract
   def resolve(self, source: QUrl) -> QUrl:
     """
-    Calls Qt's 'QUrl QMultimediaPrivate::AbstractSourceResolver::resolve(QUrl
-    a0) const'.
+    Qt's 'QUrl QMultimediaPrivate::AbstractSourceResolver::resolve(QUrl a0)
+    const', an abstract method: a class built on AbstractSourceResolver
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmultimediaprivate-abstractsourceresolver.html
@@ -128,15 +131,6 @@ class AbstractSourceResolver(CuteMixin, metaclass=MetaCute):
     QUrl
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
-    #  QUrl QMultimediaPrivate::AbstractSourceResolver::resolve(QUrl a0)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK18QMultimediaPrivate22AbstractSourceResolver7resolveE4QU'
-        'rl',
-        self._valueOf(source),
-    )
-    from ..QtCore import QUrl
-    return QUrl._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

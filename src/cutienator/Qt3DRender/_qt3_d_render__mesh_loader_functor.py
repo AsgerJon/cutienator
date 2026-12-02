@@ -380,11 +380,14 @@ class MeshLoaderFunctor(Qt3DCore.QGeometryFactory):
     """
     #  bool Qt3DRender::MeshLoaderFunctor::equals(const
     #      Qt3DCore::QGeometryFactory &other) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK10Qt3DRender17MeshLoaderFunctor6equalsERKN8Qt3DCore16QGe'
-        'ometryFactoryE',
-        self._addressOf(other),
-    )
+        'ometryFactoryE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK10Qt3DRender17MeshLoaderFunctor6equalsERKN8Qt3DCor'
+          'e16QGeometryFactoryE')
+    return self.uglySide.call(ritual, self._addressOf(other))
 
   def id(self) -> int:
     """

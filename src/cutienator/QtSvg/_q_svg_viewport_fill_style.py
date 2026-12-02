@@ -355,9 +355,15 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
     """
     #  void QSvgViewportFillStyle::apply(QPainter *p, const QSvgNode *node,
     #      QSvgExtraStates &states)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN21QSvgViewportFillStyle5applyEP8QPainterPK8QSvgNodeR15QSv'
-        'gExtraStates',
+        'gExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QSvgViewportFillStyle5applyEP8QPainterPK8QSvgNode'
+          'R15QSvgExtraStates')
+    self.uglySide.call(
+        ritual,
         self._addressOf(p), self._addressOf(node), self._addressOf(states),
     )
 
@@ -383,8 +389,11 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
     """
     #  void QSvgViewportFillStyle::revert(QPainter *p, QSvgExtraStates
     #      &states)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN21QSvgViewportFillStyle6revertEP8QPainterR15QSvgExtraStat'
-        'es',
-        self._addressOf(p), self._addressOf(states),
-    )
+        'es')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QSvgViewportFillStyle6revertEP8QPainterR15QSvgExt'
+          'raStates')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))

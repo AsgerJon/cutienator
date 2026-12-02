@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -235,15 +235,19 @@ class QNetworkAccessBackendFactory(QObject):
     return QStringList._cuteOwning(address)
 
   @overload(QNetworkAccessManager.Operation, QNetworkRequest)
+  @abstract
   def create(
       self,
       op: QNetworkAccessManager.Operation,
       request: QNetworkRequest,
   ) -> Optional[QNetworkAccessBackend]:
     """
-    Calls Qt's 'QNetworkAccessBackend
+    Qt's 'QNetworkAccessBackend
     *QNetworkAccessBackendFactory::create(QNetworkAccessManager::Operation
-    op, const QNetworkRequest &request) const'.
+    op, const QNetworkRequest &request) const', an abstract method: a class
+    built on QNetworkAccessBackendFactory writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkaccessbackendfactory.html#create
@@ -265,16 +269,6 @@ class QNetworkAccessBackendFactory(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QNetworkAccessBackend
-    #      *QNetworkAccessBackendFactory::create(QNetworkAccessManager::
-    #      Operation op, const QNetworkRequest &request) const
-    address = self.uglySide.call(
-        'ritual_ZNK28QNetworkAccessBackendFactory6createEN21QNetworkAccessM'
-        'anager9OperationERK15QNetworkRequest',
-        op.value, self._valueOf(request),
-    )
-    from . import QNetworkAccessBackend
-    return QNetworkAccessBackend._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

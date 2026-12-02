@@ -21,6 +21,9 @@
     "ritual_take_QFilePrivate": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK12QFilePrivate6engineEv": ["address", "address"],
     "ritual_get_12QFilePrivate8fileName": ["text", "address"],
-    "ritual_set_12QFilePrivate8fileName": ["nothing", "address", "text"]
+    "ritual_set_12QFilePrivate8fileName": ["nothing", "address", "text"],
+    "ritual_own_ZNK12QFilePrivate18writeToDebugStreamER6QDebug": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -213,10 +213,14 @@ class QQmlPropertyValueInterceptor(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QQmlProperty)
+  @abstract
   def setTarget(self, property: QQmlProperty) -> None:
     """
-    Calls Qt's 'void QQmlPropertyValueInterceptor::setTarget(const
-    QQmlProperty &property)'.
+    Qt's 'void QQmlPropertyValueInterceptor::setTarget(const QQmlProperty
+    &property)', an abstract method: a class built on
+    QQmlPropertyValueInterceptor writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlpropertyvalueinterceptor.html#setTarget
@@ -228,13 +232,6 @@ class QQmlPropertyValueInterceptor(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
     """
-    #  void QQmlPropertyValueInterceptor::setTarget(const QQmlProperty
-    #      &property)
-    self._callAs(
-        'QQmlPropertyValueInterceptor',
-        'ritual_ZN28QQmlPropertyValueInterceptor9setTargetERK12QQmlProperty',
-        self._valueOf(property),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,10 +281,13 @@ class QQmlPropertyValueInterceptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
+  @abstract
   def write(self, value: QVariant) -> None:
     """
-    Calls Qt's 'void QQmlPropertyValueInterceptor::write(const QVariant
-    &value)'.
+    Qt's 'void QQmlPropertyValueInterceptor::write(const QVariant &value)',
+    an abstract method: a class built on QQmlPropertyValueInterceptor writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlpropertyvalueinterceptor.html#write
@@ -299,12 +299,6 @@ class QQmlPropertyValueInterceptor(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QQmlPropertyValueInterceptor::write(const QVariant &value)
-    self._callAs(
-        'QQmlPropertyValueInterceptor',
-        'ritual_ZN28QQmlPropertyValueInterceptor5writeERK8QVariant',
-        self._valueOf(value),
-    )
 
   @overload(QUntypedBindable, QUntypedBindable)
   @overload(NoneType, QUntypedBindable)

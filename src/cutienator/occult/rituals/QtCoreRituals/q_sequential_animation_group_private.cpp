@@ -293,10 +293,13 @@ typedef void (*CuteQSequentialAnimationGroupPrivateCall0)(const void *, qsizetyp
 #if QT_CONFIG(animation)
 typedef void (*CuteQSequentialAnimationGroupPrivateCall1)(const void *, qsizetype, QAbstractAnimation *, int *);
 #endif  // QT_CONFIG(animation)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQSequentialAnimationGroupPrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQSequentialAnimationGroupPrivate : public QSequentialAnimationGroupPrivate {
 public:
   using QSequentialAnimationGroupPrivate::QSequentialAnimationGroupPrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(animation)
@@ -311,6 +314,12 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(animation)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -341,6 +350,19 @@ public:
     QSequentialAnimationGroupPrivate::animationRemoved(index, anim);
   }
 #endif  // QT_CONFIG(animation)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQSequentialAnimationGroupPrivateCall2 call = reinterpret_cast<CuteQSequentialAnimationGroupPrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QSequentialAnimationGroup *QSequentialAnimationGroupPrivate::q_func()

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QScxmlExecutableContent
@@ -166,10 +166,13 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def string(self, id: int) -> str:
     """
-    Calls Qt's 'QString
-    QScxmlTableData::string(QScxmlExecutableContent::StringId id) const'.
+    Qt's 'QString QScxmlTableData::string(QScxmlExecutableContent::StringId
+    id) const', an abstract method: a class built on QScxmlTableData writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmltabledata.html#string
 
@@ -185,19 +188,19 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QScxmlTableData::string(QScxmlExecutableContent::StringId id)
-    #      const
-    return self.uglySide.call('ritual_ZNK15QScxmlTableData6stringEi', id)
 
   @overload(int)
+  @abstract
   def evaluatorInfo(
       self,
       evaluatorId: int,
   ) -> QScxmlExecutableContent.EvaluatorInfo:
     """
-    Calls Qt's 'QScxmlExecutableContent::EvaluatorInfo
+    Qt's 'QScxmlExecutableContent::EvaluatorInfo
     QScxmlTableData::evaluatorInfo(QScxmlExecutableContent::EvaluatorId
-    evaluatorId) const'.
+    evaluatorId) const', an abstract method: a class built on QScxmlTableData
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmltabledata.html#evaluatorInfo
 
@@ -214,23 +217,19 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
       A new cute QScxmlExecutableContent::EvaluatorInfo around the copy Qt
       gave back. Python owns it.
     """
-    #  QScxmlExecutableContent::EvaluatorInfo
-    #      QScxmlTableData::evaluatorInfo(QScxmlExecutableContent::
-    #      EvaluatorId evaluatorId) const
-    address = self.uglySide.call(
-        'ritual_ZNK15QScxmlTableData13evaluatorInfoEi', evaluatorId,
-    )
-    return QScxmlExecutableContent.EvaluatorInfo._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def assignmentInfo(
       self,
       assignmentId: int,
   ) -> QScxmlExecutableContent.AssignmentInfo:
     """
-    Calls Qt's 'QScxmlExecutableContent::AssignmentInfo
+    Qt's 'QScxmlExecutableContent::AssignmentInfo
     QScxmlTableData::assignmentInfo(QScxmlExecutableContent::EvaluatorId
-    assignmentId) const'.
+    assignmentId) const', an abstract method: a class built on
+    QScxmlTableData writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmltabledata.html#assignmentInfo
@@ -248,23 +247,19 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
       A new cute QScxmlExecutableContent::AssignmentInfo around the copy Qt
       gave back. Python owns it.
     """
-    #  QScxmlExecutableContent::AssignmentInfo
-    #      QScxmlTableData::assignmentInfo(QScxmlExecutableContent::
-    #      EvaluatorId assignmentId) const
-    address = self.uglySide.call(
-        'ritual_ZNK15QScxmlTableData14assignmentInfoEi', assignmentId,
-    )
-    return QScxmlExecutableContent.AssignmentInfo._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def foreachInfo(
       self,
       foreachId: int,
   ) -> QScxmlExecutableContent.ForeachInfo:
     """
-    Calls Qt's 'QScxmlExecutableContent::ForeachInfo
+    Qt's 'QScxmlExecutableContent::ForeachInfo
     QScxmlTableData::foreachInfo(QScxmlExecutableContent::EvaluatorId
-    foreachId) const'.
+    foreachId) const', an abstract method: a class built on QScxmlTableData
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmltabledata.html#foreachInfo
 
@@ -281,28 +276,24 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
       A new cute QScxmlExecutableContent::ForeachInfo around the copy Qt gave
       back. Python owns it.
     """
-    #  QScxmlExecutableContent::ForeachInfo
-    #      QScxmlTableData::foreachInfo(QScxmlExecutableContent::EvaluatorId
-    #      foreachId) const
-    address = self.uglySide.call(
-        'ritual_ZNK15QScxmlTableData11foreachInfoEi', foreachId,
-    )
-    return QScxmlExecutableContent.ForeachInfo._cuteOwning(address)
 
+  @abstract
   def initialSetup(self) -> int:
     """
-    Calls Qt's 'QScxmlExecutableContent::ContainerId
-    QScxmlTableData::initialSetup() const'.
+    Qt's 'QScxmlExecutableContent::ContainerId
+    QScxmlTableData::initialSetup() const', an abstract method: a class built
+    on QScxmlTableData writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmltabledata.html#initialSetup
     """
-    #  QScxmlExecutableContent::ContainerId QScxmlTableData::initialSetup()
-    #      const
-    return self.uglySide.call('ritual_ZNK15QScxmlTableData12initialSetupEv')
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QScxmlTableData::name() const'.
+    Qt's 'QString QScxmlTableData::name() const', an abstract method: a class
+    built on QScxmlTableData writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmltabledata.html#name
 
@@ -312,12 +303,14 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QScxmlTableData::name() const
-    return self.uglySide.call('ritual_ZNK15QScxmlTableData4nameEv')
 
+  @abstract
   def stateMachineTable(self) -> Optional[int]:
     """
-    Calls Qt's 'const qint32 *QScxmlTableData::stateMachineTable() const'.
+    Qt's 'const qint32 *QScxmlTableData::stateMachineTable() const', an
+    abstract method: a class built on QScxmlTableData writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmltabledata.html#stateMachineTable
@@ -329,19 +322,18 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'const qint32 *', as a number; None when Qt
       gave back no address.
     """
-    #  const qint32 *QScxmlTableData::stateMachineTable() const
-    return self.uglySide.call(
-        'ritual_ZNK15QScxmlTableData17stateMachineTableEv',
-    )
 
   @overload(int)
+  @abstract
   def serviceFactory(
       self,
       id: int,
   ) -> Optional[QScxmlInvokableServiceFactory]:
     """
-    Calls Qt's 'QScxmlInvokableServiceFactory
-    *QScxmlTableData::serviceFactory(int id) const'.
+    Qt's 'QScxmlInvokableServiceFactory *QScxmlTableData::serviceFactory(int
+    id) const', an abstract method: a class built on QScxmlTableData writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmltabledata.html#serviceFactory
@@ -359,13 +351,6 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QScxmlInvokableServiceFactory *QScxmlTableData::serviceFactory(int id)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK15QScxmlTableData14serviceFactoryEi', id,
-    )
-    from . import QScxmlInvokableServiceFactory
-    return QScxmlInvokableServiceFactory._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

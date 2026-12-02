@@ -110,6 +110,9 @@
     ],
     "ritual_own_ZNK21QValue3DAxisFormatter7valueAtEf": [
       "float", "address", "float"
+    ],
+    "ritual_own_ZN21QValue3DAxisFormatter12populateCopyERS_": [
+      "nothing", "address", "address"
     ]
   }
 }

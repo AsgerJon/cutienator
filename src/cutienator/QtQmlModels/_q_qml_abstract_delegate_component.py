@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -230,20 +230,22 @@ class QQmlAbstractDelegateComponent(QQmlComponent):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @overload(QQmlAdaptorModel, int)
-  @overload(NoneType, int)
   @overload(QQmlAdaptorModel, int, int)
   @overload(NoneType, int, int)
+  @abstract
   def delegate(
       self,
       adaptorModel: Optional[QQmlAdaptorModel],
       row: int,
-      column: int = 0,
+      column: int,
   ) -> Optional[QQmlComponent]:
     """
-    Calls Qt's 'QQmlComponent
+    Qt's 'QQmlComponent
     *QQmlAbstractDelegateComponent::delegate(QQmlAdaptorModel *adaptorModel,
-    int row, int column) const'.
+    int row, int column) const', an abstract method: a class built on
+    QQmlAbstractDelegateComponent writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlabstractdelegatecomponent.html#delegate
@@ -259,7 +261,7 @@ class QQmlAbstractDelegateComponent(QQmlComponent):
       Passed on as it is.
 
     column : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is.
 
     Returns
     -------
@@ -268,19 +270,14 @@ class QQmlAbstractDelegateComponent(QQmlComponent):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQmlComponent
-    #      *QQmlAbstractDelegateComponent::delegate(QQmlAdaptorModel
-    #      *adaptorModel, int row, int column) const
-    address = self.uglySide.call(
-        'ritual_ZNK29QQmlAbstractDelegateComponent8delegateEP16QQmlAdaptorM'
-        'odelii',
-        self._addressOf(adaptorModel), row, column,
-    )
-    return QQmlComponent._cuteAt(address)
 
+  @abstract
   def role(self) -> str:
     """
-    Calls Qt's 'QString QQmlAbstractDelegateComponent::role() const'.
+    Qt's 'QString QQmlAbstractDelegateComponent::role() const', an abstract
+    method: a class built on QQmlAbstractDelegateComponent writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlabstractdelegatecomponent.html#role
@@ -291,10 +288,6 @@ class QQmlAbstractDelegateComponent(QQmlComponent):
     str
       The text Qt gave back.
     """
-    #  QString QQmlAbstractDelegateComponent::role() const
-    return self.uglySide.call(
-        'ritual_ZNK29QQmlAbstractDelegateComponent4roleEv',
-    )
 
   @overload(QQmlAdaptorModel, int, int, str)
   @overload(NoneType, int, int, str)

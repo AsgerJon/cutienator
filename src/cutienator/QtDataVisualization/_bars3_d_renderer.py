@@ -1840,10 +1840,10 @@ class Bars3DRenderer(Abstract3DRenderer):
       change: the change is seen in the object.
     """
     #  void Bars3DRenderer::fixCameraTarget(QVector3D &target)
-    self.uglySide.call(
-        'ritual_ZN14Bars3DRenderer15fixCameraTargetER9QVector3D',
-        self._addressOf(target),
-    )
+    ritual = 'ritual_ZN14Bars3DRenderer15fixCameraTargetER9QVector3D'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN14Bars3DRenderer15fixCameraTargetER9QVector3D'
+    self.uglySide.call(ritual, self._addressOf(target))
 
   @overload(QVector3D, QVector3D)
   def getVisibleItemBounds(
@@ -1871,9 +1871,13 @@ class Bars3DRenderer(Abstract3DRenderer):
     """
     #  void Bars3DRenderer::getVisibleItemBounds(QVector3D &minBounds,
     #      QVector3D &maxBounds)
+    ritual = 'ritual_ZN14Bars3DRenderer20getVisibleItemBoundsER9QVector3DS1_'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14Bars3DRenderer20getVisibleItemBoundsER9QVector3DS'
+          '1_')
     self.uglySide.call(
-        'ritual_ZN14Bars3DRenderer20getVisibleItemBoundsER9QVector3DS1_',
-        self._addressOf(minBounds), self._addressOf(maxBounds),
+        ritual, self._addressOf(minBounds), self._addressOf(maxBounds),
     )
 
   @overload(bool)
@@ -2219,11 +2223,14 @@ class Bars3DRenderer(Abstract3DRenderer):
     #  void Bars3DRenderer::fixMeshFileName(QString &fileName,
     #      QAbstract3DSeries::Mesh mesh)
     fileName = Rituals.holdText(fileName)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN14Bars3DRenderer15fixMeshFileNameER7QStringN17QAbstract3D'
-        'Series4MeshE',
-        fileName, mesh.value,
-    )
+        'Series4MeshE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14Bars3DRenderer15fixMeshFileNameER7QStringN17QAbst'
+          'ract3DSeries4MeshE')
+    self.uglySide.call(ritual, fileName, mesh.value)
     return Rituals.releaseText(fileName)
 
   def drawSlicedScene(self) -> None:

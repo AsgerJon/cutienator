@@ -34,11 +34,21 @@ typedef void * (*CuteQStandardItemCall3)(const void *, int *);
 #if QT_CONFIG(standarditemmodel)
 typedef int (*CuteQStandardItemCall4)(const void *, int *);
 #endif  // QT_CONFIG(standarditemmodel)
+#if QT_CONFIG(standarditemmodel)
+#if !defined(QT_NO_DATASTREAM)
+typedef void (*CuteQStandardItemCall5)(const void *, QDataStream *, int *);
+#endif  // !defined(QT_NO_DATASTREAM)
+#endif  // QT_CONFIG(standarditemmodel)
+#if QT_CONFIG(standarditemmodel)
+#if !defined(QT_NO_DATASTREAM)
+typedef void (*CuteQStandardItemCall6)(const void *, QDataStream *, int *);
+#endif  // !defined(QT_NO_DATASTREAM)
+#endif  // QT_CONFIG(standarditemmodel)
 class CuteQStandardItem : public QStandardItem {
 public:
   using QStandardItem::QStandardItem;
   CuteQStandardItem(const QStandardItem & other) : QStandardItem(other) {}
-  void *taken[5] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(standarditemmodel)
@@ -70,6 +80,22 @@ public:
       taken[4] = call;
       return true;
     }
+#endif  // QT_CONFIG(standarditemmodel)
+#if QT_CONFIG(standarditemmodel)
+#if !defined(QT_NO_DATASTREAM)
+    if (!std::strcmp(key, "_ZN13QStandardItem4readER11QDataStream")) {
+      taken[5] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DATASTREAM)
+#endif  // QT_CONFIG(standarditemmodel)
+#if QT_CONFIG(standarditemmodel)
+#if !defined(QT_NO_DATASTREAM)
+    if (!std::strcmp(key, "_ZNK13QStandardItem5writeER11QDataStream")) {
+      taken[6] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(standarditemmodel)
     return false;
   }
@@ -137,6 +163,36 @@ public:
     }
     return QStandardItem::type();
   }
+#endif  // QT_CONFIG(standarditemmodel)
+
+#if QT_CONFIG(standarditemmodel)
+#if !defined(QT_NO_DATASTREAM)
+  //  void QStandardItem::read(QDataStream &in)
+  void read(QDataStream &in) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQStandardItemCall5 call = reinterpret_cast<CuteQStandardItemCall5>(taken[5]);
+      call(this, &in, &handled);
+      if (handled) return;
+    }
+    QStandardItem::read(in);
+  }
+#endif  // !defined(QT_NO_DATASTREAM)
+#endif  // QT_CONFIG(standarditemmodel)
+
+#if QT_CONFIG(standarditemmodel)
+#if !defined(QT_NO_DATASTREAM)
+  //  void QStandardItem::write(QDataStream &out) const
+  void write(QDataStream &out) const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQStandardItemCall6 call = reinterpret_cast<CuteQStandardItemCall6>(taken[6]);
+      call(this, &out, &handled);
+      if (handled) return;
+    }
+    QStandardItem::write(out);
+  }
+#endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(standarditemmodel)
 };
 
@@ -941,6 +997,36 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QStandardItem_ptr(QList<QStandardItem *> *self) {
   delete self;
 }
+
+#endif  // QT_CONFIG(standarditemmodel)
+#endif  // QT_CONFIG(standarditemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(standarditemmodel)
+#if QT_CONFIG(standarditemmodel)
+
+#if !defined(QT_NO_DATASTREAM)
+//  void QStandardItem::read(QDataStream &in)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN13QStandardItem4readER11QDataStream(
+    QStandardItem *self,
+    QDataStream *in) {
+  self->QStandardItem::read(*in);
+}
+#endif  // !defined(QT_NO_DATASTREAM)
+
+#if !defined(QT_NO_DATASTREAM)
+//  void QStandardItem::write(QDataStream &out) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK13QStandardItem5writeER11QDataStream(
+    const QStandardItem *self,
+    QDataStream *out) {
+  self->QStandardItem::write(*out);
+}
+#endif  // !defined(QT_NO_DATASTREAM)
 
 #endif  // QT_CONFIG(standarditemmodel)
 #endif  // QT_CONFIG(standarditemmodel)

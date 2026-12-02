@@ -97,10 +97,13 @@ inline int QSqlQueryModelPrivate::columnInQuery(int modelColumn) const
 #if QT_CONFIG(itemmodel)
 typedef void (*CuteQSqlQueryModelPrivateCall0)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQSqlQueryModelPrivateCall1)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQSqlQueryModelPrivate : public QSqlQueryModelPrivate {
 public:
   using QSqlQueryModelPrivate::QSqlQueryModelPrivate;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemmodel)
@@ -109,6 +112,12 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[1] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -124,6 +133,19 @@ public:
     QAbstractItemModelPrivate::executePendingOperations();
   }
 #endif  // QT_CONFIG(itemmodel)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQSqlQueryModelPrivateCall1 call = reinterpret_cast<CuteQSqlQueryModelPrivateCall1>(taken[1]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QSqlQueryModel *QSqlQueryModelPrivate::q_func()

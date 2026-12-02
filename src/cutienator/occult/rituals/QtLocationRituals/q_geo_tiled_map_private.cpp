@@ -44,10 +44,13 @@ typedef void (*CuteQGeoTiledMapPrivateCall10)(const void *, bool, int *);
 typedef bool (*CuteQGeoTiledMapPrivateCall11)(const void *, int *);
 typedef double (*CuteQGeoTiledMapPrivateCall12)(const void *, const QGeoCameraData *, int *);
 typedef double (*CuteQGeoTiledMapPrivateCall13)(const void *, const QGeoCameraData *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQGeoTiledMapPrivateCall14)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQGeoTiledMapPrivate : public QGeoTiledMapPrivate {
 public:
   using QGeoTiledMapPrivate::QGeoTiledMapPrivate;
-  void *taken[14] = {};
+  void *taken[15] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN14QGeoMapPrivate18changeViewportSizeERK5QSize")) {
@@ -106,6 +109,12 @@ public:
       taken[13] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[14] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -268,6 +277,19 @@ public:
     }
     return QGeoMapPrivate::minimumCenterLatitudeAtZoom(cameraData);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[14]) {
+      int handled = 0;
+      CuteQGeoTiledMapPrivateCall14 call = reinterpret_cast<CuteQGeoTiledMapPrivateCall14>(taken[14]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QGeoTiledMap *QGeoTiledMapPrivate::q_func()

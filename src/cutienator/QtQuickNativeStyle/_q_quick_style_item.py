@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -1038,9 +1038,13 @@ class QQuickStyleItem(QQuickItem):
 
   @overload(QPainter)
   @overload(NoneType)
+  @abstract
   def paintEvent(self, painter: Optional[QPainter]) -> None:
     """
-    Calls Qt's 'void QQuickStyleItem::paintEvent(QPainter *painter) const'.
+    Qt's 'void QQuickStyleItem::paintEvent(QPainter *painter) const', an
+    abstract method: a class built on QQuickStyleItem writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickstyleitem.html#paintEvent
 
@@ -1051,15 +1055,14 @@ class QQuickStyleItem(QQuickItem):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickStyleItem::paintEvent(QPainter *painter) const
-    self.uglySide.call(
-        'ritual_ZNK15QQuickStyleItem10paintEventEP8QPainter',
-        self._addressOf(painter),
-    )
 
+  @abstract
   def calculateGeometry(self) -> StyleItemGeometry:
     """
-    Calls Qt's 'StyleItemGeometry QQuickStyleItem::calculateGeometry()'.
+    Qt's 'StyleItemGeometry QQuickStyleItem::calculateGeometry()', an
+    abstract method: a class built on QQuickStyleItem writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickstyleitem.html#calculateGeometry
@@ -1071,12 +1074,6 @@ class QQuickStyleItem(QQuickItem):
       A new cute StyleItemGeometry around the copy Qt gave back. Python owns
       it.
     """
-    #  StyleItemGeometry QQuickStyleItem::calculateGeometry()
-    address = self.uglySide.call(
-        'ritual_ZN15QQuickStyleItem17calculateGeometryEv',
-    )
-    from . import StyleItemGeometry
-    return StyleItemGeometry._cuteOwning(address)
 
   @overload(QStyleOption)
   def initStyleOptionBase(self, styleOption: QStyleOption) -> None:

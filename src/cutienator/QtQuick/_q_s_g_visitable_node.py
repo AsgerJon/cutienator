@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -164,9 +164,13 @@ class QSGVisitableNode(QSGGeometryNode):
 
   @overload(QSGNodeVisitorEx)
   @overload(NoneType)
+  @abstract
   def accept(self, action: Optional[QSGNodeVisitorEx]) -> None:
     """
-    Calls Qt's 'void QSGVisitableNode::accept(QSGNodeVisitorEx *a0)'.
+    Qt's 'void QSGVisitableNode::accept(QSGNodeVisitorEx *a0)', an abstract
+    method: a class built on QSGVisitableNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgvisitablenode.html#accept
 
@@ -177,9 +181,3 @@ class QSGVisitableNode(QSGGeometryNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGVisitableNode::accept(QSGNodeVisitorEx *a0)
-    self._callAs(
-        'QSGVisitableNode',
-        'ritual_ZN16QSGVisitableNode6acceptEP16QSGNodeVisitorEx',
-        self._addressOf(action),
-    )

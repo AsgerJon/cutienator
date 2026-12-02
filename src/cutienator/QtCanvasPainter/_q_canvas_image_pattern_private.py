@@ -387,11 +387,14 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
     """
     #  bool QCanvasImagePatternPrivate::equals(const QCanvasBrushPrivate
     #      &other) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK26QCanvasImagePatternPrivate6equalsERK19QCanvasBrushPriv'
-        'ate',
-        self._addressOf(other),
-    )
+        'ate')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QCanvasImagePatternPrivate6equalsERK19QCanvasBru'
+          'shPrivate')
+    return self.uglySide.call(ritual, self._addressOf(other))
 
   @overload(QCanvasPainter)
   @overload(NoneType)

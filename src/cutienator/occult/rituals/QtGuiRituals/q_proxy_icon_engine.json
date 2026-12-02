@@ -66,6 +66,12 @@
     "ritual_own_ZN16QProxyIconEngine12virtual_hookEiPv": [
       "nothing", "address", "int", "address"
     ],
-    "ritual_ZN16QProxyIconEngineC1Ev": ["address"]
+    "ritual_ZN16QProxyIconEngineC1Ev": ["address"],
+    "ritual_own_ZN16QProxyIconEngine4readER11QDataStream": [
+      "bool", "address", "address"
+    ],
+    "ritual_own_ZNK16QProxyIconEngine5writeER11QDataStream": [
+      "bool", "address", "address"
+    ]
   }
 }

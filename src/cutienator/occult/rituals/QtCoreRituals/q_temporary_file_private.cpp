@@ -257,15 +257,18 @@ inline QString QTemporaryFilePrivate::defaultTemplateName()
 #if QT_CONFIG(temporaryfile)
 typedef void * (*CuteQTemporaryFilePrivateCall0)(const void *, int *);
 #endif  // QT_CONFIG(temporaryfile)
-typedef int (*CuteQTemporaryFilePrivateCall1)(const void *, int *);
-typedef bool (*CuteQTemporaryFilePrivateCall2)(const void *, int, int *);
-typedef bool (*CuteQTemporaryFilePrivateCall3)(const void *, char, int *);
-typedef qint64 (*CuteQTemporaryFilePrivateCall4)(const void *, char *, qint64, int *);
-typedef const QByteArray * (*CuteQTemporaryFilePrivateCall5)(const void *, qint64, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQTemporaryFilePrivateCall1)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+typedef int (*CuteQTemporaryFilePrivateCall2)(const void *, int *);
+typedef bool (*CuteQTemporaryFilePrivateCall3)(const void *, int, int *);
+typedef bool (*CuteQTemporaryFilePrivateCall4)(const void *, char, int *);
+typedef qint64 (*CuteQTemporaryFilePrivateCall5)(const void *, char *, qint64, int *);
+typedef const QByteArray * (*CuteQTemporaryFilePrivateCall6)(const void *, qint64, int *);
 class CuteQTemporaryFilePrivate : public QTemporaryFilePrivate {
 public:
   using QTemporaryFilePrivate::QTemporaryFilePrivate;
-  void *taken[6] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(temporaryfile)
@@ -274,24 +277,30 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(temporaryfile)
-    if (!std::strcmp(key, "_ZNK18QFileDevicePrivate11permissionsEv")) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QFileDevicePrivate14setPermissionsE6QFlagsIN11QFileDevice10PermissionEE")) {
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK18QFileDevicePrivate11permissionsEv")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QIODevicePrivate13putCharHelperEc")) {
+    if (!std::strcmp(key, "_ZN18QFileDevicePrivate14setPermissionsE6QFlagsIN11QFileDevice10PermissionEE")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QIODevicePrivate4peekEPcx")) {
+    if (!std::strcmp(key, "_ZN16QIODevicePrivate13putCharHelperEc")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QIODevicePrivate4peekEx")) {
+    if (!std::strcmp(key, "_ZN16QIODevicePrivate4peekEPcx")) {
       taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QIODevicePrivate4peekEx")) {
+      taken[6] = call;
       return true;
     }
     return false;
@@ -310,11 +319,24 @@ public:
   }
 #endif  // QT_CONFIG(temporaryfile)
 
-  //  QFileDevice::Permissions QFileDevicePrivate::permissions() const
-  QFileDevice::Permissions permissions() const override {
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QFilePrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
     if (taken[1]) {
       int handled = 0;
       CuteQTemporaryFilePrivateCall1 call = reinterpret_cast<CuteQTemporaryFilePrivateCall1>(taken[1]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QFilePrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+
+  //  QFileDevice::Permissions QFileDevicePrivate::permissions() const
+  QFileDevice::Permissions permissions() const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQTemporaryFilePrivateCall2 call = reinterpret_cast<CuteQTemporaryFilePrivateCall2>(taken[2]);
       int given = call(this, &handled);
       if (handled) return QFlags<QFileDevice::Permission>::fromInt(given);
     }
@@ -324,9 +346,9 @@ public:
   //  bool QFileDevicePrivate::setPermissions(QFileDevice::Permissions
   //      perms)
   bool setPermissions(QFileDevice::Permissions perms) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQTemporaryFilePrivateCall2 call = reinterpret_cast<CuteQTemporaryFilePrivateCall2>(taken[2]);
+      CuteQTemporaryFilePrivateCall3 call = reinterpret_cast<CuteQTemporaryFilePrivateCall3>(taken[3]);
       bool given = call(this, static_cast<int>(perms.toInt()), &handled);
       if (handled) return given;
     }
@@ -335,9 +357,9 @@ public:
 
   //  bool QFileDevicePrivate::putCharHelper(char c)
   bool putCharHelper(char c) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQTemporaryFilePrivateCall3 call = reinterpret_cast<CuteQTemporaryFilePrivateCall3>(taken[3]);
+      CuteQTemporaryFilePrivateCall4 call = reinterpret_cast<CuteQTemporaryFilePrivateCall4>(taken[4]);
       bool given = call(this, c, &handled);
       if (handled) return given;
     }
@@ -346,9 +368,9 @@ public:
 
   //  qint64 QIODevicePrivate::peek(char *data, qint64 maxSize)
   qint64 peek(char *data, qint64 maxSize) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQTemporaryFilePrivateCall4 call = reinterpret_cast<CuteQTemporaryFilePrivateCall4>(taken[4]);
+      CuteQTemporaryFilePrivateCall5 call = reinterpret_cast<CuteQTemporaryFilePrivateCall5>(taken[5]);
       qint64 given = call(this, data, maxSize, &handled);
       if (handled) return given;
     }
@@ -357,9 +379,9 @@ public:
 
   //  QByteArray QIODevicePrivate::peek(qint64 maxSize)
   QByteArray peek(qint64 maxSize) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQTemporaryFilePrivateCall5 call = reinterpret_cast<CuteQTemporaryFilePrivateCall5>(taken[5]);
+      CuteQTemporaryFilePrivateCall6 call = reinterpret_cast<CuteQTemporaryFilePrivateCall6>(taken[6]);
       const QByteArray * given = call(this, maxSize, &handled);
       if (handled && given) return *given;
     }

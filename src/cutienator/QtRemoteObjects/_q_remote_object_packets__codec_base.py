@@ -13,10 +13,9 @@ QRemoteObjectPackets::CodecBase binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList
@@ -146,11 +145,6 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
           'QRemoteObjectPackets::CodecBase::deserializeObjectListPacket(QDa'
           'taStream &, ObjectInfoList &)',
       ),
-      'deserializePropertyChangePacket': (
-          'void '
-          'QRemoteObjectPackets::CodecBase::deserializePropertyChangePacket'
-          '(QDataStream &, int &, QVariant &)',
-      ),
       'serializeInvokePacket': (
           'void '
           'QRemoteObjectPackets::CodecBase::serializeInvokePacket(const '
@@ -161,20 +155,10 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
           'QRemoteObjectPackets::CodecBase::deserializeInvokePacket(QDataSt'
           'ream &, int &, int &, QVariantList &, int &, int &)',
       ),
-      'deserializeAddObjectPacket': (
-          'void '
-          'QRemoteObjectPackets::CodecBase::deserializeAddObjectPacket(QDat'
-          'aStream &, bool &)',
-      ),
       'deserializeInitPacket': (
           'void '
           'QRemoteObjectPackets::CodecBase::deserializeInitPacket(QDataStre'
           'am &, QVariantList &)',
-      ),
-      'deserializeInvokeReplyPacket': (
-          'void '
-          'QRemoteObjectPackets::CodecBase::deserializeInvokeReplyPacket(QD'
-          'ataStream &, int &, QVariant &)',
       ),
   }
 
@@ -209,6 +193,16 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
                ('address', 'address',
                 'QtRemoteObjects:QRemoteObjectSourceBase'),
                ('int', 'number', ''),
+           )),
+      ),
+      'deserializePropertyChangePacket': (
+          ('_ZN20QRemoteObjectPackets9CodecBase31deserializePropertyChangeP'
+           'acketER11QDataStreamRiR8QVariant',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QDataStream'),
+               ('address', 'number reference', 'int'),
+               ('address', 'address', 'QtCore:QVariant'),
            )),
       ),
       'serializeProperty': (
@@ -267,6 +261,25 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
            (
                ('address', 'text', ''),
                ('bool', 'number', ''),
+           )),
+      ),
+      'deserializeAddObjectPacket': (
+          ('_ZN20QRemoteObjectPackets9CodecBase26deserializeAddObjectPacket'
+           'ER11QDataStreamRb',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QDataStream'),
+               ('address', 'number reference', 'bool'),
+           )),
+      ),
+      'deserializeInvokeReplyPacket': (
+          ('_ZN20QRemoteObjectPackets9CodecBase28deserializeInvokeReplyPack'
+           'etER11QDataStreamRiR8QVariant',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QDataStream'),
+               ('address', 'number reference', 'int'),
+               ('address', 'address', 'QtCore:QVariant'),
            )),
       ),
       'getPayload': (
@@ -385,14 +398,16 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
 
   @overload(QRemoteObjectRootSource)
   @overload(NoneType)
+  @abstract
   def serializeInitPacket(
       self,
       source: Optional[QRemoteObjectRootSource],
   ) -> None:
     """
-    Calls Qt's 'void
-    QRemoteObjectPackets::CodecBase::serializeInitPacket(const
-    QRemoteObjectRootSource *a0)'.
+    Qt's 'void QRemoteObjectPackets::CodecBase::serializeInitPacket(const
+    QRemoteObjectRootSource *a0)', an abstract method: a class built on
+    CodecBase writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -404,24 +419,20 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QRemoteObjectPackets::CodecBase::serializeInitPacket(const
-    #      QRemoteObjectRootSource *a0)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase19serializeInitPacketEPK2'
-        '3QRemoteObjectRootSource',
-        self._addressOf(source),
-    )
 
   @overload(QRemoteObjectRootSource)
   @overload(NoneType)
+  @abstract
   def serializeInitDynamicPacket(
       self,
       source: Optional[QRemoteObjectRootSource],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QRemoteObjectPackets::CodecBase::serializeInitDynamicPacket(const
-    QRemoteObjectRootSource *a0)'.
+    QRemoteObjectRootSource *a0)', an abstract method: a class built on
+    CodecBase writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -433,25 +444,21 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QRemoteObjectPackets::CodecBase::serializeInitDynamicPacket(const
-    #      QRemoteObjectRootSource *a0)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase26serializeInitDynamicPac'
-        'ketEPK23QRemoteObjectRootSource',
-        self._addressOf(source),
-    )
 
   @overload(QRemoteObjectSourceBase, int)
   @overload(NoneType, int)
+  @abstract
   def serializePropertyChangePacket(
       self,
       source: Optional[QRemoteObjectSourceBase],
       signalIndex: int,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QRemoteObjectPackets::CodecBase::serializePropertyChangePacket(
-    QRemoteObjectSourceBase *source, int signalIndex)'.
+    QRemoteObjectSourceBase *source, int signalIndex)', an abstract method: a
+    class built on CodecBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -466,15 +473,9 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     signalIndex : int
       Passed on as it is.
     """
-    #  void QRemoteObjectPackets::CodecBase::serializePropertyChangePacket(
-    #      QRemoteObjectSourceBase *source, int signalIndex)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase29serializePropertyChange'
-        'PacketEP23QRemoteObjectSourceBasei',
-        self._addressOf(source), signalIndex,
-    )
 
   @overload(QDataStream, int, QVariant)
+  @abstract
   def deserializePropertyChangePacket(
       self,
       in_: QDataStream,
@@ -482,9 +483,11 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       value: QVariant,
   ) -> int:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QRemoteObjectPackets::CodecBase::deserializePropertyChangePacket(
-    QDataStream &in, int &index, QVariant &value)'.
+    QDataStream &in, int &index, QVariant &value)', an abstract method: a
+    class built on CodecBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -497,8 +500,8 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
 
     index : int
-      Qt reads it and may change it: the number as Qt left it is given back
-      after the result.
+      What Qt holds when it calls the method. The method gives back what it
+      is to hold, after its result.
 
     value : QVariant
       Passed on as the address of its C++ object, which Qt reads and may
@@ -508,29 +511,23 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     -------
 
     int
-      What Qt left in 'index', in that order.
+      What 'index' are to hold, in that order.
     """
-    #  void QRemoteObjectPackets::CodecBase::deserializePropertyChangePacket(
-    #      QDataStream &in, int &index, QVariant &value)
-    index = ctypes.c_int(index)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase31deserializePropertyChan'
-        'gePacketER11QDataStreamRiR8QVariant',
-        self._addressOf(in_), ctypes.addressof(index),
-        self._addressOf(value),
-    )
-    return index.value
 
   @overload(QRemoteObjectSourceBase, int)
   @overload(NoneType, int)
+  @abstract
   def serializeProperty(
       self,
       source: Optional[QRemoteObjectSourceBase],
       internalIndex: int,
   ) -> None:
     """
-    Calls Qt's 'void QRemoteObjectPackets::CodecBase::serializeProperty(const
-    QRemoteObjectSourceBase *source, int internalIndex)'.
+    Qt's 'void QRemoteObjectPackets::CodecBase::serializeProperty(const
+    QRemoteObjectSourceBase *source, int internalIndex)', an abstract method:
+    a class built on CodecBase writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -545,20 +542,15 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     internalIndex : int
       Passed on as it is.
     """
-    #  void QRemoteObjectPackets::CodecBase::serializeProperty(const
-    #      QRemoteObjectSourceBase *source, int internalIndex)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase17serializePropertyEPK23Q'
-        'RemoteObjectSourceBasei',
-        self._addressOf(source), internalIndex,
-    )
 
   @overload(str)
+  @abstract
   def serializePingPacket(self, name: str) -> None:
     """
-    Calls Qt's 'void
-    QRemoteObjectPackets::CodecBase::serializePingPacket(const QString
-    &name)'.
+    Qt's 'void QRemoteObjectPackets::CodecBase::serializePingPacket(const
+    QString &name)', an abstract method: a class built on CodecBase writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -569,20 +561,15 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QRemoteObjectPackets::CodecBase::serializePingPacket(const
-    #      QString &name)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase19serializePingPacketERK7'
-        'QString',
-        name,
-    )
 
   @overload(str)
+  @abstract
   def serializePongPacket(self, name: str) -> None:
     """
-    Calls Qt's 'void
-    QRemoteObjectPackets::CodecBase::serializePongPacket(const QString
-    &name)'.
+    Qt's 'void QRemoteObjectPackets::CodecBase::serializePongPacket(const
+    QString &name)', an abstract method: a class built on CodecBase writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -593,13 +580,6 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QRemoteObjectPackets::CodecBase::serializePongPacket(const
-    #      QString &name)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase19serializePongPacketERK7'
-        'QString',
-        name,
-    )
 
   @overload(str, int, int, QList[QVariant])
   @overload(str, int, int, QList[QVariant], int)
@@ -655,6 +635,7 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(str, int, QVariant)
+  @abstract
   def serializeInvokeReplyPacket(
       self,
       name: str,
@@ -662,9 +643,11 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       value: QVariant,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QRemoteObjectPackets::CodecBase::serializeInvokeReplyPacket(const QString
-    &name, int ackedSerialId, const QVariant &value)'.
+    &name, int ackedSerialId, const QVariant &value)', an abstract method: a
+    class built on CodecBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -682,34 +665,28 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QRemoteObjectPackets::CodecBase::serializeInvokeReplyPacket(const
-    #      QString &name, int ackedSerialId, const QVariant &value)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase26serializeInvokeReplyPac'
-        'ketERK7QStringiRK8QVariant',
-        name, ackedSerialId, self._valueOf(value),
-    )
 
+  @abstract
   def serializeHandshakePacket(self) -> None:
     """
-    Calls Qt's 'void
-    QRemoteObjectPackets::CodecBase::serializeHandshakePacket()'.
+    Qt's 'void QRemoteObjectPackets::CodecBase::serializeHandshakePacket()',
+    an abstract method: a class built on CodecBase writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
     """
-    #  void QRemoteObjectPackets::CodecBase::serializeHandshakePacket()
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase24serializeHandshakePacke'
-        'tEv',
-    )
 
   @overload(str)
+  @abstract
   def serializeRemoveObjectPacket(self, name: str) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QRemoteObjectPackets::CodecBase::serializeRemoveObjectPacket(const
-    QString &name)'.
+    QString &name)', an abstract method: a class built on CodecBase writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -720,21 +697,16 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void
-    #      QRemoteObjectPackets::CodecBase::serializeRemoveObjectPacket(const
-    #      QString &name)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase27serializeRemoveObjectPa'
-        'cketERK7QString',
-        name,
-    )
 
   @overload(str, bool)
+  @abstract
   def serializeAddObjectPacket(self, name: str, isDynamic: bool) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QRemoteObjectPackets::CodecBase::serializeAddObjectPacket(const QString
-    &name, bool isDynamic)'.
+    &name, bool isDynamic)', an abstract method: a class built on CodecBase
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -748,24 +720,20 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     isDynamic : bool
       Passed on as it is.
     """
-    #  void QRemoteObjectPackets::CodecBase::serializeAddObjectPacket(const
-    #      QString &name, bool isDynamic)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase24serializeAddObjectPacke'
-        'tERK7QStringb',
-        name, isDynamic,
-    )
 
   @overload(QDataStream, bool)
+  @abstract
   def deserializeAddObjectPacket(
       self,
       ds: QDataStream,
       isDynamic: bool,
   ) -> bool:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QRemoteObjectPackets::CodecBase::deserializeAddObjectPacket(QDataStream
-    &a0, bool &isDynamic)'.
+    &a0, bool &isDynamic)', an abstract method: a class built on CodecBase
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -778,26 +746,18 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
 
     isDynamic : bool
-      Qt reads it and may change it: the number as Qt left it is given back
-      after the result.
+      What Qt holds when it calls the method. The method gives back what it
+      is to hold, after its result.
 
     Returns
     -------
 
     bool
-      What Qt left in 'isDynamic', in that order.
+      What 'isDynamic' are to hold, in that order.
     """
-    #  void QRemoteObjectPackets::CodecBase::deserializeAddObjectPacket(
-    #      QDataStream &a0, bool &isDynamic)
-    isDynamic = ctypes.c_bool(isDynamic)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase26deserializeAddObjectPac'
-        'ketER11QDataStreamRb',
-        self._addressOf(ds), ctypes.addressof(isDynamic),
-    )
-    return isDynamic.value
 
   @overload(QDataStream, int, QVariant)
+  @abstract
   def deserializeInvokeReplyPacket(
       self,
       in_: QDataStream,
@@ -805,9 +765,11 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       value: QVariant,
   ) -> int:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QRemoteObjectPackets::CodecBase::deserializeInvokeReplyPacket(QDataStream
-    &in, int &ackedSerialId, QVariant &value)'.
+    &in, int &ackedSerialId, QVariant &value)', an abstract method: a class
+    built on CodecBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -820,8 +782,8 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
 
     ackedSerialId : int
-      Qt reads it and may change it: the number as Qt left it is given back
-      after the result.
+      What Qt holds when it calls the method. The method gives back what it
+      is to hold, after its result.
 
     value : QVariant
       Passed on as the address of its C++ object, which Qt reads and may
@@ -831,18 +793,8 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     -------
 
     int
-      What Qt left in 'ackedSerialId', in that order.
+      What 'ackedSerialId' are to hold, in that order.
     """
-    #  void QRemoteObjectPackets::CodecBase::deserializeInvokeReplyPacket(
-    #      QDataStream &in, int &ackedSerialId, QVariant &value)
-    ackedSerialId = ctypes.c_int(ackedSerialId)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase28deserializeInvokeReplyP'
-        'acketER11QDataStreamRiR8QVariant',
-        self._addressOf(in_), ctypes.addressof(ackedSerialId),
-        self._addressOf(value),
-    )
-    return ackedSerialId.value
 
   @overload(QtROIoDeviceBase)
   @overload(NoneType)
@@ -868,10 +820,13 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
         self._addressOf(connection),
     )
 
+  @abstract
   def getPayload(self) -> QByteArray:
     """
-    Calls Qt's 'const QByteArray
-    &QRemoteObjectPackets::CodecBase::getPayload()'.
+    Qt's 'const QByteArray &QRemoteObjectPackets::CodecBase::getPayload()',
+    an abstract method: a class built on CodecBase writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html#getPayload
@@ -882,12 +837,6 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  const QByteArray &QRemoteObjectPackets::CodecBase::getPayload()
-    address = self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase10getPayloadEv',
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   def reset(self) -> None:
     """

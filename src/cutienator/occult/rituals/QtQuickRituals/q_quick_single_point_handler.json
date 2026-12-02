@@ -58,6 +58,12 @@
     ],
     "ritual_own_ZN24QQuickSinglePointHandler22handlePointerEventImplEP13QPointerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN24QQuickSinglePointHandler16handleEventPointEP13QPointerEventR11QEventPoint": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN24QQuickSinglePointHandler13onGrabChangedEP20QQuickPointerHandlerN15QPointingDevice14GrabTransitionEP13QPointerEventR11QEventPoint": [
+      "nothing", "address", "address", "int", "address", "address"
     ]
   }
 }

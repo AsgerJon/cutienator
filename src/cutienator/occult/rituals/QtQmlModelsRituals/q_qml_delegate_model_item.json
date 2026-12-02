@@ -250,6 +250,9 @@
     ],
     "ritual_set_21QQmlDelegateModelItem17m_persistentIndex": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN21QQmlDelegateModelItem12resolveIndexERK16QQmlAdaptorModeli": [
+      "bool", "address", "address", "int"
     ]
   }
 }

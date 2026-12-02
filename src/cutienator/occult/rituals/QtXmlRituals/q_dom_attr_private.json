@@ -20,6 +20,23 @@
     "ritual_get_15QDomAttrPrivate11m_specified": ["bool", "address"],
     "ritual_set_15QDomAttrPrivate11m_specified": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN15QDomAttrPrivateC1EP19QDomDocumentPrivateP15QDomNodePrivateRK7QString": [
+      "address", "address", "address", "text"
+    ],
+    "ritual_ZN15QDomAttrPrivateC1EP19QDomDocumentPrivateP15QDomNodePrivateRK7QStringS6_": [
+      "address", "address", "address", "text", "text"
+    ],
+    "ritual_ZN15QDomAttrPrivateC1EPS_b": ["address", "address", "bool"],
+    "ritual_ZN15QDomAttrPrivateC1ERKS_": ["address", "address"],
+    "ritual_own_ZN15QDomAttrPrivate12setNodeValueERK7QString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_own_ZN15QDomAttrPrivate9cloneNodeEb": [
+      "address", "address", "bool"
+    ],
+    "ritual_own_ZNK15QDomAttrPrivate4saveER11QTextStreamii": [
+      "nothing", "address", "address", "int", "int"
     ]
   }
 }

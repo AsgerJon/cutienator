@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -347,20 +347,21 @@ class QPixmapFilter(QObject):
     #  QPixmapFilterPrivate *QPixmapFilter::d_func()
     return self.uglySide.call('ritual_ZN13QPixmapFilter6d_funcEv')
 
-  @overload(QPainter, QPointF, QPixmap)
-  @overload(NoneType, QPointF, QPixmap)
   @overload(QPainter, QPointF, QPixmap, QRectF)
   @overload(NoneType, QPointF, QPixmap, QRectF)
+  @abstract
   def draw(
       self,
       painter: Optional[QPainter],
       p: QPointF,
       src: QPixmap,
-      srcRect: Optional[QRectF] = None,
+      srcRect: QRectF,
   ) -> None:
     """
-    Calls Qt's 'void QPixmapFilter::draw(QPainter *painter, const QPointF &p,
-    const QPixmap &src, const QRectF &srcRect) const'.
+    Qt's 'void QPixmapFilter::draw(QPainter *painter, const QPointF &p, const
+    QPixmap &src, const QRectF &srcRect) const', an abstract method: a class
+    built on QPixmapFilter writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpixmapfilter.html#draw
 
@@ -379,18 +380,7 @@ class QPixmapFilter(QObject):
       Passed on as a value: Qt reads the C++ QPixmap, which stays Python's
       own.
 
-    srcRect : Optional[QRectF]
+    srcRect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
-      own. May be left out, as in Qt: a new 'QRectF()' is then passed on.
+      own.
     """
-    #  void QPixmapFilter::draw(QPainter *painter, const QPointF &p, const
-    #      QPixmap &src, const QRectF &srcRect) const
-    if srcRect is None:
-      from ..QtCore import QRectF
-      srcRect = QRectF()
-    self.uglySide.call(
-        'ritual_ZNK13QPixmapFilter4drawEP8QPainterRK7QPointFRK7QPixmapRK6QR'
-        'ectF',
-        self._addressOf(painter), self._valueOf(p, 'QPointF'),
-        self._valueOf(src), self._valueOf(srcRect),
-    )

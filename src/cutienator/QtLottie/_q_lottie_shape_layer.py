@@ -287,10 +287,10 @@ class QLottieShapeLayer(QLottieLayer):
       change: the change is seen in the object.
     """
     #  void QLottieShapeLayer::render(QLottieRenderer &render) const
-    self.uglySide.call(
-        'ritual_ZNK17QLottieShapeLayer6renderER15QLottieRenderer',
-        self._addressOf(render),
-    )
+    ritual = 'ritual_ZNK17QLottieShapeLayer6renderER15QLottieRenderer'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QLottieShapeLayer6renderER15QLottieRenderer'
+    self.uglySide.call(ritual, self._addressOf(render))
 
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..QtCore import Qt, QList, QObject
@@ -709,9 +709,13 @@ class QGraphicsSceneIndex(QObject):
 
   @overload(QGraphicsItem)
   @overload(NoneType)
+  @abstract
   def addItem(self, item: Optional[QGraphicsItem]) -> None:
     """
-    Calls Qt's 'void QGraphicsSceneIndex::addItem(QGraphicsItem *item)'.
+    Qt's 'void QGraphicsSceneIndex::addItem(QGraphicsItem *item)', an
+    abstract method: a class built on QGraphicsSceneIndex writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicssceneindex.html#addItem
 
@@ -722,17 +726,16 @@ class QGraphicsSceneIndex(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QGraphicsSceneIndex::addItem(QGraphicsItem *item)
-    self.uglySide.call(
-        'ritual_ZN19QGraphicsSceneIndex7addItemEP13QGraphicsItem',
-        self._addressOf(item, 'QGraphicsItem'),
-    )
 
   @overload(QGraphicsItem)
   @overload(NoneType)
+  @abstract
   def removeItem(self, item: Optional[QGraphicsItem]) -> None:
     """
-    Calls Qt's 'void QGraphicsSceneIndex::removeItem(QGraphicsItem *item)'.
+    Qt's 'void QGraphicsSceneIndex::removeItem(QGraphicsItem *item)', an
+    abstract method: a class built on QGraphicsSceneIndex writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicssceneindex.html#removeItem
@@ -744,11 +747,6 @@ class QGraphicsSceneIndex(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QGraphicsSceneIndex::removeItem(QGraphicsItem *item)
-    self.uglySide.call(
-        'ritual_ZN19QGraphicsSceneIndex10removeItemEP13QGraphicsItem',
-        self._addressOf(item, 'QGraphicsItem'),
-    )
 
   @overload(QGraphicsItem)
   @overload(NoneType)

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -279,18 +279,17 @@ class QPlatformSharedGraphicsCache(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def requestBatchStarted(self) -> bool:
     """
-    Calls Qt's 'bool QPlatformSharedGraphicsCache::requestBatchStarted()
-    const'.
+    Qt's 'bool QPlatformSharedGraphicsCache::requestBatchStarted() const', an
+    abstract method: a class built on QPlatformSharedGraphicsCache writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html
     """
-    #  bool QPlatformSharedGraphicsCache::requestBatchStarted() const
-    return self.uglySide.call(
-        'ritual_ZNK28QPlatformSharedGraphicsCache19requestBatchStartedEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,19 +341,20 @@ class QPlatformSharedGraphicsCache(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def beginRequestBatch(self) -> None:
     """
-    Calls Qt's 'void QPlatformSharedGraphicsCache::beginRequestBatch()'.
+    Qt's 'void QPlatformSharedGraphicsCache::beginRequestBatch()', an
+    abstract method: a class built on QPlatformSharedGraphicsCache writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html
     """
-    #  void QPlatformSharedGraphicsCache::beginRequestBatch()
-    self.uglySide.call(
-        'ritual_ZN28QPlatformSharedGraphicsCache17beginRequestBatchEv',
-    )
 
   @overload(QByteArray, BufferType, PixelFormat)
+  @abstract
   def ensureCacheInitialized(
       self,
       cacheId: QByteArray,
@@ -362,9 +362,11 @@ class QPlatformSharedGraphicsCache(QObject):
       pixelFormat: PixelFormat,
   ) -> None:
     """
-    Calls Qt's 'void
-    QPlatformSharedGraphicsCache::ensureCacheInitialized(const QByteArray
-    &cacheId, BufferType bufferType, PixelFormat pixelFormat)'.
+    Qt's 'void QPlatformSharedGraphicsCache::ensureCacheInitialized(const
+    QByteArray &cacheId, BufferType bufferType, PixelFormat pixelFormat)', an
+    abstract method: a class built on QPlatformSharedGraphicsCache writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html
@@ -382,14 +384,6 @@ class QPlatformSharedGraphicsCache(QObject):
     pixelFormat : PixelFormat
       Passed on as its number.
     """
-    #  void QPlatformSharedGraphicsCache::ensureCacheInitialized(const
-    #      QByteArray &cacheId, BufferType bufferType, PixelFormat
-    #      pixelFormat)
-    self.uglySide.call(
-        'ritual_ZN28QPlatformSharedGraphicsCache22ensureCacheInitializedERK'
-        '10QByteArrayNS_10BufferTypeENS_11PixelFormatE',
-        self._valueOf(cacheId), bufferType.value, pixelFormat.value,
-    )
 
   @overload(QByteArray, QList['quint32'])
   def requestItems(
@@ -498,23 +492,27 @@ class QPlatformSharedGraphicsCache(QObject):
         self._valueOf(cacheId), self._valueOf(itemIds),
     )
 
+  @abstract
   def endRequestBatch(self) -> None:
     """
-    Calls Qt's 'void QPlatformSharedGraphicsCache::endRequestBatch()'.
+    Qt's 'void QPlatformSharedGraphicsCache::endRequestBatch()', an abstract
+    method: a class built on QPlatformSharedGraphicsCache writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#endRequestBatch
     """
-    #  void QPlatformSharedGraphicsCache::endRequestBatch()
-    self.uglySide.call(
-        'ritual_ZN28QPlatformSharedGraphicsCache15endRequestBatchEv',
-    )
 
   @overload(object)
+  @abstract
   def textureIdForBuffer(self, bufferId: object) -> int:
     """
-    Calls Qt's 'uint QPlatformSharedGraphicsCache::textureIdForBuffer(void
-    *bufferId)'.
+    Qt's 'uint QPlatformSharedGraphicsCache::textureIdForBuffer(void
+    *bufferId)', an abstract method: a class built on
+    QPlatformSharedGraphicsCache writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html
@@ -529,18 +527,16 @@ class QPlatformSharedGraphicsCache(QObject):
       it begins. An int is taken as an address and passed on as it is, and
       None as no address.
     """
-    #  uint QPlatformSharedGraphicsCache::textureIdForBuffer(void *bufferId)
-    bufferId = self._memoryOf(bufferId, None, True)
-    return self.uglySide.call(
-        'ritual_ZN28QPlatformSharedGraphicsCache18textureIdForBufferEPv',
-        bufferId[0],
-    )
 
   @overload(object)
+  @abstract
   def referenceBuffer(self, bufferId: object) -> None:
     """
-    Calls Qt's 'void QPlatformSharedGraphicsCache::referenceBuffer(void
-    *bufferId)'.
+    Qt's 'void QPlatformSharedGraphicsCache::referenceBuffer(void
+    *bufferId)', an abstract method: a class built on
+    QPlatformSharedGraphicsCache writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#referenceBuffer
@@ -555,18 +551,16 @@ class QPlatformSharedGraphicsCache(QObject):
       it begins. An int is taken as an address and passed on as it is, and
       None as no address.
     """
-    #  void QPlatformSharedGraphicsCache::referenceBuffer(void *bufferId)
-    bufferId = self._memoryOf(bufferId, None, True)
-    self.uglySide.call(
-        'ritual_ZN28QPlatformSharedGraphicsCache15referenceBufferEPv',
-        bufferId[0],
-    )
 
   @overload(object)
+  @abstract
   def dereferenceBuffer(self, bufferId: object) -> bool:
     """
-    Calls Qt's 'bool QPlatformSharedGraphicsCache::dereferenceBuffer(void
-    *bufferId)'.
+    Qt's 'bool QPlatformSharedGraphicsCache::dereferenceBuffer(void
+    *bufferId)', an abstract method: a class built on
+    QPlatformSharedGraphicsCache writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html
@@ -581,18 +575,15 @@ class QPlatformSharedGraphicsCache(QObject):
       it begins. An int is taken as an address and passed on as it is, and
       None as no address.
     """
-    #  bool QPlatformSharedGraphicsCache::dereferenceBuffer(void *bufferId)
-    bufferId = self._memoryOf(bufferId, None, True)
-    return self.uglySide.call(
-        'ritual_ZN28QPlatformSharedGraphicsCache17dereferenceBufferEPv',
-        bufferId[0],
-    )
 
   @overload(object)
+  @abstract
   def sizeOfBuffer(self, bufferId: object) -> QSize:
     """
-    Calls Qt's 'QSize QPlatformSharedGraphicsCache::sizeOfBuffer(void
-    *bufferId)'.
+    Qt's 'QSize QPlatformSharedGraphicsCache::sizeOfBuffer(void *bufferId)',
+    an abstract method: a class built on QPlatformSharedGraphicsCache writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#sizeOfBuffer
@@ -613,20 +604,16 @@ class QPlatformSharedGraphicsCache(QObject):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize QPlatformSharedGraphicsCache::sizeOfBuffer(void *bufferId)
-    bufferId = self._memoryOf(bufferId, None, True)
-    address = self.uglySide.call(
-        'ritual_ZN28QPlatformSharedGraphicsCache12sizeOfBufferEPv',
-        bufferId[0],
-    )
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
   @overload(object)
+  @abstract
   def eglImageForBuffer(self, bufferId: object) -> Optional[int]:
     """
-    Calls Qt's 'void *QPlatformSharedGraphicsCache::eglImageForBuffer(void
-    *bufferId)'.
+    Qt's 'void *QPlatformSharedGraphicsCache::eglImageForBuffer(void
+    *bufferId)', an abstract method: a class built on
+    QPlatformSharedGraphicsCache writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html
@@ -648,12 +635,6 @@ class QPlatformSharedGraphicsCache(QObject):
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
     """
-    #  void *QPlatformSharedGraphicsCache::eglImageForBuffer(void *bufferId)
-    bufferId = self._memoryOf(bufferId, None, True)
-    return self.uglySide.call(
-        'ritual_ZN28QPlatformSharedGraphicsCache17eglImageForBufferEPv',
-        bufferId[0],
-    )
 
   @overload(QByteArray, QList['quint32'])
   def itemsMissing(

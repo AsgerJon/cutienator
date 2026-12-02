@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -159,15 +159,17 @@ class QAbstractAnimationAction(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def doAction(self) -> None:
     """
-    Calls Qt's 'void QAbstractAnimationAction::doAction()'.
+    Qt's 'void QAbstractAnimationAction::doAction()', an abstract method: a
+    class built on QAbstractAnimationAction writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractanimationaction.html#doAction
     """
-    #  void QAbstractAnimationAction::doAction()
-    self.uglySide.call('ritual_ZN24QAbstractAnimationAction8doActionEv')
 
   @overload(QDebug, int)
   def debugAction(self, d: QDebug, indentLevel: int) -> None:

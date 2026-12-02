@@ -13,7 +13,6 @@ QImageScale::QImageScaleInfo binding of the Qt C++
 #  have.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS

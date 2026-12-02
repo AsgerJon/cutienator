@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -727,9 +727,13 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     from . import QPixmap
     return QPixmap._cuteOwning(address)
 
+  @abstract
   def geometry(self) -> QRect:
     """
-    Calls Qt's 'QRect QPlatformScreen::geometry() const'.
+    Qt's 'QRect QPlatformScreen::geometry() const', an abstract method: a
+    class built on QPlatformScreen writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformscreen.html#geometry
 
@@ -739,10 +743,6 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect QPlatformScreen::geometry() const
-    address = self.uglySide.call('ritual_ZNK15QPlatformScreen8geometryEv')
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
   def availableGeometry(self) -> QRect:
     """
@@ -765,18 +765,23 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
+  @abstract
   def depth(self) -> int:
     """
-    Calls Qt's 'int QPlatformScreen::depth() const'.
+    Qt's 'int QPlatformScreen::depth() const', an abstract method: a class
+    built on QPlatformScreen writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformscreen.html#depth
     """
-    #  int QPlatformScreen::depth() const
-    return self.uglySide.call('ritual_ZNK15QPlatformScreen5depthEv')
 
+  @abstract
   def format(self) -> QImage.Format:
     """
-    Calls Qt's 'QImage::Format QPlatformScreen::format() const'.
+    Qt's 'QImage::Format QPlatformScreen::format() const', an abstract
+    method: a class built on QPlatformScreen writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformscreen.html#format
 
@@ -788,10 +793,6 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'QImage.Format(number)'
       gives.
     """
-    #  QImage::Format QPlatformScreen::format() const
-    return QImage.Format(self.uglySide.call(
-        'ritual_ZNK15QPlatformScreen6formatEv',
-    ))
 
   def colorSpace(self) -> QColorSpace:
     """

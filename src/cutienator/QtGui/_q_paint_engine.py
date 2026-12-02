@@ -10,7 +10,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -529,9 +529,12 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
+  @abstract
   def type(self) -> Type:
     """
-    Calls Qt's 'Type QPaintEngine::type() const'.
+    Qt's 'Type QPaintEngine::type() const', an abstract method: a class built
+    on QPaintEngine writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#type
 
@@ -542,10 +545,6 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Type(number)' gives.
     """
-    #  Type QPaintEngine::type() const
-    return QPaintEngine.Type(self.uglySide.call(
-        'ritual_ZNK12QPaintEngine4typeEv',
-    ))
 
   @overload(PaintEngineFeatures)
   def hasFeature(self, feature: PaintEngineFeatures) -> bool:
@@ -890,9 +889,13 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
   @overload(QPaintDevice)
   @overload(NoneType)
+  @abstract
   def begin(self, pdev: Optional[QPaintDevice]) -> bool:
     """
-    Calls Qt's 'bool QPaintEngine::begin(QPaintDevice *pdev)'.
+    Qt's 'bool QPaintEngine::begin(QPaintDevice *pdev)', an abstract method:
+    a class built on QPaintEngine writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#begin
 
@@ -903,26 +906,25 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QPaintEngine::begin(QPaintDevice *pdev)
-    return self.uglySide.call(
-        'ritual_ZN12QPaintEngine5beginEP12QPaintDevice',
-        self._addressOf(pdev, 'QPaintDevice'),
-    )
 
+  @abstract
   def end(self) -> bool:
     """
-    Calls Qt's 'bool QPaintEngine::end()'.
+    Qt's 'bool QPaintEngine::end()', an abstract method: a class built on
+    QPaintEngine writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#end
     """
-    #  bool QPaintEngine::end()
-    return self.uglySide.call('ritual_ZN12QPaintEngine3endEv')
 
   @overload(QPaintEngineState)
+  @abstract
   def updateState(self, state: QPaintEngineState) -> None:
     """
-    Calls Qt's 'void QPaintEngine::updateState(const QPaintEngineState
-    &state)'.
+    Qt's 'void QPaintEngine::updateState(const QPaintEngineState &state)', an
+    abstract method: a class built on QPaintEngine writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#updateState
 
@@ -933,11 +935,6 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPaintEngineState, which stays
       Python's own.
     """
-    #  void QPaintEngine::updateState(const QPaintEngineState &state)
-    self.uglySide.call(
-        'ritual_ZN12QPaintEngine11updateStateERK17QPaintEngineState',
-        self._valueOf(state),
-    )
 
   @overload(QList[QRect])
   def drawRects(self, rects: QList[QRect]) -> None:
@@ -1403,10 +1400,13 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRectF, QPixmap, QRectF)
+  @abstract
   def drawPixmap(self, r: QRectF, pm: QPixmap, sr: QRectF) -> None:
     """
-    Calls Qt's 'void QPaintEngine::drawPixmap(const QRectF &r, const QPixmap
-    &pm, const QRectF &sr)'.
+    Qt's 'void QPaintEngine::drawPixmap(const QRectF &r, const QPixmap &pm,
+    const QRectF &sr)', an abstract method: a class built on QPaintEngine
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#drawPixmap
 
@@ -1425,12 +1425,6 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QPaintEngine::drawPixmap(const QRectF &r, const QPixmap &pm,
-    #      const QRectF &sr)
-    self.uglySide.call(
-        'ritual_ZN12QPaintEngine10drawPixmapERK6QRectFRK7QPixmapS2_',
-        self._valueOf(r), self._valueOf(pm), self._valueOf(sr),
-    )
 
   @overload(QPointF, QTextItem)
   def drawTextItem(self, p: QPointF, textItem: QTextItem) -> None:

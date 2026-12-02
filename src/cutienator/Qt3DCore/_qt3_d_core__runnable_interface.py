@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
@@ -158,21 +158,25 @@ class RunnableInterface(QRunnable):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def isRequired(self) -> bool:
     """
-    Calls Qt's 'bool Qt3DCore::RunnableInterface::isRequired() const'.
+    Qt's 'bool Qt3DCore::RunnableInterface::isRequired() const', an abstract
+    method: a class built on RunnableInterface writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-runnableinterface.html#isRequired
     """
-    #  bool Qt3DCore::RunnableInterface::isRequired() const
-    return self.uglySide.call(
-        'ritual_ZNK8Qt3DCore17RunnableInterface10isRequiredEv',
-    )
 
+  @abstract
   def type(self) -> RunnableType:
     """
-    Calls Qt's 'RunnableType Qt3DCore::RunnableInterface::type() const'.
+    Qt's 'RunnableType Qt3DCore::RunnableInterface::type() const', an
+    abstract method: a class built on RunnableInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-runnableinterface.html#type
@@ -185,19 +189,19 @@ class RunnableInterface(QRunnable):
       no name it is the member without a name that 'RunnableType(number)'
       gives.
     """
-    #  RunnableType Qt3DCore::RunnableInterface::type() const
-    return RunnableInterface.RunnableType(self.uglySide.call(
-        'ritual_ZNK8Qt3DCore17RunnableInterface4typeEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def setId(self, id: int) -> None:
     """
-    Calls Qt's 'void Qt3DCore::RunnableInterface::setId(int id)'.
+    Qt's 'void Qt3DCore::RunnableInterface::setId(int id)', an abstract
+    method: a class built on RunnableInterface writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-runnableinterface.html#setId
@@ -208,14 +212,15 @@ class RunnableInterface(QRunnable):
     id : int
       Passed on as it is.
     """
-    #  void Qt3DCore::RunnableInterface::setId(int id)
-    self.uglySide.call('ritual_ZN8Qt3DCore17RunnableInterface5setIdEi', id)
 
   @overload(bool)
+  @abstract
   def setReserved(self, reserved: bool) -> None:
     """
-    Calls Qt's 'void Qt3DCore::RunnableInterface::setReserved(bool
-    reserved)'.
+    Qt's 'void Qt3DCore::RunnableInterface::setReserved(bool reserved)', an
+    abstract method: a class built on RunnableInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-runnableinterface.html#setReserved
@@ -226,17 +231,16 @@ class RunnableInterface(QRunnable):
     reserved : bool
       Passed on as it is.
     """
-    #  void Qt3DCore::RunnableInterface::setReserved(bool reserved)
-    self.uglySide.call(
-        'ritual_ZN8Qt3DCore17RunnableInterface11setReservedEb', reserved,
-    )
 
   @overload(WAIT['Qt3DCore.QThreadPooler'])
   @overload(NoneType)
+  @abstract
   def setPooler(self, pooler: Optional[Qt3DCore.QThreadPooler]) -> None:
     """
-    Calls Qt's 'void Qt3DCore::RunnableInterface::setPooler(QThreadPooler
-    *pooler)'.
+    Qt's 'void Qt3DCore::RunnableInterface::setPooler(QThreadPooler
+    *pooler)', an abstract method: a class built on RunnableInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-runnableinterface.html#setPooler
@@ -248,12 +252,6 @@ class RunnableInterface(QRunnable):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void Qt3DCore::RunnableInterface::setPooler(QThreadPooler *pooler)
-    self.uglySide.call(
-        'ritual_ZN8Qt3DCore17RunnableInterface9setPoolerEPNS_13QThreadPoole'
-        'rE',
-        self._addressOf(pooler),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,26 +310,28 @@ class RunnableInterface(QRunnable):
     #  void Qt3DCore::RunnableInterface::run()
     self.uglySide.call('ritual_ZN8Qt3DCore17RunnableInterface3runEv')
 
+  @abstract
   def id(self) -> int:
     """
-    Calls Qt's 'int Qt3DCore::RunnableInterface::id()'.
+    Qt's 'int Qt3DCore::RunnableInterface::id()', an abstract method: a class
+    built on RunnableInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qt3dcore-runnableinterface.html#id
     """
-    #  int Qt3DCore::RunnableInterface::id()
-    return self.uglySide.call('ritual_ZN8Qt3DCore17RunnableInterface2idEv')
 
+  @abstract
   def reserved(self) -> bool:
     """
-    Calls Qt's 'bool Qt3DCore::RunnableInterface::reserved()'.
+    Qt's 'bool Qt3DCore::RunnableInterface::reserved()', an abstract method:
+    a class built on RunnableInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-runnableinterface.html#reserved
     """
-    #  bool Qt3DCore::RunnableInterface::reserved()
-    return self.uglySide.call(
-        'ritual_ZN8Qt3DCore17RunnableInterface8reservedEv',
-    )
 
 
 #  Qt's 'QList<Qt3DCore::RunnableInterface *>': the list of

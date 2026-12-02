@@ -634,9 +634,15 @@ class QSvgFillStyle(QSvgStyleProperty):
     """
     #  void QSvgFillStyle::apply(QPainter *p, const QSvgNode *node,
     #      QSvgExtraStates &states)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN13QSvgFillStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraSt'
-        'ates',
+        'ates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QSvgFillStyle5applyEP8QPainterPK8QSvgNodeR15QSvgE'
+          'xtraStates')
+    self.uglySide.call(
+        ritual,
         self._addressOf(p), self._addressOf(node), self._addressOf(states),
     )
 
@@ -661,10 +667,11 @@ class QSvgFillStyle(QSvgStyleProperty):
       change: the change is seen in the object.
     """
     #  void QSvgFillStyle::revert(QPainter *p, QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN13QSvgFillStyle6revertEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = 'ritual_ZN13QSvgFillStyle6revertEP8QPainterR15QSvgExtraStates'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QSvgFillStyle6revertEP8QPainterR15QSvgExtraStates')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))
 
   @staticmethod
   def setPaintServer(*__, **_) -> Never:

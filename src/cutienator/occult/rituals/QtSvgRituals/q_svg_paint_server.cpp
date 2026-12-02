@@ -12,29 +12,49 @@
 //  A QSvgPaintServer that Python can take functions over in. Every QSvgPaintServer
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef int (*CuteQSvgPaintServerCall0)(const void *, int *);
+typedef const QBrush * (*CuteQSvgPaintServerCall0)(const void *, QPainter *, const QSvgNode *, QSvgExtraStates *, int *);
+typedef int (*CuteQSvgPaintServerCall1)(const void *, int *);
 class CuteQSvgPaintServer : public QSvgPaintServer {
 public:
   using QSvgPaintServer::QSvgPaintServer;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK15QSvgPaintServer4typeEv")) {
+    if (!std::strcmp(key, "_ZN15QSvgPaintServer5brushEP8QPainterPK8QSvgNodeR15QSvgExtraStates")) {
       taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK15QSvgPaintServer4typeEv")) {
+      taken[1] = call;
       return true;
     }
     return false;
   }
 
-  //  Type QSvgPaintServer::type() const
-  QSvgPaintServer::Type type() const override {
+  //  QBrush QSvgPaintServer::brush(QPainter *p, const QSvgNode *node,
+  //      QSvgExtraStates &states)
+  QBrush brush(
+      QPainter *p,
+      const QSvgNode *node,
+      QSvgExtraStates &states) override {
     if (taken[0]) {
       int handled = 0;
       CuteQSvgPaintServerCall0 call = reinterpret_cast<CuteQSvgPaintServerCall0>(taken[0]);
+      const QBrush * given = call(this, p, node, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QBrush();
+  }
+
+  //  Type QSvgPaintServer::type() const
+  QSvgPaintServer::Type type() const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQSvgPaintServerCall1 call = reinterpret_cast<CuteQSvgPaintServerCall1>(taken[1]);
       int given = call(this, &handled);
       if (handled) return static_cast<QSvgPaintServer::Type>(given);
     }
-    return {};
+    return QSvgPaintServer::Type();
   }
 };
 
@@ -70,4 +90,14 @@ bool ritual_take_QSvgPaintServer(
     const char *key,
     void *call) {
   return static_cast<CuteQSvgPaintServer *>(self)->take(key, call);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSvgPaintServer::QSvgPaintServer()
+extern "C" Q_DECL_EXPORT
+QSvgPaintServer *ritual_ZN15QSvgPaintServerC1Ev() {
+  return new CuteQSvgPaintServer();
 }

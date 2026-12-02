@@ -198,6 +198,12 @@
       "nothing", "address", "address"
     ],
     "ritual_get_15QTreeWidgetItem9itemFlags": ["int", "address"],
-    "ritual_set_15QTreeWidgetItem9itemFlags": ["nothing", "address", "int"]
+    "ritual_set_15QTreeWidgetItem9itemFlags": ["nothing", "address", "int"],
+    "ritual_own_ZN15QTreeWidgetItem4readER11QDataStream": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK15QTreeWidgetItem5writeER11QDataStream": [
+      "nothing", "address", "address"
+    ]
   }
 }

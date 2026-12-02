@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -217,9 +217,13 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
         self._addressOf(message), self._valueOf(data),
     )
 
+  @abstract
   def lastError(self) -> Error:
     """
-    Calls Qt's 'Error QAbstractProtobufSerializer::lastError() const'.
+    Qt's 'Error QAbstractProtobufSerializer::lastError() const', an abstract
+    method: a class built on QAbstractProtobufSerializer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractprotobufserializer.html#lastError
@@ -231,15 +235,14 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Error(number)' gives.
     """
-    #  Error QAbstractProtobufSerializer::lastError() const
-    return QAbstractProtobufSerializer.Error(self.uglySide.call(
-        'ritual_ZNK27QAbstractProtobufSerializer9lastErrorEv',
-    ))
 
+  @abstract
   def lastErrorString(self) -> str:
     """
-    Calls Qt's 'QString QAbstractProtobufSerializer::lastErrorString()
-    const'.
+    Qt's 'QString QAbstractProtobufSerializer::lastErrorString() const', an
+    abstract method: a class built on QAbstractProtobufSerializer writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractprotobufserializer.html#lastErrorString
@@ -250,21 +253,20 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QAbstractProtobufSerializer::lastErrorString() const
-    return self.uglySide.call(
-        'ritual_ZNK27QAbstractProtobufSerializer15lastErrorStringEv',
-    )
 
   @overload(QProtobufMessage)
   @overload(NoneType)
+  @abstract
   def serializeMessage(
       self,
       message: Optional[QProtobufMessage],
   ) -> QByteArray:
     """
-    Calls Qt's 'QByteArray
-    QAbstractProtobufSerializer::serializeMessage(const QProtobufMessage
-    *message) const'.
+    Qt's 'QByteArray QAbstractProtobufSerializer::serializeMessage(const
+    QProtobufMessage *message) const', an abstract method: a class built on
+    QAbstractProtobufSerializer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractprotobufserializer.html#serializeMessage
@@ -282,27 +284,22 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QAbstractProtobufSerializer::serializeMessage(const
-    #      QProtobufMessage *message) const
-    address = self.uglySide.call(
-        'ritual_ZNK27QAbstractProtobufSerializer16serializeMessageEPK16QPro'
-        'tobufMessage',
-        self._addressOf(message),
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   @overload(QProtobufMessage, QByteArrayView)
   @overload(NoneType, QByteArrayView)
+  @abstract
   def deserializeMessage(
       self,
       message: Optional[QProtobufMessage],
       data: QByteArrayView,
   ) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     QAbstractProtobufSerializer::deserializeMessage(QProtobufMessage
-    *message, QByteArrayView data) const'.
+    *message, QByteArrayView data) const', an abstract method: a class built
+    on QAbstractProtobufSerializer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractprotobufserializer.html
@@ -318,13 +315,6 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QByteArrayView, which stays
       Python's own.
     """
-    #  bool QAbstractProtobufSerializer::deserializeMessage(QProtobufMessage
-    #      *message, QByteArrayView data) const
-    return self.uglySide.call(
-        'ritual_ZNK27QAbstractProtobufSerializer18deserializeMessageEP16QPr'
-        'otobufMessage14QByteArrayView',
-        self._addressOf(message), self._valueOf(data),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

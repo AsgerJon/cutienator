@@ -11,7 +11,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -232,9 +232,13 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def format(self) -> QSurfaceFormat:
     """
-    Calls Qt's 'QSurfaceFormat QPlatformOpenGLContext::format() const'.
+    Qt's 'QSurfaceFormat QPlatformOpenGLContext::format() const', an abstract
+    method: a class built on QPlatformOpenGLContext writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformopenglcontext.html#format
 
@@ -244,12 +248,6 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
     QSurfaceFormat
       A new cute QSurfaceFormat around the copy Qt gave back. Python owns it.
     """
-    #  QSurfaceFormat QPlatformOpenGLContext::format() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QPlatformOpenGLContext6formatEv',
-    )
-    from . import QSurfaceFormat
-    return QSurfaceFormat._cuteOwning(address)
 
   @overload(QPlatformSurface)
   @overload(NoneType)
@@ -435,10 +433,13 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
 
   @overload(QPlatformSurface)
   @overload(NoneType)
+  @abstract
   def swapBuffers(self, surface: Optional[QPlatformSurface]) -> None:
     """
-    Calls Qt's 'void QPlatformOpenGLContext::swapBuffers(QPlatformSurface
-    *surface)'.
+    Qt's 'void QPlatformOpenGLContext::swapBuffers(QPlatformSurface
+    *surface)', an abstract method: a class built on QPlatformOpenGLContext
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformopenglcontext.html#swapBuffers
@@ -450,18 +451,16 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformOpenGLContext::swapBuffers(QPlatformSurface *surface)
-    self.uglySide.call(
-        'ritual_ZN22QPlatformOpenGLContext11swapBuffersEP16QPlatformSurface',
-        self._addressOf(surface),
-    )
 
   @overload(QPlatformSurface)
   @overload(NoneType)
+  @abstract
   def makeCurrent(self, surface: Optional[QPlatformSurface]) -> bool:
     """
-    Calls Qt's 'bool QPlatformOpenGLContext::makeCurrent(QPlatformSurface
-    *surface)'.
+    Qt's 'bool QPlatformOpenGLContext::makeCurrent(QPlatformSurface
+    *surface)', an abstract method: a class built on QPlatformOpenGLContext
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformopenglcontext.html#makeCurrent
@@ -473,21 +472,18 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QPlatformOpenGLContext::makeCurrent(QPlatformSurface *surface)
-    return self.uglySide.call(
-        'ritual_ZN22QPlatformOpenGLContext11makeCurrentEP16QPlatformSurface',
-        self._addressOf(surface),
-    )
 
+  @abstract
   def doneCurrent(self) -> None:
     """
-    Calls Qt's 'void QPlatformOpenGLContext::doneCurrent()'.
+    Qt's 'void QPlatformOpenGLContext::doneCurrent()', an abstract method: a
+    class built on QPlatformOpenGLContext writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformopenglcontext.html#doneCurrent
     """
-    #  void QPlatformOpenGLContext::doneCurrent()
-    self.uglySide.call('ritual_ZN22QPlatformOpenGLContext11doneCurrentEv')
 
   def beginFrame(self) -> None:
     """

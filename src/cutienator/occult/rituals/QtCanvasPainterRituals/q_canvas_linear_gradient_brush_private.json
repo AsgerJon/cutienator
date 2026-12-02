@@ -19,6 +19,16 @@
     ],
     "ritual_take_QCanvasLinearGradientBrushPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN33QCanvasLinearGradientBrushPrivateC1Ev": ["address"],
+    "ritual_ZN33QCanvasLinearGradientBrushPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK33QCanvasLinearGradientBrushPrivate11createPaintEP14QCanvasPainter": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN33QCanvasLinearGradientBrushPrivate5cloneEv": [
+      "address", "address"
     ]
   }
 }

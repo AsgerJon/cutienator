@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -283,17 +283,17 @@ class QAbstractAspectJobManager(QObject):
           'ritual_own_ZN8Qt3DCore25QAbstractAspectJobManager10initializeEv')
     self.uglySide.call(ritual)
 
+  @abstract
   def waitForAllJobs(self) -> int:
     """
-    Calls Qt's 'int Qt3DCore::QAbstractAspectJobManager::waitForAllJobs()'.
+    Qt's 'int Qt3DCore::QAbstractAspectJobManager::waitForAllJobs()', an
+    abstract method: a class built on QAbstractAspectJobManager writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qabstractaspectjobmanager.html
     """
-    #  int Qt3DCore::QAbstractAspectJobManager::waitForAllJobs()
-    return self.uglySide.call(
-        'ritual_ZN8Qt3DCore25QAbstractAspectJobManager14waitForAllJobsEv',
-    )
 
   @overload(int, object)
   @overload(NoneType, object)

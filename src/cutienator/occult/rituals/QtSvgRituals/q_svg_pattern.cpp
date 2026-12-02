@@ -22,39 +22,120 @@
 //  A QSvgPattern that Python can take functions over in. Every QSvgPattern
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef int (*CuteQSvgPatternCall0)(const void *, int *);
-typedef bool (*CuteQSvgPatternCall1)(const void *, const QPainter *, const QSvgExtraStates *, int *);
-typedef bool (*CuteQSvgPatternCall2)(const void *, int *);
+typedef void (*CuteQSvgPatternCall0)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgPatternCall1)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef int (*CuteQSvgPatternCall2)(const void *, int *);
+typedef const QRectF * (*CuteQSvgPatternCall3)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgPatternCall4)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgPatternCall5)(const void *, const QPainter *, const QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgPatternCall6)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgPatternCall7)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgPatternCall8)(const void *, int *);
 class CuteQSvgPattern : public QSvgPattern {
 public:
   using QSvgPattern::QSvgPattern;
-  void *taken[3] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
+    if (!std::strcmp(key, "_ZN8QSvgNode11drawCommandEP8QPainterR15QSvgExtraStates")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
       taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
+      taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+      taken[8] = call;
       return true;
     }
     return false;
   }
 
-  //  Type QSvgPattern::type() const
-  QSvgNode::Type type() const override {
+  //  void QSvgPattern::drawCommand(QPainter *a0, QSvgExtraStates &a1)
+  void drawCommand(QPainter *a0, QSvgExtraStates &a1) override {
     if (taken[0]) {
       int handled = 0;
       CuteQSvgPatternCall0 call = reinterpret_cast<CuteQSvgPatternCall0>(taken[0]);
+      call(this, a0, &a1, &handled);
+      if (handled) return;
+    }
+    QSvgPattern::drawCommand(a0, a1);
+  }
+
+  //  bool QSvgPattern::shouldDrawNode(QPainter *a0, QSvgExtraStates &a1)
+  //      const
+  bool shouldDrawNode(QPainter *a0, QSvgExtraStates &a1) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQSvgPatternCall1 call = reinterpret_cast<CuteQSvgPatternCall1>(taken[1]);
+      bool given = call(this, a0, &a1, &handled);
+      if (handled) return given;
+    }
+    return QSvgPattern::shouldDrawNode(a0, a1);
+  }
+
+  //  Type QSvgPattern::type() const
+  QSvgNode::Type type() const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQSvgPatternCall2 call = reinterpret_cast<CuteQSvgPatternCall2>(taken[2]);
       int given = call(this, &handled);
       if (handled) return static_cast<QSvgNode::Type>(given);
     }
     return QSvgPattern::type();
+  }
+
+  //  QRectF QSvgStructureNode::internalBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF internalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQSvgPatternCall3 call = reinterpret_cast<CuteQSvgPatternCall3>(taken[3]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgStructureNode::internalBounds(p, states);
+  }
+
+  //  QRectF QSvgStructureNode::decoratedInternalBounds(QPainter *p,
+  //      QSvgExtraStates &states) const
+  QRectF decoratedInternalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQSvgPatternCall4 call = reinterpret_cast<CuteQSvgPatternCall4>(taken[4]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgStructureNode::decoratedInternalBounds(p, states);
   }
 
   //  bool QSvgNode::separateFillStroke(const QPainter *a0, const
@@ -62,20 +143,48 @@ public:
   bool separateFillStroke(
       const QPainter *a0,
       const QSvgExtraStates &a1) const override {
-    if (taken[1]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQSvgPatternCall1 call = reinterpret_cast<CuteQSvgPatternCall1>(taken[1]);
+      CuteQSvgPatternCall5 call = reinterpret_cast<CuteQSvgPatternCall5>(taken[5]);
       bool given = call(this, a0, &a1, &handled);
       if (handled) return given;
     }
     return QSvgNode::separateFillStroke(a0, a1);
   }
 
+  //  QRectF QSvgNode::internalFastBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF internalFastBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQSvgPatternCall6 call = reinterpret_cast<CuteQSvgPatternCall6>(taken[6]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgNode::internalFastBounds(p, states);
+  }
+
+  //  QRectF QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF decoratedBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQSvgPatternCall7 call = reinterpret_cast<CuteQSvgPatternCall7>(taken[7]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgNode::decoratedBounds(p, states);
+  }
+
   //  bool QSvgNode::requiresGroupRendering() const
   bool requiresGroupRendering() const override {
-    if (taken[2]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQSvgPatternCall2 call = reinterpret_cast<CuteQSvgPatternCall2>(taken[2]);
+      CuteQSvgPatternCall8 call = reinterpret_cast<CuteQSvgPatternCall8>(taken[8]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -296,4 +405,26 @@ void ritual_set_11QSvgPattern11m_transform(
     QSvgPattern *self,
     const QTransform *value) {
   self->m_transform = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QSvgPattern::drawCommand(QPainter *a0, QSvgExtraStates &a1)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN11QSvgPattern11drawCommandEP8QPainterR15QSvgExtraStates(
+    QSvgPattern *self,
+    QPainter *a0,
+    QSvgExtraStates *a1) {
+  self->QSvgPattern::drawCommand(a0, *a1);
+}
+
+//  bool QSvgPattern::shouldDrawNode(QPainter *a0, QSvgExtraStates &a1) const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK11QSvgPattern14shouldDrawNodeEP8QPainterR15QSvgExtraStates(
+    const QSvgPattern *self,
+    QPainter *a0,
+    QSvgExtraStates *a1) {
+  return self->QSvgPattern::shouldDrawNode(a0, *a1);
 }

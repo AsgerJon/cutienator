@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -218,22 +218,25 @@ class QConnectionAbstractServer(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def hasPendingConnections(self) -> bool:
     """
-    Calls Qt's 'bool QConnectionAbstractServer::hasPendingConnections()
-    const'.
+    Qt's 'bool QConnectionAbstractServer::hasPendingConnections() const', an
+    abstract method: a class built on QConnectionAbstractServer writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html
     """
-    #  bool QConnectionAbstractServer::hasPendingConnections() const
-    return self.uglySide.call(
-        'ritual_ZNK25QConnectionAbstractServer21hasPendingConnectionsEv',
-    )
 
+  @abstract
   def address(self) -> QUrl:
     """
-    Calls Qt's 'QUrl QConnectionAbstractServer::address() const'.
+    Qt's 'QUrl QConnectionAbstractServer::address() const', an abstract
+    method: a class built on QConnectionAbstractServer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html#address
@@ -244,17 +247,15 @@ class QConnectionAbstractServer(QObject):
     QUrl
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
-    #  QUrl QConnectionAbstractServer::address() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QConnectionAbstractServer7addressEv',
-    )
-    from ..QtCore import QUrl
-    return QUrl._cuteOwning(address)
 
+  @abstract
   def serverError(self) -> QAbstractSocket.SocketError:
     """
-    Calls Qt's 'QAbstractSocket::SocketError
-    QConnectionAbstractServer::serverError() const'.
+    Qt's 'QAbstractSocket::SocketError
+    QConnectionAbstractServer::serverError() const', an abstract method: a
+    class built on QConnectionAbstractServer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html#serverError
@@ -267,11 +268,6 @@ class QConnectionAbstractServer(QObject):
       no name it is the member without a name that
       'QAbstractSocket.SocketError(number)' gives.
     """
-    #  QAbstractSocket::SocketError QConnectionAbstractServer::serverError()
-    #      const
-    return QAbstractSocket.SocketError(self.uglySide.call(
-        'ritual_ZNK25QConnectionAbstractServer11serverErrorEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,9 +353,13 @@ class QConnectionAbstractServer(QObject):
     return QtROServerIoDevice._cuteAt(address)
 
   @overload(QUrl)
+  @abstract
   def listen(self, address: QUrl) -> bool:
     """
-    Calls Qt's 'bool QConnectionAbstractServer::listen(const QUrl &address)'.
+    Qt's 'bool QConnectionAbstractServer::listen(const QUrl &address)', an
+    abstract method: a class built on QConnectionAbstractServer writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html#listen
@@ -370,26 +370,27 @@ class QConnectionAbstractServer(QObject):
     address : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
-    #  bool QConnectionAbstractServer::listen(const QUrl &address)
-    return self.uglySide.call(
-        'ritual_ZN25QConnectionAbstractServer6listenERK4QUrl',
-        self._valueOf(address),
-    )
 
+  @abstract
   def close(self) -> None:
     """
-    Calls Qt's 'void QConnectionAbstractServer::close()'.
+    Qt's 'void QConnectionAbstractServer::close()', an abstract method: a
+    class built on QConnectionAbstractServer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html#close
     """
-    #  void QConnectionAbstractServer::close()
-    self.uglySide.call('ritual_ZN25QConnectionAbstractServer5closeEv')
 
+  @abstract
   def configureNewConnection(self) -> Optional[QtROServerIoDevice]:
     """
-    Calls Qt's 'QtROServerIoDevice
-    *QConnectionAbstractServer::configureNewConnection()'.
+    Qt's 'QtROServerIoDevice
+    *QConnectionAbstractServer::configureNewConnection()', an abstract
+    method: a class built on QConnectionAbstractServer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html
@@ -401,13 +402,6 @@ class QConnectionAbstractServer(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QtROServerIoDevice
-    #      *QConnectionAbstractServer::configureNewConnection()
-    address = self.uglySide.call(
-        'ritual_ZN25QConnectionAbstractServer22configureNewConnectionEv',
-    )
-    from . import QtROServerIoDevice
-    return QtROServerIoDevice._cuteAt(address)
 
   def newConnection(self) -> None:
     """

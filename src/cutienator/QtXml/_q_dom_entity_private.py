@@ -406,7 +406,7 @@ class QDomEntityPrivate(QDomNodePrivate):
       Passed on as it is.
     """
     #  void QDomEntityPrivate::save(QTextStream &s, int a1, int a2) const
-    self.uglySide.call(
-        'ritual_ZNK17QDomEntityPrivate4saveER11QTextStreamii',
-        self._addressOf(s), a1, a2,
-    )
+    ritual = 'ritual_ZNK17QDomEntityPrivate4saveER11QTextStreamii'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QDomEntityPrivate4saveER11QTextStreamii'
+    self.uglySide.call(ritual, self._addressOf(s), a1, a2)

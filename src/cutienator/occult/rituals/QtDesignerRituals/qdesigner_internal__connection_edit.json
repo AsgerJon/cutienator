@@ -328,6 +328,9 @@
     ],
     "ritual_get_18qdesigner_internal14ConnectionEdit14m_active_color": [
       "address", "address"
+    ],
+    "ritual_own_ZN18qdesigner_internal14ConnectionEdit17createContextMenuER5QMenu": [
+      "nothing", "address", "address"
     ]
   }
 }

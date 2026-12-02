@@ -30,10 +30,13 @@ typedef const QRectF * (*CuteQVulkanWindowPrivateCall5)(const void *, const QRec
 typedef bool (*CuteQVulkanWindowPrivateCall6)(const void *, int *);
 typedef bool (*CuteQVulkanWindowPrivateCall7)(const void *, int *);
 typedef void (*CuteQVulkanWindowPrivateCall8)(const void *, QMouseEvent *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQVulkanWindowPrivateCall9)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQVulkanWindowPrivate : public QVulkanWindowPrivate {
 public:
   using QVulkanWindowPrivate::QVulkanWindowPrivate;
-  void *taken[9] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN14QWindowPrivate13eventReceiverEv")) {
@@ -72,6 +75,12 @@ public:
       taken[8] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[9] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -178,6 +187,19 @@ public:
     }
     QWindowPrivate::maybeSynthesizeContextMenuEvent(event);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQVulkanWindowPrivateCall9 call = reinterpret_cast<CuteQVulkanWindowPrivateCall9>(taken[9]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QVulkanWindow *QVulkanWindowPrivate::q_func()

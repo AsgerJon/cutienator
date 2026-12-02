@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -376,10 +376,13 @@ class QHttpServerStream(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def responderDestroyed(self, streamId: int) -> None:
     """
-    Calls Qt's 'void QHttpServerStream::responderDestroyed(quint32
-    streamId)'.
+    Qt's 'void QHttpServerStream::responderDestroyed(quint32 streamId)', an
+    abstract method: a class built on QHttpServerStream writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpserverstream.html#responderDestroyed
@@ -390,34 +393,33 @@ class QHttpServerStream(QObject):
     streamId : int
       Passed on as it is.
     """
-    #  void QHttpServerStream::responderDestroyed(quint32 streamId)
-    self.uglySide.call(
-        'ritual_ZN17QHttpServerStream18responderDestroyedEj', streamId,
-    )
 
+  @abstract
   def startHandlingRequest(self) -> None:
     """
-    Calls Qt's 'void QHttpServerStream::startHandlingRequest()'.
+    Qt's 'void QHttpServerStream::startHandlingRequest()', an abstract
+    method: a class built on QHttpServerStream writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpserverstream.html#startHandlingRequest
     """
-    #  void QHttpServerStream::startHandlingRequest()
-    self.uglySide.call(
-        'ritual_ZN17QHttpServerStream20startHandlingRequestEv',
-    )
 
+  @abstract
   def socketDisconnected(self) -> None:
     """
-    Calls Qt's 'void QHttpServerStream::socketDisconnected()'.
+    Qt's 'void QHttpServerStream::socketDisconnected()', an abstract method:
+    a class built on QHttpServerStream writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpserverstream.html#socketDisconnected
     """
-    #  void QHttpServerStream::socketDisconnected()
-    self.uglySide.call('ritual_ZN17QHttpServerStream18socketDisconnectedEv')
 
   @overload(QByteArray, QHttpHeaders, QHttpServerResponder.StatusCode, int)
+  @abstract
   def write(
       self,
       body: QByteArray,
@@ -426,9 +428,11 @@ class QHttpServerStream(QObject):
       streamId: int,
   ) -> None:
     """
-    Calls Qt's 'void QHttpServerStream::write(const QByteArray &body, const
+    Qt's 'void QHttpServerStream::write(const QByteArray &body, const
     QHttpHeaders &headers, QHttpServerResponder::StatusCode status, quint32
-    streamId)'.
+    streamId)', an abstract method: a class built on QHttpServerStream writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qhttpserverstream.html#write
 
@@ -449,25 +453,19 @@ class QHttpServerStream(QObject):
     streamId : int
       Passed on as it is.
     """
-    #  void QHttpServerStream::write(const QByteArray &body, const
-    #      QHttpHeaders &headers, QHttpServerResponder::StatusCode status,
-    #      quint32 streamId)
-    self.uglySide.call(
-        'ritual_ZN17QHttpServerStream5writeERK10QByteArrayRK12QHttpHeadersN'
-        '20QHttpServerResponder10StatusCodeEj',
-        self._valueOf(body), self._valueOf(headers), status.value, streamId,
-    )
 
   @overload(QHttpServerResponder.StatusCode, int)
+  @abstract
   def write(
       self,
       status: QHttpServerResponder.StatusCode,
       streamId: int,
   ) -> None:
     """
-    Calls Qt's 'void
-    QHttpServerStream::write(QHttpServerResponder::StatusCode status, quint32
-    streamId)'.
+    Qt's 'void QHttpServerStream::write(QHttpServerResponder::StatusCode
+    status, quint32 streamId)', an abstract method: a class built on
+    QHttpServerStream writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qhttpserverstream.html#write
 
@@ -480,16 +478,10 @@ class QHttpServerStream(QObject):
     streamId : int
       Passed on as it is.
     """
-    #  void QHttpServerStream::write(QHttpServerResponder::StatusCode status,
-    #      quint32 streamId)
-    self.uglySide.call(
-        'ritual_ZN17QHttpServerStream5writeEN20QHttpServerResponder10Status'
-        'CodeEj',
-        status.value, streamId,
-    )
 
   @overload(QIODevice, QHttpHeaders, QHttpServerResponder.StatusCode, int)
   @overload(NoneType, QHttpHeaders, QHttpServerResponder.StatusCode, int)
+  @abstract
   def write(
       self,
       data: Optional[QIODevice],
@@ -498,9 +490,11 @@ class QHttpServerStream(QObject):
       streamId: int,
   ) -> None:
     """
-    Calls Qt's 'void QHttpServerStream::write(QIODevice *data, const
-    QHttpHeaders &headers, QHttpServerResponder::StatusCode status, quint32
-    streamId)'.
+    Qt's 'void QHttpServerStream::write(QIODevice *data, const QHttpHeaders
+    &headers, QHttpServerResponder::StatusCode status, quint32 streamId)', an
+    abstract method: a class built on QHttpServerStream writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qhttpserverstream.html#write
 
@@ -521,17 +515,9 @@ class QHttpServerStream(QObject):
     streamId : int
       Passed on as it is.
     """
-    #  void QHttpServerStream::write(QIODevice *data, const QHttpHeaders
-    #      &headers, QHttpServerResponder::StatusCode status, quint32
-    #      streamId)
-    self.uglySide.call(
-        'ritual_ZN17QHttpServerStream5writeEP9QIODeviceRK12QHttpHeadersN20Q'
-        'HttpServerResponder10StatusCodeEj',
-        self._addressOf(data), self._valueOf(headers), status.value,
-        streamId,
-    )
 
   @overload(QHttpHeaders, QHttpServerResponder.StatusCode, int)
+  @abstract
   def writeBeginChunked(
       self,
       headers: QHttpHeaders,
@@ -539,8 +525,11 @@ class QHttpServerStream(QObject):
       streamId: int,
   ) -> None:
     """
-    Calls Qt's 'void QHttpServerStream::writeBeginChunked(const QHttpHeaders
-    &headers, QHttpServerResponder::StatusCode status, quint32 streamId)'.
+    Qt's 'void QHttpServerStream::writeBeginChunked(const QHttpHeaders
+    &headers, QHttpServerResponder::StatusCode status, quint32 streamId)', an
+    abstract method: a class built on QHttpServerStream writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpserverstream.html#writeBeginChunked
@@ -558,19 +547,15 @@ class QHttpServerStream(QObject):
     streamId : int
       Passed on as it is.
     """
-    #  void QHttpServerStream::writeBeginChunked(const QHttpHeaders &headers,
-    #      QHttpServerResponder::StatusCode status, quint32 streamId)
-    self.uglySide.call(
-        'ritual_ZN17QHttpServerStream17writeBeginChunkedERK12QHttpHeadersN2'
-        '0QHttpServerResponder10StatusCodeEj',
-        self._valueOf(headers), status.value, streamId,
-    )
 
   @overload(QByteArray, int)
+  @abstract
   def writeChunk(self, body: QByteArray, streamId: int) -> None:
     """
-    Calls Qt's 'void QHttpServerStream::writeChunk(const QByteArray &body,
-    quint32 streamId)'.
+    Qt's 'void QHttpServerStream::writeChunk(const QByteArray &body, quint32
+    streamId)', an abstract method: a class built on QHttpServerStream writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qhttpserverstream.html#writeChunk
 
@@ -584,14 +569,9 @@ class QHttpServerStream(QObject):
     streamId : int
       Passed on as it is.
     """
-    #  void QHttpServerStream::writeChunk(const QByteArray &body, quint32
-    #      streamId)
-    self.uglySide.call(
-        'ritual_ZN17QHttpServerStream10writeChunkERK10QByteArrayj',
-        self._valueOf(body), streamId,
-    )
 
   @overload(QByteArray, QHttpHeaders, int)
+  @abstract
   def writeEndChunked(
       self,
       data: QByteArray,
@@ -599,8 +579,11 @@ class QHttpServerStream(QObject):
       streamId: int,
   ) -> None:
     """
-    Calls Qt's 'void QHttpServerStream::writeEndChunked(const QByteArray
-    &data, const QHttpHeaders &trailers, quint32 streamId)'.
+    Qt's 'void QHttpServerStream::writeEndChunked(const QByteArray &data,
+    const QHttpHeaders &trailers, quint32 streamId)', an abstract method: a
+    class built on QHttpServerStream writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpserverstream.html#writeEndChunked
@@ -619,13 +602,6 @@ class QHttpServerStream(QObject):
     streamId : int
       Passed on as it is.
     """
-    #  void QHttpServerStream::writeEndChunked(const QByteArray &data, const
-    #      QHttpHeaders &trailers, quint32 streamId)
-    self.uglySide.call(
-        'ritual_ZN17QHttpServerStream15writeEndChunkedERK10QByteArrayRK12QH'
-        'ttpHeadersj',
-        self._valueOf(data), self._valueOf(trailers), streamId,
-    )
 
   @overload(QHttpServerResponderPrivate)
   @overload(NoneType)

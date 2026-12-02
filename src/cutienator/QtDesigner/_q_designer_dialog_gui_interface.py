@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -310,16 +310,6 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QWidget, Message, QMessageBox.Icon, str, str)
-  @overload(NoneType, Message, QMessageBox.Icon, str, str)
-  @overload(
-      QWidget, Message, QMessageBox.Icon, str, str,
-      QMessageBox.StandardButtons,
-  )
-  @overload(
-      NoneType, Message, QMessageBox.Icon, str, str,
-      QMessageBox.StandardButtons,
-  )
   @overload(
       QWidget, Message, QMessageBox.Icon, str, str,
       QMessageBox.StandardButtons, QMessageBox.StandardButton,
@@ -328,6 +318,7 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
       NoneType, Message, QMessageBox.Icon, str, str,
       QMessageBox.StandardButtons, QMessageBox.StandardButton,
   )
+  @abstract
   def message(
       self,
       parent: Optional[QWidget],
@@ -335,16 +326,18 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
       icon: QMessageBox.Icon,
       title: str,
       text: str,
-      buttons: QMessageBox.StandardButtons = QMessageBox.StandardButtons.Ok,
-      defaultButton: QMessageBox.StandardButton = (
-          QMessageBox.StandardButton.NoButton),
+      buttons: QMessageBox.StandardButtons,
+      defaultButton: QMessageBox.StandardButton,
   ) -> QMessageBox.StandardButton:
     """
-    Calls Qt's 'QMessageBox::StandardButton
+    Qt's 'QMessageBox::StandardButton
     QDesignerDialogGuiInterface::message(QWidget *parent, Message context,
     QMessageBox::Icon icon, const QString &title, const QString &text,
     QMessageBox::StandardButtons buttons, QMessageBox::StandardButton
-    defaultButton)'.
+    defaultButton)', an abstract method: a class built on
+    QDesignerDialogGuiInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdialogguiinterface.html#message
@@ -369,12 +362,10 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     buttons : QMessageBox.StandardButtons
-      Passed on as its number. May be left out, as in Qt: it is then
-      QMessageBox.StandardButtons.Ok.
+      Passed on as its number.
 
     defaultButton : QMessageBox.StandardButton
-      Passed on as its number. May be left out, as in Qt: it is then
-      QMessageBox.StandardButton.NoButton.
+      Passed on as its number.
 
     Returns
     -------
@@ -384,29 +375,7 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QMessageBox.StandardButton(number)' gives.
     """
-    #  QMessageBox::StandardButton
-    #      QDesignerDialogGuiInterface::message(QWidget *parent, Message
-    #      context, QMessageBox::Icon icon, const QString &title, const
-    #      QString &text, QMessageBox::StandardButtons buttons,
-    #      QMessageBox::StandardButton defaultButton)
-    return QMessageBox.StandardButton(self.uglySide.call(
-        'ritual_ZN27QDesignerDialogGuiInterface7messageEP7QWidgetNS_7Messag'
-        'eEN11QMessageBox4IconERK7QStringS7_6QFlagsINS3_14StandardButtonEES'
-        '9_',
-        self._addressOf(parent), context.value, icon.value, title, text,
-        buttons.value, defaultButton.value,
-    ))
 
-  @overload(QWidget, Message, QMessageBox.Icon, str, str, str)
-  @overload(NoneType, Message, QMessageBox.Icon, str, str, str)
-  @overload(
-      QWidget, Message, QMessageBox.Icon, str, str, str,
-      QMessageBox.StandardButtons,
-  )
-  @overload(
-      NoneType, Message, QMessageBox.Icon, str, str, str,
-      QMessageBox.StandardButtons,
-  )
   @overload(
       QWidget, Message, QMessageBox.Icon, str, str, str,
       QMessageBox.StandardButtons, QMessageBox.StandardButton,
@@ -415,6 +384,7 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
       NoneType, Message, QMessageBox.Icon, str, str, str,
       QMessageBox.StandardButtons, QMessageBox.StandardButton,
   )
+  @abstract
   def message(
       self,
       parent: Optional[QWidget],
@@ -423,16 +393,18 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
       title: str,
       text: str,
       informativeText: str,
-      buttons: QMessageBox.StandardButtons = QMessageBox.StandardButtons.Ok,
-      defaultButton: QMessageBox.StandardButton = (
-          QMessageBox.StandardButton.NoButton),
+      buttons: QMessageBox.StandardButtons,
+      defaultButton: QMessageBox.StandardButton,
   ) -> QMessageBox.StandardButton:
     """
-    Calls Qt's 'QMessageBox::StandardButton
+    Qt's 'QMessageBox::StandardButton
     QDesignerDialogGuiInterface::message(QWidget *parent, Message context,
     QMessageBox::Icon icon, const QString &title, const QString &text, const
     QString &informativeText, QMessageBox::StandardButtons buttons,
-    QMessageBox::StandardButton defaultButton)'.
+    QMessageBox::StandardButton defaultButton)', an abstract method: a class
+    built on QDesignerDialogGuiInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdialogguiinterface.html#message
@@ -460,12 +432,10 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     buttons : QMessageBox.StandardButtons
-      Passed on as its number. May be left out, as in Qt: it is then
-      QMessageBox.StandardButtons.Ok.
+      Passed on as its number.
 
     defaultButton : QMessageBox.StandardButton
-      Passed on as its number. May be left out, as in Qt: it is then
-      QMessageBox.StandardButton.NoButton.
+      Passed on as its number.
 
     Returns
     -------
@@ -475,30 +445,7 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QMessageBox.StandardButton(number)' gives.
     """
-    #  QMessageBox::StandardButton
-    #      QDesignerDialogGuiInterface::message(QWidget *parent, Message
-    #      context, QMessageBox::Icon icon, const QString &title, const
-    #      QString &text, const QString &informativeText,
-    #      QMessageBox::StandardButtons buttons, QMessageBox::StandardButton
-    #      defaultButton)
-    return QMessageBox.StandardButton(self.uglySide.call(
-        'ritual_ZN27QDesignerDialogGuiInterface7messageEP7QWidgetNS_7Messag'
-        'eEN11QMessageBox4IconERK7QStringS7_S7_6QFlagsINS3_14StandardButton'
-        'EES9_',
-        self._addressOf(parent), context.value, icon.value, title, text,
-        informativeText, buttons.value, defaultButton.value,
-    ))
 
-  @overload(QWidget, Message, QMessageBox.Icon, str, str, str, str)
-  @overload(NoneType, Message, QMessageBox.Icon, str, str, str, str)
-  @overload(
-      QWidget, Message, QMessageBox.Icon, str, str, str, str,
-      QMessageBox.StandardButtons,
-  )
-  @overload(
-      NoneType, Message, QMessageBox.Icon, str, str, str, str,
-      QMessageBox.StandardButtons,
-  )
   @overload(
       QWidget, Message, QMessageBox.Icon, str, str, str, str,
       QMessageBox.StandardButtons, QMessageBox.StandardButton,
@@ -507,6 +454,7 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
       NoneType, Message, QMessageBox.Icon, str, str, str, str,
       QMessageBox.StandardButtons, QMessageBox.StandardButton,
   )
+  @abstract
   def message(
       self,
       parent: Optional[QWidget],
@@ -516,17 +464,19 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
       text: str,
       informativeText: str,
       detailedText: str,
-      buttons: QMessageBox.StandardButtons = QMessageBox.StandardButtons.Ok,
-      defaultButton: QMessageBox.StandardButton = (
-          QMessageBox.StandardButton.NoButton),
+      buttons: QMessageBox.StandardButtons,
+      defaultButton: QMessageBox.StandardButton,
   ) -> QMessageBox.StandardButton:
     """
-    Calls Qt's 'QMessageBox::StandardButton
+    Qt's 'QMessageBox::StandardButton
     QDesignerDialogGuiInterface::message(QWidget *parent, Message context,
     QMessageBox::Icon icon, const QString &title, const QString &text, const
     QString &informativeText, const QString &detailedText,
     QMessageBox::StandardButtons buttons, QMessageBox::StandardButton
-    defaultButton)'.
+    defaultButton)', an abstract method: a class built on
+    QDesignerDialogGuiInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdialogguiinterface.html#message
@@ -557,12 +507,10 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     buttons : QMessageBox.StandardButtons
-      Passed on as its number. May be left out, as in Qt: it is then
-      QMessageBox.StandardButtons.Ok.
+      Passed on as its number.
 
     defaultButton : QMessageBox.StandardButton
-      Passed on as its number. May be left out, as in Qt: it is then
-      QMessageBox.StandardButton.NoButton.
+      Passed on as its number.
 
     Returns
     -------
@@ -572,40 +520,24 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QMessageBox.StandardButton(number)' gives.
     """
-    #  QMessageBox::StandardButton
-    #      QDesignerDialogGuiInterface::message(QWidget *parent, Message
-    #      context, QMessageBox::Icon icon, const QString &title, const
-    #      QString &text, const QString &informativeText, const QString
-    #      &detailedText, QMessageBox::StandardButtons buttons,
-    #      QMessageBox::StandardButton defaultButton)
-    return QMessageBox.StandardButton(self.uglySide.call(
-        'ritual_ZN27QDesignerDialogGuiInterface7messageEP7QWidgetNS_7Messag'
-        'eEN11QMessageBox4IconERK7QStringS7_S7_S7_6QFlagsINS3_14StandardBut'
-        'tonEES9_',
-        self._addressOf(parent), context.value, icon.value, title, text,
-        informativeText, detailedText, buttons.value, defaultButton.value,
-    ))
 
-  @overload()
-  @overload(QWidget)
-  @overload(NoneType)
-  @overload(QWidget, str)
-  @overload(NoneType, str)
-  @overload(QWidget, str, str)
-  @overload(NoneType, str, str)
   @overload(QWidget, str, str, QFileDialog.Options)
   @overload(NoneType, str, str, QFileDialog.Options)
+  @abstract
   def getExistingDirectory(
       self,
-      parent: Optional[QWidget] = None,
-      caption: str = '',
-      dir: str = '',
-      options: QFileDialog.Options = QFileDialog.Options.ShowDirsOnly,
+      parent: Optional[QWidget],
+      caption: str,
+      dir: str,
+      options: QFileDialog.Options,
   ) -> str:
     """
-    Calls Qt's 'QString
-    QDesignerDialogGuiInterface::getExistingDirectory(QWidget *parent, const
-    QString &caption, const QString &dir, QFileDialog::Options options)'.
+    Qt's 'QString QDesignerDialogGuiInterface::getExistingDirectory(QWidget
+    *parent, const QString &caption, const QString &dir, QFileDialog::Options
+    options)', an abstract method: a class built on
+    QDesignerDialogGuiInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdialogguiinterface.html
@@ -615,19 +547,16 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
 
     parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     caption : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     dir : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     options : QFileDialog.Options
-      Passed on as its number. May be left out, as in Qt: it is then
-      QFileDialog.Options.ShowDirsOnly.
+      Passed on as its number.
 
     Returns
     -------
@@ -635,45 +564,28 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerDialogGuiInterface::getExistingDirectory(QWidget
-    #      *parent, const QString &caption, const QString &dir,
-    #      QFileDialog::Options options)
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerDialogGuiInterface20getExistingDirectoryEP7QWi'
-        'dgetRK7QStringS4_6QFlagsIN11QFileDialog6OptionEE',
-        self._addressOf(parent), caption, dir, options.value,
-    )
 
-  @overload()
-  @overload(QWidget)
-  @overload(NoneType)
-  @overload(QWidget, str)
-  @overload(NoneType, str)
-  @overload(QWidget, str, str)
-  @overload(NoneType, str, str)
-  @overload(QWidget, str, str, str)
-  @overload(NoneType, str, str, str)
-  @overload(QWidget, str, str, str, QString)
-  @overload(QWidget, str, str, str, NoneType)
-  @overload(NoneType, str, str, str, QString)
-  @overload(NoneType, str, str, str, NoneType)
   @overload(QWidget, str, str, str, QString, QFileDialog.Options)
   @overload(QWidget, str, str, str, NoneType, QFileDialog.Options)
   @overload(NoneType, str, str, str, QString, QFileDialog.Options)
   @overload(NoneType, str, str, str, NoneType, QFileDialog.Options)
+  @abstract
   def getOpenFileName(
       self,
-      parent: Optional[QWidget] = None,
-      caption: str = '',
-      dir: str = '',
-      filter: str = '',
-      selectedFilter: Optional[QString] = None,
-      options: QFileDialog.Options = QFileDialog.Options(),
+      parent: Optional[QWidget],
+      caption: str,
+      dir: str,
+      filter: str,
+      selectedFilter: Optional[QString],
+      options: QFileDialog.Options,
   ) -> str:
     """
-    Calls Qt's 'QString QDesignerDialogGuiInterface::getOpenFileName(QWidget
+    Qt's 'QString QDesignerDialogGuiInterface::getOpenFileName(QWidget
     *parent, const QString &caption, const QString &dir, const QString
-    &filter, QString *selectedFilter, QFileDialog::Options options)'.
+    &filter, QString *selectedFilter, QFileDialog::Options options)', an
+    abstract method: a class built on QDesignerDialogGuiInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdialogguiinterface.html#getOpenFileName
@@ -683,27 +595,23 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
 
     parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     caption : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     dir : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     filter : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     selectedFilter : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     options : QFileDialog.Options
-      Passed on as its number. May be left out, as in Qt: it is then
-      QFileDialog.Options().
+      Passed on as its number.
 
     Returns
     -------
@@ -711,15 +619,6 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerDialogGuiInterface::getOpenFileName(QWidget *parent,
-    #      const QString &caption, const QString &dir, const QString &filter,
-    #      QString *selectedFilter, QFileDialog::Options options)
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerDialogGuiInterface15getOpenFileNameEP7QWidgetR'
-        'K7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE',
-        self._addressOf(parent), caption, dir, filter,
-        self._addressOf(selectedFilter), options.value,
-    )
 
   @overload()
   @overload(QWidget)
@@ -963,36 +862,27 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
     )
     return QStringList._cuteOwning(address)
 
-  @overload()
-  @overload(QWidget)
-  @overload(NoneType)
-  @overload(QWidget, str)
-  @overload(NoneType, str)
-  @overload(QWidget, str, str)
-  @overload(NoneType, str, str)
-  @overload(QWidget, str, str, str)
-  @overload(NoneType, str, str, str)
-  @overload(QWidget, str, str, str, QString)
-  @overload(QWidget, str, str, str, NoneType)
-  @overload(NoneType, str, str, str, QString)
-  @overload(NoneType, str, str, str, NoneType)
   @overload(QWidget, str, str, str, QString, QFileDialog.Options)
   @overload(QWidget, str, str, str, NoneType, QFileDialog.Options)
   @overload(NoneType, str, str, str, QString, QFileDialog.Options)
   @overload(NoneType, str, str, str, NoneType, QFileDialog.Options)
+  @abstract
   def getSaveFileName(
       self,
-      parent: Optional[QWidget] = None,
-      caption: str = '',
-      dir: str = '',
-      filter: str = '',
-      selectedFilter: Optional[QString] = None,
-      options: QFileDialog.Options = QFileDialog.Options(),
+      parent: Optional[QWidget],
+      caption: str,
+      dir: str,
+      filter: str,
+      selectedFilter: Optional[QString],
+      options: QFileDialog.Options,
   ) -> str:
     """
-    Calls Qt's 'QString QDesignerDialogGuiInterface::getSaveFileName(QWidget
+    Qt's 'QString QDesignerDialogGuiInterface::getSaveFileName(QWidget
     *parent, const QString &caption, const QString &dir, const QString
-    &filter, QString *selectedFilter, QFileDialog::Options options)'.
+    &filter, QString *selectedFilter, QFileDialog::Options options)', an
+    abstract method: a class built on QDesignerDialogGuiInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdialogguiinterface.html#getSaveFileName
@@ -1002,27 +892,23 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
 
     parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     caption : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     dir : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     filter : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     selectedFilter : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     options : QFileDialog.Options
-      Passed on as its number. May be left out, as in Qt: it is then
-      QFileDialog.Options().
+      Passed on as its number.
 
     Returns
     -------
@@ -1030,12 +916,3 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerDialogGuiInterface::getSaveFileName(QWidget *parent,
-    #      const QString &caption, const QString &dir, const QString &filter,
-    #      QString *selectedFilter, QFileDialog::Options options)
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerDialogGuiInterface15getSaveFileNameEP7QWidgetR'
-        'K7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE',
-        self._addressOf(parent), caption, dir, filter,
-        self._addressOf(selectedFilter), options.value,
-    )

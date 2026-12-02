@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from . import QSensorFilter
@@ -157,9 +157,13 @@ class QGyroscopeFilter(QSensorFilter):
 
   @overload(QGyroscopeReading)
   @overload(NoneType)
+  @abstract
   def filter(self, reading: Optional[QGyroscopeReading]) -> bool:
     """
-    Calls Qt's 'bool QGyroscopeFilter::filter(QGyroscopeReading *reading)'.
+    Qt's 'bool QGyroscopeFilter::filter(QGyroscopeReading *reading)', an
+    abstract method: a class built on QGyroscopeFilter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgyroscopefilter.html#filter
 
@@ -170,11 +174,6 @@ class QGyroscopeFilter(QSensorFilter):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QGyroscopeFilter::filter(QGyroscopeReading *reading)
-    return self.uglySide.call(
-        'ritual_ZN16QGyroscopeFilter6filterEP17QGyroscopeReading',
-        self._addressOf(reading),
-    )
 
   @overload(QSensorReading)
   def filter(self, reading: Optional[QSensorReading]) -> bool:

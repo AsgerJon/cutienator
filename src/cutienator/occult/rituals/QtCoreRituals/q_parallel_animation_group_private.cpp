@@ -153,10 +153,13 @@ typedef void (*CuteQParallelAnimationGroupPrivateCall0)(const void *, qsizetype,
 #if QT_CONFIG(animation)
 typedef void (*CuteQParallelAnimationGroupPrivateCall1)(const void *, qsizetype, int *);
 #endif  // QT_CONFIG(animation)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQParallelAnimationGroupPrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQParallelAnimationGroupPrivate : public QParallelAnimationGroupPrivate {
 public:
   using QParallelAnimationGroupPrivate::QParallelAnimationGroupPrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(animation)
@@ -171,6 +174,12 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(animation)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -200,6 +209,19 @@ public:
     QAnimationGroupPrivate::animationInsertedAt(a0);
   }
 #endif  // QT_CONFIG(animation)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQParallelAnimationGroupPrivateCall2 call = reinterpret_cast<CuteQParallelAnimationGroupPrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QParallelAnimationGroup *QParallelAnimationGroupPrivate::q_func()

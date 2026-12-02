@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -212,10 +212,14 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
+  @abstract
   def createItemRenderer(self) -> Optional[QCanvasPainterItemRenderer]:
     """
-    Calls Qt's 'QCanvasPainterItemRenderer
-    *QCanvasPainterItem::createItemRenderer() const'.
+    Qt's 'QCanvasPainterItemRenderer
+    *QCanvasPainterItem::createItemRenderer() const', an abstract method: a
+    class built on QCanvasPainterItem writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvaspainteritem.html#createItemRenderer
@@ -227,13 +231,6 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QCanvasPainterItemRenderer *QCanvasPainterItem::createItemRenderer()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK18QCanvasPainterItem18createItemRendererEv',
-    )
-    from . import QCanvasPainterItemRenderer
-    return QCanvasPainterItemRenderer._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -215,9 +215,14 @@ class QSvgText(QSvgNode):
     """
     #  bool QSvgText::shouldDrawNode(QPainter *p, QSvgExtraStates &states)
     #      const
+    ritual = (
+        'ritual_ZNK8QSvgText14shouldDrawNodeEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8QSvgText14shouldDrawNodeEP8QPainterR15QSvgExtraSt'
+          'ates')
     return self.uglySide.call(
-        'ritual_ZNK8QSvgText14shouldDrawNodeEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
+        ritual, self._addressOf(p), self._addressOf(states),
     )
 
   def type(self) -> QSvgNode.Type:
@@ -324,10 +329,15 @@ class QSvgText(QSvgNode):
     """
     #  QRectF QSvgText::internalFastBounds(QPainter *p, QSvgExtraStates
     #      &states) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK8QSvgText18internalFastBoundsEP8QPainterR15QSvgExtraStat'
-        'es',
-        self._addressOf(p), self._addressOf(states),
+        'es')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8QSvgText18internalFastBoundsEP8QPainterR15QSvgExt'
+          'raStates')
+    address = self.uglySide.call(
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -364,9 +374,14 @@ class QSvgText(QSvgNode):
     """
     #  QRectF QSvgText::internalBounds(QPainter *p, QSvgExtraStates &states)
     #      const
+    ritual = (
+        'ritual_ZNK8QSvgText14internalBoundsEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8QSvgText14internalBoundsEP8QPainterR15QSvgExtraSt'
+          'ates')
     address = self.uglySide.call(
-        'ritual_ZNK8QSvgText14internalBoundsEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -611,10 +626,11 @@ class QSvgText(QSvgNode):
       change: the change is seen in the object.
     """
     #  void QSvgText::drawCommand(QPainter *p, QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN8QSvgText11drawCommandEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = 'ritual_ZN8QSvgText11drawCommandEP8QPainterR15QSvgExtraStates'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN8QSvgText11drawCommandEP8QPainterR15QSvgExtraStates')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))
 
   @overload(QSvgTspan)
   @overload(NoneType)

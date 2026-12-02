@@ -43,28 +43,31 @@ typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall5)(const void *, const QU
 #if !defined(QT_NO_HTTP)
 typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall6)(const void *, QNetworkRequest *, const QByteArray *, const QByteArray *, int *);
 #endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall7)(const void *, const QUrl *, const QMultiMap<QString, QVariant> *, int *);
+#endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQOAuth2DeviceAuthorizationFlowCall7)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQOAuth2DeviceAuthorizationFlowCall8)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall8)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall9)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall9)(const void *, QChildEvent *, int *);
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall10)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall10)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall11)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall11)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall12)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall13)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQOAuth2DeviceAuthorizationFlow : public QOAuth2DeviceAuthorizationFlow {
 public:
   using QOAuth2DeviceAuthorizationFlow::QOAuth2DeviceAuthorizationFlow;
-  void *taken[13] = {};
+  void *taken[14] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_HTTP)
@@ -111,39 +114,45 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+#if !defined(QT_NO_HTTP)
+    if (!std::strcmp(key, "_ZN14QAbstractOAuth26resourceOwnerAuthorizationERK4QUrlRK9QMultiMapI7QString8QVariantE")) {
       taken[7] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
+#endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[12] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -251,12 +260,28 @@ public:
   }
 #endif  // !defined(QT_NO_HTTP)
 
-#if !defined(QT_NO_QOBJECT)
-  //  bool QObject::eventFilter(QObject *watched, QEvent *event)
-  bool eventFilter(QObject *watched, QEvent *event) override {
+#if !defined(QT_NO_HTTP)
+  //  void QAbstractOAuth::resourceOwnerAuthorization(const QUrl &url,
+  //      const QMultiMap<QString, QVariant> &parameters)
+  void resourceOwnerAuthorization(
+      const QUrl &url,
+      const QMultiMap<QString, QVariant> &parameters) override {
     if (taken[7]) {
       int handled = 0;
       CuteQOAuth2DeviceAuthorizationFlowCall7 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall7>(taken[7]);
+      call(this, &url, &parameters, &handled);
+      if (handled) return;
+    }
+    QAbstractOAuth::resourceOwnerAuthorization(url, parameters);
+  }
+#endif  // !defined(QT_NO_HTTP)
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::eventFilter(QObject *watched, QEvent *event)
+  bool eventFilter(QObject *watched, QEvent *event) override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall8 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall8>(taken[8]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -267,9 +292,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall8 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall8>(taken[8]);
+      CuteQOAuth2DeviceAuthorizationFlowCall9 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall9>(taken[9]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -280,9 +305,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall9 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall9>(taken[9]);
+      CuteQOAuth2DeviceAuthorizationFlowCall10 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall10>(taken[10]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -293,9 +318,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall10 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall10>(taken[10]);
+      CuteQOAuth2DeviceAuthorizationFlowCall11 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -306,9 +331,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall11 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall11>(taken[11]);
+      CuteQOAuth2DeviceAuthorizationFlowCall12 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall12>(taken[12]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -319,9 +344,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall12 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall12>(taken[12]);
+      CuteQOAuth2DeviceAuthorizationFlowCall13 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall13>(taken[13]);
       call(this, &signal, &handled);
       if (handled) return;
     }

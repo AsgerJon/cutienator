@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -497,9 +497,13 @@ class QSurfaceCaptureGrabber(QObject):
         error.value, description,
     )
 
+  @abstract
   def grabFrame(self) -> QVideoFrame:
     """
-    Calls Qt's 'QVideoFrame QSurfaceCaptureGrabber::grabFrame()'.
+    Qt's 'QVideoFrame QSurfaceCaptureGrabber::grabFrame()', an abstract
+    method: a class built on QSurfaceCaptureGrabber writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsurfacecapturegrabber.html#grabFrame
@@ -510,12 +514,6 @@ class QSurfaceCaptureGrabber(QObject):
     QVideoFrame
       A new cute QVideoFrame around the copy Qt gave back. Python owns it.
     """
-    #  QVideoFrame QSurfaceCaptureGrabber::grabFrame()
-    address = self.uglySide.call(
-        'ritual_ZN22QSurfaceCaptureGrabber9grabFrameEv',
-    )
-    from . import QVideoFrame
-    return QVideoFrame._cuteOwning(address)
 
   def updateTimerInterval(self) -> None:
     """

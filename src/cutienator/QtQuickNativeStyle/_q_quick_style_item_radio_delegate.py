@@ -214,8 +214,11 @@ class QQuickStyleItemRadioDelegate(QQuickStyleItemRadioButton):
     """
     #  void QQuickStyleItemRadioDelegate::initStyleOption(QStyleOptionButton
     #      &styleOption) const
-    self.uglySide.call(
+    ritual = (
         'ritual_ZNK28QQuickStyleItemRadioDelegate15initStyleOptionERN4QQC21'
-        '8QStyleOptionButtonE',
-        self._addressOf(styleOption),
-    )
+        '8QStyleOptionButtonE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK28QQuickStyleItemRadioDelegate15initStyleOptionERN'
+          '4QQC218QStyleOptionButtonE')
+    self.uglySide.call(ritual, self._addressOf(styleOption))

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -216,10 +216,13 @@ class QSGRenderNode(QSGNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @abstract
     def projectionMatrix(self) -> Optional[QMatrix4x4]:
       """
-      Calls Qt's 'const QMatrix4x4
-      *QSGRenderNode::RenderState::projectionMatrix() const'.
+      Qt's 'const QMatrix4x4 *QSGRenderNode::RenderState::projectionMatrix()
+      const', an abstract method: a class built on QSGRenderNode.RenderState
+      writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+      object of a class that leaves it unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#projectionMatrix
@@ -231,17 +234,14 @@ class QSGRenderNode(QSGNode):
         The cute object standing for what Qt gave back. None when Qt gave
         back no object.
       """
-      #  const QMatrix4x4 *QSGRenderNode::RenderState::projectionMatrix()
-      #      const
-      address = self.uglySide.call(
-          'ritual_ZNK13QSGRenderNode11RenderState16projectionMatrixEv',
-      )
-      from ..QtGui import QMatrix4x4
-      return QMatrix4x4._cuteAt(address)
 
+    @abstract
     def scissorRect(self) -> QRect:
       """
-      Calls Qt's 'QRect QSGRenderNode::RenderState::scissorRect() const'.
+      Qt's 'QRect QSGRenderNode::RenderState::scissorRect() const', an
+      abstract method: a class built on QSGRenderNode.RenderState writes it,
+      and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+      class that leaves it unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#scissorRect
@@ -252,53 +252,50 @@ class QSGRenderNode(QSGNode):
       QRect
         A new cute QRect around the copy Qt gave back. Python owns it.
       """
-      #  QRect QSGRenderNode::RenderState::scissorRect() const
-      address = self.uglySide.call(
-          'ritual_ZNK13QSGRenderNode11RenderState11scissorRectEv',
-      )
-      from ..QtCore import QRect
-      return QRect._cuteOwning(address)
 
+    @abstract
     def scissorEnabled(self) -> bool:
       """
-      Calls Qt's 'bool QSGRenderNode::RenderState::scissorEnabled() const'.
+      Qt's 'bool QSGRenderNode::RenderState::scissorEnabled() const', an
+      abstract method: a class built on QSGRenderNode.RenderState writes it,
+      and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+      class that leaves it unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#scissorEnabled
       """
-      #  bool QSGRenderNode::RenderState::scissorEnabled() const
-      return self.uglySide.call(
-          'ritual_ZNK13QSGRenderNode11RenderState14scissorEnabledEv',
-      )
 
+    @abstract
     def stencilValue(self) -> int:
       """
-      Calls Qt's 'int QSGRenderNode::RenderState::stencilValue() const'.
+      Qt's 'int QSGRenderNode::RenderState::stencilValue() const', an
+      abstract method: a class built on QSGRenderNode.RenderState writes it,
+      and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+      class that leaves it unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#stencilValue
       """
-      #  int QSGRenderNode::RenderState::stencilValue() const
-      return self.uglySide.call(
-          'ritual_ZNK13QSGRenderNode11RenderState12stencilValueEv',
-      )
 
+    @abstract
     def stencilEnabled(self) -> bool:
       """
-      Calls Qt's 'bool QSGRenderNode::RenderState::stencilEnabled() const'.
+      Qt's 'bool QSGRenderNode::RenderState::stencilEnabled() const', an
+      abstract method: a class built on QSGRenderNode.RenderState writes it,
+      and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+      class that leaves it unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#stencilEnabled
       """
-      #  bool QSGRenderNode::RenderState::stencilEnabled() const
-      return self.uglySide.call(
-          'ritual_ZNK13QSGRenderNode11RenderState14stencilEnabledEv',
-      )
 
+    @abstract
     def clipRegion(self) -> Optional[QRegion]:
       """
-      Calls Qt's 'const QRegion *QSGRenderNode::RenderState::clipRegion()
-      const'.
+      Qt's 'const QRegion *QSGRenderNode::RenderState::clipRegion() const',
+      an abstract method: a class built on QSGRenderNode.RenderState writes
+      it, and Qt calls what it wrote. worktoy's '@abstract' makes no object
+      of a class that leaves it unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#clipRegion
@@ -310,12 +307,6 @@ class QSGRenderNode(QSGNode):
         The cute object standing for what Qt gave back. None when Qt gave
         back no object.
       """
-      #  const QRegion *QSGRenderNode::RenderState::clipRegion() const
-      address = self.uglySide.call(
-          'ritual_ZNK13QSGRenderNode11RenderState10clipRegionEv',
-      )
-      from ..QtGui import QRegion
-      return QRegion._cuteAt(address)
 
     @overload(str)
     @overload(NoneType)
@@ -747,9 +738,13 @@ class QSGRenderNode(QSGNode):
 
   @overload(RenderState)
   @overload(NoneType)
+  @abstract
   def render(self, state: Optional[RenderState]) -> None:
     """
-    Calls Qt's 'void QSGRenderNode::render(const RenderState *state)'.
+    Qt's 'void QSGRenderNode::render(const RenderState *state)', an abstract
+    method: a class built on QSGRenderNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrendernode.html#render
 
@@ -760,11 +755,6 @@ class QSGRenderNode(QSGNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGRenderNode::render(const RenderState *state)
-    self.uglySide.call(
-        'ritual_ZN13QSGRenderNode6renderEPKNS_11RenderStateE',
-        self._addressOf(state),
-    )
 
   def releaseResources(self) -> None:
     """

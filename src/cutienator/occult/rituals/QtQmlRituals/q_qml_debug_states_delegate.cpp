@@ -18,31 +18,55 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if !(!QT_CONFIG(qml_debug))
-typedef bool (*CuteQQmlDebugStatesDelegateCall0)(const void *, QObject *, const QString *, const QVariant *, bool, int *);
+typedef void (*CuteQQmlDebugStatesDelegateCall0)(const void *, bool, const QList<QPointer<QObject>> *, int *);
 #endif  // !(!QT_CONFIG(qml_debug))
 #if !(!QT_CONFIG(qml_debug))
-typedef void (*CuteQQmlDebugStatesDelegateCall1)(const void *, QObject *, const QString *, int *);
+typedef bool (*CuteQQmlDebugStatesDelegateCall1)(const void *, QObject *, const QString *, const QVariant *, bool, int *);
+#endif  // !(!QT_CONFIG(qml_debug))
+#if !(!QT_CONFIG(qml_debug))
+typedef void (*CuteQQmlDebugStatesDelegateCall2)(const void *, QObject *, const QString *, int *);
 #endif  // !(!QT_CONFIG(qml_debug))
 class CuteQQmlDebugStatesDelegate : public QQmlDebugStatesDelegate {
 public:
   using QQmlDebugStatesDelegate::QQmlDebugStatesDelegate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
 #if !(!QT_CONFIG(qml_debug))
-    if (!std::strcmp(key, "_ZN23QQmlDebugStatesDelegate28setBindingForInvalidPropertyEP7QObjectRK7QStringRK8QVariantb")) {
+    if (!std::strcmp(key, "_ZN23QQmlDebugStatesDelegate15buildStatesListEbRK5QListI8QPointerI7QObjectEE")) {
       taken[0] = call;
       return true;
     }
 #endif  // !(!QT_CONFIG(qml_debug))
 #if !(!QT_CONFIG(qml_debug))
-    if (!std::strcmp(key, "_ZN23QQmlDebugStatesDelegate30resetBindingForInvalidPropertyEP7QObjectRK7QString")) {
+    if (!std::strcmp(key, "_ZN23QQmlDebugStatesDelegate28setBindingForInvalidPropertyEP7QObjectRK7QStringRK8QVariantb")) {
       taken[1] = call;
+      return true;
+    }
+#endif  // !(!QT_CONFIG(qml_debug))
+#if !(!QT_CONFIG(qml_debug))
+    if (!std::strcmp(key, "_ZN23QQmlDebugStatesDelegate30resetBindingForInvalidPropertyEP7QObjectRK7QString")) {
+      taken[2] = call;
       return true;
     }
 #endif  // !(!QT_CONFIG(qml_debug))
     return false;
   }
+
+#if !(!QT_CONFIG(qml_debug))
+  //  void QQmlDebugStatesDelegate::buildStatesList(bool cleanList, const
+  //      QList<QPointer<QObject>> &instances)
+  void buildStatesList(
+      bool cleanList,
+      const QList<QPointer<QObject>> &instances) override {
+    if (taken[0]) {
+      int handled = 0;
+      CuteQQmlDebugStatesDelegateCall0 call = reinterpret_cast<CuteQQmlDebugStatesDelegateCall0>(taken[0]);
+      call(this, cleanList, &instances, &handled);
+      if (handled) return;
+    }
+  }
+#endif  // !(!QT_CONFIG(qml_debug))
 
 #if !(!QT_CONFIG(qml_debug))
   //  bool QQmlDebugStatesDelegate::setBindingForInvalidProperty(QObject
@@ -53,13 +77,13 @@ public:
       const QString &propertyName,
       const QVariant &expression,
       bool isLiteralValue) override {
-    if (taken[0]) {
+    if (taken[1]) {
       int handled = 0;
-      CuteQQmlDebugStatesDelegateCall0 call = reinterpret_cast<CuteQQmlDebugStatesDelegateCall0>(taken[0]);
+      CuteQQmlDebugStatesDelegateCall1 call = reinterpret_cast<CuteQQmlDebugStatesDelegateCall1>(taken[1]);
       bool given = call(this, object, &propertyName, &expression, isLiteralValue, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 #endif  // !(!QT_CONFIG(qml_debug))
 
@@ -69,9 +93,9 @@ public:
   void resetBindingForInvalidProperty(
       QObject *object,
       const QString &propertyName) override {
-    if (taken[1]) {
+    if (taken[2]) {
       int handled = 0;
-      CuteQQmlDebugStatesDelegateCall1 call = reinterpret_cast<CuteQQmlDebugStatesDelegateCall1>(taken[1]);
+      CuteQQmlDebugStatesDelegateCall2 call = reinterpret_cast<CuteQQmlDebugStatesDelegateCall2>(taken[2]);
       call(this, object, &propertyName, &handled);
       if (handled) return;
     }

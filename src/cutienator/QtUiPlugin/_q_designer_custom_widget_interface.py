@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -169,9 +169,13 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QDesignerCustomWidgetInterface::name() const'.
+    Qt's 'QString QDesignerCustomWidgetInterface::name() const', an abstract
+    method: a class built on QDesignerCustomWidgetInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercustomwidgetinterface.html#name
@@ -182,14 +186,14 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerCustomWidgetInterface::name() const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerCustomWidgetInterface4nameEv',
-    )
 
+  @abstract
   def group(self) -> str:
     """
-    Calls Qt's 'QString QDesignerCustomWidgetInterface::group() const'.
+    Qt's 'QString QDesignerCustomWidgetInterface::group() const', an abstract
+    method: a class built on QDesignerCustomWidgetInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercustomwidgetinterface.html#group
@@ -200,14 +204,14 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerCustomWidgetInterface::group() const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerCustomWidgetInterface5groupEv',
-    )
 
+  @abstract
   def toolTip(self) -> str:
     """
-    Calls Qt's 'QString QDesignerCustomWidgetInterface::toolTip() const'.
+    Qt's 'QString QDesignerCustomWidgetInterface::toolTip() const', an
+    abstract method: a class built on QDesignerCustomWidgetInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercustomwidgetinterface.html#toolTip
@@ -218,14 +222,14 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerCustomWidgetInterface::toolTip() const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerCustomWidgetInterface7toolTipEv',
-    )
 
+  @abstract
   def whatsThis(self) -> str:
     """
-    Calls Qt's 'QString QDesignerCustomWidgetInterface::whatsThis() const'.
+    Qt's 'QString QDesignerCustomWidgetInterface::whatsThis() const', an
+    abstract method: a class built on QDesignerCustomWidgetInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercustomwidgetinterface.html#whatsThis
@@ -236,14 +240,14 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerCustomWidgetInterface::whatsThis() const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerCustomWidgetInterface9whatsThisEv',
-    )
 
+  @abstract
   def includeFile(self) -> str:
     """
-    Calls Qt's 'QString QDesignerCustomWidgetInterface::includeFile() const'.
+    Qt's 'QString QDesignerCustomWidgetInterface::includeFile() const', an
+    abstract method: a class built on QDesignerCustomWidgetInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercustomwidgetinterface.html#includeFile
@@ -254,14 +258,14 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerCustomWidgetInterface::includeFile() const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerCustomWidgetInterface11includeFileEv',
-    )
 
+  @abstract
   def icon(self) -> QIcon:
     """
-    Calls Qt's 'QIcon QDesignerCustomWidgetInterface::icon() const'.
+    Qt's 'QIcon QDesignerCustomWidgetInterface::icon() const', an abstract
+    method: a class built on QDesignerCustomWidgetInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercustomwidgetinterface.html#icon
@@ -272,24 +276,18 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
     QIcon
       A new cute QIcon around the copy Qt gave back. Python owns it.
     """
-    #  QIcon QDesignerCustomWidgetInterface::icon() const
-    address = self.uglySide.call(
-        'ritual_ZNK30QDesignerCustomWidgetInterface4iconEv',
-    )
-    from ..QtGui import QIcon
-    return QIcon._cuteOwning(address)
 
+  @abstract
   def isContainer(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerCustomWidgetInterface::isContainer() const'.
+    Qt's 'bool QDesignerCustomWidgetInterface::isContainer() const', an
+    abstract method: a class built on QDesignerCustomWidgetInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercustomwidgetinterface.html#isContainer
     """
-    #  bool QDesignerCustomWidgetInterface::isContainer() const
-    return self.uglySide.call(
-        'ritual_ZNK30QDesignerCustomWidgetInterface11isContainerEv',
-    )
 
   def isInitialized(self) -> bool:
     """
@@ -398,10 +396,14 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def createWidget(self, parent: Optional[QWidget]) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *QDesignerCustomWidgetInterface::createWidget(QWidget
-    *parent)'.
+    Qt's 'QWidget *QDesignerCustomWidgetInterface::createWidget(QWidget
+    *parent)', an abstract method: a class built on
+    QDesignerCustomWidgetInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercustomwidgetinterface.html#createWidget
@@ -420,13 +422,6 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerCustomWidgetInterface::createWidget(QWidget *parent)
-    address = self.uglySide.call(
-        'ritual_ZN30QDesignerCustomWidgetInterface12createWidgetEP7QWidget',
-        self._addressOf(parent),
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
 
   @overload(QDesignerFormEditorInterface)
   @overload(NoneType)

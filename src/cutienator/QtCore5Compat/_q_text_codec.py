@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -725,9 +725,12 @@ class QTextCodec(QStringConverterBase):
     from . import QTextEncoder
     return QTextEncoder._cuteAt(address)
 
+  @abstract
   def name(self) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QTextCodec::name() const'.
+    Qt's 'QByteArray QTextCodec::name() const', an abstract method: a class
+    built on QTextCodec writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextcodec.html#name
 
@@ -737,10 +740,6 @@ class QTextCodec(QStringConverterBase):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QTextCodec::name() const
-    address = self.uglySide.call('ritual_ZNK10QTextCodec4nameEv')
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   def aliases(self) -> QList[QByteArray]:
     """
@@ -759,14 +758,15 @@ class QTextCodec(QStringConverterBase):
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
+  @abstract
   def mibEnum(self) -> int:
     """
-    Calls Qt's 'int QTextCodec::mibEnum() const'.
+    Qt's 'int QTextCodec::mibEnum() const', an abstract method: a class built
+    on QTextCodec writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextcodec.html#mibEnum
     """
-    #  int QTextCodec::mibEnum() const
-    return self.uglySide.call('ritual_ZNK10QTextCodec7mibEnumEv')
 
   @overload(bytes, int)
   @overload(bytes, NoneType)
@@ -807,6 +807,7 @@ class QTextCodec(QStringConverterBase):
   @overload(QChar, int, NoneType)
   @overload(NoneType, int, int)
   @overload(NoneType, int, NoneType)
+  @abstract
   def convertFromUnicode(
       self,
       in_: Optional[QChar],
@@ -814,8 +815,10 @@ class QTextCodec(QStringConverterBase):
       state: Optional[int],
   ) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QTextCodec::convertFromUnicode(const QChar *in,
-    int length, ConverterState *state) const'.
+    Qt's 'QByteArray QTextCodec::convertFromUnicode(const QChar *in, int
+    length, ConverterState *state) const', an abstract method: a class built
+    on QTextCodec writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextcodec.html#convertFromUnicode
 
@@ -840,15 +843,6 @@ class QTextCodec(QStringConverterBase):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QTextCodec::convertFromUnicode(const QChar *in, int length,
-    #      ConverterState *state) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringCon'
-        'verterBase5StateE',
-        self._addressOf(in_), length, state,
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

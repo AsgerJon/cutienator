@@ -294,10 +294,11 @@ class QLottiePrecompLayer(QLottieLayer):
       change: the change is seen in the object.
     """
     #  void QLottiePrecompLayer::render(QLottieRenderer &renderer) const
-    self.uglySide.call(
-        'ritual_ZNK19QLottiePrecompLayer6renderER15QLottieRenderer',
-        self._addressOf(renderer),
-    )
+    ritual = 'ritual_ZNK19QLottiePrecompLayer6renderER15QLottieRenderer'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QLottiePrecompLayer6renderER15QLottieRenderer')
+    self.uglySide.call(ritual, self._addressOf(renderer))
 
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:

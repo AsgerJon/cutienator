@@ -207,6 +207,9 @@
     "ritual_get_20QAbstractAxisPrivate9m_reverse": ["bool", "address"],
     "ritual_set_20QAbstractAxisPrivate9m_reverse": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN20QAbstractAxisPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve": [
+      "nothing", "address", "int", "int", "address"
     ]
   }
 }

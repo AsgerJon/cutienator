@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..QtCore import QList
@@ -143,11 +143,15 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
     return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)
+  @abstract
   def attributeValue(self, key: QAccessible.Attribute) -> QVariant:
     """
-    Calls Qt's 'QVariant
+    Qt's 'QVariant
     QAccessibleAttributesInterface::attributeValue(QAccessible::Attribute
-    key) const'.
+    key) const', an abstract method: a class built on
+    QAccessibleAttributesInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleattributesinterface.html#attributeValue
@@ -164,16 +168,6 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QAccessibleAttributesInterface::attributeValue(QAccessible::
-    #      Attribute key) const
-    address = self._callAs(
-        'QAccessibleAttributesInterface',
-        'ritual_ZNK30QAccessibleAttributesInterface14attributeValueEN11QAcc'
-        'essible9AttributeE',
-        key.value,
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

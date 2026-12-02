@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -199,6 +199,7 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
 
     @overload(str, str, int)
     @overload(str, str, NoneType)
+    @abstract
     def load(
         self,
         name: str,
@@ -206,8 +207,11 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
         errors: Optional[int],
     ) -> QByteArray:
       """
-      Calls Qt's 'QByteArray QScxmlCompiler::Loader::load(const QString
-      &name, const QString &baseDir, QStringList *errors)'.
+      Qt's 'QByteArray QScxmlCompiler::Loader::load(const QString &name,
+      const QString &baseDir, QStringList *errors)', an abstract method: a
+      class built on QScxmlCompiler.Loader writes it, and Qt calls what it
+      wrote. worktoy's '@abstract' makes no object of a class that leaves it
+      unwritten.
 
       Qt's own words: https://doc.qt.io/qt-6/qscxmlcompiler-loader.html#load
 
@@ -230,14 +234,6 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
       QByteArray
         A new cute QByteArray around the copy Qt gave back. Python owns it.
       """
-      #  QByteArray QScxmlCompiler::Loader::load(const QString &name, const
-      #      QString &baseDir, QStringList *errors)
-      address = self.uglySide.call(
-          'ritual_ZN14QScxmlCompiler6Loader4loadERK7QStringS3_P5QListIS1_E',
-          name, baseDir, errors,
-      )
-      from ..QtCore import QByteArray
-      return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

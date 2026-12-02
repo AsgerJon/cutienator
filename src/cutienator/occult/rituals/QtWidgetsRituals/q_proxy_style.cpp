@@ -81,41 +81,44 @@ typedef const QPalette * (*CuteQProxyStyleCall17)(const void *, int *);
 typedef void (*CuteQProxyStyleCall18)(const void *, QWidget *, int *);
 #endif  // !defined(QT_NO_STYLE_PROXY)
 #if !defined(QT_NO_STYLE_PROXY)
-typedef void (*CuteQProxyStyleCall19)(const void *, QApplication *, int *);
+typedef void (*CuteQProxyStyleCall19)(const void *, QPalette *, int *);
 #endif  // !defined(QT_NO_STYLE_PROXY)
 #if !defined(QT_NO_STYLE_PROXY)
-typedef void (*CuteQProxyStyleCall20)(const void *, QWidget *, int *);
+typedef void (*CuteQProxyStyleCall20)(const void *, QApplication *, int *);
 #endif  // !defined(QT_NO_STYLE_PROXY)
 #if !defined(QT_NO_STYLE_PROXY)
-typedef void (*CuteQProxyStyleCall21)(const void *, QApplication *, int *);
+typedef void (*CuteQProxyStyleCall21)(const void *, QWidget *, int *);
+#endif  // !defined(QT_NO_STYLE_PROXY)
+#if !defined(QT_NO_STYLE_PROXY)
+typedef void (*CuteQProxyStyleCall22)(const void *, QApplication *, int *);
 #endif  // !defined(QT_NO_STYLE_PROXY)
 #if !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_STYLE_PROXY)
-typedef bool (*CuteQProxyStyleCall22)(const void *, QEvent *, int *);
+typedef bool (*CuteQProxyStyleCall23)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_STYLE_PROXY)
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQProxyStyleCall23)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQProxyStyleCall24)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQProxyStyleCall24)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQProxyStyleCall25)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQProxyStyleCall25)(const void *, QChildEvent *, int *);
+typedef void (*CuteQProxyStyleCall26)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQProxyStyleCall26)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQProxyStyleCall27)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQProxyStyleCall27)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQProxyStyleCall28)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQProxyStyleCall29)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQProxyStyle : public QProxyStyle {
 public:
   using QProxyStyle::QProxyStyle;
-  void *taken[29] = {};
+  void *taken[30] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_STYLE_PROXY)
@@ -233,64 +236,70 @@ public:
     }
 #endif  // !defined(QT_NO_STYLE_PROXY)
 #if !defined(QT_NO_STYLE_PROXY)
-    if (!std::strcmp(key, "_ZN6QStyle6polishEP12QApplication")) {
+    if (!std::strcmp(key, "_ZN6QStyle6polishER8QPalette")) {
       taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_STYLE_PROXY)
 #if !defined(QT_NO_STYLE_PROXY)
-    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP7QWidget")) {
+    if (!std::strcmp(key, "_ZN6QStyle6polishEP12QApplication")) {
       taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_STYLE_PROXY)
 #if !defined(QT_NO_STYLE_PROXY)
-    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP12QApplication")) {
+    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP7QWidget")) {
       taken[21] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_STYLE_PROXY)
+#if !defined(QT_NO_STYLE_PROXY)
+    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP12QApplication")) {
+      taken[22] = call;
       return true;
     }
 #endif  // !defined(QT_NO_STYLE_PROXY)
 #if !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_STYLE_PROXY)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[22] = call;
+      taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_STYLE_PROXY)
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[23] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[24] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[25] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[26] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[28] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[29] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -638,11 +647,24 @@ public:
 #endif  // !defined(QT_NO_STYLE_PROXY)
 
 #if !defined(QT_NO_STYLE_PROXY)
-  //  void QProxyStyle::polish(QApplication *app)
-  void polish(QApplication *app) override {
+  //  void QProxyStyle::polish(QPalette &pal)
+  void polish(QPalette &pal) override {
     if (taken[19]) {
       int handled = 0;
       CuteQProxyStyleCall19 call = reinterpret_cast<CuteQProxyStyleCall19>(taken[19]);
+      call(this, &pal, &handled);
+      if (handled) return;
+    }
+    QProxyStyle::polish(pal);
+  }
+#endif  // !defined(QT_NO_STYLE_PROXY)
+
+#if !defined(QT_NO_STYLE_PROXY)
+  //  void QProxyStyle::polish(QApplication *app)
+  void polish(QApplication *app) override {
+    if (taken[20]) {
+      int handled = 0;
+      CuteQProxyStyleCall20 call = reinterpret_cast<CuteQProxyStyleCall20>(taken[20]);
       call(this, app, &handled);
       if (handled) return;
     }
@@ -653,9 +675,9 @@ public:
 #if !defined(QT_NO_STYLE_PROXY)
   //  void QProxyStyle::unpolish(QWidget *widget)
   void unpolish(QWidget *widget) override {
-    if (taken[20]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQProxyStyleCall20 call = reinterpret_cast<CuteQProxyStyleCall20>(taken[20]);
+      CuteQProxyStyleCall21 call = reinterpret_cast<CuteQProxyStyleCall21>(taken[21]);
       call(this, widget, &handled);
       if (handled) return;
     }
@@ -666,9 +688,9 @@ public:
 #if !defined(QT_NO_STYLE_PROXY)
   //  void QProxyStyle::unpolish(QApplication *app)
   void unpolish(QApplication *app) override {
-    if (taken[21]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQProxyStyleCall21 call = reinterpret_cast<CuteQProxyStyleCall21>(taken[21]);
+      CuteQProxyStyleCall22 call = reinterpret_cast<CuteQProxyStyleCall22>(taken[22]);
       call(this, app, &handled);
       if (handled) return;
     }
@@ -680,9 +702,9 @@ public:
 #if !defined(QT_NO_STYLE_PROXY)
   //  bool QProxyStyle::event(QEvent *e)
   bool event(QEvent *e) override {
-    if (taken[22]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQProxyStyleCall22 call = reinterpret_cast<CuteQProxyStyleCall22>(taken[22]);
+      CuteQProxyStyleCall23 call = reinterpret_cast<CuteQProxyStyleCall23>(taken[23]);
       bool given = call(this, e, &handled);
       if (handled) return given;
     }
@@ -694,9 +716,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[23]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQProxyStyleCall23 call = reinterpret_cast<CuteQProxyStyleCall23>(taken[23]);
+      CuteQProxyStyleCall24 call = reinterpret_cast<CuteQProxyStyleCall24>(taken[24]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -707,9 +729,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[24]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQProxyStyleCall24 call = reinterpret_cast<CuteQProxyStyleCall24>(taken[24]);
+      CuteQProxyStyleCall25 call = reinterpret_cast<CuteQProxyStyleCall25>(taken[25]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -720,9 +742,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[25]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQProxyStyleCall25 call = reinterpret_cast<CuteQProxyStyleCall25>(taken[25]);
+      CuteQProxyStyleCall26 call = reinterpret_cast<CuteQProxyStyleCall26>(taken[26]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -733,9 +755,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[26]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQProxyStyleCall26 call = reinterpret_cast<CuteQProxyStyleCall26>(taken[26]);
+      CuteQProxyStyleCall27 call = reinterpret_cast<CuteQProxyStyleCall27>(taken[27]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -746,9 +768,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[27]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQProxyStyleCall27 call = reinterpret_cast<CuteQProxyStyleCall27>(taken[27]);
+      CuteQProxyStyleCall28 call = reinterpret_cast<CuteQProxyStyleCall28>(taken[28]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -759,9 +781,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[28]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQProxyStyleCall28 call = reinterpret_cast<CuteQProxyStyleCall28>(taken[28]);
+      CuteQProxyStyleCall29 call = reinterpret_cast<CuteQProxyStyleCall29>(taken[29]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1419,6 +1441,22 @@ bool ritual_own_ZN11QProxyStyle5eventEP6QEvent(
     QProxyStyle *self,
     QEvent *e) {
   return static_cast<OwnQProxyStyle *>(self)->OwnQProxyStyle::event(e);
+}
+
+#endif  // !defined(QT_NO_STYLE_PROXY)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_STYLE_PROXY)
+
+//  void QProxyStyle::polish(QPalette &pal)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN11QProxyStyle6polishER8QPalette(
+    QProxyStyle *self,
+    QPalette *pal) {
+  self->QProxyStyle::polish(*pal);
 }
 
 #endif  // !defined(QT_NO_STYLE_PROXY)

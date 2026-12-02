@@ -58,6 +58,12 @@
     "ritual_own_ZNK8QSpinBox13valueFromTextERK7QString": [
       "int", "address", "text"
     ],
-    "ritual_own_ZNK8QSpinBox13textFromValueEi": ["text", "address", "int"]
+    "ritual_own_ZNK8QSpinBox13textFromValueEi": ["text", "address", "int"],
+    "ritual_own_ZNK8QSpinBox8validateER7QStringRi": [
+      "int", "address", "address", "address"
+    ],
+    "ritual_own_ZNK8QSpinBox5fixupER7QString": [
+      "nothing", "address", "address"
+    ]
   }
 }

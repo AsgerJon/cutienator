@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -400,10 +400,14 @@ class QDesignerIntegrationInterface(QObject):
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def containerWindow(self, widget: Optional[QWidget]) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget
-    *QDesignerIntegrationInterface::containerWindow(QWidget *widget) const'.
+    Qt's 'QWidget *QDesignerIntegrationInterface::containerWindow(QWidget
+    *widget) const', an abstract method: a class built on
+    QDesignerIntegrationInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html#containerWindow
@@ -422,19 +426,14 @@ class QDesignerIntegrationInterface(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerIntegrationInterface::containerWindow(QWidget
-    #      *widget) const
-    address = self.uglySide.call(
-        'ritual_ZNK29QDesignerIntegrationInterface15containerWindowEP7QWidg'
-        'et',
-        self._addressOf(widget),
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
 
+  @abstract
   def headerSuffix(self) -> str:
     """
-    Calls Qt's 'QString QDesignerIntegrationInterface::headerSuffix() const'.
+    Qt's 'QString QDesignerIntegrationInterface::headerSuffix() const', an
+    abstract method: a class built on QDesignerIntegrationInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html#headerSuffix
@@ -445,23 +444,18 @@ class QDesignerIntegrationInterface(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerIntegrationInterface::headerSuffix() const
-    return self.uglySide.call(
-        'ritual_ZNK29QDesignerIntegrationInterface12headerSuffixEv',
-    )
 
+  @abstract
   def isHeaderLowercase(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerIntegrationInterface::isHeaderLowercase()
-    const'.
+    Qt's 'bool QDesignerIntegrationInterface::isHeaderLowercase() const', an
+    abstract method: a class built on QDesignerIntegrationInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html
     """
-    #  bool QDesignerIntegrationInterface::isHeaderLowercase() const
-    return self.uglySide.call(
-        'ritual_ZNK29QDesignerIntegrationInterface17isHeaderLowercaseEv',
-    )
 
   def qtVersion(self) -> QVersionNumber:
     """
@@ -484,9 +478,13 @@ class QDesignerIntegrationInterface(QObject):
     from ..QtCore import QVersionNumber
     return QVersionNumber._cuteOwning(address)
 
+  @abstract
   def features(self) -> Feature:
     """
-    Calls Qt's 'Feature QDesignerIntegrationInterface::features() const'.
+    Qt's 'Feature QDesignerIntegrationInterface::features() const', an
+    abstract method: a class built on QDesignerIntegrationInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html#features
@@ -497,10 +495,6 @@ class QDesignerIntegrationInterface(QObject):
     Feature
       The value standing for the combination Qt gave back.
     """
-    #  Feature QDesignerIntegrationInterface::features() const
-    return QDesignerIntegrationInterface.Feature(self.uglySide.call(
-        'ritual_ZNK29QDesignerIntegrationInterface8featuresEv',
-    ))
 
   @overload(Feature)
   def hasFeature(self, f: Feature) -> bool:
@@ -524,10 +518,14 @@ class QDesignerIntegrationInterface(QObject):
         f.value,
     )
 
+  @abstract
   def resourceFileWatcherBehaviour(self) -> ResourceFileWatcherBehaviour:
     """
-    Calls Qt's 'ResourceFileWatcherBehaviour
-    QDesignerIntegrationInterface::resourceFileWatcherBehaviour() const'.
+    Qt's 'ResourceFileWatcherBehaviour
+    QDesignerIntegrationInterface::resourceFileWatcherBehaviour() const', an
+    abstract method: a class built on QDesignerIntegrationInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html
@@ -540,19 +538,14 @@ class QDesignerIntegrationInterface(QObject):
       no name it is the member without a name that
       'ResourceFileWatcherBehaviour(number)' gives.
     """
-    #  ResourceFileWatcherBehaviour
-    #      QDesignerIntegrationInterface::resourceFileWatcherBehaviour()
-    #      const
-    return QDesignerIntegrationInterface.ResourceFileWatcherBehaviour(
-        self.uglySide.call(
-            'ritual_ZNK29QDesignerIntegrationInterface28resourceFileWatcher'
-            'BehaviourEv',
-        ))
 
+  @abstract
   def contextHelpId(self) -> str:
     """
-    Calls Qt's 'QString QDesignerIntegrationInterface::contextHelpId()
-    const'.
+    Qt's 'QString QDesignerIntegrationInterface::contextHelpId() const', an
+    abstract method: a class built on QDesignerIntegrationInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html#contextHelpId
@@ -563,20 +556,20 @@ class QDesignerIntegrationInterface(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerIntegrationInterface::contextHelpId() const
-    return self.uglySide.call(
-        'ritual_ZNK29QDesignerIntegrationInterface13contextHelpIdEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def setHeaderSuffix(self, headerSuffix: str) -> None:
     """
-    Calls Qt's 'void QDesignerIntegrationInterface::setHeaderSuffix(const
-    QString &headerSuffix)'.
+    Qt's 'void QDesignerIntegrationInterface::setHeaderSuffix(const QString
+    &headerSuffix)', an abstract method: a class built on
+    QDesignerIntegrationInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html#setHeaderSuffix
@@ -587,19 +580,16 @@ class QDesignerIntegrationInterface(QObject):
     headerSuffix : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerIntegrationInterface::setHeaderSuffix(const QString
-    #      &headerSuffix)
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface15setHeaderSuffixERK7QStri'
-        'ng',
-        headerSuffix,
-    )
 
   @overload(bool)
+  @abstract
   def setHeaderLowercase(self, headerLowerCase: bool) -> None:
     """
-    Calls Qt's 'void QDesignerIntegrationInterface::setHeaderLowercase(bool
-    headerLowerCase)'.
+    Qt's 'void QDesignerIntegrationInterface::setHeaderLowercase(bool
+    headerLowerCase)', an abstract method: a class built on
+    QDesignerIntegrationInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html
@@ -610,12 +600,6 @@ class QDesignerIntegrationInterface(QObject):
     headerLowerCase : bool
       Passed on as it is.
     """
-    #  void QDesignerIntegrationInterface::setHeaderLowercase(bool
-    #      headerLowerCase)
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface18setHeaderLowercaseEb',
-        headerLowerCase,
-    )
 
   @overload(QVersionNumber)
   def setQtVersion(self, qtVersion: QVersionNumber) -> None:
@@ -642,14 +626,18 @@ class QDesignerIntegrationInterface(QObject):
     )
 
   @overload(ResourceFileWatcherBehaviour)
+  @abstract
   def setResourceFileWatcherBehaviour(
       self,
       behaviour: ResourceFileWatcherBehaviour,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QDesignerIntegrationInterface::setResourceFileWatcherBehaviour(
-    ResourceFileWatcherBehaviour behaviour)'.
+    ResourceFileWatcherBehaviour behaviour)', an abstract method: a class
+    built on QDesignerIntegrationInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html
@@ -660,18 +648,15 @@ class QDesignerIntegrationInterface(QObject):
     behaviour : ResourceFileWatcherBehaviour
       Passed on as its number.
     """
-    #  void QDesignerIntegrationInterface::setResourceFileWatcherBehaviour(
-    #      ResourceFileWatcherBehaviour behaviour)
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface31setResourceFileWatcherBe'
-        'haviourENS_28ResourceFileWatcherBehaviourE',
-        behaviour.value,
-    )
 
   @overload(Feature)
+  @abstract
   def setFeatures(self, f: Feature) -> None:
     """
-    Calls Qt's 'void QDesignerIntegrationInterface::setFeatures(Feature f)'.
+    Qt's 'void QDesignerIntegrationInterface::setFeatures(Feature f)', an
+    abstract method: a class built on QDesignerIntegrationInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html#setFeatures
@@ -682,12 +667,6 @@ class QDesignerIntegrationInterface(QObject):
     f : Feature
       Passed on as its number.
     """
-    #  void QDesignerIntegrationInterface::setFeatures(Feature f)
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface11setFeaturesE6QFlagsINS_1'
-        '1FeatureFlagEE',
-        f.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -760,16 +739,19 @@ class QDesignerIntegrationInterface(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def createResourceBrowser(
       self,
-      parent: Optional[QWidget] = None,
+      parent: Optional[QWidget],
   ) -> Optional[QDesignerResourceBrowserInterface]:
     """
-    Calls Qt's 'QDesignerResourceBrowserInterface
-    *QDesignerIntegrationInterface::createResourceBrowser(QWidget *parent)'.
+    Qt's 'QDesignerResourceBrowserInterface
+    *QDesignerIntegrationInterface::createResourceBrowser(QWidget *parent)',
+    an abstract method: a class built on QDesignerIntegrationInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html
@@ -779,7 +761,7 @@ class QDesignerIntegrationInterface(QObject):
 
     parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     Returns
     -------
@@ -788,16 +770,6 @@ class QDesignerIntegrationInterface(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QDesignerResourceBrowserInterface
-    #      *QDesignerIntegrationInterface::createResourceBrowser(QWidget
-    #      *parent)
-    address = self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface21createResourceBrowserEP7'
-        'QWidget',
-        self._addressOf(parent),
-    )
-    from . import QDesignerResourceBrowserInterface
-    return QDesignerResourceBrowserInterface._cuteAt(address)
 
   @overload(QDesignerFormWindowInterface, QObject, str, str)
   @overload(QDesignerFormWindowInterface, NoneType, str, str)
@@ -1105,6 +1077,7 @@ class QDesignerIntegrationInterface(QObject):
     )
 
   @overload(str, QVariant, bool)
+  @abstract
   def updateProperty(
       self,
       name: str,
@@ -1112,8 +1085,11 @@ class QDesignerIntegrationInterface(QObject):
       enableSubPropertyHandling: bool,
   ) -> None:
     """
-    Calls Qt's 'void QDesignerIntegrationInterface::updateProperty(const
-    QString &name, const QVariant &value, bool enableSubPropertyHandling)'.
+    Qt's 'void QDesignerIntegrationInterface::updateProperty(const QString
+    &name, const QVariant &value, bool enableSubPropertyHandling)', an
+    abstract method: a class built on QDesignerIntegrationInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html#updateProperty
@@ -1131,19 +1107,16 @@ class QDesignerIntegrationInterface(QObject):
     enableSubPropertyHandling : bool
       Passed on as it is.
     """
-    #  void QDesignerIntegrationInterface::updateProperty(const QString
-    #      &name, const QVariant &value, bool enableSubPropertyHandling)
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface14updatePropertyERK7QStrin'
-        'gRK8QVariantb',
-        name, self._valueOf(value), enableSubPropertyHandling,
-    )
 
   @overload(str, QVariant)
+  @abstract
   def updateProperty(self, name: str, value: QVariant) -> None:
     """
-    Calls Qt's 'void QDesignerIntegrationInterface::updateProperty(const
-    QString &name, const QVariant &value)'.
+    Qt's 'void QDesignerIntegrationInterface::updateProperty(const QString
+    &name, const QVariant &value)', an abstract method: a class built on
+    QDesignerIntegrationInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html#updateProperty
@@ -1158,19 +1131,16 @@ class QDesignerIntegrationInterface(QObject):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QDesignerIntegrationInterface::updateProperty(const QString
-    #      &name, const QVariant &value)
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface14updatePropertyERK7QStrin'
-        'gRK8QVariant',
-        name, self._valueOf(value),
-    )
 
   @overload(str)
+  @abstract
   def resetProperty(self, name: str) -> None:
     """
-    Calls Qt's 'void QDesignerIntegrationInterface::resetProperty(const
-    QString &name)'.
+    Qt's 'void QDesignerIntegrationInterface::resetProperty(const QString
+    &name)', an abstract method: a class built on
+    QDesignerIntegrationInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html#resetProperty
@@ -1181,17 +1151,16 @@ class QDesignerIntegrationInterface(QObject):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerIntegrationInterface::resetProperty(const QString &name)
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface13resetPropertyERK7QString',
-        name,
-    )
 
   @overload(str, QVariant)
+  @abstract
   def addDynamicProperty(self, name: str, value: QVariant) -> None:
     """
-    Calls Qt's 'void QDesignerIntegrationInterface::addDynamicProperty(const
-    QString &name, const QVariant &value)'.
+    Qt's 'void QDesignerIntegrationInterface::addDynamicProperty(const
+    QString &name, const QVariant &value)', an abstract method: a class built
+    on QDesignerIntegrationInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html
@@ -1206,20 +1175,16 @@ class QDesignerIntegrationInterface(QObject):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QDesignerIntegrationInterface::addDynamicProperty(const QString
-    #      &name, const QVariant &value)
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface18addDynamicPropertyERK7QS'
-        'tringRK8QVariant',
-        name, self._valueOf(value),
-    )
 
   @overload(str)
+  @abstract
   def removeDynamicProperty(self, name: str) -> None:
     """
-    Calls Qt's 'void
-    QDesignerIntegrationInterface::removeDynamicProperty(const QString
-    &name)'.
+    Qt's 'void QDesignerIntegrationInterface::removeDynamicProperty(const
+    QString &name)', an abstract method: a class built on
+    QDesignerIntegrationInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html
@@ -1230,23 +1195,20 @@ class QDesignerIntegrationInterface(QObject):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerIntegrationInterface::removeDynamicProperty(const
-    #      QString &name)
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface21removeDynamicPropertyERK'
-        '7QString',
-        name,
-    )
 
   @overload(QDesignerFormWindowInterface)
   @overload(NoneType)
+  @abstract
   def updateActiveFormWindow(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
   ) -> None:
     """
-    Calls Qt's 'void QDesignerIntegrationInterface::updateActiveFormWindow(
-    QDesignerFormWindowInterface *formWindow)'.
+    Qt's 'void QDesignerIntegrationInterface::updateActiveFormWindow(
+    QDesignerFormWindowInterface *formWindow)', an abstract method: a class
+    built on QDesignerIntegrationInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html
@@ -1258,23 +1220,20 @@ class QDesignerIntegrationInterface(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerIntegrationInterface::updateActiveFormWindow(
-    #      QDesignerFormWindowInterface *formWindow)
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface22updateActiveFormWindowEP'
-        '28QDesignerFormWindowInterface',
-        self._addressOf(formWindow),
-    )
 
   @overload(QDesignerFormWindowInterface)
   @overload(NoneType)
+  @abstract
   def setupFormWindow(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
   ) -> None:
     """
-    Calls Qt's 'void QDesignerIntegrationInterface::setupFormWindow(
-    QDesignerFormWindowInterface *formWindow)'.
+    Qt's 'void QDesignerIntegrationInterface::setupFormWindow(
+    QDesignerFormWindowInterface *formWindow)', an abstract method: a class
+    built on QDesignerIntegrationInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html#setupFormWindow
@@ -1286,36 +1245,27 @@ class QDesignerIntegrationInterface(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerIntegrationInterface::setupFormWindow(
-    #      QDesignerFormWindowInterface *formWindow)
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface15setupFormWindowEP28QDesi'
-        'gnerFormWindowInterface',
-        self._addressOf(formWindow),
-    )
 
+  @abstract
   def updateSelection(self) -> None:
     """
-    Calls Qt's 'void QDesignerIntegrationInterface::updateSelection()'.
+    Qt's 'void QDesignerIntegrationInterface::updateSelection()', an abstract
+    method: a class built on QDesignerIntegrationInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html#updateSelection
     """
-    #  void QDesignerIntegrationInterface::updateSelection()
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface15updateSelectionEv',
-    )
 
+  @abstract
   def updateCustomWidgetPlugins(self) -> None:
     """
-    Calls Qt's 'void
-    QDesignerIntegrationInterface::updateCustomWidgetPlugins()'.
+    Qt's 'void QDesignerIntegrationInterface::updateCustomWidgetPlugins()',
+    an abstract method: a class built on QDesignerIntegrationInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerintegrationinterface.html
     """
-    #  void QDesignerIntegrationInterface::updateCustomWidgetPlugins()
-    self.uglySide.call(
-        'ritual_ZN29QDesignerIntegrationInterface25updateCustomWidgetPlugin'
-        'sEv',
-    )

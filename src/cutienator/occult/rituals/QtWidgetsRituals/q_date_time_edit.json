@@ -207,6 +207,12 @@
     ],
     "ritual_own_ZNK13QDateTimeEdit15initStyleOptionEP19QStyleOptionSpinBox": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK13QDateTimeEdit8validateER7QStringRi": [
+      "int", "address", "address", "address"
+    ],
+    "ritual_own_ZNK13QDateTimeEdit5fixupER7QString": [
+      "nothing", "address", "address"
     ]
   }
 }

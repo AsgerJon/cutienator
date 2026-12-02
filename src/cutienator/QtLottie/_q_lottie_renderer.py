@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -466,29 +466,34 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def saveState(self) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::saveState()'.
+    Qt's 'void QLottieRenderer::saveState()', an abstract method: a class
+    built on QLottieRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#saveState
     """
-    #  void QLottieRenderer::saveState()
-    self.uglySide.call('ritual_ZN15QLottieRenderer9saveStateEv')
 
+  @abstract
   def restoreState(self) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::restoreState()'.
+    Qt's 'void QLottieRenderer::restoreState()', an abstract method: a class
+    built on QLottieRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#restoreState
     """
-    #  void QLottieRenderer::restoreState()
-    self.uglySide.call('ritual_ZN15QLottieRenderer12restoreStateEv')
 
   @overload(QLottiePrecomposition)
+  @abstract
   def render(self, precomp: QLottiePrecomposition) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottiePrecomposition
-    &precomp)'.
+    Qt's 'void QLottieRenderer::render(const QLottiePrecomposition
+    &precomp)', an abstract method: a class built on QLottieRenderer writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -499,17 +504,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottiePrecomposition, which
       stays Python's own.
     """
-    #  void QLottieRenderer::render(const QLottiePrecomposition &precomp)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK21QLottiePrecomposition',
-        self._valueOf(precomp),
-    )
 
   @overload(QLottieSolidLayer)
+  @abstract
   def render(self, layer: QLottieSolidLayer) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieSolidLayer
-    &layer)'.
+    Qt's 'void QLottieRenderer::render(const QLottieSolidLayer &layer)', an
+    abstract method: a class built on QLottieRenderer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -520,11 +523,6 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieSolidLayer, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieSolidLayer &layer)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK17QLottieSolidLayer',
-        self._valueOf(layer),
-    )
 
   @overload(QLottieTextLayer)
   def render(self, a0: QLottieTextLayer) -> None:
@@ -547,9 +545,13 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(ritual, self._valueOf(a0))
 
   @overload(QLottieLayer)
+  @abstract
   def render(self, layer: QLottieLayer) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieLayer &layer)'.
+    Qt's 'void QLottieRenderer::render(const QLottieLayer &layer)', an
+    abstract method: a class built on QLottieRenderer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -560,11 +562,6 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieLayer, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieLayer &layer)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK12QLottieLayer',
-        self._valueOf(layer),
-    )
 
   @overload(QLottieGroup)
   def render(self, a0: QLottieGroup) -> None:
@@ -587,9 +584,13 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(ritual, self._valueOf(a0))
 
   @overload(QLottieRect)
+  @abstract
   def render(self, rect: QLottieRect) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieRect &rect)'.
+    Qt's 'void QLottieRenderer::render(const QLottieRect &rect)', an abstract
+    method: a class built on QLottieRenderer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -600,16 +601,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieRect, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieRect &rect)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK11QLottieRect',
-        self._valueOf(rect),
-    )
 
   @overload(QLottieEllipse)
+  @abstract
   def render(self, ellipse: QLottieEllipse) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieEllipse &ellipse)'.
+    Qt's 'void QLottieRenderer::render(const QLottieEllipse &ellipse)', an
+    abstract method: a class built on QLottieRenderer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -620,16 +620,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieEllipse, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieEllipse &ellipse)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK14QLottieEllipse',
-        self._valueOf(ellipse),
-    )
 
   @overload(QLottiePolyStar)
+  @abstract
   def render(self, star: QLottiePolyStar) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottiePolyStar &star)'.
+    Qt's 'void QLottieRenderer::render(const QLottiePolyStar &star)', an
+    abstract method: a class built on QLottieRenderer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -640,16 +639,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottiePolyStar, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottiePolyStar &star)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK15QLottiePolyStar',
-        self._valueOf(star),
-    )
 
   @overload(QLottieRound)
+  @abstract
   def render(self, round: QLottieRound) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieRound &round)'.
+    Qt's 'void QLottieRenderer::render(const QLottieRound &round)', an
+    abstract method: a class built on QLottieRenderer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -660,16 +658,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieRound, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieRound &round)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK12QLottieRound',
-        self._valueOf(round),
-    )
 
   @overload(QLottieFill)
+  @abstract
   def render(self, fill: QLottieFill) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieFill &fill)'.
+    Qt's 'void QLottieRenderer::render(const QLottieFill &fill)', an abstract
+    method: a class built on QLottieRenderer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -680,16 +677,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieFill, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieFill &fill)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK11QLottieFill',
-        self._valueOf(fill),
-    )
 
   @overload(QLottieGFill)
+  @abstract
   def render(self, fill: QLottieGFill) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieGFill &fill)'.
+    Qt's 'void QLottieRenderer::render(const QLottieGFill &fill)', an
+    abstract method: a class built on QLottieRenderer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -700,16 +696,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieGFill, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieGFill &fill)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK12QLottieGFill',
-        self._valueOf(fill),
-    )
 
   @overload(QLottieImage)
+  @abstract
   def render(self, image: QLottieImage) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieImage &image)'.
+    Qt's 'void QLottieRenderer::render(const QLottieImage &image)', an
+    abstract method: a class built on QLottieRenderer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -720,16 +715,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieImage, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieImage &image)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK12QLottieImage',
-        self._valueOf(image),
-    )
 
   @overload(QLottieStroke)
+  @abstract
   def render(self, stroke: QLottieStroke) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieStroke &stroke)'.
+    Qt's 'void QLottieRenderer::render(const QLottieStroke &stroke)', an
+    abstract method: a class built on QLottieRenderer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -740,17 +734,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieStroke, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieStroke &stroke)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK13QLottieStroke',
-        self._valueOf(stroke),
-    )
 
   @overload(QLottieShapeTransform)
+  @abstract
   def render(self, trans: QLottieShapeTransform) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieShapeTransform
-    &trans)'.
+    Qt's 'void QLottieRenderer::render(const QLottieShapeTransform &trans)',
+    an abstract method: a class built on QLottieRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -761,17 +753,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieShapeTransform, which
       stays Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieShapeTransform &trans)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK21QLottieShapeTransform',
-        self._valueOf(trans),
-    )
 
   @overload(QLottieBasicTransform)
+  @abstract
   def render(self, trans: QLottieBasicTransform) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieBasicTransform
-    &trans)'.
+    Qt's 'void QLottieRenderer::render(const QLottieBasicTransform &trans)',
+    an abstract method: a class built on QLottieRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -782,17 +772,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieBasicTransform, which
       stays Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieBasicTransform &trans)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK21QLottieBasicTransform',
-        self._valueOf(trans),
-    )
 
   @overload(QLottieFreeFormShape)
+  @abstract
   def render(self, shape: QLottieFreeFormShape) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieFreeFormShape
-    &shape)'.
+    Qt's 'void QLottieRenderer::render(const QLottieFreeFormShape &shape)',
+    an abstract method: a class built on QLottieRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -803,16 +791,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieFreeFormShape, which
       stays Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieFreeFormShape &shape)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK20QLottieFreeFormShape',
-        self._valueOf(shape),
-    )
 
   @overload(QLottieTrimPath)
+  @abstract
   def render(self, trans: QLottieTrimPath) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieTrimPath &trans)'.
+    Qt's 'void QLottieRenderer::render(const QLottieTrimPath &trans)', an
+    abstract method: a class built on QLottieRenderer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -823,17 +810,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieTrimPath, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieTrimPath &trans)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK15QLottieTrimPath',
-        self._valueOf(trans),
-    )
 
   @overload(QLottieFillEffect)
+  @abstract
   def render(self, effect: QLottieFillEffect) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieFillEffect
-    &effect)'.
+    Qt's 'void QLottieRenderer::render(const QLottieFillEffect &effect)', an
+    abstract method: a class built on QLottieRenderer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -844,17 +829,15 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieFillEffect, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieFillEffect &effect)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK17QLottieFillEffect',
-        self._valueOf(effect),
-    )
 
   @overload(QLottieRepeater)
+  @abstract
   def render(self, repeater: QLottieRepeater) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::render(const QLottieRepeater
-    &repeater)'.
+    Qt's 'void QLottieRenderer::render(const QLottieRepeater &repeater)', an
+    abstract method: a class built on QLottieRenderer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlottierenderer.html#render
 
@@ -865,11 +848,6 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLottieRepeater, which stays
       Python's own.
     """
-    #  void QLottieRenderer::render(const QLottieRepeater &repeater)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer6renderERK15QLottieRepeater',
-        self._valueOf(repeater),
-    )
 
   @overload(QList[QLottieBase])
   def renderPathElements(self, pathElements: QList[QLottieBase]) -> None:

@@ -16,7 +16,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
@@ -509,9 +509,13 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def api(self) -> Qt3DRender.API:
     """
-    Calls Qt's 'API Qt3DRender::Render::AbstractRenderer::api() const'.
+    Qt's 'API Qt3DRender::Render::AbstractRenderer::api() const', an abstract
+    method: a class built on AbstractRenderer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#api
@@ -524,15 +528,14 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'Qt3DRender.API(number)'
       gives.
     """
-    #  API Qt3DRender::Render::AbstractRenderer::api() const
-    return Qt3DRender.API(self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer3apiEv',
-    ))
 
+  @abstract
   def renderDriver(self) -> RenderDriver:
     """
-    Calls Qt's 'RenderDriver
-    Qt3DRender::Render::AbstractRenderer::renderDriver() const'.
+    Qt's 'RenderDriver Qt3DRender::Render::AbstractRenderer::renderDriver()
+    const', an abstract method: a class built on AbstractRenderer writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -545,28 +548,26 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'RenderDriver(number)'
       gives.
     """
-    #  RenderDriver Qt3DRender::Render::AbstractRenderer::renderDriver()
-    #      const
-    return AbstractRenderer.RenderDriver(self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer12renderDriverEv',
-    ))
 
+  @abstract
   def time(self) -> int:
     """
-    Calls Qt's 'qint64 Qt3DRender::Render::AbstractRenderer::time() const'.
+    Qt's 'qint64 Qt3DRender::Render::AbstractRenderer::time() const', an
+    abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#time
     """
-    #  qint64 Qt3DRender::Render::AbstractRenderer::time() const
-    return self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer4timeEv',
-    )
 
+  @abstract
   def aspect(self) -> Optional[Qt3DRender.QRenderAspect]:
     """
-    Calls Qt's 'QRenderAspect *Qt3DRender::Render::AbstractRenderer::aspect()
-    const'.
+    Qt's 'QRenderAspect *Qt3DRender::Render::AbstractRenderer::aspect()
+    const', an abstract method: a class built on AbstractRenderer writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#aspect
@@ -578,16 +579,14 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRenderAspect *Qt3DRender::Render::AbstractRenderer::aspect() const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer6aspectEv',
-    )
-    return Qt3DRender.QRenderAspect._cuteAt(address)
 
+  @abstract
   def nodeManagers(self) -> Optional[Qt3DRender.Render.NodeManagers]:
     """
-    Calls Qt's 'NodeManagers
-    *Qt3DRender::Render::AbstractRenderer::nodeManagers() const'.
+    Qt's 'NodeManagers *Qt3DRender::Render::AbstractRenderer::nodeManagers()
+    const', an abstract method: a class built on AbstractRenderer writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -599,17 +598,15 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  NodeManagers *Qt3DRender::Render::AbstractRenderer::nodeManagers()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer12nodeManagersEv',
-    )
-    return Qt3DRender.Render.NodeManagers._cuteAt(address)
 
+  @abstract
   def services(self) -> Optional[Qt3DCore.QServiceLocator]:
     """
-    Calls Qt's 'Qt3DCore::QServiceLocator
-    *Qt3DRender::Render::AbstractRenderer::services() const'.
+    Qt's 'Qt3DCore::QServiceLocator
+    *Qt3DRender::Render::AbstractRenderer::services() const', an abstract
+    method: a class built on AbstractRenderer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#services
@@ -621,43 +618,38 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  Qt3DCore::QServiceLocator
-    #      *Qt3DRender::Render::AbstractRenderer::services() const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer8servicesEv',
-    )
-    return Qt3DCore.QServiceLocator._cuteAt(address)
 
+  @abstract
   def isRunning(self) -> bool:
     """
-    Calls Qt's 'bool Qt3DRender::Render::AbstractRenderer::isRunning()
-    const'.
+    Qt's 'bool Qt3DRender::Render::AbstractRenderer::isRunning() const', an
+    abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#isRunning
     """
-    #  bool Qt3DRender::Render::AbstractRenderer::isRunning() const
-    return self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer9isRunningEv',
-    )
 
+  @abstract
   def shouldRender(self) -> bool:
     """
-    Calls Qt's 'bool Qt3DRender::Render::AbstractRenderer::shouldRender()
-    const'.
+    Qt's 'bool Qt3DRender::Render::AbstractRenderer::shouldRender() const',
+    an abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
     """
-    #  bool Qt3DRender::Render::AbstractRenderer::shouldRender() const
-    return self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer12shouldRenderEv',
-    )
 
+  @abstract
   def sceneRoot(self) -> Optional[Qt3DRender.Render.Entity]:
     """
-    Calls Qt's 'Entity *Qt3DRender::Render::AbstractRenderer::sceneRoot()
-    const'.
+    Qt's 'Entity *Qt3DRender::Render::AbstractRenderer::sceneRoot() const',
+    an abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#sceneRoot
@@ -669,16 +661,15 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  Entity *Qt3DRender::Render::AbstractRenderer::sceneRoot() const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer9sceneRootEv',
-    )
-    return Qt3DRender.Render.Entity._cuteAt(address)
 
+  @abstract
   def frameGraphRoot(self) -> Optional[Qt3DRender.Render.FrameGraphNode]:
     """
-    Calls Qt's 'FrameGraphNode
-    *Qt3DRender::Render::AbstractRenderer::frameGraphRoot() const'.
+    Qt's 'FrameGraphNode
+    *Qt3DRender::Render::AbstractRenderer::frameGraphRoot() const', an
+    abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -690,19 +681,17 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  FrameGraphNode *Qt3DRender::Render::AbstractRenderer::frameGraphRoot()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer14frameGraphRootEv',
-    )
-    return Qt3DRender.Render.FrameGraphNode._cuteAt(address)
 
+  @abstract
   def frameAdvanceService(
       self,
   ) -> Optional[Qt3DCore.QAbstractFrameAdvanceService]:
     """
-    Calls Qt's 'Qt3DCore::QAbstractFrameAdvanceService
-    *Qt3DRender::Render::AbstractRenderer::frameAdvanceService() const'.
+    Qt's 'Qt3DCore::QAbstractFrameAdvanceService
+    *Qt3DRender::Render::AbstractRenderer::frameAdvanceService() const', an
+    abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -714,18 +703,14 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  Qt3DCore::QAbstractFrameAdvanceService
-    #      *Qt3DRender::Render::AbstractRenderer::frameAdvanceService() const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer19frameAdvanceServi'
-        'ceEv',
-    )
-    return Qt3DCore.QAbstractFrameAdvanceService._cuteAt(address)
 
+  @abstract
   def settings(self) -> Optional[Qt3DRender.Render.RenderSettings]:
     """
-    Calls Qt's 'RenderSettings
-    *Qt3DRender::Render::AbstractRenderer::settings() const'.
+    Qt's 'RenderSettings *Qt3DRender::Render::AbstractRenderer::settings()
+    const', an abstract method: a class built on AbstractRenderer writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#settings
@@ -737,11 +722,6 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  RenderSettings *Qt3DRender::Render::AbstractRenderer::settings() const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer8settingsEv',
-    )
-    return Qt3DRender.Render.RenderSettings._cuteAt(address)
 
   def screen(self) -> Optional[QScreen]:
     """
@@ -766,10 +746,14 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QScreen
     return QScreen._cuteAt(address)
 
+  @abstract
   def shareContext(self) -> Optional[QOpenGLContext]:
     """
-    Calls Qt's 'QOpenGLContext
-    *Qt3DRender::Render::AbstractRenderer::shareContext() const'.
+    Qt's 'QOpenGLContext
+    *Qt3DRender::Render::AbstractRenderer::shareContext() const', an abstract
+    method: a class built on AbstractRenderer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -781,18 +765,15 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QOpenGLContext *Qt3DRender::Render::AbstractRenderer::shareContext()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer12shareContextEv',
-    )
-    from ..QtGui import QOpenGLContext
-    return QOpenGLContext._cuteAt(address)
 
+  @abstract
   def contextInfo(self) -> Optional[Qt3DRender.GraphicsApiFilterData]:
     """
-    Calls Qt's 'const GraphicsApiFilterData
-    *Qt3DRender::Render::AbstractRenderer::contextInfo() const'.
+    Qt's 'const GraphicsApiFilterData
+    *Qt3DRender::Render::AbstractRenderer::contextInfo() const', an abstract
+    method: a class built on AbstractRenderer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -804,12 +785,6 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const GraphicsApiFilterData
-    #      *Qt3DRender::Render::AbstractRenderer::contextInfo() const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer11contextInfoEv',
-    )
-    return Qt3DRender.GraphicsApiFilterData._cuteAt(address)
 
   @overload(QByteArray)
   def containsGeneratedShaderGraph(self, key: QByteArray) -> bool:
@@ -875,11 +850,14 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(RenderDriver)
+  @abstract
   def setRenderDriver(self, driver: RenderDriver) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     Qt3DRender::Render::AbstractRenderer::setRenderDriver(RenderDriver
-    driver)'.
+    driver)', an abstract method: a class built on AbstractRenderer writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -890,20 +868,15 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     driver : RenderDriver
       Passed on as its number.
     """
-    #  void
-    #      Qt3DRender::Render::AbstractRenderer::setRenderDriver(RenderDriver
-    #      driver)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer15setRenderDriverENS'
-        '1_12RenderDriverE',
-        driver.value,
-    )
 
   @overload(int)
+  @abstract
   def setTime(self, time: int) -> None:
     """
-    Calls Qt's 'void Qt3DRender::Render::AbstractRenderer::setTime(qint64
-    time)'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::setTime(qint64 time)',
+    an abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#setTime
@@ -914,17 +887,15 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     time : int
       Passed on as it is.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::setTime(qint64 time)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer7setTimeEx', time,
-    )
 
   @overload(int)
+  @abstract
   def setJobsInLastFrame(self, jobsInLastFrame: int) -> None:
     """
-    Calls Qt's 'void
-    Qt3DRender::Render::AbstractRenderer::setJobsInLastFrame(int
-    jobsInLastFrame)'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::setJobsInLastFrame(int
+    jobsInLastFrame)', an abstract method: a class built on AbstractRenderer
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -935,20 +906,16 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     jobsInLastFrame : int
       Passed on as it is.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::setJobsInLastFrame(int
-    #      jobsInLastFrame)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer18setJobsInLastFrame'
-        'Ei',
-        jobsInLastFrame,
-    )
 
   @overload(WAIT['Qt3DRender.QRenderAspect'])
   @overload(NoneType)
+  @abstract
   def setAspect(self, aspect: Optional[Qt3DRender.QRenderAspect]) -> None:
     """
-    Calls Qt's 'void
-    Qt3DRender::Render::AbstractRenderer::setAspect(QRenderAspect *aspect)'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::setAspect(QRenderAspect
+    *aspect)', an abstract method: a class built on AbstractRenderer writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#setAspect
@@ -960,24 +927,20 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::setAspect(QRenderAspect
-    #      *aspect)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer9setAspectEPNS_13QRe'
-        'nderAspectE',
-        self._addressOf(aspect),
-    )
 
   @overload(WAIT['Qt3DRender.Render.NodeManagers'])
   @overload(NoneType)
+  @abstract
   def setNodeManagers(
       self,
       managers: Optional[Qt3DRender.Render.NodeManagers],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     Qt3DRender::Render::AbstractRenderer::setNodeManagers(NodeManagers
-    *managers)'.
+    *managers)', an abstract method: a class built on AbstractRenderer writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -989,25 +952,19 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void
-    #      Qt3DRender::Render::AbstractRenderer::setNodeManagers(NodeManagers
-    #      *managers)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer15setNodeManagersEPN'
-        'S0_12NodeManagersE',
-        self._addressOf(managers),
-    )
 
   @overload(WAIT['Qt3DCore.QServiceLocator'])
   @overload(NoneType)
+  @abstract
   def setServices(
       self,
       services: Optional[Qt3DCore.QServiceLocator],
   ) -> None:
     """
-    Calls Qt's 'void
-    Qt3DRender::Render::AbstractRenderer::setServices(Qt3DCore::
-    QServiceLocator *services)'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::setServices(Qt3DCore::
+    QServiceLocator *services)', an abstract method: a class built on
+    AbstractRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1019,19 +976,15 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::setServices(Qt3DCore::
-    #      QServiceLocator *services)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer11setServicesEPN8Qt3'
-        'DCore15QServiceLocatorE',
-        self._addressOf(services),
-    )
 
   @overload(bool)
+  @abstract
   def setSurfaceExposed(self, exposed: bool) -> None:
     """
-    Calls Qt's 'void
-    Qt3DRender::Render::AbstractRenderer::setSurfaceExposed(bool exposed)'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::setSurfaceExposed(bool
+    exposed)', an abstract method: a class built on AbstractRenderer writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1042,20 +995,16 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     exposed : bool
       Passed on as it is.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::setSurfaceExposed(bool
-    #      exposed)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer17setSurfaceExposedE'
-        'b',
-        exposed,
-    )
 
   @overload(WAIT['Qt3DRender.Render.Entity'])
   @overload(NoneType)
+  @abstract
   def setSceneRoot(self, root: Optional[Qt3DRender.Render.Entity]) -> None:
     """
-    Calls Qt's 'void
-    Qt3DRender::Render::AbstractRenderer::setSceneRoot(Entity *root)'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::setSceneRoot(Entity
+    *root)', an abstract method: a class built on AbstractRenderer writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1067,23 +1016,20 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::setSceneRoot(Entity *root)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer12setSceneRootEPNS0_'
-        '6EntityE',
-        self._addressOf(root),
-    )
 
   @overload(WAIT['Qt3DRender.Render.RenderSettings'])
   @overload(NoneType)
+  @abstract
   def setSettings(
       self,
       settings: Optional[Qt3DRender.Render.RenderSettings],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     Qt3DRender::Render::AbstractRenderer::setSettings(RenderSettings
-    *settings)'.
+    *settings)', an abstract method: a class built on AbstractRenderer writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1095,21 +1041,17 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::setSettings(RenderSettings
-    #      *settings)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer11setSettingsEPNS0_1'
-        '4RenderSettingsE',
-        self._addressOf(settings),
-    )
 
   @overload(QOpenGLContext)
   @overload(NoneType)
+  @abstract
   def setOpenGLContext(self, ctx: Optional[QOpenGLContext]) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     Qt3DRender::Render::AbstractRenderer::setOpenGLContext(QOpenGLContext
-    *ctx)'.
+    *ctx)', an abstract method: a class built on AbstractRenderer writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1121,20 +1063,16 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::setOpenGLContext(
-    #      QOpenGLContext *ctx)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer16setOpenGLContextEP'
-        '14QOpenGLContext',
-        self._addressOf(ctx),
-    )
 
   @overload(QRhi)
   @overload(NoneType)
+  @abstract
   def setRHIContext(self, ctx: Optional[QRhi]) -> None:
     """
-    Calls Qt's 'void Qt3DRender::Render::AbstractRenderer::setRHIContext(QRhi
-    *ctx)'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::setRHIContext(QRhi
+    *ctx)', an abstract method: a class built on AbstractRenderer writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1146,23 +1084,20 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::setRHIContext(QRhi *ctx)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer13setRHIContextEP4QR'
-        'hi',
-        self._addressOf(ctx),
-    )
 
   @overload(QRhiRenderTarget)
   @overload(NoneType)
+  @abstract
   def setDefaultRHIRenderTarget(
       self,
       defaultTarget: Optional[QRhiRenderTarget],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     Qt3DRender::Render::AbstractRenderer::setDefaultRHIRenderTarget(
-    QRhiRenderTarget *defaultTarget)'.
+    QRhiRenderTarget *defaultTarget)', an abstract method: a class built on
+    AbstractRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1174,24 +1109,19 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::setDefaultRHIRenderTarget(
-    #      QRhiRenderTarget *defaultTarget)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer25setDefaultRHIRende'
-        'rTargetEP16QRhiRenderTarget',
-        self._addressOf(defaultTarget),
-    )
 
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
+  @abstract
   def setRHICommandBuffer(
       self,
       commandBuffer: Optional[QRhiCommandBuffer],
   ) -> None:
     """
-    Calls Qt's 'void
-    Qt3DRender::Render::AbstractRenderer::setRHICommandBuffer(
-    QRhiCommandBuffer *commandBuffer)'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::setRHICommandBuffer(
+    QRhiCommandBuffer *commandBuffer)', an abstract method: a class built on
+    AbstractRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1203,13 +1133,6 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::setRHICommandBuffer(
-    #      QRhiCommandBuffer *commandBuffer)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer19setRHICommandBuffe'
-        'rEP17QRhiCommandBuffer',
-        self._addressOf(commandBuffer),
-    )
 
   @overload(QScreen)
   @overload(NoneType)
@@ -1239,14 +1162,17 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
 
   @overload(WAIT['Qt3DRender.Render.OffscreenSurfaceHelper'])
   @overload(NoneType)
+  @abstract
   def setOffscreenSurfaceHelper(
       self,
       helper: Optional[Qt3DRender.Render.OffscreenSurfaceHelper],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     Qt3DRender::Render::AbstractRenderer::setOffscreenSurfaceHelper(
-    OffscreenSurfaceHelper *helper)'.
+    OffscreenSurfaceHelper *helper)', an abstract method: a class built on
+    AbstractRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1258,13 +1184,6 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::setOffscreenSurfaceHelper(
-    #      OffscreenSurfaceHelper *helper)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer25setOffscreenSurfac'
-        'eHelperEPNS0_22OffscreenSurfaceHelperE',
-        self._addressOf(helper),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1312,61 +1231,63 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def dumpInfo(self) -> None:
     """
-    Calls Qt's 'void Qt3DRender::Render::AbstractRenderer::dumpInfo() const'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::dumpInfo() const', an
+    abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#dumpInfo
     """
-    #  void Qt3DRender::Render::AbstractRenderer::dumpInfo() const
-    self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer8dumpInfoEv',
-    )
 
+  @abstract
   def initialize(self) -> None:
     """
-    Calls Qt's 'void Qt3DRender::Render::AbstractRenderer::initialize()'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::initialize()', an
+    abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#initialize
     """
-    #  void Qt3DRender::Render::AbstractRenderer::initialize()
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer10initializeEv',
-    )
 
+  @abstract
   def shutdown(self) -> None:
     """
-    Calls Qt's 'void Qt3DRender::Render::AbstractRenderer::shutdown()'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::shutdown()', an abstract
+    method: a class built on AbstractRenderer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#shutdown
     """
-    #  void Qt3DRender::Render::AbstractRenderer::shutdown()
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer8shutdownEv',
-    )
 
+  @abstract
   def releaseGraphicsResources(self) -> None:
     """
-    Calls Qt's 'void
-    Qt3DRender::Render::AbstractRenderer::releaseGraphicsResources()'.
+    Qt's 'void
+    Qt3DRender::Render::AbstractRenderer::releaseGraphicsResources()', an
+    abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
     """
-    #  void Qt3DRender::Render::AbstractRenderer::releaseGraphicsResources()
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer24releaseGraphicsRes'
-        'ourcesEv',
-    )
 
   @overload(bool)
+  @abstract
   def render(self, swapBuffers: bool) -> None:
     """
-    Calls Qt's 'void Qt3DRender::Render::AbstractRenderer::render(bool
-    swapBuffers)'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::render(bool
+    swapBuffers)', an abstract method: a class built on AbstractRenderer
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#render
@@ -1377,37 +1298,34 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     swapBuffers : bool
       Passed on as it is.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::render(bool swapBuffers)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer6renderEb',
-        swapBuffers,
-    )
 
+  @abstract
   def cleanGraphicsResources(self) -> None:
     """
-    Calls Qt's 'void
-    Qt3DRender::Render::AbstractRenderer::cleanGraphicsResources()'.
+    Qt's 'void
+    Qt3DRender::Render::AbstractRenderer::cleanGraphicsResources()', an
+    abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
     """
-    #  void Qt3DRender::Render::AbstractRenderer::cleanGraphicsResources()
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer22cleanGraphicsResou'
-        'rcesEv',
-    )
 
   @overload(BackendNodeDirtySet, WAIT['Qt3DRender.Render.BackendNode'])
   @overload(BackendNodeDirtySet, NoneType)
+  @abstract
   def markDirty(
       self,
       changes: BackendNodeDirtySet,
       node: Optional[Qt3DRender.Render.BackendNode],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     Qt3DRender::Render::AbstractRenderer::markDirty(BackendNodeDirtySet
-    changes, BackendNode *node)'.
+    changes, BackendNode *node)', an abstract method: a class built on
+    AbstractRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#markDirty
@@ -1422,18 +1340,15 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::markDirty(
-    #      BackendNodeDirtySet changes, BackendNode *node)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer9markDirtyE6QFlagsIN'
-        'S1_20BackendNodeDirtyFlagEEPNS0_11BackendNodeE',
-        changes.value, self._addressOf(node),
-    )
 
+  @abstract
   def dirtyBits(self) -> BackendNodeDirtySet:
     """
-    Calls Qt's 'BackendNodeDirtySet
-    Qt3DRender::Render::AbstractRenderer::dirtyBits()'.
+    Qt's 'BackendNodeDirtySet
+    Qt3DRender::Render::AbstractRenderer::dirtyBits()', an abstract method: a
+    class built on AbstractRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#dirtyBits
@@ -1444,30 +1359,29 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     BackendNodeDirtySet
       The value standing for the combination Qt gave back.
     """
-    #  BackendNodeDirtySet Qt3DRender::Render::AbstractRenderer::dirtyBits()
-    return AbstractRenderer.BackendNodeDirtySet(self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer9dirtyBitsEv',
-    ))
 
+  @abstract
   def skipNextFrame(self) -> None:
     """
-    Calls Qt's 'void Qt3DRender::Render::AbstractRenderer::skipNextFrame()'.
+    Qt's 'void Qt3DRender::Render::AbstractRenderer::skipNextFrame()', an
+    abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
     """
-    #  void Qt3DRender::Render::AbstractRenderer::skipNextFrame()
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer13skipNextFrameEv',
-    )
 
   @overload(WAIT['Qt3DCore.QAspectManager'])
   @overload(NoneType)
+  @abstract
   def jobsDone(self, manager: Optional[Qt3DCore.QAspectManager]) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     Qt3DRender::Render::AbstractRenderer::jobsDone(Qt3DCore::QAspectManager
-    *manager)'.
+    *manager)', an abstract method: a class built on AbstractRenderer writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#jobsDone
@@ -1479,27 +1393,23 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void Qt3DRender::Render::AbstractRenderer::jobsDone(Qt3DCore::
-    #      QAspectManager *manager)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer8jobsDoneEPN8Qt3DCor'
-        'e14QAspectManagerE',
-        self._addressOf(manager),
-    )
 
   @overload(QObject, QMouseEvent)
   @overload(QObject, NoneType)
   @overload(NoneType, QMouseEvent)
   @overload(NoneType, NoneType)
+  @abstract
   def processMouseEvent(
       self,
       object: Optional[QObject],
       event: Optional[QMouseEvent],
   ) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     Qt3DRender::Render::AbstractRenderer::processMouseEvent(QObject *object,
-    QMouseEvent *event)'.
+    QMouseEvent *event)', an abstract method: a class built on
+    AbstractRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1515,27 +1425,22 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool Qt3DRender::Render::AbstractRenderer::processMouseEvent(QObject
-    #      *object, QMouseEvent *event)
-    return self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer17processMouseEventE'
-        'P7QObjectP11QMouseEvent',
-        self._addressOf(object, 'QObject'), self._addressOf(event),
-    )
 
   @overload(QObject, QKeyEvent)
   @overload(QObject, NoneType)
   @overload(NoneType, QKeyEvent)
   @overload(NoneType, NoneType)
+  @abstract
   def processKeyEvent(
       self,
       object: Optional[QObject],
       event: Optional[QKeyEvent],
   ) -> bool:
     """
-    Calls Qt's 'bool
-    Qt3DRender::Render::AbstractRenderer::processKeyEvent(QObject *object,
-    QKeyEvent *event)'.
+    Qt's 'bool Qt3DRender::Render::AbstractRenderer::processKeyEvent(QObject
+    *object, QKeyEvent *event)', an abstract method: a class built on
+    AbstractRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1551,13 +1456,6 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool Qt3DRender::Render::AbstractRenderer::processKeyEvent(QObject
-    #      *object, QKeyEvent *event)
-    return self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer15processKeyEventEP7'
-        'QObjectP9QKeyEvent',
-        self._addressOf(object, 'QObject'), self._addressOf(event),
-    )
 
   @overload(QStringList)
   def executeCommand(self, args: QStringList) -> QVariant:
@@ -1644,10 +1542,13 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
         self._valueOf(nodeId), texture[0], lock[0], readonly,
     )
 
+  @abstract
   def format(self) -> QSurfaceFormat:
     """
-    Calls Qt's 'QSurfaceFormat
-    Qt3DRender::Render::AbstractRenderer::format()'.
+    Qt's 'QSurfaceFormat Qt3DRender::Render::AbstractRenderer::format()', an
+    abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html#format
@@ -1658,12 +1559,6 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     QSurfaceFormat
       A new cute QSurfaceFormat around the copy Qt gave back. Python owns it.
     """
-    #  QSurfaceFormat Qt3DRender::Render::AbstractRenderer::format()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer6formatEv',
-    )
-    from ..QtGui import QSurfaceFormat
-    return QSurfaceFormat._cuteOwning(address)
 
   @overload(QByteArray, QByteArray)
   def insertGeneratedShaderGraph(

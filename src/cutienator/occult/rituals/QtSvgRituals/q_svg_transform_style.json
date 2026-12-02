@@ -27,6 +27,12 @@
     "ritual_get_18QSvgTransformStyle11m_transform": ["address", "address"],
     "ritual_set_18QSvgTransformStyle11m_transform": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN18QSvgTransformStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN18QSvgTransformStyle6revertEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

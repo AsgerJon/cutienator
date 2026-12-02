@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -228,9 +228,13 @@ class QPagedPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
         'ritual_get_24QPagedPaintDevicePrivate18printSelectionOnly',
     )
 
+  @abstract
   def pageLayout(self) -> QPageLayout:
     """
-    Calls Qt's 'QPageLayout QPagedPaintDevicePrivate::pageLayout() const'.
+    Qt's 'QPageLayout QPagedPaintDevicePrivate::pageLayout() const', an
+    abstract method: a class built on QPagedPaintDevicePrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpagedpaintdeviceprivate.html#pageLayout
@@ -241,11 +245,6 @@ class QPagedPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
     QPageLayout
       A new cute QPageLayout around the copy Qt gave back. Python owns it.
     """
-    #  QPageLayout QPagedPaintDevicePrivate::pageLayout() const
-    address = self.uglySide.call(
-        'ritual_ZNK24QPagedPaintDevicePrivate10pageLayoutEv',
-    )
-    return QPageLayout._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,10 +298,13 @@ class QPagedPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QPageLayout)
+  @abstract
   def setPageLayout(self, newPageLayout: QPageLayout) -> bool:
     """
-    Calls Qt's 'bool QPagedPaintDevicePrivate::setPageLayout(const
-    QPageLayout &newPageLayout)'.
+    Qt's 'bool QPagedPaintDevicePrivate::setPageLayout(const QPageLayout
+    &newPageLayout)', an abstract method: a class built on
+    QPagedPaintDevicePrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpagedpaintdeviceprivate.html#setPageLayout
@@ -314,18 +316,15 @@ class QPagedPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPageLayout, which stays
       Python's own.
     """
-    #  bool QPagedPaintDevicePrivate::setPageLayout(const QPageLayout
-    #      &newPageLayout)
-    return self.uglySide.call(
-        'ritual_ZN24QPagedPaintDevicePrivate13setPageLayoutERK11QPageLayout',
-        self._valueOf(newPageLayout),
-    )
 
   @overload(QPageSize)
+  @abstract
   def setPageSize(self, pageSize: QPageSize) -> bool:
     """
-    Calls Qt's 'bool QPagedPaintDevicePrivate::setPageSize(const QPageSize
-    &pageSize)'.
+    Qt's 'bool QPagedPaintDevicePrivate::setPageSize(const QPageSize
+    &pageSize)', an abstract method: a class built on
+    QPagedPaintDevicePrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpagedpaintdeviceprivate.html#setPageSize
@@ -337,18 +336,16 @@ class QPagedPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPageSize, which stays Python's
       own.
     """
-    #  bool QPagedPaintDevicePrivate::setPageSize(const QPageSize &pageSize)
-    return self.uglySide.call(
-        'ritual_ZN24QPagedPaintDevicePrivate11setPageSizeERK9QPageSize',
-        self._valueOf(pageSize),
-    )
 
   @overload(QPageLayout.Orientation)
+  @abstract
   def setPageOrientation(self, orientation: QPageLayout.Orientation) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     QPagedPaintDevicePrivate::setPageOrientation(QPageLayout::Orientation
-    orientation)'.
+    orientation)', an abstract method: a class built on
+    QPagedPaintDevicePrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpagedpaintdeviceprivate.html#setPageOrientation
@@ -359,23 +356,19 @@ class QPagedPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
     orientation : QPageLayout.Orientation
       Passed on as its number.
     """
-    #  bool QPagedPaintDevicePrivate::setPageOrientation(QPageLayout::
-    #      Orientation orientation)
-    return self.uglySide.call(
-        'ritual_ZN24QPagedPaintDevicePrivate18setPageOrientationEN11QPageLa'
-        'yout11OrientationE',
-        orientation.value,
-    )
 
   @overload(QMarginsF, QPageLayout.Unit)
+  @abstract
   def setPageMargins(
       self,
       margins: QMarginsF,
       units: QPageLayout.Unit,
   ) -> bool:
     """
-    Calls Qt's 'bool QPagedPaintDevicePrivate::setPageMargins(const QMarginsF
-    &margins, QPageLayout::Unit units)'.
+    Qt's 'bool QPagedPaintDevicePrivate::setPageMargins(const QMarginsF
+    &margins, QPageLayout::Unit units)', an abstract method: a class built on
+    QPagedPaintDevicePrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpagedpaintdeviceprivate.html#setPageMargins
@@ -390,13 +383,6 @@ class QPagedPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
     units : QPageLayout.Unit
       Passed on as its number.
     """
-    #  bool QPagedPaintDevicePrivate::setPageMargins(const QMarginsF
-    #      &margins, QPageLayout::Unit units)
-    return self.uglySide.call(
-        'ritual_ZN24QPagedPaintDevicePrivate14setPageMarginsERK9QMarginsFN1'
-        '1QPageLayout4UnitE',
-        self._valueOf(margins), units.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,7 +16,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -1196,10 +1196,13 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     )
 
   @overload(int, int)
+  @abstract
   def createTextureData(self, width: int, height: int) -> None:
     """
-    Calls Qt's 'void QTextureGlyphCache::createTextureData(int width, int
-    height)'.
+    Qt's 'void QTextureGlyphCache::createTextureData(int width, int height)',
+    an abstract method: a class built on QTextureGlyphCache writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextureglyphcache.html#createTextureData
@@ -1213,16 +1216,15 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     height : int
       Passed on as it is.
     """
-    #  void QTextureGlyphCache::createTextureData(int width, int height)
-    self.uglySide.call(
-        'ritual_ZN18QTextureGlyphCache17createTextureDataEii', width, height,
-    )
 
   @overload(int, int)
+  @abstract
   def resizeTextureData(self, width: int, height: int) -> None:
     """
-    Calls Qt's 'void QTextureGlyphCache::resizeTextureData(int width, int
-    height)'.
+    Qt's 'void QTextureGlyphCache::resizeTextureData(int width, int height)',
+    an abstract method: a class built on QTextureGlyphCache writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextureglyphcache.html#resizeTextureData
@@ -1236,10 +1238,6 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     height : int
       Passed on as it is.
     """
-    #  void QTextureGlyphCache::resizeTextureData(int width, int height)
-    self.uglySide.call(
-        'ritual_ZN18QTextureGlyphCache17resizeTextureDataEii', width, height,
-    )
 
   def beginFillTexture(self) -> None:
     """
@@ -1255,6 +1253,7 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     self.uglySide.call(ritual)
 
   @overload(Coord, int, QFixedPoint)
+  @abstract
   def fillTexture(
       self,
       coord: Coord,
@@ -1262,8 +1261,11 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
       subPixelPosition: QFixedPoint,
   ) -> None:
     """
-    Calls Qt's 'void QTextureGlyphCache::fillTexture(const Coord &coord,
-    glyph_t glyph, const QFixedPoint &subPixelPosition)'.
+    Qt's 'void QTextureGlyphCache::fillTexture(const Coord &coord, glyph_t
+    glyph, const QFixedPoint &subPixelPosition)', an abstract method: a class
+    built on QTextureGlyphCache writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextureglyphcache.html#fillTexture
@@ -1282,13 +1284,6 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
       Passed on as a value: Qt reads the C++ QFixedPoint, which stays
       Python's own.
     """
-    #  void QTextureGlyphCache::fillTexture(const Coord &coord, glyph_t
-    #      glyph, const QFixedPoint &subPixelPosition)
-    self.uglySide.call(
-        'ritual_ZN18QTextureGlyphCache11fillTextureERKNS_5CoordEjRK11QFixed'
-        'Point',
-        self._valueOf(coord), glyph, self._valueOf(subPixelPosition),
-    )
 
   def endFillTexture(self) -> None:
     """

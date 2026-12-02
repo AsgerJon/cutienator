@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -331,41 +331,41 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def bytesReady(self) -> int:
     """
-    Calls Qt's 'qsizetype QPlatformAudioSource::bytesReady() const'.
+    Qt's 'qsizetype QPlatformAudioSource::bytesReady() const', an abstract
+    method: a class built on QPlatformAudioSource writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformaudiosource.html#bytesReady
     """
-    #  qsizetype QPlatformAudioSource::bytesReady() const
-    return self.uglySide.call(
-        'ritual_ZNK20QPlatformAudioSource10bytesReadyEv',
-    )
 
+  @abstract
   def bufferSize(self) -> int:
     """
-    Calls Qt's 'qsizetype QPlatformAudioSource::bufferSize() const'.
+    Qt's 'qsizetype QPlatformAudioSource::bufferSize() const', an abstract
+    method: a class built on QPlatformAudioSource writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformaudiosource.html#bufferSize
     """
-    #  qsizetype QPlatformAudioSource::bufferSize() const
-    return self.uglySide.call(
-        'ritual_ZNK20QPlatformAudioSource10bufferSizeEv',
-    )
 
+  @abstract
   def processedUSecs(self) -> int:
     """
-    Calls Qt's 'qint64 QPlatformAudioSource::processedUSecs() const'.
+    Qt's 'qint64 QPlatformAudioSource::processedUSecs() const', an abstract
+    method: a class built on QPlatformAudioSource writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformaudiosource.html#processedUSecs
     """
-    #  qint64 QPlatformAudioSource::processedUSecs() const
-    return self.uglySide.call(
-        'ritual_ZNK20QPlatformAudioSource14processedUSecsEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,9 +388,13 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
     )
 
   @overload(int)
+  @abstract
   def setBufferSize(self, value: int) -> None:
     """
-    Calls Qt's 'void QPlatformAudioSource::setBufferSize(qsizetype value)'.
+    Qt's 'void QPlatformAudioSource::setBufferSize(qsizetype value)', an
+    abstract method: a class built on QPlatformAudioSource writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformaudiosource.html#setBufferSize
@@ -401,10 +405,6 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
     value : int
       Passed on as it is.
     """
-    #  void QPlatformAudioSource::setBufferSize(qsizetype value)
-    self.uglySide.call(
-        'ritual_ZN20QPlatformAudioSource13setBufferSizeEx', value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,9 +480,13 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
 
   @overload(QIODevice)
   @overload(NoneType)
+  @abstract
   def start(self, device: Optional[QIODevice]) -> None:
     """
-    Calls Qt's 'void QPlatformAudioSource::start(QIODevice *device)'.
+    Qt's 'void QPlatformAudioSource::start(QIODevice *device)', an abstract
+    method: a class built on QPlatformAudioSource writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosource.html#start
 
@@ -493,16 +497,15 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformAudioSource::start(QIODevice *device)
-    self.uglySide.call(
-        'ritual_ZN20QPlatformAudioSource5startEP9QIODevice',
-        self._addressOf(device),
-    )
 
   @overload()
+  @abstract
   def start(self) -> Optional[QIODevice]:
     """
-    Calls Qt's 'QIODevice *QPlatformAudioSource::start()'.
+    Qt's 'QIODevice *QPlatformAudioSource::start()', an abstract method: a
+    class built on QPlatformAudioSource writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosource.html#start
 
@@ -513,46 +516,50 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QIODevice *QPlatformAudioSource::start()
-    address = self.uglySide.call('ritual_ZN20QPlatformAudioSource5startEv')
-    from ..QtCore import QIODevice
-    return QIODevice._cuteAt(address)
 
+  @abstract
   def stop(self) -> None:
     """
-    Calls Qt's 'void QPlatformAudioSource::stop()'.
+    Qt's 'void QPlatformAudioSource::stop()', an abstract method: a class
+    built on QPlatformAudioSource writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosource.html#stop
     """
-    #  void QPlatformAudioSource::stop()
-    self.uglySide.call('ritual_ZN20QPlatformAudioSource4stopEv')
 
+  @abstract
   def reset(self) -> None:
     """
-    Calls Qt's 'void QPlatformAudioSource::reset()'.
+    Qt's 'void QPlatformAudioSource::reset()', an abstract method: a class
+    built on QPlatformAudioSource writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosource.html#reset
     """
-    #  void QPlatformAudioSource::reset()
-    self.uglySide.call('ritual_ZN20QPlatformAudioSource5resetEv')
 
+  @abstract
   def suspend(self) -> None:
     """
-    Calls Qt's 'void QPlatformAudioSource::suspend()'.
+    Qt's 'void QPlatformAudioSource::suspend()', an abstract method: a class
+    built on QPlatformAudioSource writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosource.html#suspend
     """
-    #  void QPlatformAudioSource::suspend()
-    self.uglySide.call('ritual_ZN20QPlatformAudioSource7suspendEv')
 
+  @abstract
   def resume(self) -> None:
     """
-    Calls Qt's 'void QPlatformAudioSource::resume()'.
+    Qt's 'void QPlatformAudioSource::resume()', an abstract method: a class
+    built on QPlatformAudioSource writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosource.html#resume
     """
-    #  void QPlatformAudioSource::resume()
-    self.uglySide.call('ritual_ZN20QPlatformAudioSource6resumeEv')
 
   def hasCallbackAPI(self) -> bool:
     """

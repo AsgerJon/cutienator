@@ -936,10 +936,15 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     """
     #  void QXYSeriesPrivate::initializeAnimations(QChart::AnimationOptions
     #      options, int duration, QEasingCurve &curve)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN16QXYSeriesPrivate20initializeAnimationsE6QFlagsIN6QChart'
-        '15AnimationOptionEEiR12QEasingCurve',
-        options.value, duration, self._addressOf(curve),
+        '15AnimationOptionEEiR12QEasingCurve')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN16QXYSeriesPrivate20initializeAnimationsE6QFlagsIN6'
+          'QChart15AnimationOptionEEiR12QEasingCurve')
+    self.uglySide.call(
+        ritual, options.value, duration, self._addressOf(curve),
     )
 
   @overload(QLegend)

@@ -33,6 +33,9 @@
     "ritual_get_12QLottieRound10m_position": ["address", "address"],
     "ritual_set_12QLottieRound10m_position": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK12QLottieRound6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

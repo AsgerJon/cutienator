@@ -59,6 +59,16 @@
     ],
     "ritual_set_30QQuickMenuItemIconLabelPrivate13shortcutLabel": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN30QQuickMenuItemIconLabelPrivateC1Ev": ["address"],
+    "ritual_own_ZN30QQuickMenuItemIconLabelPrivate13itemDestroyedEP10QQuickItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN30QQuickMenuItemIconLabelPrivate10textChangeEv": [
+      "nothing", "address"
+    ],
+    "ritual_own_ZN30QQuickMenuItemIconLabelPrivate13displayChangeEv": [
+      "nothing", "address"
     ]
   }
 }

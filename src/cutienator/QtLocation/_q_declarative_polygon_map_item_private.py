@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -207,10 +207,14 @@ class QDeclarativePolygonMapItemPrivate(CuteMixin, metaclass=MetaCute):
     return QDeclarativePolygonMapItem._cuteAt(address)
 
   @overload(QPointF)
+  @abstract
   def contains(self, point: QPointF) -> bool:
     """
-    Calls Qt's 'bool QDeclarativePolygonMapItemPrivate::contains(const
-    QPointF &point) const'.
+    Qt's 'bool QDeclarativePolygonMapItemPrivate::contains(const QPointF
+    &point) const', an abstract method: a class built on
+    QDeclarativePolygonMapItemPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivate.html#contains
@@ -222,12 +226,6 @@ class QDeclarativePolygonMapItemPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
     """
-    #  bool QDeclarativePolygonMapItemPrivate::contains(const QPointF &point)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK33QDeclarativePolygonMapItemPrivate8containsERK7QPointF',
-        self._valueOf(point, 'QPointF'),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,127 +290,120 @@ class QDeclarativePolygonMapItemPrivate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def onLinePropertiesChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativePolygonMapItemPrivate::onLinePropertiesChanged()'.
+    Qt's 'void QDeclarativePolygonMapItemPrivate::onLinePropertiesChanged()',
+    an abstract method: a class built on QDeclarativePolygonMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivate.html
     """
-    #  void QDeclarativePolygonMapItemPrivate::onLinePropertiesChanged()
-    self.uglySide.call(
-        'ritual_ZN33QDeclarativePolygonMapItemPrivate23onLinePropertiesChan'
-        'gedEv',
-    )
 
+  @abstract
   def markSourceDirtyAndUpdate(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativePolygonMapItemPrivate::markSourceDirtyAndUpdate()'.
+    Qt's 'void
+    QDeclarativePolygonMapItemPrivate::markSourceDirtyAndUpdate()', an
+    abstract method: a class built on QDeclarativePolygonMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivate.html
     """
-    #  void QDeclarativePolygonMapItemPrivate::markSourceDirtyAndUpdate()
-    self.uglySide.call(
-        'ritual_ZN33QDeclarativePolygonMapItemPrivate24markSourceDirtyAndUp'
-        'dateEv',
-    )
 
+  @abstract
   def onMapSet(self) -> None:
     """
-    Calls Qt's 'void QDeclarativePolygonMapItemPrivate::onMapSet()'.
+    Qt's 'void QDeclarativePolygonMapItemPrivate::onMapSet()', an abstract
+    method: a class built on QDeclarativePolygonMapItemPrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivate.html#onMapSet
     """
-    #  void QDeclarativePolygonMapItemPrivate::onMapSet()
-    self.uglySide.call(
-        'ritual_ZN33QDeclarativePolygonMapItemPrivate8onMapSetEv',
-    )
 
+  @abstract
   def onGeoGeometryChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativePolygonMapItemPrivate::onGeoGeometryChanged()'.
+    Qt's 'void QDeclarativePolygonMapItemPrivate::onGeoGeometryChanged()', an
+    abstract method: a class built on QDeclarativePolygonMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivate.html
     """
-    #  void QDeclarativePolygonMapItemPrivate::onGeoGeometryChanged()
-    self.uglySide.call(
-        'ritual_ZN33QDeclarativePolygonMapItemPrivate20onGeoGeometryChanged'
-        'Ev',
-    )
 
+  @abstract
   def onGeoGeometryUpdated(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativePolygonMapItemPrivate::onGeoGeometryUpdated()'.
+    Qt's 'void QDeclarativePolygonMapItemPrivate::onGeoGeometryUpdated()', an
+    abstract method: a class built on QDeclarativePolygonMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivate.html
     """
-    #  void QDeclarativePolygonMapItemPrivate::onGeoGeometryUpdated()
-    self.uglySide.call(
-        'ritual_ZN33QDeclarativePolygonMapItemPrivate20onGeoGeometryUpdated'
-        'Ev',
-    )
 
+  @abstract
   def onItemGeometryChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativePolygonMapItemPrivate::onItemGeometryChanged()'.
+    Qt's 'void QDeclarativePolygonMapItemPrivate::onItemGeometryChanged()',
+    an abstract method: a class built on QDeclarativePolygonMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivate.html
     """
-    #  void QDeclarativePolygonMapItemPrivate::onItemGeometryChanged()
-    self.uglySide.call(
-        'ritual_ZN33QDeclarativePolygonMapItemPrivate21onItemGeometryChange'
-        'dEv',
-    )
 
+  @abstract
   def updatePolish(self) -> None:
     """
-    Calls Qt's 'void QDeclarativePolygonMapItemPrivate::updatePolish()'.
+    Qt's 'void QDeclarativePolygonMapItemPrivate::updatePolish()', an
+    abstract method: a class built on QDeclarativePolygonMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivate.html
     """
-    #  void QDeclarativePolygonMapItemPrivate::updatePolish()
-    self.uglySide.call(
-        'ritual_ZN33QDeclarativePolygonMapItemPrivate12updatePolishEv',
-    )
 
+  @abstract
   def afterViewportChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativePolygonMapItemPrivate::afterViewportChanged()'.
+    Qt's 'void QDeclarativePolygonMapItemPrivate::afterViewportChanged()', an
+    abstract method: a class built on QDeclarativePolygonMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivate.html
     """
-    #  void QDeclarativePolygonMapItemPrivate::afterViewportChanged()
-    self.uglySide.call(
-        'ritual_ZN33QDeclarativePolygonMapItemPrivate20afterViewportChanged'
-        'Ev',
-    )
 
   @overload(QSGNode, QQuickItem.UpdatePaintNodeData)
   @overload(QSGNode, NoneType)
   @overload(NoneType, QQuickItem.UpdatePaintNodeData)
   @overload(NoneType, NoneType)
+  @abstract
   def updateMapItemPaintNode(
       self,
       oldNode: Optional[QSGNode],
       data: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
-    Calls Qt's 'QSGNode
+    Qt's 'QSGNode
     *QDeclarativePolygonMapItemPrivate::updateMapItemPaintNode(QSGNode
-    *oldNode, QQuickItem::UpdatePaintNodeData *data)'.
+    *oldNode, QQuickItem::UpdatePaintNodeData *data)', an abstract method: a
+    class built on QDeclarativePolygonMapItemPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivate.html
@@ -435,13 +426,3 @@ class QDeclarativePolygonMapItemPrivate(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGNode
-    #      *QDeclarativePolygonMapItemPrivate::updateMapItemPaintNode(QSGNode
-    #      *oldNode, QQuickItem::UpdatePaintNodeData *data)
-    address = self.uglySide.call(
-        'ritual_ZN33QDeclarativePolygonMapItemPrivate22updateMapItemPaintNo'
-        'deEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE',
-        self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
-    )
-    from ..QtQuick import QSGNode
-    return QSGNode._cuteAt(address)

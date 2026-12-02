@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -577,9 +577,13 @@ class QAbstractTransition(QObject):
 
   @overload(QEvent)
   @overload(NoneType)
+  @abstract
   def eventTest(self, event: Optional[QEvent]) -> bool:
     """
-    Calls Qt's 'bool QAbstractTransition::eventTest(QEvent *event)'.
+    Qt's 'bool QAbstractTransition::eventTest(QEvent *event)', an abstract
+    method: a class built on QAbstractTransition writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstracttransition.html#eventTest
 
@@ -590,17 +594,16 @@ class QAbstractTransition(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QAbstractTransition::eventTest(QEvent *event)
-    return self.uglySide.call(
-        'ritual_ZN19QAbstractTransition9eventTestEP6QEvent',
-        self._addressOf(event),
-    )
 
   @overload(QEvent)
   @overload(NoneType)
+  @abstract
   def onTransition(self, event: Optional[QEvent]) -> None:
     """
-    Calls Qt's 'void QAbstractTransition::onTransition(QEvent *event)'.
+    Qt's 'void QAbstractTransition::onTransition(QEvent *event)', an abstract
+    method: a class built on QAbstractTransition writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttransition.html#onTransition
@@ -612,11 +615,6 @@ class QAbstractTransition(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstractTransition::onTransition(QEvent *event)
-    self.uglySide.call(
-        'ritual_ZN19QAbstractTransition12onTransitionEP6QEvent',
-        self._addressOf(event),
-    )
 
   @overload(QEvent)
   @overload(NoneType)

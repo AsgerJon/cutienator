@@ -573,11 +573,14 @@ class QRasterPlatformPixmap(QPlatformPixmap):
     """
     #  void QRasterPlatformPixmap::fromImageInPlace(QImage &image,
     #      Qt::ImageConversionFlags flags)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN21QRasterPlatformPixmap16fromImageInPlaceER6QImage6QFlags'
-        'IN2Qt19ImageConversionFlagEE',
-        self._addressOf(image), flags.value,
-    )
+        'IN2Qt19ImageConversionFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QRasterPlatformPixmap16fromImageInPlaceER6QImage6'
+          'QFlagsIN2Qt19ImageConversionFlagEE')
+    self.uglySide.call(ritual, self._addressOf(image), flags.value)
 
   @overload(QImageReader, Qt.ImageConversionFlags)
   @overload(NoneType, Qt.ImageConversionFlags)

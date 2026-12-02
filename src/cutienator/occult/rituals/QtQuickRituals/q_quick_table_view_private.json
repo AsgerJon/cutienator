@@ -971,6 +971,9 @@
     "ritual_get_22QQuickTableViewPrivate14m_sectionState": ["int", "address"],
     "ritual_set_22QQuickTableViewPrivate14m_sectionState": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZN22QQuickTableViewPrivate5fixupERN22QQuickFlickablePrivate8AxisDataEdd": [
+      "nothing", "address", "address", "double", "double"
     ]
   }
 }

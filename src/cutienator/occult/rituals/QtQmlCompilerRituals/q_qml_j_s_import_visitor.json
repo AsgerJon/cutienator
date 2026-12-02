@@ -584,6 +584,12 @@
     ],
     "ritual_own_ZN19QQmlJSImportVisitor22parseBindingExpressionERK7QStringPKN6QQmlJS3AST9StatementEPKNS4_14UiPublicMemberE": [
       "int", "address", "text", "address", "address"
+    ],
+    "ritual_own_ZN19QQmlJSImportVisitor17checkCustomParserERK22QDeferredSharedPointerIK11QQmlJSScopeE": [
+      "bool", "address", "address"
+    ],
+    "ritual_own_ZN19QQmlJSImportVisitor22safeInsertJSIdentifierER22QDeferredSharedPointerI11QQmlJSScopeERK7QStringRKNS1_20JavaScriptIdentifierE": [
+      "bool", "address", "address", "text", "address"
     ]
   }
 }

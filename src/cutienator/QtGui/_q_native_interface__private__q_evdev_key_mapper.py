@@ -16,7 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -333,11 +333,13 @@ class QEvdevKeyMapper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def loadKeymap(self, filename: str) -> None:
     """
-    Calls Qt's 'void
-    QNativeInterface::Private::QEvdevKeyMapper::loadKeymap(const QString
-    &filename)'.
+    Qt's 'void QNativeInterface::Private::QEvdevKeyMapper::loadKeymap(const
+    QString &filename)', an abstract method: a class built on QEvdevKeyMapper
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qevdevkeymapper.html
@@ -348,23 +350,15 @@ class QEvdevKeyMapper(CuteMixin, metaclass=MetaCute):
     filename : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QNativeInterface::Private::QEvdevKeyMapper::loadKeymap(const
-    #      QString &filename)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private15QEvdevKeyMapper10loadKeymapER'
-        'K7QString',
-        filename,
-    )
 
+  @abstract
   def switchLang(self) -> None:
     """
-    Calls Qt's 'void
-    QNativeInterface::Private::QEvdevKeyMapper::switchLang()'.
+    Qt's 'void QNativeInterface::Private::QEvdevKeyMapper::switchLang()', an
+    abstract method: a class built on QEvdevKeyMapper writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qevdevkeymapper.html
     """
-    #  void QNativeInterface::Private::QEvdevKeyMapper::switchLang()
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private15QEvdevKeyMapper10switchLangEv',
-    )

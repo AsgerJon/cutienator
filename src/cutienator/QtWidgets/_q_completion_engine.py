@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -480,10 +480,13 @@ class QCompletionEngine(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(str, QModelIndex, int)
+  @abstract
   def filter(self, a0: str, a1: QModelIndex, a2: int) -> QMatchData:
     """
-    Calls Qt's 'QMatchData QCompletionEngine::filter(const QString &a0, const
-    QModelIndex &a1, int a2)'.
+    Qt's 'QMatchData QCompletionEngine::filter(const QString &a0, const
+    QModelIndex &a1, int a2)', an abstract method: a class built on
+    QCompletionEngine writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcompletionengine.html#filter
 
@@ -506,14 +509,6 @@ class QCompletionEngine(CuteMixin, metaclass=MetaCute):
     QMatchData
       A new cute QMatchData around the copy Qt gave back. Python owns it.
     """
-    #  QMatchData QCompletionEngine::filter(const QString &a0, const
-    #      QModelIndex &a1, int a2)
-    address = self.uglySide.call(
-        'ritual_ZN17QCompletionEngine6filterERK7QStringRK11QModelIndexi',
-        a0, self._valueOf(a1), a2,
-    )
-    from . import QMatchData
-    return QMatchData._cuteOwning(address)
 
   def filterHistory(self) -> QMatchData:
     """

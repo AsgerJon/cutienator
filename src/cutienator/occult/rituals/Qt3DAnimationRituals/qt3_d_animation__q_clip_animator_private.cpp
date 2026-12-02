@@ -77,10 +77,13 @@ inline QClipAnimatorPrivate::QClipAnimatorPrivate()
 typedef bool (*CuteQt3DAnimation_QClipAnimatorPrivateCall0)(const void *, int *);
 typedef void (*CuteQt3DAnimation_QClipAnimatorPrivateCall1)(const void *, Qt3DCore::QScene *, int *);
 typedef void (*CuteQt3DAnimation_QClipAnimatorPrivateCall2)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQt3DAnimation_QClipAnimatorPrivateCall3)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQt3DAnimation_QClipAnimatorPrivate : public Qt3DAnimation::QClipAnimatorPrivate {
 public:
   using Qt3DAnimation::QClipAnimatorPrivate::QClipAnimatorPrivate;
-  void *taken[3] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK13Qt3DAnimation28QAbstractClipAnimatorPrivate7canPlayEv")) {
@@ -95,6 +98,12 @@ public:
       taken[2] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -130,6 +139,19 @@ public:
     }
     Qt3DCore::QNodePrivate::update();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQt3DAnimation_QClipAnimatorPrivateCall3 call = reinterpret_cast<CuteQt3DAnimation_QClipAnimatorPrivateCall3>(taken[3]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  Qt3DAnimation::QClipAnimatorPrivate::QClipAnimatorPrivate()

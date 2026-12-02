@@ -69,6 +69,19 @@
     ],
     "ritual_set_23QDomDocumentTypePrivate14internalSubset": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN23QDomDocumentTypePrivateC1EP19QDomDocumentPrivateP15QDomNodePrivate": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN23QDomDocumentTypePrivateC1EPS_b": [
+      "address", "address", "bool"
+    ],
+    "ritual_ZN23QDomDocumentTypePrivateC1ERKS_": ["address", "address"],
+    "ritual_own_ZN23QDomDocumentTypePrivate9cloneNodeEb": [
+      "address", "address", "bool"
+    ],
+    "ritual_own_ZNK23QDomDocumentTypePrivate4saveER11QTextStreamii": [
+      "nothing", "address", "address", "int", "int"
     ]
   }
 }

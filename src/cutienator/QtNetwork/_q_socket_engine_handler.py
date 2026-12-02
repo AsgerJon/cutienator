@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QAbstractSocket
@@ -180,6 +180,7 @@ class QSocketEngineHandler(CuteMixin, metaclass=MetaCute):
 
   @overload(QAbstractSocket.SocketType, QNetworkProxy, QObject)
   @overload(QAbstractSocket.SocketType, QNetworkProxy, NoneType)
+  @abstract
   def createSocketEngine(
       self,
       socketType: QAbstractSocket.SocketType,
@@ -187,9 +188,12 @@ class QSocketEngineHandler(CuteMixin, metaclass=MetaCute):
       parent: Optional[QObject],
   ) -> Optional[QAbstractSocketEngine]:
     """
-    Calls Qt's 'QAbstractSocketEngine
+    Qt's 'QAbstractSocketEngine
     *QSocketEngineHandler::createSocketEngine(QAbstractSocket::SocketType
-    socketType, const QNetworkProxy &a1, QObject *parent)'.
+    socketType, const QNetworkProxy &a1, QObject *parent)', an abstract
+    method: a class built on QSocketEngineHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsocketenginehandler.html#createSocketEngine
@@ -215,29 +219,21 @@ class QSocketEngineHandler(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAbstractSocketEngine
-    #      *QSocketEngineHandler::createSocketEngine(QAbstractSocket::
-    #      SocketType socketType, const QNetworkProxy &a1, QObject *parent)
-    address = self.uglySide.call(
-        'ritual_ZN20QSocketEngineHandler18createSocketEngineEN15QAbstractSo'
-        'cket10SocketTypeERK13QNetworkProxyP7QObject',
-        socketType.value, self._valueOf(proxy), self._addressOf(parent,
-        'QObject'),
-    )
-    from . import QAbstractSocketEngine
-    return QAbstractSocketEngine._cuteAt(address)
 
   @overload(int, QObject)
   @overload(int, NoneType)
+  @abstract
   def createSocketEngine(
       self,
       socketDescriptor: int,
       parent: Optional[QObject],
   ) -> Optional[QAbstractSocketEngine]:
     """
-    Calls Qt's 'QAbstractSocketEngine
+    Qt's 'QAbstractSocketEngine
     *QSocketEngineHandler::createSocketEngine(qintptr socketDescriptor,
-    QObject *parent)'.
+    QObject *parent)', an abstract method: a class built on
+    QSocketEngineHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsocketenginehandler.html#createSocketEngine
@@ -259,12 +255,3 @@ class QSocketEngineHandler(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAbstractSocketEngine
-    #      *QSocketEngineHandler::createSocketEngine(qintptr
-    #      socketDescriptor, QObject *parent)
-    address = self.uglySide.call(
-        'ritual_ZN20QSocketEngineHandler18createSocketEngineExP7QObject',
-        socketDescriptor, self._addressOf(parent, 'QObject'),
-    )
-    from . import QAbstractSocketEngine
-    return QAbstractSocketEngine._cuteAt(address)

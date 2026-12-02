@@ -22,6 +22,21 @@
     ],
     "ritual_own_ZNK32QDomProcessingInstructionPrivate8nodeTypeEv": [
       "int", "address"
+    ],
+    "ritual_ZN32QDomProcessingInstructionPrivateC1EP19QDomDocumentPrivateP15QDomNodePrivateRK7QStringS6_": [
+      "address", "address", "address", "text", "text"
+    ],
+    "ritual_ZN32QDomProcessingInstructionPrivateC1EPS_b": [
+      "address", "address", "bool"
+    ],
+    "ritual_ZN32QDomProcessingInstructionPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_own_ZN32QDomProcessingInstructionPrivate9cloneNodeEb": [
+      "address", "address", "bool"
+    ],
+    "ritual_own_ZNK32QDomProcessingInstructionPrivate4saveER11QTextStreamii": [
+      "nothing", "address", "address", "int", "int"
     ]
   }
 }

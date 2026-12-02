@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -142,9 +142,13 @@ class QRhiRenderTarget(QRhiResource):
     from . import QRhiRenderPassDescriptor
     return QRhiRenderPassDescriptor._cuteAt(address)
 
+  @abstract
   def pixelSize(self) -> QSize:
     """
-    Calls Qt's 'QSize QRhiRenderTarget::pixelSize() const'.
+    Qt's 'QSize QRhiRenderTarget::pixelSize() const', an abstract method: a
+    class built on QRhiRenderTarget writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhirendertarget.html#pixelSize
 
@@ -154,31 +158,29 @@ class QRhiRenderTarget(QRhiResource):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize QRhiRenderTarget::pixelSize() const
-    address = self.uglySide.call('ritual_ZNK16QRhiRenderTarget9pixelSizeEv')
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
+  @abstract
   def devicePixelRatio(self) -> float:
     """
-    Calls Qt's 'float QRhiRenderTarget::devicePixelRatio() const'.
+    Qt's 'float QRhiRenderTarget::devicePixelRatio() const', an abstract
+    method: a class built on QRhiRenderTarget writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhirendertarget.html#devicePixelRatio
     """
-    #  float QRhiRenderTarget::devicePixelRatio() const
-    return self.uglySide.call(
-        'ritual_ZNK16QRhiRenderTarget16devicePixelRatioEv',
-    )
 
+  @abstract
   def sampleCount(self) -> int:
     """
-    Calls Qt's 'int QRhiRenderTarget::sampleCount() const'.
+    Qt's 'int QRhiRenderTarget::sampleCount() const', an abstract method: a
+    class built on QRhiRenderTarget writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhirendertarget.html#sampleCount
     """
-    #  int QRhiRenderTarget::sampleCount() const
-    return self.uglySide.call('ritual_ZNK16QRhiRenderTarget11sampleCountEv')
 
   def renderPassDescriptor(self) -> Optional[QRhiRenderPassDescriptor]:
     """

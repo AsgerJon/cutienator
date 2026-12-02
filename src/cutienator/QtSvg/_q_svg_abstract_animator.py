@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -275,9 +275,13 @@ class QSvgAbstractAnimator(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
+  @abstract
   def setAnimatorTime(self, time: int) -> None:
     """
-    Calls Qt's 'void QSvgAbstractAnimator::setAnimatorTime(qint64 time)'.
+    Qt's 'void QSvgAbstractAnimator::setAnimatorTime(qint64 time)', an
+    abstract method: a class built on QSvgAbstractAnimator writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsvgabstractanimator.html#setAnimatorTime
@@ -288,10 +292,6 @@ class QSvgAbstractAnimator(CuteMixin, metaclass=MetaCute):
     time : int
       Passed on as it is.
     """
-    #  void QSvgAbstractAnimator::setAnimatorTime(qint64 time)
-    self.uglySide.call(
-        'ritual_ZN20QSvgAbstractAnimator15setAnimatorTimeEx', time,
-    )
 
   @overload(int)
   def setAnimationDuration(self, dur: int) -> None:
@@ -407,24 +407,26 @@ class QSvgAbstractAnimator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QSvgAbstractAnimator17advanceAnimationsEv',
     )
 
+  @abstract
   def restartAnimation(self) -> None:
     """
-    Calls Qt's 'void QSvgAbstractAnimator::restartAnimation()'.
+    Qt's 'void QSvgAbstractAnimator::restartAnimation()', an abstract method:
+    a class built on QSvgAbstractAnimator writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsvgabstractanimator.html#restartAnimation
     """
-    #  void QSvgAbstractAnimator::restartAnimation()
-    self.uglySide.call('ritual_ZN20QSvgAbstractAnimator16restartAnimationEv')
 
+  @abstract
   def currentElapsed(self) -> int:
     """
-    Calls Qt's 'qint64 QSvgAbstractAnimator::currentElapsed()'.
+    Qt's 'qint64 QSvgAbstractAnimator::currentElapsed()', an abstract method:
+    a class built on QSvgAbstractAnimator writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsvgabstractanimator.html#currentElapsed
     """
-    #  qint64 QSvgAbstractAnimator::currentElapsed()
-    return self.uglySide.call(
-        'ritual_ZN20QSvgAbstractAnimator14currentElapsedEv',
-    )

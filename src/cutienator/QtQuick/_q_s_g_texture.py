@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -278,14 +278,16 @@ class QSGTexture(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def comparisonKey(self) -> int:
     """
-    Calls Qt's 'qint64 QSGTexture::comparisonKey() const'.
+    Qt's 'qint64 QSGTexture::comparisonKey() const', an abstract method: a
+    class built on QSGTexture writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#comparisonKey
     """
-    #  qint64 QSGTexture::comparisonKey() const
-    return self.uglySide.call('ritual_ZNK10QSGTexture13comparisonKeyEv')
 
   def rhiTexture(self) -> Optional[QRhiTexture]:
     """
@@ -308,9 +310,12 @@ class QSGTexture(QObject):
     from ..QtGui import QRhiTexture
     return QRhiTexture._cuteAt(address)
 
+  @abstract
   def textureSize(self) -> QSize:
     """
-    Calls Qt's 'QSize QSGTexture::textureSize() const'.
+    Qt's 'QSize QSGTexture::textureSize() const', an abstract method: a class
+    built on QSGTexture writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#textureSize
 
@@ -320,28 +325,27 @@ class QSGTexture(QObject):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize QSGTexture::textureSize() const
-    address = self.uglySide.call('ritual_ZNK10QSGTexture11textureSizeEv')
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
+  @abstract
   def hasAlphaChannel(self) -> bool:
     """
-    Calls Qt's 'bool QSGTexture::hasAlphaChannel() const'.
+    Qt's 'bool QSGTexture::hasAlphaChannel() const', an abstract method: a
+    class built on QSGTexture writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#hasAlphaChannel
     """
-    #  bool QSGTexture::hasAlphaChannel() const
-    return self.uglySide.call('ritual_ZNK10QSGTexture15hasAlphaChannelEv')
 
+  @abstract
   def hasMipmaps(self) -> bool:
     """
-    Calls Qt's 'bool QSGTexture::hasMipmaps() const'.
+    Qt's 'bool QSGTexture::hasMipmaps() const', an abstract method: a class
+    built on QSGTexture writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#hasMipmaps
     """
-    #  bool QSGTexture::hasMipmaps() const
-    return self.uglySide.call('ritual_ZNK10QSGTexture10hasMipmapsEv')
 
   def normalizedTextureSubRect(self) -> QRectF:
     """

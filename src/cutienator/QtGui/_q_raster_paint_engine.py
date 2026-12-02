@@ -1646,10 +1646,11 @@ class QRasterPaintEngine(QPaintEngineEx):
     """
     #  void QRasterPaintEngine::stroke(const QVectorPath &path, const QPen
     #      &pen)
-    self.uglySide.call(
-        'ritual_ZN18QRasterPaintEngine6strokeERK11QVectorPathRK4QPen',
-        self._addressOf(path), self._valueOf(pen),
-    )
+    ritual = 'ritual_ZN18QRasterPaintEngine6strokeERK11QVectorPathRK4QPen'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QRasterPaintEngine6strokeERK11QVectorPathRK4QPen')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(pen))
 
   @overload(QVectorPath, QBrush)
   def fill(self, path: QVectorPath, brush: QBrush) -> None:
@@ -1672,10 +1673,11 @@ class QRasterPaintEngine(QPaintEngineEx):
     """
     #  void QRasterPaintEngine::fill(const QVectorPath &path, const QBrush
     #      &brush)
-    self.uglySide.call(
-        'ritual_ZN18QRasterPaintEngine4fillERK11QVectorPathRK6QBrush',
-        self._addressOf(path), self._valueOf(brush),
-    )
+    ritual = 'ritual_ZN18QRasterPaintEngine4fillERK11QVectorPathRK6QBrush'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QRasterPaintEngine4fillERK11QVectorPathRK6QBrush')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(brush))
 
   @overload(QVectorPath, Qt.ClipOperation)
   def clip(self, path: QVectorPath, op: Qt.ClipOperation) -> None:
@@ -1697,11 +1699,14 @@ class QRasterPaintEngine(QPaintEngineEx):
     """
     #  void QRasterPaintEngine::clip(const QVectorPath &path,
     #      Qt::ClipOperation op)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18QRasterPaintEngine4clipERK11QVectorPathN2Qt13ClipOperat'
-        'ionE',
-        self._addressOf(path), op.value,
-    )
+        'ionE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QRasterPaintEngine4clipERK11QVectorPathN2Qt13Clip'
+          'OperationE')
+    self.uglySide.call(ritual, self._addressOf(path), op.value)
 
   @overload(QRect, Qt.ClipOperation)
   def clip(self, rect: QRect, op: Qt.ClipOperation) -> None:

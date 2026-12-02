@@ -16,46 +16,129 @@
 //  A QSvgLine that Python can take functions over in. Every QSvgLine
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef int (*CuteQSvgLineCall0)(const void *, int *);
-typedef bool (*CuteQSvgLineCall1)(const void *, int *);
-typedef bool (*CuteQSvgLineCall2)(const void *, const QPainter *, const QSvgExtraStates *, int *);
+typedef void (*CuteQSvgLineCall0)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef int (*CuteQSvgLineCall1)(const void *, int *);
+typedef const QRectF * (*CuteQSvgLineCall2)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgLineCall3)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgLineCall4)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgLineCall5)(const void *, int *);
+typedef bool (*CuteQSvgLineCall6)(const void *, const QPainter *, const QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgLineCall7)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgLineCall8)(const void *, QPainter *, QSvgExtraStates *, int *);
 class CuteQSvgLine : public QSvgLine {
 public:
   using QSvgLine::QSvgLine;
-  void *taken[3] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
+    if (!std::strcmp(key, "_ZN8QSvgNode11drawCommandEP8QPainterR15QSvgExtraStates")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExtraStates")) {
       taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+      taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates")) {
+      taken[8] = call;
       return true;
     }
     return false;
   }
 
-  //  Type QSvgLine::type() const
-  QSvgNode::Type type() const override {
+  //  void QSvgLine::drawCommand(QPainter *p, QSvgExtraStates &states)
+  void drawCommand(QPainter *p, QSvgExtraStates &states) override {
     if (taken[0]) {
       int handled = 0;
       CuteQSvgLineCall0 call = reinterpret_cast<CuteQSvgLineCall0>(taken[0]);
+      call(this, p, &states, &handled);
+      if (handled) return;
+    }
+    QSvgLine::drawCommand(p, states);
+  }
+
+  //  Type QSvgLine::type() const
+  QSvgNode::Type type() const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQSvgLineCall1 call = reinterpret_cast<CuteQSvgLineCall1>(taken[1]);
       int given = call(this, &handled);
       if (handled) return static_cast<QSvgNode::Type>(given);
     }
     return QSvgLine::type();
   }
 
+  //  QRectF QSvgLine::internalFastBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF internalFastBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQSvgLineCall2 call = reinterpret_cast<CuteQSvgLineCall2>(taken[2]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgLine::internalFastBounds(p, states);
+  }
+
+  //  QRectF QSvgLine::internalBounds(QPainter *p, QSvgExtraStates &states)
+  //      const
+  QRectF internalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQSvgLineCall3 call = reinterpret_cast<CuteQSvgLineCall3>(taken[3]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgLine::internalBounds(p, states);
+  }
+
+  //  QRectF QSvgLine::decoratedInternalBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF decoratedInternalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQSvgLineCall4 call = reinterpret_cast<CuteQSvgLineCall4>(taken[4]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgLine::decoratedInternalBounds(p, states);
+  }
+
   //  bool QSvgLine::requiresGroupRendering() const
   bool requiresGroupRendering() const override {
-    if (taken[1]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQSvgLineCall1 call = reinterpret_cast<CuteQSvgLineCall1>(taken[1]);
+      CuteQSvgLineCall5 call = reinterpret_cast<CuteQSvgLineCall5>(taken[5]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -67,13 +150,39 @@ public:
   bool separateFillStroke(
       const QPainter *a0,
       const QSvgExtraStates &a1) const override {
-    if (taken[2]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQSvgLineCall2 call = reinterpret_cast<CuteQSvgLineCall2>(taken[2]);
+      CuteQSvgLineCall6 call = reinterpret_cast<CuteQSvgLineCall6>(taken[6]);
       bool given = call(this, a0, &a1, &handled);
       if (handled) return given;
     }
     return QSvgNode::separateFillStroke(a0, a1);
+  }
+
+  //  QRectF QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF decoratedBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQSvgLineCall7 call = reinterpret_cast<CuteQSvgLineCall7>(taken[7]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgNode::decoratedBounds(p, states);
+  }
+
+  //  bool QSvgNode::shouldDrawNode(QPainter *p, QSvgExtraStates &states)
+  //      const
+  bool shouldDrawNode(QPainter *p, QSvgExtraStates &states) const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQSvgLineCall8 call = reinterpret_cast<CuteQSvgLineCall8>(taken[8]);
+      bool given = call(this, p, &states, &handled);
+      if (handled) return given;
+    }
+    return QSvgNode::shouldDrawNode(p, states);
   }
 };
 
@@ -193,4 +302,47 @@ QLineF *ritual_get_8QSvgLine6m_line(QSvgLine *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_8QSvgLine6m_line(QSvgLine *self, const QLineF *value) {
   self->m_line = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QSvgLine::drawCommand(QPainter *p, QSvgExtraStates &states)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN8QSvgLine11drawCommandEP8QPainterR15QSvgExtraStates(
+    QSvgLine *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  self->QSvgLine::drawCommand(p, *states);
+}
+
+//  QRectF QSvgLine::internalFastBounds(QPainter *p, QSvgExtraStates &states)
+//      const
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_own_ZNK8QSvgLine18internalFastBoundsEP8QPainterR15QSvgExtraStates(
+    const QSvgLine *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  return new QRectF(self->QSvgLine::internalFastBounds(p, *states));
+}
+
+//  QRectF QSvgLine::internalBounds(QPainter *p, QSvgExtraStates &states)
+//      const
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_own_ZNK8QSvgLine14internalBoundsEP8QPainterR15QSvgExtraStates(
+    const QSvgLine *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  return new QRectF(self->QSvgLine::internalBounds(p, *states));
+}
+
+//  QRectF QSvgLine::decoratedInternalBounds(QPainter *p, QSvgExtraStates
+//      &states) const
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_own_ZNK8QSvgLine23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates(
+    const QSvgLine *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  return new QRectF(self->QSvgLine::decoratedInternalBounds(p, *states));
 }

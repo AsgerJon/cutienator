@@ -45,10 +45,11 @@ class CuteNum(Cute.keeNum, strictCase=False):
   - In a signature, as '@overload(AspectRatioMode)', a member is
     taken, and so is a number or a name that Qt gave a name; any other
     number is said out loud: 'setMode(AspectRatioMode(77))'.
-  - '|', '&' and '^' with a member of an enum, or a value of flags,
-    give a plain number, as C++ does: 'Qt.AlignCenter |
-    Qt.TextWordWrap' is the 'int' a parameter of 'int' takes. A bare
-    number is refused.
+  - '|', '&' and '^' with a member of an enum, a value of flags or a
+    join give a join, 'CuteJoin', where C++ gives a plain number:
+    'Qt.AlignLeft | Qt.TextWordWrap | Qt.TextExpandTabs' is what a
+    parameter of Qt's 'int' takes, its number taken only on the way to
+    C++. A bare number is refused.
 
   Everything else is worktoy's 'KeeNum': members are made once and
   never changed, the enum is gone through in the order written, and an
@@ -84,29 +85,21 @@ class CuteNum(Cute.keeNum, strictCase=False):
   def __radd__(self, other: Any) -> Any:
     return other + self.value
 
-  @staticmethod
-  def _findMixed(other: Any) -> Any:
-    """Gives the number of a member of an enum or a value of flags,
-    which C++ joins with a member as plain numbers; or None for anything
-    else."""
-    if isinstance(other, CuteFlags) or isinstance(type(other), KeeMeta):
-      return other.value
-    return None
-
   def __or__(self, other: Any) -> Any:
-    """A member joined with a member or a value: a plain number."""
-    number = self._findMixed(other)
-    return NotImplemented if number is None else self.value | number
+    """A member joined with a member, a value of flags or a join: a
+    join, see 'CuteJoin'."""
+    from ._cute_join import CuteJoin
+    return CuteJoin.join(self, other, '|')
 
   def __and__(self, other: Any) -> Any:
-    """The bits of a member and a member or a value: a plain number."""
-    number = self._findMixed(other)
-    return NotImplemented if number is None else self.value & number
+    """The bits of a member and a member, a value or a join: a join."""
+    from ._cute_join import CuteJoin
+    return CuteJoin.join(self, other, '&')
 
   def __xor__(self, other: Any) -> Any:
-    """A member and a member or a value, either: a plain number."""
-    number = self._findMixed(other)
-    return NotImplemented if number is None else self.value ^ number
+    """A member and a member, a value or a join, either: a join."""
+    from ._cute_join import CuteJoin
+    return CuteJoin.join(self, other, '^')
 
   def __reduce__(self) -> tuple:
     """

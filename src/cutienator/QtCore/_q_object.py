@@ -4,7 +4,9 @@ QObject binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost, save
+#  '_matchesChild', '_checkFind', 'findChild', 'findChildren', written by
+#  hand on 2026-12-01 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1223,6 +1225,46 @@ class QObject(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _checkFind(kind: Any, name: Any, options: Any) -> None:
+    """
+    Raises where what 'findChild' or 'findChildren' is given is not what
+    they take.
+
+    Raises
+    ------
+
+    TypeError
+      The kind is no class, the name no text, None or
+      'QRegularExpression', or the options no 'Qt.FindChildOption'.
+    """
+    from . import QRegularExpression
+    if not isinstance(kind, type):
+      raise TypeError('A class to find is a class, as QPushButton, not %r.'
+                      % (kind,))
+    if name is not None and not isinstance(name, (str, QRegularExpression)):
+      raise TypeError('A name to find is a text, None for any name, or a '
+                      'QRegularExpression, not %r.' % (name,))
+    if not isinstance(options, Qt.FindChildOption):
+      raise TypeError("The options of a search are a 'Qt.FindChildOption', "
+                      'not %r.' % (options,))
+
+  @staticmethod
+  def _matchesChild(child: QObject, kind: type, name: Any) -> bool:
+    """
+    Tells whether a child is what 'findChild' and 'findChildren' look
+    for: of the class or built on it, with the name, any name for None, or
+    a name the 'QRegularExpression' matches. Written by hand, as the two
+    are.
+    """
+    if not isinstance(child, kind):
+      return False
+    if name is None:
+      return True
+    if isinstance(name, str):
+      return child.objectName() == name
+    return name.match(child.objectName()).hasMatch()
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1788,26 +1830,113 @@ class QObject(CuteMixin, metaclass=MetaCute):
         "cute class: the property is read and written by its own getter and "
         "setter.")
 
-  @staticmethod
-  def findChild(*__, **_) -> Never:
+  def findChild(self, kind: Optional[type] = None, name: Any = None,
+                options: Any = None) -> Optional[QObject]:
     """
-    Qt's 'QObject::findChild': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QObject.findChild' has no cute function yet. Qt's "
-        "'QObject::findChild': a template: a pattern and no single function."
-    )
+    Gives a child of the class, or built on it, with the name, or None
+    where there is none; as Qt's template 'T
+    QObject::findChild(QAnyStringView name, Qt::FindChildOptions options)
+    const', 'findChild<QPushButton *>' being 'findChild(QPushButton)'.
+    Written by hand: a template is no single function the generator can
+    call.
 
-  @staticmethod
-  def findChildren(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qobject.html#findChild
+
+    As Qt: the children first, then, unless the options say
+    'FindDirectChildrenOnly', the children of each child in turn, the
+    first found given.
+
+    Parameters
+    ----------
+
+    kind : type
+      The cute class looked for, QObject when left out.
+
+    name : Any
+      The name, as 'objectName' gives it; None, as left out, for any.
+
+    options : Any
+      A 'Qt.FindChildOption'; 'FindChildrenRecursively' when left out.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The child found, or None.
+
+    Raises
+    ------
+
+    TypeError
+      As '_checkFind' says.
     """
-    Qt's 'QObject::findChildren': a template: a pattern and no single
-    function.
+    kind = QObject if kind is None else kind
+    if options is None:
+      options = Qt.FindChildOption.FindChildrenRecursively
+    QObject._checkFind(kind, name, options)
+    deep = options is Qt.FindChildOption.FindChildrenRecursively
+    children = list(self.children())
+    for child in children:
+      if QObject._matchesChild(child, kind, name):
+        return child
+    if deep:
+      for child in children:
+        found = child.findChild(kind, name, options)
+        if found is not None:
+          return found
+    return None
+
+  def findChildren(self, kind: Optional[type] = None, name: Any = None,
+                   options: Any = None) -> List[QObject]:
     """
-    raise NotImplementedError(
-        "'QObject.findChildren' has no cute function yet. Qt's "
-        "'QObject::findChildren': a template: a pattern and no single "
-        "function.")
+    Gives every child of the class, or built on it, with the name, or a
+    name the 'QRegularExpression' matches; as Qt's templates 'QList<T>
+    QObject::findChildren(...) const', 'findChildren<QLabel *>' being
+    'findChildren(QLabel)'. Written by hand: a template is no single
+    function the generator can call.
+
+    Qt's own words: https://doc.qt.io/qt-6/qobject.html#findChildren
+
+    As Qt: each child, then, unless the options say
+    'FindDirectChildrenOnly', its children, before the next child.
+
+    Parameters
+    ----------
+
+    kind : type
+      The cute class looked for, QObject when left out.
+
+    name : Any
+      The name, a 'QRegularExpression' the name matches, or None, as left
+      out, for any.
+
+    options : Any
+      A 'Qt.FindChildOption'; 'FindChildrenRecursively' when left out.
+
+    Returns
+    -------
+
+    List[QObject]
+      The children found, in Qt's order.
+
+    Raises
+    ------
+
+    TypeError
+      As '_checkFind' says.
+    """
+    kind = QObject if kind is None else kind
+    if options is None:
+      options = Qt.FindChildOption.FindChildrenRecursively
+    QObject._checkFind(kind, name, options)
+    deep = options is Qt.FindChildOption.FindChildrenRecursively
+    found = []
+    for child in self.children():
+      if QObject._matchesChild(child, kind, name):
+        found.append(child)
+      if deep:
+        found.extend(child.findChildren(kind, name, options))
+    return found
 
 
 #  Qt's 'QList<QObject *>': the list of QObject, which 'QList[QObject]'

@@ -17,6 +17,16 @@
     "ritual_ZN30QCanvasBoxGradientBrushPrivateD1Ev": ["nothing", "address"],
     "ritual_take_QCanvasBoxGradientBrushPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN30QCanvasBoxGradientBrushPrivateC1Ev": ["address"],
+    "ritual_ZN30QCanvasBoxGradientBrushPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK30QCanvasBoxGradientBrushPrivate11createPaintEP14QCanvasPainter": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN30QCanvasBoxGradientBrushPrivate5cloneEv": [
+      "address", "address"
     ]
   }
 }

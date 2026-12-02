@@ -83,6 +83,9 @@
     ],
     "ritual_own_ZNK24QLogValue3DAxisFormatter7valueAtEf": [
       "float", "address", "float"
+    ],
+    "ritual_own_ZN24QLogValue3DAxisFormatter12populateCopyER21QValue3DAxisFormatter": [
+      "nothing", "address", "address"
     ]
   }
 }

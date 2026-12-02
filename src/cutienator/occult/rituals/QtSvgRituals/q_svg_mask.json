@@ -31,6 +31,12 @@
     "ritual_get_8QSvgMask14m_contentUnits": ["unsigned int", "address"],
     "ritual_set_8QSvgMask14m_contentUnits": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_own_ZN8QSvgMask11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZNK8QSvgMask14shouldDrawNodeEP8QPainterR15QSvgExtraStates": [
+      "bool", "address", "address", "address"
     ]
   }
 }

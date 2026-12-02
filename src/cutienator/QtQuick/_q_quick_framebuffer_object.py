@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -290,17 +290,17 @@ class QQuickFramebufferObject(QQuickItem):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @abstract
     def render(self) -> None:
       """
-      Calls Qt's 'void QQuickFramebufferObject::Renderer::render()'.
+      Qt's 'void QQuickFramebufferObject::Renderer::render()', an abstract
+      method: a class built on QQuickFramebufferObject.Renderer writes it,
+      and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+      class that leaves it unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qquickframebufferobject-renderer.html#render
       """
-      #  void QQuickFramebufferObject::Renderer::render()
-      self.uglySide.call(
-          'ritual_ZN23QQuickFramebufferObject8Renderer6renderEv',
-      )
 
     @overload(QSize)
     def createFramebufferObject(
@@ -530,9 +530,13 @@ class QQuickFramebufferObject(QQuickItem):
         'ritual_ZNK23QQuickFramebufferObject16mirrorVerticallyEv',
     )
 
+  @abstract
   def createRenderer(self) -> Optional[Renderer]:
     """
-    Calls Qt's 'Renderer *QQuickFramebufferObject::createRenderer() const'.
+    Qt's 'Renderer *QQuickFramebufferObject::createRenderer() const', an
+    abstract method: a class built on QQuickFramebufferObject writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickframebufferobject.html#createRenderer
@@ -544,11 +548,6 @@ class QQuickFramebufferObject(QQuickItem):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  Renderer *QQuickFramebufferObject::createRenderer() const
-    address = self.uglySide.call(
-        'ritual_ZNK23QQuickFramebufferObject14createRendererEv',
-    )
-    return QQuickFramebufferObject.Renderer._cuteAt(address)
 
   def isTextureProvider(self) -> bool:
     """

@@ -1289,10 +1289,13 @@ typedef void (*CuteQAbstractItemViewPrivateCall33)(const void *, int *);
 typedef void (*CuteQAbstractItemViewPrivateCall34)(const void *, int *);
 typedef bool (*CuteQAbstractItemViewPrivateCall35)(const void *, int *);
 typedef bool (*CuteQAbstractItemViewPrivateCall36)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQAbstractItemViewPrivateCall37)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQAbstractItemViewPrivate : public QAbstractItemViewPrivate {
 public:
   using QAbstractItemViewPrivate::QAbstractItemViewPrivate;
-  void *taken[37] = {};
+  void *taken[38] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemviews)
@@ -1487,6 +1490,12 @@ public:
       taken[36] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[37] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -1989,6 +1998,19 @@ public:
     }
     return QWidgetPrivate::toggleStereoTargetBuffer();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[37]) {
+      int handled = 0;
+      CuteQAbstractItemViewPrivateCall37 call = reinterpret_cast<CuteQAbstractItemViewPrivateCall37>(taken[37]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QAbstractItemView *QAbstractItemViewPrivate::q_func()

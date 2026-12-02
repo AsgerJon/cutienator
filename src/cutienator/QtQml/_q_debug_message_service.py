@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -259,10 +259,13 @@ class QDebugMessageService(QQmlDebugService):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QElapsedTimer)
+  @abstract
   def synchronizeTime(self, otherTimer: QElapsedTimer) -> None:
     """
-    Calls Qt's 'void QDebugMessageService::synchronizeTime(const
-    QElapsedTimer &otherTimer)'.
+    Qt's 'void QDebugMessageService::synchronizeTime(const QElapsedTimer
+    &otherTimer)', an abstract method: a class built on QDebugMessageService
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdebugmessageservice.html#synchronizeTime
@@ -274,9 +277,3 @@ class QDebugMessageService(QQmlDebugService):
       Passed on as a value: Qt reads the C++ QElapsedTimer, which stays
       Python's own.
     """
-    #  void QDebugMessageService::synchronizeTime(const QElapsedTimer
-    #      &otherTimer)
-    self.uglySide.call(
-        'ritual_ZN20QDebugMessageService15synchronizeTimeERK13QElapsedTimer',
-        self._valueOf(otherTimer),
-    )

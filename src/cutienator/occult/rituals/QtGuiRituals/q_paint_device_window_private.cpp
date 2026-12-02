@@ -28,10 +28,13 @@ typedef const QRectF * (*CuteQPaintDeviceWindowPrivateCall9)(const void *, const
 typedef bool (*CuteQPaintDeviceWindowPrivateCall10)(const void *, int *);
 typedef bool (*CuteQPaintDeviceWindowPrivateCall11)(const void *, int *);
 typedef void (*CuteQPaintDeviceWindowPrivateCall12)(const void *, QMouseEvent *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQPaintDeviceWindowPrivateCall13)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQPaintDeviceWindowPrivate : public QPaintDeviceWindowPrivate {
 public:
   using QPaintDeviceWindowPrivate::QPaintDeviceWindowPrivate;
-  void *taken[13] = {};
+  void *taken[14] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN25QPaintDeviceWindowPrivate17handleResizeEventEv")) {
@@ -86,6 +89,12 @@ public:
       taken[12] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[13] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -236,6 +245,19 @@ public:
     }
     QWindowPrivate::maybeSynthesizeContextMenuEvent(event);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[13]) {
+      int handled = 0;
+      CuteQPaintDeviceWindowPrivateCall13 call = reinterpret_cast<CuteQPaintDeviceWindowPrivateCall13>(taken[13]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QPaintDeviceWindow *QPaintDeviceWindowPrivate::q_func()

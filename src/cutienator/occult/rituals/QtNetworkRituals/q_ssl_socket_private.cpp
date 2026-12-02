@@ -41,10 +41,13 @@ typedef bool (*CuteQSslSocketPrivateCall10)(const void *, int *);
 typedef void (*CuteQSslSocketPrivateCall11)(const void *, int *);
 typedef bool (*CuteQSslSocketPrivateCall12)(const void *, int *);
 typedef bool (*CuteQSslSocketPrivateCall13)(const void *, char, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQSslSocketPrivateCall14)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQSslSocketPrivate : public QSslSocketPrivate {
 public:
   using QSslSocketPrivate::QSslSocketPrivate;
-  void *taken[14] = {};
+  void *taken[15] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN22QAbstractSocketPrivate4bindERK12QHostAddresst6QFlagsIN15QAbstractSocket8BindFlagEEPK17QNetworkInterface")) {
@@ -105,6 +108,12 @@ public:
       taken[13] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[14] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -271,6 +280,19 @@ public:
     }
     return QIODevicePrivate::putCharHelper(c);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[14]) {
+      int handled = 0;
+      CuteQSslSocketPrivateCall14 call = reinterpret_cast<CuteQSslSocketPrivateCall14>(taken[14]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QSslSocket *QSslSocketPrivate::q_func()

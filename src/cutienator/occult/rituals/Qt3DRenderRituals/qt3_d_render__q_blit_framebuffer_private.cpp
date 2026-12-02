@@ -42,10 +42,13 @@ inline QBlitFramebufferPrivate::QBlitFramebufferPrivate()
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQt3DRender_QBlitFramebufferPrivateCall0)(const void *, Qt3DCore::QScene *, int *);
 typedef void (*CuteQt3DRender_QBlitFramebufferPrivateCall1)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQt3DRender_QBlitFramebufferPrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQt3DRender_QBlitFramebufferPrivate : public Qt3DRender::QBlitFramebufferPrivate {
 public:
   using Qt3DRender::QBlitFramebufferPrivate::QBlitFramebufferPrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN8Qt3DCore12QNodePrivate8setSceneEPNS_6QSceneE")) {
@@ -56,6 +59,12 @@ public:
       taken[1] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -80,6 +89,19 @@ public:
     }
     Qt3DCore::QNodePrivate::update();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQt3DRender_QBlitFramebufferPrivateCall2 call = reinterpret_cast<CuteQt3DRender_QBlitFramebufferPrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  Qt3DRender::QBlitFramebufferPrivate::QBlitFramebufferPrivate()

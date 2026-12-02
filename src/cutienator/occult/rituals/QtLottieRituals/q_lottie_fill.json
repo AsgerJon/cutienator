@@ -36,6 +36,9 @@
     ],
     "ritual_drop_QLottieFill__QLottieProperty_qreal": ["nothing", "address"],
     "ritual_get_11QLottieFill10m_fillRule": ["int", "address"],
-    "ritual_set_11QLottieFill10m_fillRule": ["nothing", "address", "int"]
+    "ritual_set_11QLottieFill10m_fillRule": ["nothing", "address", "int"],
+    "ritual_own_ZNK11QLottieFill6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
+    ]
   }
 }

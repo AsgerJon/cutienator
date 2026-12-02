@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -176,6 +176,7 @@ class QTextObjectInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(QTextDocument, int, QTextFormat)
   @overload(NoneType, int, QTextFormat)
+  @abstract
   def intrinsicSize(
       self,
       doc: Optional[QTextDocument],
@@ -183,8 +184,11 @@ class QTextObjectInterface(CuteMixin, metaclass=MetaCute):
       format: QTextFormat,
   ) -> QSizeF:
     """
-    Calls Qt's 'QSizeF QTextObjectInterface::intrinsicSize(QTextDocument
-    *doc, int posInDocument, const QTextFormat &format)'.
+    Qt's 'QSizeF QTextObjectInterface::intrinsicSize(QTextDocument *doc, int
+    posInDocument, const QTextFormat &format)', an abstract method: a class
+    built on QTextObjectInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextobjectinterface.html#intrinsicSize
@@ -209,21 +213,12 @@ class QTextObjectInterface(CuteMixin, metaclass=MetaCute):
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
-    #  QSizeF QTextObjectInterface::intrinsicSize(QTextDocument *doc, int
-    #      posInDocument, const QTextFormat &format)
-    address = self._callAs(
-        'QTextObjectInterface',
-        'ritual_ZN20QTextObjectInterface13intrinsicSizeEP13QTextDocumentiRK'
-        '11QTextFormat',
-        self._addressOf(doc), posInDocument, self._valueOf(format),
-    )
-    from ..QtCore import QSizeF
-    return QSizeF._cuteOwning(address)
 
   @overload(QPainter, QRectF, QTextDocument, int, QTextFormat)
   @overload(QPainter, QRectF, NoneType, int, QTextFormat)
   @overload(NoneType, QRectF, QTextDocument, int, QTextFormat)
   @overload(NoneType, QRectF, NoneType, int, QTextFormat)
+  @abstract
   def drawObject(
       self,
       painter: Optional[QPainter],
@@ -233,9 +228,11 @@ class QTextObjectInterface(CuteMixin, metaclass=MetaCute):
       format: QTextFormat,
   ) -> None:
     """
-    Calls Qt's 'void QTextObjectInterface::drawObject(QPainter *painter,
-    const QRectF &rect, QTextDocument *doc, int posInDocument, const
-    QTextFormat &format)'.
+    Qt's 'void QTextObjectInterface::drawObject(QPainter *painter, const
+    QRectF &rect, QTextDocument *doc, int posInDocument, const QTextFormat
+    &format)', an abstract method: a class built on QTextObjectInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextobjectinterface.html#drawObject
@@ -262,13 +259,3 @@ class QTextObjectInterface(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTextFormat, which stays
       Python's own.
     """
-    #  void QTextObjectInterface::drawObject(QPainter *painter, const QRectF
-    #      &rect, QTextDocument *doc, int posInDocument, const QTextFormat
-    #      &format)
-    self._callAs(
-        'QTextObjectInterface',
-        'ritual_ZN20QTextObjectInterface10drawObjectEP8QPainterRK6QRectFP13'
-        'QTextDocumentiRK11QTextFormat',
-        self._addressOf(painter), self._valueOf(rect), self._addressOf(doc),
-        posInDocument, self._valueOf(format),
-    )

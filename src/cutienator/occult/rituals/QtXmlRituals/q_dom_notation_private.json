@@ -20,6 +20,17 @@
     "ritual_get_19QDomNotationPrivate5m_sys": ["text", "address"],
     "ritual_set_19QDomNotationPrivate5m_sys": ["nothing", "address", "text"],
     "ritual_get_19QDomNotationPrivate5m_pub": ["text", "address"],
-    "ritual_set_19QDomNotationPrivate5m_pub": ["nothing", "address", "text"]
+    "ritual_set_19QDomNotationPrivate5m_pub": ["nothing", "address", "text"],
+    "ritual_ZN19QDomNotationPrivateC1EP19QDomDocumentPrivateP15QDomNodePrivateRK7QStringS6_S6_": [
+      "address", "address", "address", "text", "text", "text"
+    ],
+    "ritual_ZN19QDomNotationPrivateC1EPS_b": ["address", "address", "bool"],
+    "ritual_ZN19QDomNotationPrivateC1ERKS_": ["address", "address"],
+    "ritual_own_ZN19QDomNotationPrivate9cloneNodeEb": [
+      "address", "address", "bool"
+    ],
+    "ritual_own_ZNK19QDomNotationPrivate4saveER11QTextStreamii": [
+      "nothing", "address", "address", "int", "int"
+    ]
   }
 }

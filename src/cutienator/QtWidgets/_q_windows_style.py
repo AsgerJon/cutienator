@@ -654,9 +654,10 @@ class QWindowsStyle(QCommonStyle):
       change: the change is seen in the object.
     """
     #  void QWindowsStyle::polish(QPalette &a0)
-    self.uglySide.call(
-        'ritual_ZN13QWindowsStyle6polishER8QPalette', self._addressOf(a0),
-    )
+    ritual = 'ritual_ZN13QWindowsStyle6polishER8QPalette'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN13QWindowsStyle6polishER8QPalette'
+    self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(QApplication)
   @overload(NoneType)

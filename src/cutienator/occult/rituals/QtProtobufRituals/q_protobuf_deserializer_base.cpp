@@ -197,19 +197,29 @@ inline void QProtobufDeserializerBase::clearCachedValue()
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef bool (*CuteQProtobufDeserializerBaseCall0)(const void *, QProtobufMessage *, int *);
-typedef int (*CuteQProtobufDeserializerBaseCall1)(const void *, QProtobufMessage *, int *);
+typedef bool (*CuteQProtobufDeserializerBaseCall1)(const void *, QVariant *, const QtProtobufPrivate::QProtobufFieldInfo *, int *);
+typedef int (*CuteQProtobufDeserializerBaseCall2)(const void *, QProtobufMessage *, int *);
+typedef bool (*CuteQProtobufDeserializerBaseCall3)(const void *, QVariant *, const QtProtobufPrivate::QProtobufFieldInfo *, int *);
 class CuteQProtobufDeserializerBase : public QProtobufDeserializerBase {
 public:
   using QProtobufDeserializerBase::QProtobufDeserializerBase;
-  void *taken[2] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN25QProtobufDeserializerBase23deserializeMessageFieldEP16QProtobufMessage")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN25QProtobufDeserializerBase14nextFieldIndexEP16QProtobufMessage")) {
+    if (!std::strcmp(key, "_ZN25QProtobufDeserializerBase15deserializeEnumER8QVariantRKN17QtProtobufPrivate18QProtobufFieldInfoE")) {
       taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN25QProtobufDeserializerBase14nextFieldIndexEP16QProtobufMessage")) {
+      taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN25QProtobufDeserializerBase22deserializeScalarFieldER8QVariantRKN17QtProtobufPrivate18QProtobufFieldInfoE")) {
+      taken[3] = call;
       return true;
     }
     return false;
@@ -228,16 +238,44 @@ public:
     return QProtobufDeserializerBase::deserializeMessageField(message);
   }
 
-  //  int QProtobufDeserializerBase::nextFieldIndex(QProtobufMessage
-  //      *message)
-  int nextFieldIndex(QProtobufMessage *message) override {
+  //  bool QProtobufDeserializerBase::deserializeEnum(QVariant &value,
+  //      const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
+  bool deserializeEnum(
+      QVariant &value,
+      const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo) override {
     if (taken[1]) {
       int handled = 0;
       CuteQProtobufDeserializerBaseCall1 call = reinterpret_cast<CuteQProtobufDeserializerBaseCall1>(taken[1]);
+      bool given = call(this, &value, &fieldInfo, &handled);
+      if (handled) return given;
+    }
+    return bool();
+  }
+
+  //  int QProtobufDeserializerBase::nextFieldIndex(QProtobufMessage
+  //      *message)
+  int nextFieldIndex(QProtobufMessage *message) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQProtobufDeserializerBaseCall2 call = reinterpret_cast<CuteQProtobufDeserializerBaseCall2>(taken[2]);
       int given = call(this, message, &handled);
       if (handled) return given;
     }
-    return {};
+    return int();
+  }
+
+  //  bool QProtobufDeserializerBase::deserializeScalarField(QVariant
+  //      &value, const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
+  bool deserializeScalarField(
+      QVariant &value,
+      const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo) override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQProtobufDeserializerBaseCall3 call = reinterpret_cast<CuteQProtobufDeserializerBaseCall3>(taken[3]);
+      bool given = call(this, &value, &fieldInfo, &handled);
+      if (handled) return given;
+    }
+    return bool();
   }
 };
 

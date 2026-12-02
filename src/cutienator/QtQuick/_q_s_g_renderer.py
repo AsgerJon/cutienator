@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -1073,14 +1073,15 @@ class QSGRenderer(QSGAbstractRenderer):
     #  void QSGRenderer::clearChangedFlag()
     self.uglySide.call('ritual_ZN11QSGRenderer16clearChangedFlagEv')
 
+  @abstract
   def render(self) -> None:
     """
-    Calls Qt's 'void QSGRenderer::render()'.
+    Qt's 'void QSGRenderer::render()', an abstract method: a class built on
+    QSGRenderer writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrenderer.html#render
     """
-    #  void QSGRenderer::render()
-    self.uglySide.call('ritual_ZN11QSGRenderer6renderEv')
 
   def prepareInline(self) -> None:
     """

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -321,14 +321,18 @@ class QAbstractItemDelegate(QObject):
     return QMetaObject._cuteAt(address)
 
   @overload(QStyleOptionViewItem, QModelIndex)
+  @abstract
   def sizeHint(
       self,
       option: QStyleOptionViewItem,
       index: QModelIndex,
   ) -> QSize:
     """
-    Calls Qt's 'QSize QAbstractItemDelegate::sizeHint(const
-    QStyleOptionViewItem &option, const QModelIndex &index) const'.
+    Qt's 'QSize QAbstractItemDelegate::sizeHint(const QStyleOptionViewItem
+    &option, const QModelIndex &index) const', an abstract method: a class
+    built on QAbstractItemDelegate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemdelegate.html#sizeHint
@@ -350,15 +354,6 @@ class QAbstractItemDelegate(QObject):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize QAbstractItemDelegate::sizeHint(const QStyleOptionViewItem
-    #      &option, const QModelIndex &index) const
-    address = self.uglySide.call(
-        'ritual_ZNK21QAbstractItemDelegate8sizeHintERK20QStyleOptionViewIte'
-        'mRK11QModelIndex',
-        self._valueOf(option), self._valueOf(index),
-    )
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
   @overload(QWidget, QStyleOptionViewItem, QModelIndex)
   @overload(NoneType, QStyleOptionViewItem, QModelIndex)
@@ -613,6 +608,7 @@ class QAbstractItemDelegate(QObject):
 
   @overload(QPainter, QStyleOptionViewItem, QModelIndex)
   @overload(NoneType, QStyleOptionViewItem, QModelIndex)
+  @abstract
   def paint(
       self,
       painter: Optional[QPainter],
@@ -620,8 +616,11 @@ class QAbstractItemDelegate(QObject):
       index: QModelIndex,
   ) -> None:
     """
-    Calls Qt's 'void QAbstractItemDelegate::paint(QPainter *painter, const
-    QStyleOptionViewItem &option, const QModelIndex &index) const'.
+    Qt's 'void QAbstractItemDelegate::paint(QPainter *painter, const
+    QStyleOptionViewItem &option, const QModelIndex &index) const', an
+    abstract method: a class built on QAbstractItemDelegate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemdelegate.html#paint
 
@@ -640,14 +639,6 @@ class QAbstractItemDelegate(QObject):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
-    #  void QAbstractItemDelegate::paint(QPainter *painter, const
-    #      QStyleOptionViewItem &option, const QModelIndex &index) const
-    self.uglySide.call(
-        'ritual_ZNK21QAbstractItemDelegate5paintEP8QPainterRK20QStyleOption'
-        'ViewItemRK11QModelIndex',
-        self._addressOf(painter), self._valueOf(option),
-        self._valueOf(index),
-    )
 
   @overload(QWidget, QModelIndex)
   @overload(NoneType, QModelIndex)

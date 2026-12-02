@@ -260,9 +260,11 @@ class QDoubleValidator(QValidator):
     #      const
     input = Rituals.holdText(input)
     a1 = ctypes.c_int(a1)
+    ritual = 'ritual_ZNK16QDoubleValidator8validateER7QStringRi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QDoubleValidator8validateER7QStringRi'
     given = QValidator.State(self.uglySide.call(
-        'ritual_ZNK16QDoubleValidator8validateER7QStringRi',
-        input, ctypes.addressof(a1),
+        ritual, input, ctypes.addressof(a1),
     ))
     return given, Rituals.releaseText(input), a1.value
 
@@ -584,7 +586,10 @@ class QDoubleValidator(QValidator):
     """
     #  void QDoubleValidator::fixup(QString &input) const
     input = Rituals.holdText(input)
-    self.uglySide.call('ritual_ZNK16QDoubleValidator5fixupER7QString', input)
+    ritual = 'ritual_ZNK16QDoubleValidator5fixupER7QString'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QDoubleValidator5fixupER7QString'
+    self.uglySide.call(ritual, input)
     return Rituals.releaseText(input)
 
   @overload(float)

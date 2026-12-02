@@ -206,6 +206,12 @@
     ],
     "ritual_drop_QSortFilterProxyModelHelper__QList_std_pair_int_QList_int": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN27QSortFilterProxyModelHelper21remove_proxy_intervalER5QListIiES2_iiRK11QModelIndexNS_9DirectionEb": [
+      "nothing", "address", "address", "address", "int", "int", "address", "int", "bool"
+    ],
+    "ritual_own_ZNK27QSortFilterProxyModelHelper16sort_source_rowsER5QListIiERK11QModelIndex": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

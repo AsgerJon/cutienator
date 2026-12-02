@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -206,9 +206,13 @@ class QNetworkInformationBackendFactory(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QNetworkInformationBackendFactory::name() const'.
+    Qt's 'QString QNetworkInformationBackendFactory::name() const', an
+    abstract method: a class built on QNetworkInformationBackendFactory
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkinformationbackendfactory.html#name
@@ -219,20 +223,20 @@ class QNetworkInformationBackendFactory(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QNetworkInformationBackendFactory::name() const
-    return self.uglySide.call(
-        'ritual_ZNK33QNetworkInformationBackendFactory4nameEv',
-    )
 
   @overload(QNetworkInformation.Features)
+  @abstract
   def create(
       self,
       requiredFeatures: QNetworkInformation.Features,
   ) -> Optional[QNetworkInformationBackend]:
     """
-    Calls Qt's 'QNetworkInformationBackend
+    Qt's 'QNetworkInformationBackend
     *QNetworkInformationBackendFactory::create(Features requiredFeatures)
-    const'.
+    const', an abstract method: a class built on
+    QNetworkInformationBackendFactory writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkinformationbackendfactory.html#create
@@ -250,21 +254,15 @@ class QNetworkInformationBackendFactory(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QNetworkInformationBackend
-    #      *QNetworkInformationBackendFactory::create(Features
-    #      requiredFeatures) const
-    address = self.uglySide.call(
-        'ritual_ZNK33QNetworkInformationBackendFactory6createE6QFlagsIN19QN'
-        'etworkInformation7FeatureEE',
-        requiredFeatures.value,
-    )
-    from . import QNetworkInformationBackend
-    return QNetworkInformationBackend._cuteAt(address)
 
+  @abstract
   def featuresSupported(self) -> QNetworkInformation.Features:
     """
-    Calls Qt's 'Features
-    QNetworkInformationBackendFactory::featuresSupported() const'.
+    Qt's 'Features QNetworkInformationBackendFactory::featuresSupported()
+    const', an abstract method: a class built on
+    QNetworkInformationBackendFactory writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkinformationbackendfactory.html
@@ -275,10 +273,6 @@ class QNetworkInformationBackendFactory(QObject):
     QNetworkInformation.Features
       The value standing for the combination Qt gave back.
     """
-    #  Features QNetworkInformationBackendFactory::featuresSupported() const
-    return QNetworkInformation.Features(self.uglySide.call(
-        'ritual_ZNK33QNetworkInformationBackendFactory17featuresSupportedEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

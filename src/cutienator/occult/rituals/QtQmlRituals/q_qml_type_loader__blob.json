@@ -68,6 +68,18 @@
     ],
     "ritual_set_14QQmlTypeLoader4Blob18m_cachedUnitStatus": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN14QQmlTypeLoader4BlobC1ERK4QUrlN12QQmlDataBlob4TypeEPS_": [
+      "address", "address", "int", "address"
+    ],
+    "ritual_own_ZN14QQmlTypeLoader4Blob19qmldirDataAvailableERK14QQmlRefPointerI14QQmlQmldirDataEP5QListI9QQmlErrorE": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZN14QQmlTypeLoader4Blob14scriptImportedERK14QQmlRefPointerI14QQmlScriptBlobERKN3QV412CompiledData8LocationERK7QStringSD_": [
+      "nothing", "address", "address", "address", "text", "text"
+    ],
+    "ritual_own_ZN14QQmlTypeLoader4Blob18dependencyCompleteERK14QQmlRefPointerI12QQmlDataBlobE": [
+      "nothing", "address", "address"
     ]
   }
 }

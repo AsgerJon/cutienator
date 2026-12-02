@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -596,10 +596,13 @@ class QSyntaxHighlighter(QObject):
     )
 
   @overload(str)
+  @abstract
   def highlightBlock(self, text: str) -> None:
     """
-    Calls Qt's 'void QSyntaxHighlighter::highlightBlock(const QString
-    &text)'.
+    Qt's 'void QSyntaxHighlighter::highlightBlock(const QString &text)', an
+    abstract method: a class built on QSyntaxHighlighter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsyntaxhighlighter.html#highlightBlock
@@ -610,7 +613,3 @@ class QSyntaxHighlighter(QObject):
     text : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QSyntaxHighlighter::highlightBlock(const QString &text)
-    self.uglySide.call(
-        'ritual_ZN18QSyntaxHighlighter14highlightBlockERK7QString', text,
-    )

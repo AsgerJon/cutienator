@@ -16,7 +16,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -599,9 +599,13 @@ class QRemoteObjectSourceBase(QObject):
         'ritual_ZNK23QRemoteObjectSourceBase10hasAdapterEv',
     )
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QRemoteObjectSourceBase::name() const'.
+    Qt's 'QString QRemoteObjectSourceBase::name() const', an abstract method:
+    a class built on QRemoteObjectSourceBase writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qremoteobjectsourcebase.html#name
 
@@ -611,18 +615,18 @@ class QRemoteObjectSourceBase(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QRemoteObjectSourceBase::name() const
-    return self.uglySide.call('ritual_ZNK23QRemoteObjectSourceBase4nameEv')
 
+  @abstract
   def isRoot(self) -> bool:
     """
-    Calls Qt's 'bool QRemoteObjectSourceBase::isRoot() const'.
+    Qt's 'bool QRemoteObjectSourceBase::isRoot() const', an abstract method:
+    a class built on QRemoteObjectSourceBase writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectsourcebase.html#isRoot
     """
-    #  bool QRemoteObjectSourceBase::isRoot() const
-    return self.uglySide.call('ritual_ZNK23QRemoteObjectSourceBase6isRootEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -235,10 +235,13 @@ inline void QSpatialAudioSoundPrivate::setState(SharedPlaybackState state)
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQSpatialAudioSoundPrivateCall0)(const void *, int *);
 typedef void (*CuteQSpatialAudioSoundPrivateCall1)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQSpatialAudioSoundPrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQSpatialAudioSoundPrivate : public QSpatialAudioSoundPrivate {
 public:
   using QSpatialAudioSoundPrivate::QSpatialAudioSoundPrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN25QSpatialAudioSoundPrivate17updateRoomEffectsEv")) {
@@ -249,6 +252,12 @@ public:
       taken[1] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -273,6 +282,19 @@ public:
     }
     QSpatialAudioSoundPrivate::applyVolume();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQSpatialAudioSoundPrivateCall2 call = reinterpret_cast<CuteQSpatialAudioSoundPrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QUrl QSpatialAudioSoundPrivate::url() const

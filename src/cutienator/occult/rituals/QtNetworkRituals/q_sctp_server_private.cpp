@@ -68,10 +68,13 @@ typedef void (*CuteQSctpServerPrivateCall6)(const void *, int *);
 #if !defined(QT_NO_NETWORKPROXY)
 typedef void (*CuteQSctpServerPrivateCall7)(const void *, const QNetworkProxy *, QAuthenticator *, int *);
 #endif  // !defined(QT_NO_NETWORKPROXY)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQSctpServerPrivateCall8)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQSctpServerPrivate : public QSctpServerPrivate {
 public:
   using QSctpServerPrivate::QSctpServerPrivate;
-  void *taken[8] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_SCTP)
@@ -110,6 +113,12 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_NETWORKPROXY)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[8] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -207,6 +216,19 @@ public:
     QTcpServerPrivate::proxyAuthenticationRequired(a0, a1);
   }
 #endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQSctpServerPrivateCall8 call = reinterpret_cast<CuteQSctpServerPrivateCall8>(taken[8]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QSctpServer *QSctpServerPrivate::q_func()

@@ -745,10 +745,15 @@ class QAreaSeriesPrivate(QAbstractSeriesPrivate):
     """
     #  void QAreaSeriesPrivate::initializeAnimations(QChart::AnimationOptions
     #      options, int duration, QEasingCurve &curve)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18QAreaSeriesPrivate20initializeAnimationsE6QFlagsIN6QCha'
-        'rt15AnimationOptionEEiR12QEasingCurve',
-        options.value, duration, self._addressOf(curve),
+        'rt15AnimationOptionEEiR12QEasingCurve')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QAreaSeriesPrivate20initializeAnimationsE6QFlagsI'
+          'N6QChart15AnimationOptionEEiR12QEasingCurve')
+    self.uglySide.call(
+        ritual, options.value, duration, self._addressOf(curve),
     )
 
   @overload(QLegend)

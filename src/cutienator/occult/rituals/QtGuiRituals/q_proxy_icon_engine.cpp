@@ -140,24 +140,30 @@ typedef QString * (*CuteQProxyIconEngineCall5)(const void *, int *);
 typedef void * (*CuteQProxyIconEngineCall6)(const void *, int *);
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-typedef QString * (*CuteQProxyIconEngineCall7)(const void *, int *);
+typedef bool (*CuteQProxyIconEngineCall7)(const void *, QDataStream *, int *);
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-typedef bool (*CuteQProxyIconEngineCall8)(const void *, int *);
+typedef bool (*CuteQProxyIconEngineCall8)(const void *, QDataStream *, int *);
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-typedef const QPixmap * (*CuteQProxyIconEngineCall9)(const void *, const QSize *, int, int, qreal, int *);
+typedef QString * (*CuteQProxyIconEngineCall9)(const void *, int *);
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-typedef void (*CuteQProxyIconEngineCall10)(const void *, int, void *, int *);
+typedef bool (*CuteQProxyIconEngineCall10)(const void *, int *);
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-typedef void * (*CuteQProxyIconEngineCall11)(const void *, int *);
+typedef const QPixmap * (*CuteQProxyIconEngineCall11)(const void *, const QSize *, int, int, qreal, int *);
+#endif  // !defined(QT_NO_ICON)
+#if !defined(QT_NO_ICON)
+typedef void (*CuteQProxyIconEngineCall12)(const void *, int, void *, int *);
+#endif  // !defined(QT_NO_ICON)
+#if !defined(QT_NO_ICON)
+typedef void * (*CuteQProxyIconEngineCall13)(const void *, int *);
 #endif  // !defined(QT_NO_ICON)
 class CuteQProxyIconEngine : public QProxyIconEngine {
 public:
   using QProxyIconEngine::QProxyIconEngine;
-  void *taken[12] = {};
+  void *taken[14] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_ICON)
@@ -203,32 +209,44 @@ public:
     }
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZN11QIconEngine8iconNameEv")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine4readER11QDataStream")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZN11QIconEngine6isNullEv")) {
+    if (!std::strcmp(key, "_ZNK11QIconEngine5writeER11QDataStream")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZN11QIconEngine12scaledPixmapERK5QSizeN5QIcon4ModeENS3_5StateEd")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine8iconNameEv")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZN11QIconEngine12virtual_hookEiPv")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine6isNullEv")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZNK16QProxyIconEngine13proxiedEngineEv")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine12scaledPixmapERK5QSizeN5QIcon4ModeENS3_5StateEd")) {
       taken[11] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_ICON)
+#if !defined(QT_NO_ICON)
+    if (!std::strcmp(key, "_ZN11QIconEngine12virtual_hookEiPv")) {
+      taken[12] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_ICON)
+#if !defined(QT_NO_ICON)
+    if (!std::strcmp(key, "_ZNK16QProxyIconEngine13proxiedEngineEv")) {
+      taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
@@ -353,11 +371,37 @@ public:
 #endif  // !defined(QT_NO_ICON)
 
 #if !defined(QT_NO_ICON)
-  //  QString QProxyIconEngine::iconName()
-  QString iconName() override {
+  //  bool QProxyIconEngine::read(QDataStream &in)
+  bool read(QDataStream &in) override {
     if (taken[7]) {
       int handled = 0;
       CuteQProxyIconEngineCall7 call = reinterpret_cast<CuteQProxyIconEngineCall7>(taken[7]);
+      bool given = call(this, &in, &handled);
+      if (handled) return given;
+    }
+    return QProxyIconEngine::read(in);
+  }
+#endif  // !defined(QT_NO_ICON)
+
+#if !defined(QT_NO_ICON)
+  //  bool QProxyIconEngine::write(QDataStream &out) const
+  bool write(QDataStream &out) const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQProxyIconEngineCall8 call = reinterpret_cast<CuteQProxyIconEngineCall8>(taken[8]);
+      bool given = call(this, &out, &handled);
+      if (handled) return given;
+    }
+    return QProxyIconEngine::write(out);
+  }
+#endif  // !defined(QT_NO_ICON)
+
+#if !defined(QT_NO_ICON)
+  //  QString QProxyIconEngine::iconName()
+  QString iconName() override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQProxyIconEngineCall9 call = reinterpret_cast<CuteQProxyIconEngineCall9>(taken[9]);
       QString * given = call(this, &handled);
       if (handled && given) {
         QString back(*given);
@@ -372,9 +416,9 @@ public:
 #if !defined(QT_NO_ICON)
   //  bool QProxyIconEngine::isNull()
   bool isNull() override {
-    if (taken[8]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQProxyIconEngineCall8 call = reinterpret_cast<CuteQProxyIconEngineCall8>(taken[8]);
+      CuteQProxyIconEngineCall10 call = reinterpret_cast<CuteQProxyIconEngineCall10>(taken[10]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -390,9 +434,9 @@ public:
       QIcon::Mode mode,
       QIcon::State state,
       qreal scale) override {
-    if (taken[9]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQProxyIconEngineCall9 call = reinterpret_cast<CuteQProxyIconEngineCall9>(taken[9]);
+      CuteQProxyIconEngineCall11 call = reinterpret_cast<CuteQProxyIconEngineCall11>(taken[11]);
       const QPixmap * given = call(this, &size, static_cast<int>(mode), static_cast<int>(state), scale, &handled);
       if (handled && given) return *given;
     }
@@ -403,9 +447,9 @@ public:
 #if !defined(QT_NO_ICON)
   //  void QProxyIconEngine::virtual_hook(int id, void *data)
   void virtual_hook(int id, void *data) override {
-    if (taken[10]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQProxyIconEngineCall10 call = reinterpret_cast<CuteQProxyIconEngineCall10>(taken[10]);
+      CuteQProxyIconEngineCall12 call = reinterpret_cast<CuteQProxyIconEngineCall12>(taken[12]);
       call(this, id, data, &handled);
       if (handled) return;
     }
@@ -416,13 +460,13 @@ public:
 #if !defined(QT_NO_ICON)
   //  QIconEngine *QProxyIconEngine::proxiedEngine() const
   QIconEngine *proxiedEngine() const override {
-    if (taken[11]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQProxyIconEngineCall11 call = reinterpret_cast<CuteQProxyIconEngineCall11>(taken[11]);
+      CuteQProxyIconEngineCall13 call = reinterpret_cast<CuteQProxyIconEngineCall13>(taken[13]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QIconEngine *>(given);
     }
-    return {};
+    return nullptr;
   }
 #endif  // !defined(QT_NO_ICON)
 };
@@ -694,6 +738,30 @@ void ritual_own_ZN16QProxyIconEngine12virtual_hookEiPv(
 extern "C" Q_DECL_EXPORT
 QProxyIconEngine *ritual_ZN16QProxyIconEngineC1Ev() {
   return new CuteQProxyIconEngine();
+}
+
+#endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_ICON)
+
+//  bool QProxyIconEngine::read(QDataStream &in)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN16QProxyIconEngine4readER11QDataStream(
+    QProxyIconEngine *self,
+    QDataStream *in) {
+  return self->QProxyIconEngine::read(*in);
+}
+
+//  bool QProxyIconEngine::write(QDataStream &out) const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK16QProxyIconEngine5writeER11QDataStream(
+    const QProxyIconEngine *self,
+    QDataStream *out) {
+  return self->QProxyIconEngine::write(*out);
 }
 
 #endif  // !defined(QT_NO_ICON)

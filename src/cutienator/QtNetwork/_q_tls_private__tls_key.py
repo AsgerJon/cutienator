@@ -14,9 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QSsl, QTlsPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,8 +47,7 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
   Python can call so far, 16 names in all: 'decodeDer', 'decodePem', 'toPem',
   'derFromPem', 'fromHandle', 'handle', 'isNull', 'type', 'algorithm',
   'length', 'clear', 'isPkcs8', 'decrypt', 'encrypt', 'pemHeader',
-  'pemFooter'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'pemFooter'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +61,7 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 23 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 23 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -77,8 +75,8 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QTlsPrivate::TlsKey.
   - Each name of Qt's QTlsPrivate::TlsKey that has no cute function yet,
-    '__init__', 'pemFromDer', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'pemFromDer', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,10 +222,13 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QByteArray)
+  @abstract
   def toPem(self, passPhrase: QByteArray) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QTlsPrivate::TlsKey::toPem(const QByteArray
-    &passPhrase) const'.
+    Qt's 'QByteArray QTlsPrivate::TlsKey::toPem(const QByteArray &passPhrase)
+    const', an abstract method: a class built on TlsKey writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#toPem
 
@@ -244,25 +245,20 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QTlsPrivate::TlsKey::toPem(const QByteArray &passPhrase)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate6TlsKey5toPemERK10QByteArray',
-        self._valueOf(passPhrase),
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   @overload(QByteArray, int)
   @overload(QByteArray, NoneType)
+  @abstract
   def derFromPem(
       self,
       pem: QByteArray,
       headers: Optional[int],
   ) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QTlsPrivate::TlsKey::derFromPem(const QByteArray
-    &pem, QMap<QByteArray, QByteArray> *headers) const'.
+    Qt's 'QByteArray QTlsPrivate::TlsKey::derFromPem(const QByteArray &pem,
+    QMap<QByteArray, QByteArray> *headers) const', an abstract method: a
+    class built on TlsKey writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#derFromPem
 
@@ -284,19 +280,14 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QTlsPrivate::TlsKey::derFromPem(const QByteArray &pem,
-    #      QMap<QByteArray, QByteArray> *headers) const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate6TlsKey10derFromPemERK10QByteArrayP4QMapIS1'
-        '_S1_E',
-        self._valueOf(pem), headers,
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
+  @abstract
   def handle(self) -> Optional[int]:
     """
-    Calls Qt's 'Qt::HANDLE QTlsPrivate::TlsKey::handle() const'.
+    Qt's 'Qt::HANDLE QTlsPrivate::TlsKey::handle() const', an abstract
+    method: a class built on TlsKey writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#handle
 
@@ -307,21 +298,23 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
       gave back no address.
     """
-    #  Qt::HANDLE QTlsPrivate::TlsKey::handle() const
-    return self.uglySide.call('ritual_ZNK11QTlsPrivate6TlsKey6handleEv')
 
+  @abstract
   def isNull(self) -> bool:
     """
-    Calls Qt's 'bool QTlsPrivate::TlsKey::isNull() const'.
+    Qt's 'bool QTlsPrivate::TlsKey::isNull() const', an abstract method: a
+    class built on TlsKey writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#isNull
     """
-    #  bool QTlsPrivate::TlsKey::isNull() const
-    return self.uglySide.call('ritual_ZNK11QTlsPrivate6TlsKey6isNullEv')
 
+  @abstract
   def type(self) -> QSsl.KeyType:
     """
-    Calls Qt's 'KeyType QTlsPrivate::TlsKey::type() const'.
+    Qt's 'KeyType QTlsPrivate::TlsKey::type() const', an abstract method: a
+    class built on TlsKey writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#type
 
@@ -333,14 +326,14 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'QSsl.KeyType(number)'
       gives.
     """
-    #  KeyType QTlsPrivate::TlsKey::type() const
-    return QSsl.KeyType(self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate6TlsKey4typeEv',
-    ))
 
+  @abstract
   def algorithm(self) -> QSsl.KeyAlgorithm:
     """
-    Calls Qt's 'KeyAlgorithm QTlsPrivate::TlsKey::algorithm() const'.
+    Qt's 'KeyAlgorithm QTlsPrivate::TlsKey::algorithm() const', an abstract
+    method: a class built on TlsKey writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#algorithm
 
@@ -352,30 +345,29 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QSsl.KeyAlgorithm(number)' gives.
     """
-    #  KeyAlgorithm QTlsPrivate::TlsKey::algorithm() const
-    return QSsl.KeyAlgorithm(self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate6TlsKey9algorithmEv',
-    ))
 
+  @abstract
   def length(self) -> int:
     """
-    Calls Qt's 'int QTlsPrivate::TlsKey::length() const'.
+    Qt's 'int QTlsPrivate::TlsKey::length() const', an abstract method: a
+    class built on TlsKey writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#length
     """
-    #  int QTlsPrivate::TlsKey::length() const
-    return self.uglySide.call('ritual_ZNK11QTlsPrivate6TlsKey6lengthEv')
 
+  @abstract
   def isPkcs8(self) -> bool:
     """
-    Calls Qt's 'bool QTlsPrivate::TlsKey::isPkcs8() const'.
+    Qt's 'bool QTlsPrivate::TlsKey::isPkcs8() const', an abstract method: a
+    class built on TlsKey writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#isPkcs8
     """
-    #  bool QTlsPrivate::TlsKey::isPkcs8() const
-    return self.uglySide.call('ritual_ZNK11QTlsPrivate6TlsKey7isPkcs8Ev')
 
   @overload(QTlsPrivate.Cipher, QByteArray, QByteArray, QByteArray)
+  @abstract
   def decrypt(
       self,
       cipher: QTlsPrivate.Cipher,
@@ -384,9 +376,11 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
       iv: QByteArray,
   ) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QTlsPrivate::TlsKey::decrypt(Cipher cipher, const
+    Qt's 'QByteArray QTlsPrivate::TlsKey::decrypt(Cipher cipher, const
     QByteArray &data, const QByteArray &passPhrase, const QByteArray &iv)
-    const'.
+    const', an abstract method: a class built on TlsKey writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#decrypt
 
@@ -414,19 +408,9 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QTlsPrivate::TlsKey::decrypt(Cipher cipher, const
-    #      QByteArray &data, const QByteArray &passPhrase, const QByteArray
-    #      &iv) const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate6TlsKey7decryptENS_6CipherERK10QByteArrayS4'
-        '_S4_',
-        cipher.value, self._valueOf(data), self._valueOf(passPhrase),
-        self._valueOf(iv),
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   @overload(QTlsPrivate.Cipher, QByteArray, QByteArray, QByteArray)
+  @abstract
   def encrypt(
       self,
       cipher: QTlsPrivate.Cipher,
@@ -435,8 +419,11 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
       iv: QByteArray,
   ) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QTlsPrivate::TlsKey::encrypt(Cipher cipher, const
-    QByteArray &data, const QByteArray &key, const QByteArray &iv) const'.
+    Qt's 'QByteArray QTlsPrivate::TlsKey::encrypt(Cipher cipher, const
+    QByteArray &data, const QByteArray &key, const QByteArray &iv) const', an
+    abstract method: a class built on TlsKey writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#encrypt
 
@@ -464,17 +451,6 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QTlsPrivate::TlsKey::encrypt(Cipher cipher, const
-    #      QByteArray &data, const QByteArray &key, const QByteArray &iv)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate6TlsKey7encryptENS_6CipherERK10QByteArrayS4'
-        '_S4_',
-        cipher.value, self._valueOf(data), self._valueOf(key),
-        self._valueOf(iv),
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   def pemHeader(self) -> QByteArray:
     """
@@ -530,18 +506,18 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QTlsPrivate::TlsKey::TlsKey()': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QTlsPrivate::TlsKey::TlsKey()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#TlsKey
     """
-    raise NotImplementedError(
-        "'QTlsPrivate.TlsKey.__init__' has no cute function yet. Qt's "
-        "'QTlsPrivate::TlsKey::TlsKey()': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QTlsPrivate::TlsKey::TlsKey()
+    self._noteCreation(TlsKey, lambda: Rituals.call(
+        'ritual_ZN11QTlsPrivate6TlsKeyC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -564,6 +540,7 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QSsl.KeyType, QSsl.KeyAlgorithm, QByteArray, QByteArray, bool)
+  @abstract
   def decodeDer(
       self,
       type: QSsl.KeyType,
@@ -573,9 +550,11 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
       deepClear: bool,
   ) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::TlsKey::decodeDer(KeyType type,
-    KeyAlgorithm algorithm, const QByteArray &der, const QByteArray
-    &passPhrase, bool deepClear)'.
+    Qt's 'void QTlsPrivate::TlsKey::decodeDer(KeyType type, KeyAlgorithm
+    algorithm, const QByteArray &der, const QByteArray &passPhrase, bool
+    deepClear)', an abstract method: a class built on TlsKey writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#decodeDer
 
@@ -599,17 +578,9 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     deepClear : bool
       Passed on as it is.
     """
-    #  void QTlsPrivate::TlsKey::decodeDer(KeyType type, KeyAlgorithm
-    #      algorithm, const QByteArray &der, const QByteArray &passPhrase,
-    #      bool deepClear)
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate6TlsKey9decodeDerEN4QSsl7KeyTypeENS1_12KeyAl'
-        'gorithmERK10QByteArrayS6_b',
-        type.value, algorithm.value, self._valueOf(der),
-        self._valueOf(passPhrase), deepClear,
-    )
 
   @overload(QSsl.KeyType, QSsl.KeyAlgorithm, QByteArray, QByteArray, bool)
+  @abstract
   def decodePem(
       self,
       type: QSsl.KeyType,
@@ -619,9 +590,11 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
       deepClear: bool,
   ) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::TlsKey::decodePem(KeyType type,
-    KeyAlgorithm algorithm, const QByteArray &pem, const QByteArray
-    &passPhrase, bool deepClear)'.
+    Qt's 'void QTlsPrivate::TlsKey::decodePem(KeyType type, KeyAlgorithm
+    algorithm, const QByteArray &pem, const QByteArray &passPhrase, bool
+    deepClear)', an abstract method: a class built on TlsKey writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#decodePem
 
@@ -645,21 +618,15 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     deepClear : bool
       Passed on as it is.
     """
-    #  void QTlsPrivate::TlsKey::decodePem(KeyType type, KeyAlgorithm
-    #      algorithm, const QByteArray &pem, const QByteArray &passPhrase,
-    #      bool deepClear)
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate6TlsKey9decodePemEN4QSsl7KeyTypeENS1_12KeyAl'
-        'gorithmERK10QByteArrayS6_b',
-        type.value, algorithm.value, self._valueOf(pem),
-        self._valueOf(passPhrase), deepClear,
-    )
 
   @overload(object, QSsl.KeyType)
+  @abstract
   def fromHandle(self, handle: object, type: QSsl.KeyType) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::TlsKey::fromHandle(Qt::HANDLE handle,
-    KeyType type)'.
+    Qt's 'void QTlsPrivate::TlsKey::fromHandle(Qt::HANDLE handle, KeyType
+    type)', an abstract method: a class built on TlsKey writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#fromHandle
 
@@ -676,17 +643,15 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     type : QSsl.KeyType
       Passed on as its number.
     """
-    #  void QTlsPrivate::TlsKey::fromHandle(Qt::HANDLE handle, KeyType type)
-    handle = self._memoryOf(handle, None, True)
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate6TlsKey10fromHandleEPvN4QSsl7KeyTypeE',
-        handle[0], type.value,
-    )
 
   @overload(bool)
+  @abstract
   def clear(self, deepClear: bool) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::TlsKey::clear(bool deepClear)'.
+    Qt's 'void QTlsPrivate::TlsKey::clear(bool deepClear)', an abstract
+    method: a class built on TlsKey writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#clear
 
@@ -696,8 +661,6 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     deepClear : bool
       Passed on as it is.
     """
-    #  void QTlsPrivate::TlsKey::clear(bool deepClear)
-    self.uglySide.call('ritual_ZN11QTlsPrivate6TlsKey5clearEb', deepClear)
 
   @staticmethod
   def pemFromDer(*__, **_) -> Never:

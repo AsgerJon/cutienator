@@ -55,6 +55,9 @@
     "ritual_get_21QLottieShapeTransform12m_shearAngle": ["double", "address"],
     "ritual_set_21QLottieShapeTransform12m_shearAngle": [
       "nothing", "address", "double"
+    ],
+    "ritual_own_ZNK21QLottieShapeTransform6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

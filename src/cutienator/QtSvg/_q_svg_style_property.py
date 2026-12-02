@@ -14,14 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QPainter
   from . import QSvgExtraStates, QSvgNode
@@ -47,22 +48,14 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgStyleProperty that has a ritual and that Python
-  can call so far, 4 names in all: 'apply', 'revert', 'type', 'isDefault'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  can call so far, 4 names in all: 'apply', 'revert', 'type', 'isDefault'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgStyleProperty::~QSvgStyleProperty()': the destructor: Python
     never removes a C++ QSvgStyleProperty.
-
-  What has no ritual
-  ------------------
-
-  1 of the 6 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -75,9 +68,6 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgStyleProperty.
-  - Each name of Qt's QSvgStyleProperty that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QSvgStyleProperty, each a class in here as in
@@ -118,24 +108,28 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QSvgStyleProperty'
 
   #  The functions Qt calls itself that QSvgStyleProperty is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'apply': (
-          'void QSvgStyleProperty::apply(QPainter *, const QSvgNode *, '
-          'QSvgExtraStates &)',
-      ),
-      'revert': (
-          'void QSvgStyleProperty::revert(QPainter *, QSvgExtraStates &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QSvgStyleProperty is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'apply': (
+          ('_ZN17QSvgStyleProperty5applyEP8QPainterPK8QSvgNodeR15QSvgExtraS'
+           'tates',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QPainter'),
+               ('address', 'address', 'QtSvg:QSvgNode'),
+               ('address', 'address', 'QtSvg:QSvgExtraStates'),
+           )),
+      ),
+      'revert': (
+          ('_ZN17QSvgStyleProperty6revertEP8QPainterR15QSvgExtraStates',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QPainter'),
+               ('address', 'address', 'QtSvg:QSvgExtraStates'),
+           )),
+      ),
       'type': (
           ('_ZNK17QSvgStyleProperty4typeEv',
            ('int', 'enum', 'QtSvg:QSvgStyleProperty.Type'),
@@ -160,9 +154,13 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def type(self) -> Type:
     """
-    Calls Qt's 'Type QSvgStyleProperty::type() const'.
+    Qt's 'Type QSvgStyleProperty::type() const', an abstract method: a class
+    built on QSvgStyleProperty writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsvgstyleproperty.html#type
 
@@ -173,10 +171,6 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Type(number)' gives.
     """
-    #  Type QSvgStyleProperty::type() const
-    return QSvgStyleProperty.Type(self.uglySide.call(
-        'ritual_ZNK17QSvgStyleProperty4typeEv',
-    ))
 
   def isDefault(self) -> bool:
     """
@@ -206,18 +200,19 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QSvgStyleProperty::QSvgStyleProperty()': the class is abstract, so
-    C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QSvgStyleProperty::QSvgStyleProperty()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgstyleproperty.html#QSvgStyleProperty
     """
-    raise NotImplementedError(
-        "'QSvgStyleProperty.__init__' has no cute function yet. Qt's "
-        "'QSvgStyleProperty::QSvgStyleProperty()': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  QSvgStyleProperty::QSvgStyleProperty()
+    self._noteCreation(QSvgStyleProperty, lambda: Rituals.call(
+        'ritual_ZN17QSvgStylePropertyC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,6 +238,7 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
   @overload(QPainter, NoneType, QSvgExtraStates)
   @overload(NoneType, QSvgNode, QSvgExtraStates)
   @overload(NoneType, NoneType, QSvgExtraStates)
+  @abstract
   def apply(
       self,
       p: Optional[QPainter],
@@ -250,8 +246,10 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
       states: QSvgExtraStates,
   ) -> None:
     """
-    Calls Qt's 'void QSvgStyleProperty::apply(QPainter *p, const QSvgNode
-    *node, QSvgExtraStates &states)'.
+    Qt's 'void QSvgStyleProperty::apply(QPainter *p, const QSvgNode *node,
+    QSvgExtraStates &states)', an abstract method: a class built on
+    QSvgStyleProperty writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsvgstyleproperty.html#apply
 
@@ -270,20 +268,16 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QSvgStyleProperty::apply(QPainter *p, const QSvgNode *node,
-    #      QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN17QSvgStyleProperty5applyEP8QPainterPK8QSvgNodeR15QSvgExt'
-        'raStates',
-        self._addressOf(p), self._addressOf(node), self._addressOf(states),
-    )
 
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)
+  @abstract
   def revert(self, p: Optional[QPainter], states: QSvgExtraStates) -> None:
     """
-    Calls Qt's 'void QSvgStyleProperty::revert(QPainter *p, QSvgExtraStates
-    &states)'.
+    Qt's 'void QSvgStyleProperty::revert(QPainter *p, QSvgExtraStates
+    &states)', an abstract method: a class built on QSvgStyleProperty writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsvgstyleproperty.html#revert
 
@@ -298,11 +292,6 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QSvgStyleProperty::revert(QPainter *p, QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN17QSvgStyleProperty6revertEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
 
 
 #  Qt's 'QList<QSvgStyleProperty *>': the list of QSvgStyleProperty, which

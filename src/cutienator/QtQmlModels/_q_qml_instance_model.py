@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -326,36 +326,43 @@ class QQmlInstanceModel(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def count(self) -> int:
     """
-    Calls Qt's 'int QQmlInstanceModel::count() const'.
+    Qt's 'int QQmlInstanceModel::count() const', an abstract method: a class
+    built on QQmlInstanceModel writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlinstancemodel.html#count
     """
-    #  int QQmlInstanceModel::count() const
-    return self.uglySide.call('ritual_ZNK17QQmlInstanceModel5countEv')
 
+  @abstract
   def isValid(self) -> bool:
     """
-    Calls Qt's 'bool QQmlInstanceModel::isValid() const'.
+    Qt's 'bool QQmlInstanceModel::isValid() const', an abstract method: a
+    class built on QQmlInstanceModel writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlinstancemodel.html#isValid
     """
-    #  bool QQmlInstanceModel::isValid() const
-    return self.uglySide.call('ritual_ZNK17QQmlInstanceModel7isValidEv')
 
   @overload(QObject, QObject)
   @overload(QObject, NoneType)
   @overload(NoneType, QObject)
   @overload(NoneType, NoneType)
+  @abstract
   def indexOf(
       self,
       object: Optional[QObject],
       objectContext: Optional[QObject],
   ) -> int:
     """
-    Calls Qt's 'int QQmlInstanceModel::indexOf(QObject *object, QObject
-    *objectContext) const'.
+    Qt's 'int QQmlInstanceModel::indexOf(QObject *object, QObject
+    *objectContext) const', an abstract method: a class built on
+    QQmlInstanceModel writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlinstancemodel.html#indexOf
 
@@ -370,13 +377,6 @@ class QQmlInstanceModel(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  int QQmlInstanceModel::indexOf(QObject *object, QObject
-    #      *objectContext) const
-    return self.uglySide.call(
-        'ritual_ZNK17QQmlInstanceModel7indexOfEP7QObjectS1_',
-        self._addressOf(object, 'QObject'), self._addressOf(objectContext,
-        'QObject'),
-    )
 
   def abstractItemModel(self) -> Optional[QAbstractItemModel]:
     """
@@ -513,17 +513,19 @@ class QQmlInstanceModel(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(int)
   @overload(int, QQmlIncubator.IncubationMode)
+  @abstract
   def object(
       self,
       index: int,
-      incubationMode: QQmlIncubator.IncubationMode = (
-          QQmlIncubator.IncubationMode.AsynchronousIfNested),
+      incubationMode: QQmlIncubator.IncubationMode,
   ) -> Optional[QObject]:
     """
-    Calls Qt's 'QObject *QQmlInstanceModel::object(int index,
-    QQmlIncubator::IncubationMode incubationMode)'.
+    Qt's 'QObject *QQmlInstanceModel::object(int index,
+    QQmlIncubator::IncubationMode incubationMode)', an abstract method: a
+    class built on QQmlInstanceModel writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlinstancemodel.html#object
 
@@ -534,8 +536,7 @@ class QQmlInstanceModel(QObject):
       Passed on as it is.
 
     incubationMode : QQmlIncubator.IncubationMode
-      Passed on as its number. May be left out, as in Qt: it is then
-      QQmlIncubator.IncubationMode.AsynchronousIfNested.
+      Passed on as its number.
 
     Returns
     -------
@@ -544,27 +545,20 @@ class QQmlInstanceModel(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QObject *QQmlInstanceModel::object(int index,
-    #      QQmlIncubator::IncubationMode incubationMode)
-    address = self.uglySide.call(
-        'ritual_ZN17QQmlInstanceModel6objectEiN13QQmlIncubator14IncubationM'
-        'odeE',
-        index, incubationMode.value,
-    )
-    return QObject._cuteAt(address)
 
-  @overload(QObject)
-  @overload(NoneType)
   @overload(QObject, ReusableFlag)
   @overload(NoneType, ReusableFlag)
+  @abstract
   def release(
       self,
       object: Optional[QObject],
-      reusableFlag: ReusableFlag = ReusableFlag.NotReusable,
+      reusableFlag: ReusableFlag,
   ) -> ReleaseFlags:
     """
-    Calls Qt's 'ReleaseFlags QQmlInstanceModel::release(QObject *object,
-    ReusableFlag reusableFlag)'.
+    Qt's 'ReleaseFlags QQmlInstanceModel::release(QObject *object,
+    ReusableFlag reusableFlag)', an abstract method: a class built on
+    QQmlInstanceModel writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlinstancemodel.html#release
 
@@ -576,8 +570,7 @@ class QQmlInstanceModel(QObject):
       object.
 
     reusableFlag : ReusableFlag
-      Passed on as its number. May be left out, as in Qt: it is then
-      ReusableFlag.NotReusable.
+      Passed on as its number.
 
     Returns
     -------
@@ -585,12 +578,6 @@ class QQmlInstanceModel(QObject):
     ReleaseFlags
       The value standing for the combination Qt gave back.
     """
-    #  ReleaseFlags QQmlInstanceModel::release(QObject *object, ReusableFlag
-    #      reusableFlag)
-    return QQmlInstanceModel.ReleaseFlags(self.uglySide.call(
-        'ritual_ZN17QQmlInstanceModel7releaseEP7QObjectNS_12ReusableFlagE',
-        self._addressOf(object, 'QObject'), reusableFlag.value,
-    ))
 
   @overload(int)
   def cancel(self, index: int) -> None:
@@ -640,10 +627,13 @@ class QQmlInstanceModel(QObject):
     )
 
   @overload(int, str)
+  @abstract
   def variantValue(self, index: int, role: str) -> QVariant:
     """
-    Calls Qt's 'QVariant QQmlInstanceModel::variantValue(int a0, const
-    QString &a1)'.
+    Qt's 'QVariant QQmlInstanceModel::variantValue(int a0, const QString
+    &a1)', an abstract method: a class built on QQmlInstanceModel writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlinstancemodel.html#variantValue
@@ -663,19 +653,15 @@ class QQmlInstanceModel(QObject):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QQmlInstanceModel::variantValue(int a0, const QString &a1)
-    address = self.uglySide.call(
-        'ritual_ZN17QQmlInstanceModel12variantValueEiRK7QString',
-        index, role,
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def incubationStatus(self, index: int) -> QQmlIncubator.Status:
     """
-    Calls Qt's 'QQmlIncubator::Status QQmlInstanceModel::incubationStatus(int
-    index)'.
+    Qt's 'QQmlIncubator::Status QQmlInstanceModel::incubationStatus(int
+    index)', an abstract method: a class built on QQmlInstanceModel writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlinstancemodel.html#incubationStatus
@@ -694,10 +680,6 @@ class QQmlInstanceModel(QObject):
       no name it is the member without a name that
       'QQmlIncubator.Status(number)' gives.
     """
-    #  QQmlIncubator::Status QQmlInstanceModel::incubationStatus(int index)
-    return QQmlIncubator.Status(self.uglySide.call(
-        'ritual_ZN17QQmlInstanceModel16incubationStatusEi', index,
-    ))
 
   @overload(int)
   def drainReusableItemsPool(self, maxPoolTime: int) -> None:

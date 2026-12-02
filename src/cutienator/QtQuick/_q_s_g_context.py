@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -488,9 +488,13 @@ class QSGContext(QObject):
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
+  @abstract
   def defaultSurfaceFormat(self) -> QSurfaceFormat:
     """
-    Calls Qt's 'QSurfaceFormat QSGContext::defaultSurfaceFormat() const'.
+    Qt's 'QSurfaceFormat QSGContext::defaultSurfaceFormat() const', an
+    abstract method: a class built on QSGContext writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcontext.html#defaultSurfaceFormat
@@ -501,12 +505,6 @@ class QSGContext(QObject):
     QSurfaceFormat
       A new cute QSurfaceFormat around the copy Qt gave back. Python owns it.
     """
-    #  QSurfaceFormat QSGContext::defaultSurfaceFormat() const
-    address = self.uglySide.call(
-        'ritual_ZNK10QSGContext20defaultSurfaceFormatEv',
-    )
-    from ..QtGui import QSurfaceFormat
-    return QSurfaceFormat._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -629,9 +627,13 @@ class QSGContext(QObject):
           'Context')
     self.uglySide.call(ritual, self._addressOf(renderContext))
 
+  @abstract
   def createRenderContext(self) -> Optional[QSGRenderContext]:
     """
-    Calls Qt's 'QSGRenderContext *QSGContext::createRenderContext()'.
+    Qt's 'QSGRenderContext *QSGContext::createRenderContext()', an abstract
+    method: a class built on QSGContext writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcontext.html#createRenderContext
@@ -643,12 +645,6 @@ class QSGContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGRenderContext *QSGContext::createRenderContext()
-    address = self.uglySide.call(
-        'ritual_ZN10QSGContext19createRenderContextEv',
-    )
-    from . import QSGRenderContext
-    return QSGRenderContext._cuteAt(address)
 
   @overload(QRectF, QColor)
   def createInternalRectangleNode(
@@ -694,12 +690,15 @@ class QSGContext(QObject):
     return QSGInternalRectangleNode._cuteAt(address)
 
   @overload()
+  @abstract
   def createInternalRectangleNode(
       self,
   ) -> Optional[QSGInternalRectangleNode]:
     """
-    Calls Qt's 'QSGInternalRectangleNode
-    *QSGContext::createInternalRectangleNode()'.
+    Qt's 'QSGInternalRectangleNode
+    *QSGContext::createInternalRectangleNode()', an abstract method: a class
+    built on QSGContext writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcontext.html#createInternalRectangleNode
@@ -711,22 +710,20 @@ class QSGContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGInternalRectangleNode *QSGContext::createInternalRectangleNode()
-    address = self.uglySide.call(
-        'ritual_ZN10QSGContext27createInternalRectangleNodeEv',
-    )
-    from . import QSGInternalRectangleNode
-    return QSGInternalRectangleNode._cuteAt(address)
 
   @overload(QSGRenderContext)
   @overload(NoneType)
+  @abstract
   def createInternalImageNode(
       self,
       renderContext: Optional[QSGRenderContext],
   ) -> Optional[QSGInternalImageNode]:
     """
-    Calls Qt's 'QSGInternalImageNode
-    *QSGContext::createInternalImageNode(QSGRenderContext *renderContext)'.
+    Qt's 'QSGInternalImageNode
+    *QSGContext::createInternalImageNode(QSGRenderContext *renderContext)',
+    an abstract method: a class built on QSGContext writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcontext.html#createInternalImageNode
@@ -745,15 +742,6 @@ class QSGContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGInternalImageNode
-    #      *QSGContext::createInternalImageNode(QSGRenderContext
-    #      *renderContext)
-    address = self.uglySide.call(
-        'ritual_ZN10QSGContext23createInternalImageNodeEP16QSGRenderContext',
-        self._addressOf(renderContext),
-    )
-    from . import QSGInternalImageNode
-    return QSGInternalImageNode._cuteAt(address)
 
   @overload(QSGRenderContext)
   @overload(NoneType)
@@ -797,13 +785,16 @@ class QSGContext(QObject):
 
   @overload(QQuickPaintedItem)
   @overload(NoneType)
+  @abstract
   def createPainterNode(
       self,
       item: Optional[QQuickPaintedItem],
   ) -> Optional[QSGPainterNode]:
     """
-    Calls Qt's 'QSGPainterNode
-    *QSGContext::createPainterNode(QQuickPaintedItem *item)'.
+    Qt's 'QSGPainterNode *QSGContext::createPainterNode(QQuickPaintedItem
+    *item)', an abstract method: a class built on QSGContext writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgcontext.html#createPainterNode
 
@@ -821,24 +812,20 @@ class QSGContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGPainterNode *QSGContext::createPainterNode(QQuickPaintedItem *item)
-    address = self.uglySide.call(
-        'ritual_ZN10QSGContext17createPainterNodeEP17QQuickPaintedItem',
-        self._addressOf(item),
-    )
-    from . import QSGPainterNode
-    return QSGPainterNode._cuteAt(address)
 
   @overload(QSGRenderContext, QSGTextNode.RenderType)
   @overload(NoneType, QSGTextNode.RenderType)
+  @abstract
   def createGlyphNode(
       self,
       rc: Optional[QSGRenderContext],
       renderType: QSGTextNode.RenderType,
   ) -> Optional[QSGGlyphNode]:
     """
-    Calls Qt's 'QSGGlyphNode *QSGContext::createGlyphNode(QSGRenderContext
-    *rc, QSGTextNode::RenderType renderType)'.
+    Qt's 'QSGGlyphNode *QSGContext::createGlyphNode(QSGRenderContext *rc,
+    QSGTextNode::RenderType renderType)', an abstract method: a class built
+    on QSGContext writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgcontext.html#createGlyphNode
 
@@ -859,25 +846,19 @@ class QSGContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGGlyphNode *QSGContext::createGlyphNode(QSGRenderContext *rc,
-    #      QSGTextNode::RenderType renderType)
-    address = self.uglySide.call(
-        'ritual_ZN10QSGContext15createGlyphNodeEP16QSGRenderContextN11QSGTe'
-        'xtNode10RenderTypeE',
-        self._addressOf(rc), renderType.value,
-    )
-    from . import QSGGlyphNode
-    return QSGGlyphNode._cuteAt(address)
 
   @overload(QSGRenderContext)
   @overload(NoneType)
+  @abstract
   def createLayer(
       self,
       renderContext: Optional[QSGRenderContext],
   ) -> Optional[QSGLayer]:
     """
-    Calls Qt's 'QSGLayer *QSGContext::createLayer(QSGRenderContext
-    *renderContext)'.
+    Qt's 'QSGLayer *QSGContext::createLayer(QSGRenderContext
+    *renderContext)', an abstract method: a class built on QSGContext writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgcontext.html#createLayer
 
@@ -895,13 +876,6 @@ class QSGContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGLayer *QSGContext::createLayer(QSGRenderContext *renderContext)
-    address = self.uglySide.call(
-        'ritual_ZN10QSGContext11createLayerEP16QSGRenderContext',
-        self._addressOf(renderContext),
-    )
-    from . import QSGLayer
-    return QSGLayer._cuteAt(address)
 
   def createGuiThreadShaderEffectManager(
       self,
@@ -970,9 +944,13 @@ class QSGContext(QObject):
     from . import QSGShaderEffectNode
     return QSGShaderEffectNode._cuteAt(address)
 
+  @abstract
   def createSpriteNode(self) -> Optional[QSGSpriteNode]:
     """
-    Calls Qt's 'QSGSpriteNode *QSGContext::createSpriteNode()'.
+    Qt's 'QSGSpriteNode *QSGContext::createSpriteNode()', an abstract method:
+    a class built on QSGContext writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgcontext.html#createSpriteNode
 
@@ -983,10 +961,6 @@ class QSGContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGSpriteNode *QSGContext::createSpriteNode()
-    address = self.uglySide.call('ritual_ZN10QSGContext16createSpriteNodeEv')
-    from . import QSGSpriteNode
-    return QSGSpriteNode._cuteAt(address)
 
   @overload(QObject)
   @overload(NoneType)
@@ -1147,9 +1121,13 @@ class QSGContext(QObject):
     address = self.uglySide.call(ritual, self._addressOf(renderContext))
     return QSGTextNode._cuteAt(address)
 
+  @abstract
   def createRectangleNode(self) -> Optional[QSGRectangleNode]:
     """
-    Calls Qt's 'QSGRectangleNode *QSGContext::createRectangleNode()'.
+    Qt's 'QSGRectangleNode *QSGContext::createRectangleNode()', an abstract
+    method: a class built on QSGContext writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcontext.html#createRectangleNode
@@ -1161,16 +1139,14 @@ class QSGContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGRectangleNode *QSGContext::createRectangleNode()
-    address = self.uglySide.call(
-        'ritual_ZN10QSGContext19createRectangleNodeEv',
-    )
-    from . import QSGRectangleNode
-    return QSGRectangleNode._cuteAt(address)
 
+  @abstract
   def createImageNode(self) -> Optional[QSGImageNode]:
     """
-    Calls Qt's 'QSGImageNode *QSGContext::createImageNode()'.
+    Qt's 'QSGImageNode *QSGContext::createImageNode()', an abstract method: a
+    class built on QSGContext writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgcontext.html#createImageNode
 
@@ -1181,14 +1157,14 @@ class QSGContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGImageNode *QSGContext::createImageNode()
-    address = self.uglySide.call('ritual_ZN10QSGContext15createImageNodeEv')
-    from . import QSGImageNode
-    return QSGImageNode._cuteAt(address)
 
+  @abstract
   def createNinePatchNode(self) -> Optional[QSGNinePatchNode]:
     """
-    Calls Qt's 'QSGNinePatchNode *QSGContext::createNinePatchNode()'.
+    Qt's 'QSGNinePatchNode *QSGContext::createNinePatchNode()', an abstract
+    method: a class built on QSGContext writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcontext.html#createNinePatchNode
@@ -1200,21 +1176,19 @@ class QSGContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGNinePatchNode *QSGContext::createNinePatchNode()
-    address = self.uglySide.call(
-        'ritual_ZN10QSGContext19createNinePatchNodeEv',
-    )
-    from . import QSGNinePatchNode
-    return QSGNinePatchNode._cuteAt(address)
 
   @overload(QSGTextNode.RenderType)
+  @abstract
   def processTextRenderType(
       self,
       renderType: QSGTextNode.RenderType,
   ) -> QSGTextNode.RenderType:
     """
-    Calls Qt's 'QSGTextNode::RenderType
-    QSGContext::processTextRenderType(QSGTextNode::RenderType renderType)'.
+    Qt's 'QSGTextNode::RenderType
+    QSGContext::processTextRenderType(QSGTextNode::RenderType renderType)',
+    an abstract method: a class built on QSGContext writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgcontext.html#processTextRenderType
@@ -1233,11 +1207,3 @@ class QSGContext(QObject):
       no name it is the member without a name that
       'QSGTextNode.RenderType(number)' gives.
     """
-    #  QSGTextNode::RenderType
-    #      QSGContext::processTextRenderType(QSGTextNode::RenderType
-    #      renderType)
-    return QSGTextNode.RenderType(self.uglySide.call(
-        'ritual_ZN10QSGContext21processTextRenderTypeEN11QSGTextNode10Rende'
-        'rTypeE',
-        renderType.value,
-    ))

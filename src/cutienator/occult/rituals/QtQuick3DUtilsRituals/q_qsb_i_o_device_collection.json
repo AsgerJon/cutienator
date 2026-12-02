@@ -51,6 +51,9 @@
     ],
     "ritual_set_22QQsbIODeviceCollection7version": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_own_ZN22QQsbIODeviceCollection12extractEntryEN14QQsbCollection5EntryERNS0_9EntryDescE": [
+      "bool", "address", "address", "address"
     ]
   }
 }

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -141,10 +141,13 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def contains(self, key: str) -> bool:
     """
-    Calls Qt's 'bool QDesignerSettingsInterface::contains(const QString &key)
-    const'.
+    Qt's 'bool QDesignerSettingsInterface::contains(const QString &key)
+    const', an abstract method: a class built on QDesignerSettingsInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html#contains
@@ -155,21 +158,16 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
     key : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QDesignerSettingsInterface::contains(const QString &key) const
-    return self.uglySide.call(
-        'ritual_ZNK26QDesignerSettingsInterface8containsERK7QString', key,
-    )
 
-  @overload(str)
   @overload(str, QVariant)
-  def value(
-      self,
-      key: str,
-      defaultValue: Optional[QVariant] = None,
-  ) -> QVariant:
+  @abstract
+  def value(self, key: str, defaultValue: QVariant) -> QVariant:
     """
-    Calls Qt's 'QVariant QDesignerSettingsInterface::value(const QString
-    &key, const QVariant &defaultValue) const'.
+    Qt's 'QVariant QDesignerSettingsInterface::value(const QString &key,
+    const QVariant &defaultValue) const', an abstract method: a class built
+    on QDesignerSettingsInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html#value
@@ -180,9 +178,9 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
     key : str
       Passed on as it is: a QString is made of it for the call.
 
-    defaultValue : Optional[QVariant]
+    defaultValue : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
-      own. May be left out, as in Qt: a new 'QVariant()' is then passed on.
+      own.
 
     Returns
     -------
@@ -190,27 +188,20 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QDesignerSettingsInterface::value(const QString &key, const
-    #      QVariant &defaultValue) const
-    if defaultValue is None:
-      from ..QtCore import QVariant
-      defaultValue = QVariant()
-    address = self.uglySide.call(
-        'ritual_ZNK26QDesignerSettingsInterface5valueERK7QStringRK8QVariant',
-        key, self._valueOf(defaultValue),
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, QVariant)
+  @abstract
   def setValue(self, key: str, value: QVariant) -> None:
     """
-    Calls Qt's 'void QDesignerSettingsInterface::setValue(const QString &key,
-    const QVariant &value)'.
+    Qt's 'void QDesignerSettingsInterface::setValue(const QString &key, const
+    QVariant &value)', an abstract method: a class built on
+    QDesignerSettingsInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html#setValue
@@ -225,13 +216,6 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QDesignerSettingsInterface::setValue(const QString &key, const
-    #      QVariant &value)
-    self.uglySide.call(
-        'ritual_ZN26QDesignerSettingsInterface8setValueERK7QStringRK8QVaria'
-        'nt',
-        key, self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,10 +265,14 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def beginGroup(self, prefix: str) -> None:
     """
-    Calls Qt's 'void QDesignerSettingsInterface::beginGroup(const QString
-    &prefix)'.
+    Qt's 'void QDesignerSettingsInterface::beginGroup(const QString
+    &prefix)', an abstract method: a class built on
+    QDesignerSettingsInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html#beginGroup
@@ -295,26 +283,27 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
     prefix : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerSettingsInterface::beginGroup(const QString &prefix)
-    self.uglySide.call(
-        'ritual_ZN26QDesignerSettingsInterface10beginGroupERK7QString',
-        prefix,
-    )
 
+  @abstract
   def endGroup(self) -> None:
     """
-    Calls Qt's 'void QDesignerSettingsInterface::endGroup()'.
+    Qt's 'void QDesignerSettingsInterface::endGroup()', an abstract method: a
+    class built on QDesignerSettingsInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html#endGroup
     """
-    #  void QDesignerSettingsInterface::endGroup()
-    self.uglySide.call('ritual_ZN26QDesignerSettingsInterface8endGroupEv')
 
   @overload(str)
+  @abstract
   def remove(self, key: str) -> None:
     """
-    Calls Qt's 'void QDesignerSettingsInterface::remove(const QString &key)'.
+    Qt's 'void QDesignerSettingsInterface::remove(const QString &key)', an
+    abstract method: a class built on QDesignerSettingsInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html#remove
@@ -325,7 +314,3 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
     key : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerSettingsInterface::remove(const QString &key)
-    self.uglySide.call(
-        'ritual_ZN26QDesignerSettingsInterface6removeERK7QString', key,
-    )

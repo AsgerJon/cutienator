@@ -343,9 +343,15 @@ class QSvgSolidColorPaint(QSvgPaintServer):
     """
     #  QBrush QSvgSolidColorPaint::brush(QPainter *a0, const QSvgNode *a1,
     #      QSvgExtraStates &a2)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN19QSvgSolidColorPaint5brushEP8QPainterPK8QSvgNodeR15QSvgE'
-        'xtraStates',
+        'xtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QSvgSolidColorPaint5brushEP8QPainterPK8QSvgNodeR1'
+          '5QSvgExtraStates')
+    address = self.uglySide.call(
+        ritual,
         self._addressOf(p), self._addressOf(node), self._addressOf(states),
     )
     from ..QtGui import QBrush

@@ -37,10 +37,13 @@ typedef void * (*CuteQQuickImagePrivateCall15)(const void *, int *);
 typedef void (*CuteQQuickImagePrivateCall16)(const void *, int *);
 typedef void (*CuteQQuickImagePrivateCall17)(const void *, int *);
 typedef void (*CuteQQuickImagePrivateCall18)(const void *, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickImagePrivateCall19)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickImagePrivate : public QQuickImagePrivate {
 public:
   using QQuickImagePrivate::QQuickImagePrivate;
-  void *taken[19] = {};
+  void *taken[20] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN22QQuickImageBasePrivate22updateDevicePixelRatioEd")) {
@@ -123,6 +126,12 @@ public:
       taken[18] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[19] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -346,6 +355,19 @@ public:
     }
     QQuickItemPrivate::dumpItemTree(indent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[19]) {
+      int handled = 0;
+      CuteQQuickImagePrivateCall19 call = reinterpret_cast<CuteQQuickImagePrivateCall19>(taken[19]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickImage *QQuickImagePrivate::q_func()

@@ -27,10 +27,13 @@ typedef void * (*CuteQActionPrivateCall1)(const void *, int *);
 #if QT_CONFIG(action)
 typedef void (*CuteQActionPrivateCall2)(const void *, QObject *, int *);
 #endif  // QT_CONFIG(action)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQActionPrivateCall3)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQActionPrivate : public QActionPrivate {
 public:
   using QActionPrivate::QActionPrivate;
-  void *taken[3] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(action)
@@ -51,6 +54,12 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(action)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -92,6 +101,19 @@ public:
     QActionPrivate::setMenu(menu);
   }
 #endif  // QT_CONFIG(action)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQActionPrivateCall3 call = reinterpret_cast<CuteQActionPrivateCall3>(taken[3]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QAction *QActionPrivate::q_func()

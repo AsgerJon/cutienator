@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -121,10 +121,14 @@ class QQuickAttachedPropertyPropagatorTarget(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def attacheeItem(self) -> Optional[QQuickItem]:
     """
-    Calls Qt's 'QQuickItem
-    *QQuickAttachedPropertyPropagatorTarget::attacheeItem() const'.
+    Qt's 'QQuickItem *QQuickAttachedPropertyPropagatorTarget::attacheeItem()
+    const', an abstract method: a class built on
+    QQuickAttachedPropertyPropagatorTarget writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickattachedpropertypropagatortarget.html
@@ -136,25 +140,21 @@ class QQuickAttachedPropertyPropagatorTarget(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQuickItem *QQuickAttachedPropertyPropagatorTarget::attacheeItem()
-    #      const
-    address = self._callAs(
-        'QQuickAttachedPropertyPropagatorTarget',
-        'ritual_ZNK38QQuickAttachedPropertyPropagatorTarget12attacheeItemEv',
-    )
-    from . import QQuickItem
-    return QQuickItem._cuteAt(address)
 
   @overload(QMetaObject)
   @overload(NoneType)
+  @abstract
   def attachedParent(
       self,
       attachedType: Optional[QMetaObject],
   ) -> Optional[QtPrivate.QQuickAttachedPropertyPropagator]:
     """
-    Calls Qt's 'QtPrivate::QQuickAttachedPropertyPropagator
+    Qt's 'QtPrivate::QQuickAttachedPropertyPropagator
     *QQuickAttachedPropertyPropagatorTarget::attachedParent(const QMetaObject
-    *attachedType) const'.
+    *attachedType) const', an abstract method: a class built on
+    QQuickAttachedPropertyPropagatorTarget writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickattachedpropertypropagatortarget.html
@@ -173,16 +173,6 @@ class QQuickAttachedPropertyPropagatorTarget(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QtPrivate::QQuickAttachedPropertyPropagator
-    #      *QQuickAttachedPropertyPropagatorTarget::attachedParent(const
-    #      QMetaObject *attachedType) const
-    address = self._callAs(
-        'QQuickAttachedPropertyPropagatorTarget',
-        'ritual_ZNK38QQuickAttachedPropertyPropagatorTarget14attachedParent'
-        'EPK11QMetaObject',
-        self._addressOf(attachedType, 'QMetaObject'),
-    )
-    return QtPrivate.QQuickAttachedPropertyPropagator._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

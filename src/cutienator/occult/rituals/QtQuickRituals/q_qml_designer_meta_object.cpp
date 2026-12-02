@@ -133,14 +133,15 @@ typedef const QVariant * (*CuteQQmlDesignerMetaObjectCall1)(const void *, int, i
 typedef void (*CuteQQmlDesignerMetaObjectCall2)(const void *, int, int *);
 typedef void (*CuteQQmlDesignerMetaObjectCall3)(const void *, int, int *);
 typedef void (*CuteQQmlDesignerMetaObjectCall4)(const void *, int, int *);
+typedef void (*CuteQQmlDesignerMetaObjectCall5)(const void *, int, QMetaPropertyBuilder *, int *);
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
-typedef void * (*CuteQQmlDesignerMetaObjectCall5)(const void *, QObject *, int *);
+typedef void * (*CuteQQmlDesignerMetaObjectCall6)(const void *, QObject *, int *);
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
-typedef void (*CuteQQmlDesignerMetaObjectCall6)(const void *, QObject *, int *);
+typedef void (*CuteQQmlDesignerMetaObjectCall7)(const void *, QObject *, int *);
 class CuteQQmlDesignerMetaObject : public QQmlDesignerMetaObject {
 public:
   using QQmlDesignerMetaObject::QQmlDesignerMetaObject;
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN18QQmlOpenMetaObject18propertyWriteValueEiRK8QVariant")) {
@@ -163,14 +164,18 @@ public:
       taken[4] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN18QQmlOpenMetaObject15propertyCreatedEiR20QMetaPropertyBuilder")) {
+      taken[5] = call;
+      return true;
+    }
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
     if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData19toDynamicMetaObjectEP7QObject")) {
-      taken[5] = call;
+      taken[6] = call;
       return true;
     }
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
     if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject")) {
-      taken[6] = call;
+      taken[7] = call;
       return true;
     }
     return false;
@@ -232,13 +237,25 @@ public:
     QQmlOpenMetaObject::propertyWritten(a0);
   }
 
+  //  void QQmlOpenMetaObject::propertyCreated(int a0, QMetaPropertyBuilder
+  //      &a1)
+  void propertyCreated(int a0, QMetaPropertyBuilder &a1) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQQmlDesignerMetaObjectCall5 call = reinterpret_cast<CuteQQmlDesignerMetaObjectCall5>(taken[5]);
+      call(this, a0, &a1, &handled);
+      if (handled) return;
+    }
+    QQmlOpenMetaObject::propertyCreated(a0, a1);
+  }
+
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
   //  QMetaObject *QAbstractDynamicMetaObject::toDynamicMetaObject(QObject
   //      *a0)
   QMetaObject *toDynamicMetaObject(QObject *a0) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQQmlDesignerMetaObjectCall5 call = reinterpret_cast<CuteQQmlDesignerMetaObjectCall5>(taken[5]);
+      CuteQQmlDesignerMetaObjectCall6 call = reinterpret_cast<CuteQQmlDesignerMetaObjectCall6>(taken[6]);
       void * given = call(this, a0, &handled);
       if (handled) return static_cast<QMetaObject *>(given);
     }
@@ -248,9 +265,9 @@ public:
 
   //  void QDynamicMetaObjectData::objectDestroyed(QObject *a0)
   void objectDestroyed(QObject *a0) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQQmlDesignerMetaObjectCall6 call = reinterpret_cast<CuteQQmlDesignerMetaObjectCall6>(taken[6]);
+      CuteQQmlDesignerMetaObjectCall7 call = reinterpret_cast<CuteQQmlDesignerMetaObjectCall7>(taken[7]);
       call(this, a0, &handled);
       if (handled) return;
     }

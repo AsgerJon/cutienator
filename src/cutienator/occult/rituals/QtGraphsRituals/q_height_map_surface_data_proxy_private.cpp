@@ -12,12 +12,18 @@
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/qloggingcategory.h>
+#include <QtGraphs/private/qabstract3daxis_p.h>
+#include <QtGraphs/private/qsurface3dseries_p.h>
+#include <QtGraphs/private/qsurfacedataproxy_p.h>
+#include <QtGraphs/private/qgraphs3dlogging_p.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qfileinfo.h>
 #include <QtGraphs/private/qheightmapsurfacedataproxy_p.h>
 #include <QtGraphs/private/qsurface3dseries_p.h>
 #include <QtGraphs/private/qgraphs3dlogging_p.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtGraphs/private/qabstract3dseries_p.h>
+#include <QtGraphs/private/qabstractdataproxy_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -277,22 +283,81 @@ inline void QHeightMapSurfaceDataProxyPrivate::setAutoScaleY(bool enabled)
     if (!m_resolveTimer.isActive())
         m_resolveTimer.start(0);
 }
+
+//  from ../qtgraphs/src/graphs3d/data/qsurfacedataproxy.cpp, line 652, as _ZN24QSurfaceDataProxyPrivate9setSeriesEP17QAbstract3DSeries
+inline void QSurfaceDataProxyPrivate::setSeries(QAbstract3DSeries *series)
+{
+    Q_Q(QSurfaceDataProxy);
+    QAbstractDataProxyPrivate::setSeries(series);
+    QSurface3DSeries *surfaceSeries = static_cast<QSurface3DSeries *>(series);
+    emit q->seriesChanged(surfaceSeries);
+}
+
+//  from ../qtgraphs/src/graphs3d/data/qsurfacedataproxy.cpp, line 414, as _ZN24QSurfaceDataProxyPrivateC2Ev
+inline QSurfaceDataProxyPrivate::QSurfaceDataProxyPrivate()
+    : QAbstractDataProxyPrivate(QAbstractDataProxy::DataType::Surface)
+{}
+
+//  from ../qtgraphs/src/graphs3d/data/qsurfacedataproxy.cpp, line 418, as _ZN24QSurfaceDataProxyPrivateD2Ev
+inline QSurfaceDataProxyPrivate::~QSurfaceDataProxyPrivate() {}
+
+//  from ../qtgraphs/src/graphs3d/data/qheightmapsurfacedataproxy.cpp, line 535, as _ZN33QHeightMapSurfaceDataProxyPrivateD2Ev
+inline QHeightMapSurfaceDataProxyPrivate::~QHeightMapSurfaceDataProxyPrivate() {}
+
+//  from ../qtgraphs/src/graphs3d/data/qabstractdataproxy.cpp, line 89, as _ZN25QAbstractDataProxyPrivate9setSeriesEP17QAbstract3DSeries
+inline void QAbstractDataProxyPrivate::setSeries(QAbstract3DSeries *series)
+{
+    Q_Q(QAbstractDataProxy);
+    q->setParent(series);
+    m_series = series;
+}
+
+//  from ../qtgraphs/src/graphs3d/data/qabstractdataproxy.cpp, line 82, as _ZN25QAbstractDataProxyPrivateC2EN18QAbstractDataProxy8DataTypeE
+inline QAbstractDataProxyPrivate::QAbstractDataProxyPrivate(QAbstractDataProxy::DataType type)
+    : m_type(type)
+    , m_series(0)
+{}
+
+//  from ../qtgraphs/src/graphs3d/data/qabstractdataproxy.cpp, line 87, as _ZN25QAbstractDataProxyPrivateD2Ev
+inline QAbstractDataProxyPrivate::~QAbstractDataProxyPrivate() {}
+
+//  from ../qtgraphs/src/graphs3d/data/qheightmapsurfacedataproxy.cpp, line 523, as _ZN33QHeightMapSurfaceDataProxyPrivateC1Ev
+inline QHeightMapSurfaceDataProxyPrivate::QHeightMapSurfaceDataProxyPrivate()
+    : m_minXValue(defaultMinValue)
+    , m_maxXValue(defaultMaxValue)
+    , m_minZValue(defaultMinValue)
+    , m_maxZValue(defaultMaxValue)
+    , m_minYValue(defaultMinValue)
+    , m_maxYValue(defaultMaxValue)
+    , m_autoScaleY(false)
+{
+    m_resolveTimer.setSingleShot(true);
+}
 //  -----------------------------------------------------------------------
 
 //  A QHeightMapSurfaceDataProxyPrivate that Python can take functions over in. Every QHeightMapSurfaceDataProxyPrivate
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQHeightMapSurfaceDataProxyPrivateCall0)(const void *, QAbstract3DSeries *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQHeightMapSurfaceDataProxyPrivateCall1)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQHeightMapSurfaceDataProxyPrivate : public QHeightMapSurfaceDataProxyPrivate {
 public:
   using QHeightMapSurfaceDataProxyPrivate::QHeightMapSurfaceDataProxyPrivate;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN25QAbstractDataProxyPrivate9setSeriesEP17QAbstract3DSeries")) {
       taken[0] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[1] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -306,6 +371,19 @@ public:
     }
     QSurfaceDataProxyPrivate::setSeries(series);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQHeightMapSurfaceDataProxyPrivateCall1 call = reinterpret_cast<CuteQHeightMapSurfaceDataProxyPrivateCall1>(taken[1]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QHeightMapSurfaceDataProxy *QHeightMapSurfaceDataProxyPrivate::q_func()
@@ -569,6 +647,20 @@ void ritual_set_33QHeightMapSurfaceDataProxyPrivate12m_autoScaleY(
     QHeightMapSurfaceDataProxyPrivate *self,
     bool value) {
   self->m_autoScaleY = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  QHeightMapSurfaceDataProxyPrivate::QHeightMapSurfaceDataProxyPrivate()
+extern "C" Q_DECL_EXPORT
+QHeightMapSurfaceDataProxyPrivate *ritual_ZN33QHeightMapSurfaceDataProxyPrivateC1Ev() {
+  return new CuteQHeightMapSurfaceDataProxyPrivate();
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

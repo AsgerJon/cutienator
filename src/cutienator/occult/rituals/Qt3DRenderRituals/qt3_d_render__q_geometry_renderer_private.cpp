@@ -14,10 +14,13 @@
 typedef void (*CuteQt3DRender_QGeometryRendererPrivateCall0)(const void *, Qt3DCore::QGeometryView *, int *);
 typedef void (*CuteQt3DRender_QGeometryRendererPrivateCall1)(const void *, Qt3DCore::QScene *, int *);
 typedef void (*CuteQt3DRender_QGeometryRendererPrivateCall2)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQt3DRender_QGeometryRendererPrivateCall3)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQt3DRender_QGeometryRendererPrivate : public Qt3DRender::QGeometryRendererPrivate {
 public:
   using Qt3DRender::QGeometryRendererPrivate::QGeometryRendererPrivate;
-  void *taken[3] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN8Qt3DCore22QBoundingVolumePrivate7setViewEPNS_13QGeometryViewE")) {
@@ -32,6 +35,12 @@ public:
       taken[2] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -69,6 +78,19 @@ public:
     }
     Qt3DCore::QNodePrivate::update();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQt3DRender_QGeometryRendererPrivateCall3 call = reinterpret_cast<CuteQt3DRender_QGeometryRendererPrivateCall3>(taken[3]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  Qt3DRender::QGeometryRendererPrivate::QGeometryRendererPrivate()

@@ -15,17 +15,17 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QObject
 from . import AbstractDomain
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF, QSizeF
 else:
@@ -54,10 +54,10 @@ class PolarDomain(AbstractDomain):
   Every function of Qt's PolarDomain that has a ritual and that Python can
   call so far, 8 names in all: 'metaObject', 'tr', 'setSize',
   'calculateGeometryPoint', 'calculateGeometryPoints', 'toAngularCoordinate',
-  'toRadialCoordinate', 'polarCoordinateToPoint'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's PolarDomain that Python can read are attributes, 2
-  in all: 'm_center', 'm_radius'; see the section 'NAMESPACE'.
+  'toRadialCoordinate', 'polarCoordinateToPoint'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's PolarDomain that Python
+  can read are attributes, 2 in all: 'm_center', 'm_radius'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +72,7 @@ class PolarDomain(AbstractDomain):
   What has no ritual
   ------------------
 
-  3 of the 14 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 14 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -90,9 +88,6 @@ class PolarDomain(AbstractDomain):
   - Qt tells when it has removed the C++ PolarDomain. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's PolarDomain that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,16 +150,26 @@ class PolarDomain(AbstractDomain):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_PolarDomain'
 
-  #  The functions Qt calls itself that PolarDomain is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  The functions Qt calls itself that PolarDomain is the first to declare.
+  #  A class of a program built on it can write one anew, and Qt then calls
+  #  that. For each name: the key C++ knows the function by, what it gives,
+  #  and what it takes.
+  __virtual_functions__ = {
       'toAngularCoordinate': (
-          'qreal PolarDomain::toAngularCoordinate(qreal, bool &) const',
+          ('_ZNK11PolarDomain19toAngularCoordinateEdRb',
+           ('double', 'number', ''),
+           (
+               ('double', 'number', ''),
+               ('address', 'number reference', 'bool'),
+           )),
       ),
       'toRadialCoordinate': (
-          'qreal PolarDomain::toRadialCoordinate(qreal, bool &) const',
+          ('_ZNK11PolarDomain18toRadialCoordinateEdRb',
+           ('double', 'number', ''),
+           (
+               ('double', 'number', ''),
+               ('address', 'number reference', 'bool'),
+           )),
       ),
   }
 
@@ -259,9 +264,12 @@ class PolarDomain(AbstractDomain):
     #  QPointF PolarDomain::calculateGeometryPoint(const QPointF &point, bool
     #      &ok) const
     ok = ctypes.c_bool(ok)
+    ritual = 'ritual_ZNK11PolarDomain22calculateGeometryPointERK7QPointFRb'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK11PolarDomain22calculateGeometryPointERK7QPointFRb')
     address = self.uglySide.call(
-        'ritual_ZNK11PolarDomain22calculateGeometryPointERK7QPointFRb',
-        self._valueOf(point, 'QPointF'), ctypes.addressof(ok),
+        ritual, self._valueOf(point, 'QPointF'), ctypes.addressof(ok),
     )
     from ..QtCore import QPointF
     given = QPointF._cuteOwning(address)
@@ -301,14 +309,17 @@ class PolarDomain(AbstractDomain):
     return QList[QPointF]._cuteOwning(address)
 
   @overload(float, bool)
+  @abstract
   def toAngularCoordinate(
       self,
       value: float,
       ok: bool,
   ) -> Tuple[float, bool]:
     """
-    Calls Qt's 'qreal PolarDomain::toAngularCoordinate(qreal value, bool &ok)
-    const'.
+    Qt's 'qreal PolarDomain::toAngularCoordinate(qreal value, bool &ok)
+    const', an abstract method: a class built on PolarDomain writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/polardomain.html#toAngularCoordinate
@@ -320,28 +331,24 @@ class PolarDomain(AbstractDomain):
       Passed on as it is.
 
     ok : bool
-      Qt reads it and may change it: the number as Qt left it is given back
-      after the result.
+      What Qt holds when it calls the method. The method gives back what it
+      is to hold, after its result.
 
     Returns
     -------
 
     Tuple[float, bool]
-      What Qt gave back. Then what Qt left in 'ok'.
+      The result Qt takes, then what 'ok' are to hold.
     """
-    #  qreal PolarDomain::toAngularCoordinate(qreal value, bool &ok) const
-    ok = ctypes.c_bool(ok)
-    given = self.uglySide.call(
-        'ritual_ZNK11PolarDomain19toAngularCoordinateEdRb',
-        value, ctypes.addressof(ok),
-    )
-    return given, ok.value
 
   @overload(float, bool)
+  @abstract
   def toRadialCoordinate(self, value: float, ok: bool) -> Tuple[float, bool]:
     """
-    Calls Qt's 'qreal PolarDomain::toRadialCoordinate(qreal value, bool &ok)
-    const'.
+    Qt's 'qreal PolarDomain::toRadialCoordinate(qreal value, bool &ok)
+    const', an abstract method: a class built on PolarDomain writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/polardomain.html#toRadialCoordinate
@@ -353,22 +360,15 @@ class PolarDomain(AbstractDomain):
       Passed on as it is.
 
     ok : bool
-      Qt reads it and may change it: the number as Qt left it is given back
-      after the result.
+      What Qt holds when it calls the method. The method gives back what it
+      is to hold, after its result.
 
     Returns
     -------
 
     Tuple[float, bool]
-      What Qt gave back. Then what Qt left in 'ok'.
+      The result Qt takes, then what 'ok' are to hold.
     """
-    #  qreal PolarDomain::toRadialCoordinate(qreal value, bool &ok) const
-    ok = ctypes.c_bool(ok)
-    given = self.uglySide.call(
-        'ritual_ZNK11PolarDomain18toRadialCoordinateEdRb',
-        value, ctypes.addressof(ok),
-    )
-    return given, ok.value
 
   @overload(float, float)
   def polarCoordinateToPoint(
@@ -468,18 +468,28 @@ class PolarDomain(AbstractDomain):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, object: Optional[QObject] = None) -> None:
     """
-    Qt's 'PolarDomain::PolarDomain(QObject *object)': the class is abstract,
-    so C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'PolarDomain::PolarDomain(QObject
+    *object)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/polardomain.html#PolarDomain
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'PolarDomain.__init__' has no cute function yet. Qt's "
-        "'PolarDomain::PolarDomain(QObject *object)': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+    #  PolarDomain::PolarDomain(QObject *object)
+    self._noteCreation(PolarDomain, lambda: Rituals.call(
+        'ritual_ZN11PolarDomainC1EP7QObject',
+        self._addressOf(object, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

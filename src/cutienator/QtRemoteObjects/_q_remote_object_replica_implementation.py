@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -385,18 +385,17 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @abstract
   def isShortCircuit(self) -> bool:
     """
-    Calls Qt's 'bool QRemoteObjectReplicaImplementation::isShortCircuit()
-    const'.
+    Qt's 'bool QRemoteObjectReplicaImplementation::isShortCircuit() const',
+    an abstract method: a class built on QRemoteObjectReplicaImplementation
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectreplicaimplementation.html
     """
-    #  bool QRemoteObjectReplicaImplementation::isShortCircuit() const
-    return self.uglySide.call(
-        'ritual_ZNK34QRemoteObjectReplicaImplementation14isShortCircuitEv',
-    )
 
   def isInitialized(self) -> bool:
     """

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -482,13 +482,16 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
 
   @overload(QWindow)
   @overload(NoneType)
+  @abstract
   def createPlatformWindow(
       self,
       window: Optional[QWindow],
   ) -> Optional[QPlatformWindow]:
     """
-    Calls Qt's 'QPlatformWindow
-    *QPlatformIntegration::createPlatformWindow(QWindow *window) const'.
+    Qt's 'QPlatformWindow *QPlatformIntegration::createPlatformWindow(QWindow
+    *window) const', an abstract method: a class built on
+    QPlatformIntegration writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformintegration.html#createPlatformWindow
@@ -507,14 +510,6 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlatformWindow *QPlatformIntegration::createPlatformWindow(QWindow
-    #      *window) const
-    address = self.uglySide.call(
-        'ritual_ZNK20QPlatformIntegration20createPlatformWindowEP7QWindow',
-        self._addressOf(window),
-    )
-    from . import QPlatformWindow
-    return QPlatformWindow._cuteAt(address)
 
   @overload(QWindow, int)
   @overload(NoneType, int)
@@ -561,14 +556,17 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
 
   @overload(QWindow)
   @overload(NoneType)
+  @abstract
   def createPlatformBackingStore(
       self,
       window: Optional[QWindow],
   ) -> Optional[QPlatformBackingStore]:
     """
-    Calls Qt's 'QPlatformBackingStore
+    Qt's 'QPlatformBackingStore
     *QPlatformIntegration::createPlatformBackingStore(QWindow *window)
-    const'.
+    const', an abstract method: a class built on QPlatformIntegration writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformintegration.html
@@ -587,16 +585,6 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlatformBackingStore
-    #      *QPlatformIntegration::createPlatformBackingStore(QWindow *window)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK20QPlatformIntegration26createPlatformBackingStoreEP7QWi'
-        'ndow',
-        self._addressOf(window),
-    )
-    from . import QPlatformBackingStore
-    return QPlatformBackingStore._cuteAt(address)
 
   @overload(QOpenGLContext)
   @overload(NoneType)
@@ -722,10 +710,14 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
     from . import QPaintEngine
     return QPaintEngine._cuteAt(address)
 
+  @abstract
   def createEventDispatcher(self) -> Optional[QAbstractEventDispatcher]:
     """
-    Calls Qt's 'QAbstractEventDispatcher
-    *QPlatformIntegration::createEventDispatcher() const'.
+    Qt's 'QAbstractEventDispatcher
+    *QPlatformIntegration::createEventDispatcher() const', an abstract
+    method: a class built on QPlatformIntegration writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformintegration.html#createEventDispatcher
@@ -737,13 +729,6 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAbstractEventDispatcher
-    #      *QPlatformIntegration::createEventDispatcher() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QPlatformIntegration21createEventDispatcherEv',
-    )
-    from ..QtCore import QAbstractEventDispatcher
-    return QAbstractEventDispatcher._cuteAt(address)
 
   def fontDatabase(self) -> Optional[QPlatformFontDatabase]:
     """

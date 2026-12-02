@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 
@@ -162,6 +162,7 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject, str, QVariant, bool)
   @overload(NoneType, str, QVariant, bool)
+  @abstract
   def setBindingForInvalidProperty(
       self,
       object: Optional[QObject],
@@ -170,10 +171,11 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
       isLiteralValue: bool,
   ) -> bool:
     """
-    Calls Qt's 'bool
-    QQmlDebugStatesDelegate::setBindingForInvalidProperty(QObject *object,
-    const QString &propertyName, const QVariant &expression, bool
-    isLiteralValue)'.
+    Qt's 'bool QQmlDebugStatesDelegate::setBindingForInvalidProperty(QObject
+    *object, const QString &propertyName, const QVariant &expression, bool
+    isLiteralValue)', an abstract method: a class built on
+    QQmlDebugStatesDelegate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugstatesdelegate.html
@@ -195,15 +197,6 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
     isLiteralValue : bool
       Passed on as it is.
     """
-    #  bool QQmlDebugStatesDelegate::setBindingForInvalidProperty(QObject
-    #      *object, const QString &propertyName, const QVariant &expression,
-    #      bool isLiteralValue)
-    return self.uglySide.call(
-        'ritual_ZN23QQmlDebugStatesDelegate28setBindingForInvalidPropertyEP'
-        '7QObjectRK7QStringRK8QVariantb',
-        self._addressOf(object, 'QObject'), propertyName,
-        self._valueOf(expression), isLiteralValue,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,15 +313,18 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject, str)
   @overload(NoneType, str)
+  @abstract
   def resetBindingForInvalidProperty(
       self,
       object: Optional[QObject],
       propertyName: str,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QQmlDebugStatesDelegate::resetBindingForInvalidProperty(QObject *object,
-    const QString &propertyName)'.
+    const QString &propertyName)', an abstract method: a class built on
+    QQmlDebugStatesDelegate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugstatesdelegate.html
@@ -343,13 +339,6 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
     propertyName : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QQmlDebugStatesDelegate::resetBindingForInvalidProperty(QObject
-    #      *object, const QString &propertyName)
-    self.uglySide.call(
-        'ritual_ZN23QQmlDebugStatesDelegate30resetBindingForInvalidProperty'
-        'EP7QObjectRK7QString',
-        self._addressOf(object, 'QObject'), propertyName,
-    )
 
   @staticmethod
   def buildStatesList(*__, **_) -> Never:

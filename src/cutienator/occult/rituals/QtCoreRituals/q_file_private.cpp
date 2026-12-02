@@ -226,45 +226,55 @@ QFilePrivate::openExternalFile(QIODevice::OpenMode flags, FILE *fh, QFile::FileH
 //  This one is, and makes them free for the rituals to call.
 struct OwnQFilePrivate : QFilePrivate {
   using QFilePrivate::engine;
+  using QFilePrivate::writeToDebugStream;
 };
 
 //  A QFilePrivate that Python can take functions over in. Every QFilePrivate
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQFilePrivateCall0)(const void *, int *);
-typedef int (*CuteQFilePrivateCall1)(const void *, int *);
-typedef bool (*CuteQFilePrivateCall2)(const void *, int, int *);
-typedef bool (*CuteQFilePrivateCall3)(const void *, char, int *);
-typedef qint64 (*CuteQFilePrivateCall4)(const void *, char *, qint64, int *);
-typedef const QByteArray * (*CuteQFilePrivateCall5)(const void *, qint64, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQFilePrivateCall1)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+typedef int (*CuteQFilePrivateCall2)(const void *, int *);
+typedef bool (*CuteQFilePrivateCall3)(const void *, int, int *);
+typedef bool (*CuteQFilePrivateCall4)(const void *, char, int *);
+typedef qint64 (*CuteQFilePrivateCall5)(const void *, char *, qint64, int *);
+typedef const QByteArray * (*CuteQFilePrivateCall6)(const void *, qint64, int *);
 class CuteQFilePrivate : public QFilePrivate {
 public:
   using QFilePrivate::QFilePrivate;
-  void *taken[6] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK18QFileDevicePrivate6engineEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QFileDevicePrivate11permissionsEv")) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QFileDevicePrivate14setPermissionsE6QFlagsIN11QFileDevice10PermissionEE")) {
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK18QFileDevicePrivate11permissionsEv")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QIODevicePrivate13putCharHelperEc")) {
+    if (!std::strcmp(key, "_ZN18QFileDevicePrivate14setPermissionsE6QFlagsIN11QFileDevice10PermissionEE")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QIODevicePrivate4peekEPcx")) {
+    if (!std::strcmp(key, "_ZN16QIODevicePrivate13putCharHelperEc")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QIODevicePrivate4peekEx")) {
+    if (!std::strcmp(key, "_ZN16QIODevicePrivate4peekEPcx")) {
       taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QIODevicePrivate4peekEx")) {
+      taken[6] = call;
       return true;
     }
     return false;
@@ -281,11 +291,24 @@ public:
     return QFilePrivate::engine();
   }
 
-  //  QFileDevice::Permissions QFileDevicePrivate::permissions() const
-  QFileDevice::Permissions permissions() const override {
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QFilePrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
     if (taken[1]) {
       int handled = 0;
       CuteQFilePrivateCall1 call = reinterpret_cast<CuteQFilePrivateCall1>(taken[1]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QFilePrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+
+  //  QFileDevice::Permissions QFileDevicePrivate::permissions() const
+  QFileDevice::Permissions permissions() const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQFilePrivateCall2 call = reinterpret_cast<CuteQFilePrivateCall2>(taken[2]);
       int given = call(this, &handled);
       if (handled) return QFlags<QFileDevice::Permission>::fromInt(given);
     }
@@ -295,9 +318,9 @@ public:
   //  bool QFileDevicePrivate::setPermissions(QFileDevice::Permissions
   //      perms)
   bool setPermissions(QFileDevice::Permissions perms) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQFilePrivateCall2 call = reinterpret_cast<CuteQFilePrivateCall2>(taken[2]);
+      CuteQFilePrivateCall3 call = reinterpret_cast<CuteQFilePrivateCall3>(taken[3]);
       bool given = call(this, static_cast<int>(perms.toInt()), &handled);
       if (handled) return given;
     }
@@ -306,9 +329,9 @@ public:
 
   //  bool QFileDevicePrivate::putCharHelper(char c)
   bool putCharHelper(char c) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQFilePrivateCall3 call = reinterpret_cast<CuteQFilePrivateCall3>(taken[3]);
+      CuteQFilePrivateCall4 call = reinterpret_cast<CuteQFilePrivateCall4>(taken[4]);
       bool given = call(this, c, &handled);
       if (handled) return given;
     }
@@ -317,9 +340,9 @@ public:
 
   //  qint64 QIODevicePrivate::peek(char *data, qint64 maxSize)
   qint64 peek(char *data, qint64 maxSize) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQFilePrivateCall4 call = reinterpret_cast<CuteQFilePrivateCall4>(taken[4]);
+      CuteQFilePrivateCall5 call = reinterpret_cast<CuteQFilePrivateCall5>(taken[5]);
       qint64 given = call(this, data, maxSize, &handled);
       if (handled) return given;
     }
@@ -328,9 +351,9 @@ public:
 
   //  QByteArray QIODevicePrivate::peek(qint64 maxSize)
   QByteArray peek(qint64 maxSize) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQFilePrivateCall5 call = reinterpret_cast<CuteQFilePrivateCall5>(taken[5]);
+      CuteQFilePrivateCall6 call = reinterpret_cast<CuteQFilePrivateCall6>(taken[6]);
       const QByteArray * given = call(this, maxSize, &handled);
       if (handled && given) return *given;
     }
@@ -437,3 +460,18 @@ void ritual_set_12QFilePrivate8fileName(
     const QString *value) {
   self->fileName = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_DEBUG_STREAM)
+//  void QFilePrivate::writeToDebugStream(QDebug &a0) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK12QFilePrivate18writeToDebugStreamER6QDebug(
+    const QFilePrivate *self,
+    QDebug *a0) {
+  static_cast<const OwnQFilePrivate *>(self)->OwnQFilePrivate::writeToDebugStream(
+      *a0);
+}
+#endif  // !defined(QT_NO_DEBUG_STREAM)

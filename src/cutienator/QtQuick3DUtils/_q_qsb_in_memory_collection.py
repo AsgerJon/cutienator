@@ -215,10 +215,15 @@ class QQsbInMemoryCollection(QQsbCollection):
     """
     #  bool QQsbInMemoryCollection::extractEntry(Entry entry, EntryDesc
     #      &entryDesc)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN22QQsbInMemoryCollection12extractEntryEN14QQsbCollection5'
-        'EntryERNS0_9EntryDescE',
-        self._valueOf(entry), self._addressOf(entryDesc),
+        'EntryERNS0_9EntryDescE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN22QQsbInMemoryCollection12extractEntryEN14QQsbColle'
+          'ction5EntryERNS0_9EntryDescE')
+    return self.uglySide.call(
+        ritual, self._valueOf(entry), self._addressOf(entryDesc),
     )
 
   def clear(self) -> None:

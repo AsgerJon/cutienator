@@ -554,7 +554,10 @@ class QSvgMarker(QSvgSymbolLike):
       change: the change is seen in the object.
     """
     #  void QSvgMarker::drawCommand(QPainter *p, QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN10QSvgMarker11drawCommandEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = (
+        'ritual_ZN10QSvgMarker11drawCommandEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN10QSvgMarker11drawCommandEP8QPainterR15QSvgExtraSta'
+          'tes')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))

@@ -427,6 +427,15 @@
     "ritual_get_14Bars3DRenderer18m_actualFloorLevel": ["float", "address"],
     "ritual_set_14Bars3DRenderer18m_actualFloorLevel": [
       "nothing", "address", "float"
+    ],
+    "ritual_own_ZN14Bars3DRenderer15fixCameraTargetER9QVector3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN14Bars3DRenderer20getVisibleItemBoundsER9QVector3DS1_": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN14Bars3DRenderer15fixMeshFileNameER7QStringN17QAbstract3DSeries4MeshE": [
+      "nothing", "address", "address", "int"
     ]
   }
 }

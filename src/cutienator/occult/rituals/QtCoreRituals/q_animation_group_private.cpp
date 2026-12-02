@@ -71,10 +71,13 @@ typedef void (*CuteQAnimationGroupPrivateCall0)(const void *, qsizetype, int *);
 #if QT_CONFIG(animation)
 typedef void (*CuteQAnimationGroupPrivateCall1)(const void *, qsizetype, QAbstractAnimation *, int *);
 #endif  // QT_CONFIG(animation)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQAnimationGroupPrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQAnimationGroupPrivate : public QAnimationGroupPrivate {
 public:
   using QAnimationGroupPrivate::QAnimationGroupPrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(animation)
@@ -89,6 +92,12 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(animation)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -118,6 +127,19 @@ public:
     QAnimationGroupPrivate::animationRemoved(a0, a1);
   }
 #endif  // QT_CONFIG(animation)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQAnimationGroupPrivateCall2 call = reinterpret_cast<CuteQAnimationGroupPrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QAnimationGroup *QAnimationGroupPrivate::q_func()
@@ -224,6 +246,22 @@ void ritual_set_22QAnimationGroupPrivate10animations(
     QAnimationGroupPrivate *self,
     const QList<QAbstractAnimation *> *value) {
   self->animations = *value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+
+//  QAnimationGroupPrivate::QAnimationGroupPrivate()
+extern "C" Q_DECL_EXPORT
+QAnimationGroupPrivate *ritual_ZN22QAnimationGroupPrivateC1Ev() {
+  return new CuteQAnimationGroupPrivate();
 }
 
 #endif  // QT_CONFIG(animation)

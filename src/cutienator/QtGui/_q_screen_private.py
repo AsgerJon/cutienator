@@ -263,6 +263,11 @@ class QScreenPrivate(QObjectPrivate, QScreenData):
       'QScreenData': 'ritual_cast_QScreenPrivate_QScreenData',
   }
 
+  #  A C++ QScreenPrivate Python makes is of a C++ class of ours, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QScreenPrivate'
+
   #  Fallback Variables
 
   #  Private Variables

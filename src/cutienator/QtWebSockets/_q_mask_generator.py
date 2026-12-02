@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..occult import Rituals
 from ..QtCore import QObject
@@ -169,20 +169,22 @@ class QMaskGenerator(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def seed(self) -> bool:
     """
-    Calls Qt's 'bool QMaskGenerator::seed()'.
+    Qt's 'bool QMaskGenerator::seed()', an abstract method: a class built on
+    QMaskGenerator writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmaskgenerator.html#seed
     """
-    #  bool QMaskGenerator::seed()
-    return self.uglySide.call('ritual_ZN14QMaskGenerator4seedEv')
 
+  @abstract
   def nextMask(self) -> int:
     """
-    Calls Qt's 'quint32 QMaskGenerator::nextMask()'.
+    Qt's 'quint32 QMaskGenerator::nextMask()', an abstract method: a class
+    built on QMaskGenerator writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmaskgenerator.html#nextMask
     """
-    #  quint32 QMaskGenerator::nextMask()
-    return self.uglySide.call('ritual_ZN14QMaskGenerator8nextMaskEv')

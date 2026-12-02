@@ -119,6 +119,12 @@
     "ritual_get_15QListWidgetItem1d": ["address", "address"],
     "ritual_set_15QListWidgetItem1d": ["nothing", "address", "address"],
     "ritual_get_15QListWidgetItem9itemFlags": ["int", "address"],
-    "ritual_set_15QListWidgetItem9itemFlags": ["nothing", "address", "int"]
+    "ritual_set_15QListWidgetItem9itemFlags": ["nothing", "address", "int"],
+    "ritual_own_ZN15QListWidgetItem4readER11QDataStream": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK15QListWidgetItem5writeER11QDataStream": [
+      "nothing", "address", "address"
+    ]
   }
 }

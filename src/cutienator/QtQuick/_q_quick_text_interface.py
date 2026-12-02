@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -137,15 +137,14 @@ class QQuickTextInterface(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def invalidate(self) -> None:
     """
-    Calls Qt's 'void QQuickTextInterface::invalidate()'.
+    Qt's 'void QQuickTextInterface::invalidate()', an abstract method: a
+    class built on QQuickTextInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquicktextinterface.html#invalidate
     """
-    #  void QQuickTextInterface::invalidate()
-    self._callAs(
-        'QQuickTextInterface',
-        'ritual_ZN19QQuickTextInterface10invalidateEv',
-    )

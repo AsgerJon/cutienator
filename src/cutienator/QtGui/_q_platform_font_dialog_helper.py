@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -202,9 +202,13 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def currentFont(self) -> QFont:
     """
-    Calls Qt's 'QFont QPlatformFontDialogHelper::currentFont() const'.
+    Qt's 'QFont QPlatformFontDialogHelper::currentFont() const', an abstract
+    method: a class built on QPlatformFontDialogHelper writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformfontdialoghelper.html#currentFont
@@ -215,22 +219,19 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
     QFont
       A new cute QFont around the copy Qt gave back. Python owns it.
     """
-    #  QFont QPlatformFontDialogHelper::currentFont() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QPlatformFontDialogHelper11currentFontEv',
-    )
-    from . import QFont
-    return QFont._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QFont)
+  @abstract
   def setCurrentFont(self, a0: QFont) -> None:
     """
-    Calls Qt's 'void QPlatformFontDialogHelper::setCurrentFont(const QFont
-    &a0)'.
+    Qt's 'void QPlatformFontDialogHelper::setCurrentFont(const QFont &a0)',
+    an abstract method: a class built on QPlatformFontDialogHelper writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformfontdialoghelper.html#setCurrentFont
@@ -241,11 +242,6 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
     a0 : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
-    #  void QPlatformFontDialogHelper::setCurrentFont(const QFont &a0)
-    self.uglySide.call(
-        'ritual_ZN25QPlatformFontDialogHelper14setCurrentFontERK5QFont',
-        self._valueOf(a0),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

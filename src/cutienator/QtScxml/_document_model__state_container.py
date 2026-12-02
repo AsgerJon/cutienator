@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -211,10 +211,13 @@ class StateContainer(CuteMixin, metaclass=MetaCute):
 
   @overload(WAIT['DocumentModel.StateOrTransition'])
   @overload(NoneType)
+  @abstract
   def add(self, s: Optional[DocumentModel.StateOrTransition]) -> None:
     """
-    Calls Qt's 'void DocumentModel::StateContainer::add(StateOrTransition
-    *s)'.
+    Qt's 'void DocumentModel::StateContainer::add(StateOrTransition *s)', an
+    abstract method: a class built on StateContainer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/documentmodel-statecontainer.html#add
@@ -226,12 +229,6 @@ class StateContainer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void DocumentModel::StateContainer::add(StateOrTransition *s)
-    self.uglySide.call(
-        'ritual_ZN13DocumentModel14StateContainer3addEPNS_17StateOrTransiti'
-        'onE',
-        self._addressOf(s, 'DocumentModel::StateOrTransition'),
-    )
 
   def asAbstractState(self) -> Optional[DocumentModel.AbstractState]:
     """

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -185,9 +185,13 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
 
+  @abstract
   def resourceType(self) -> Type:
     """
-    Calls Qt's 'Type QRhiResource::resourceType() const'.
+    Qt's 'Type QRhiResource::resourceType() const', an abstract method: a
+    class built on QRhiResource writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiresource.html#resourceType
 
@@ -198,10 +202,6 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Type(number)' gives.
     """
-    #  Type QRhiResource::resourceType() const
-    return QRhiResource.Type(self.uglySide.call(
-        'ritual_ZNK12QRhiResource12resourceTypeEv',
-    ))
 
   def name(self) -> QByteArray:
     """
@@ -365,14 +365,15 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def destroy(self) -> None:
     """
-    Calls Qt's 'void QRhiResource::destroy()'.
+    Qt's 'void QRhiResource::destroy()', an abstract method: a class built on
+    QRhiResource writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiresource.html#destroy
     """
-    #  void QRhiResource::destroy()
-    self.uglySide.call('ritual_ZN12QRhiResource7destroyEv')
 
   def deleteLater(self) -> None:
     """

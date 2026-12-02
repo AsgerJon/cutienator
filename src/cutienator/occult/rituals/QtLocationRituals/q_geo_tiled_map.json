@@ -58,6 +58,9 @@
     ],
     "ritual_own_ZN12QGeoTiledMap16updateSceneGraphEP7QSGNodeP12QQuickWindow": [
       "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN12QGeoTiledMap18evaluateCopyrightsERK4QSetI12QGeoTileSpecE": [
+      "nothing", "address", "address"
     ]
   }
 }

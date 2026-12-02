@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -188,9 +188,13 @@ class ElementPass(QQmlSA.GenericPass):
     return self.uglySide.call(ritual, self._valueOf(element))
 
   @overload(WAIT['QQmlSA.Element'])
+  @abstract
   def run(self, element: QQmlSA.Element) -> None:
     """
-    Calls Qt's 'void QQmlSA::ElementPass::run(const Element &element)'.
+    Qt's 'void QQmlSA::ElementPass::run(const Element &element)', an abstract
+    method: a class built on ElementPass writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlsa-elementpass.html#run
 
@@ -201,8 +205,3 @@ class ElementPass(QQmlSA.GenericPass):
       Passed on as a value: Qt reads the C++ QQmlSA::Element, which stays
       Python's own.
     """
-    #  void QQmlSA::ElementPass::run(const Element &element)
-    self.uglySide.call(
-        'ritual_ZN6QQmlSA11ElementPass3runERKNS_7ElementE',
-        self._valueOf(element),
-    )

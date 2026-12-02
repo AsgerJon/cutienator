@@ -131,9 +131,14 @@ class QSvgDefs(QSvgStructureNode):
     """
     #  bool QSvgDefs::shouldDrawNode(QPainter *p, QSvgExtraStates &states)
     #      const
+    ritual = (
+        'ritual_ZNK8QSvgDefs14shouldDrawNodeEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8QSvgDefs14shouldDrawNodeEP8QPainterR15QSvgExtraSt'
+          'ates')
     return self.uglySide.call(
-        'ritual_ZNK8QSvgDefs14shouldDrawNodeEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
+        ritual, self._addressOf(p), self._addressOf(states),
     )
 
   def type(self) -> QSvgNode.Type:
@@ -238,7 +243,8 @@ class QSvgDefs(QSvgStructureNode):
       change: the change is seen in the object.
     """
     #  void QSvgDefs::drawCommand(QPainter *a0, QSvgExtraStates &a1)
-    self.uglySide.call(
-        'ritual_ZN8QSvgDefs11drawCommandEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = 'ritual_ZN8QSvgDefs11drawCommandEP8QPainterR15QSvgExtraStates'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN8QSvgDefs11drawCommandEP8QPainterR15QSvgExtraStates')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))

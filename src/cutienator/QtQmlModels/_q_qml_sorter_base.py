@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -280,6 +280,7 @@ class QQmlSorterBase(QObject):
 
   @overload(QModelIndex, QModelIndex, QQmlSortFilterProxyModel)
   @overload(QModelIndex, QModelIndex, NoneType)
+  @abstract
   def compare(
       self,
       sourceLeft: QModelIndex,
@@ -287,8 +288,11 @@ class QQmlSorterBase(QObject):
       proxyModel: Optional[QQmlSortFilterProxyModel],
   ) -> QPartialOrdering:
     """
-    Calls Qt's 'QPartialOrdering QQmlSorterBase::compare(const QModelIndex
-    &a0, const QModelIndex &a1, const QQmlSortFilterProxyModel *a2) const'.
+    Qt's 'QPartialOrdering QQmlSorterBase::compare(const QModelIndex &a0,
+    const QModelIndex &a1, const QQmlSortFilterProxyModel *a2) const', an
+    abstract method: a class built on QQmlSorterBase writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlsorterbase.html#compare
 
@@ -314,16 +318,6 @@ class QQmlSorterBase(QObject):
       A new cute QPartialOrdering around the copy Qt gave back. Python owns
       it.
     """
-    #  QPartialOrdering QQmlSorterBase::compare(const QModelIndex &a0, const
-    #      QModelIndex &a1, const QQmlSortFilterProxyModel *a2) const
-    address = self.uglySide.call(
-        'ritual_ZNK14QQmlSorterBase7compareERK11QModelIndexS2_PK24QQmlSortF'
-        'ilterProxyModel',
-        self._valueOf(sourceLeft), self._valueOf(sourceRight),
-        self._addressOf(proxyModel),
-    )
-    from ..QtCore import QPartialOrdering
-    return QPartialOrdering._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

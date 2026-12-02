@@ -171,10 +171,13 @@ typedef void (*CuteQFutureWatcherBasePrivateCall0)(const void *, const QFutureCa
 #if QT_CONFIG(future)
 typedef void (*CuteQFutureWatcherBasePrivateCall1)(const void *, int *);
 #endif  // QT_CONFIG(future)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQFutureWatcherBasePrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQFutureWatcherBasePrivate : public QFutureWatcherBasePrivate {
 public:
   using QFutureWatcherBasePrivate::QFutureWatcherBasePrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(future)
@@ -189,6 +192,12 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(future)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -218,6 +227,19 @@ public:
     QFutureWatcherBasePrivate::callOutInterfaceDisconnected();
   }
 #endif  // QT_CONFIG(future)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQFutureWatcherBasePrivateCall2 call = reinterpret_cast<CuteQFutureWatcherBasePrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QFutureWatcherBase *QFutureWatcherBasePrivate::q_func()

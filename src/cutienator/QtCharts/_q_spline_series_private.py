@@ -338,10 +338,15 @@ class QSplineSeriesPrivate(QLineSeriesPrivate):
     """
     #  void QSplineSeriesPrivate::initializeAnimations(QChart::
     #      AnimationOptions options, int duration, QEasingCurve &curve)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN20QSplineSeriesPrivate20initializeAnimationsE6QFlagsIN6QC'
-        'hart15AnimationOptionEEiR12QEasingCurve',
-        options.value, duration, self._addressOf(curve),
+        'hart15AnimationOptionEEiR12QEasingCurve')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QSplineSeriesPrivate20initializeAnimationsE6QFlag'
+          'sIN6QChart15AnimationOptionEEiR12QEasingCurve')
+    self.uglySide.call(
+        ritual, options.value, duration, self._addressOf(curve),
     )
 
   def q_func(self) -> Optional[QSplineSeries]:

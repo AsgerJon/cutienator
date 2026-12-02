@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -260,9 +260,13 @@ class QNetworkInformationBackend(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QNetworkInformationBackend::name() const'.
+    Qt's 'QString QNetworkInformationBackend::name() const', an abstract
+    method: a class built on QNetworkInformationBackend writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkinformationbackend.html#name
@@ -273,15 +277,15 @@ class QNetworkInformationBackend(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QNetworkInformationBackend::name() const
-    return self.uglySide.call(
-        'ritual_ZNK26QNetworkInformationBackend4nameEv',
-    )
 
+  @abstract
   def featuresSupported(self) -> QNetworkInformation.Features:
     """
-    Calls Qt's 'QNetworkInformation::Features
-    QNetworkInformationBackend::featuresSupported() const'.
+    Qt's 'QNetworkInformation::Features
+    QNetworkInformationBackend::featuresSupported() const', an abstract
+    method: a class built on QNetworkInformationBackend writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkinformationbackend.html#featuresSupported
@@ -292,11 +296,6 @@ class QNetworkInformationBackend(QObject):
     QNetworkInformation.Features
       The value standing for the combination Qt gave back.
     """
-    #  QNetworkInformation::Features
-    #      QNetworkInformationBackend::featuresSupported() const
-    return QNetworkInformation.Features(self.uglySide.call(
-        'ritual_ZNK26QNetworkInformationBackend17featuresSupportedEv',
-    ))
 
   def reachability(self) -> QNetworkInformation.Reachability:
     """

@@ -39,6 +39,10 @@
     "ritual_get_11PolarDomain8m_center": ["address", "address"],
     "ritual_set_11PolarDomain8m_center": ["nothing", "address", "address"],
     "ritual_get_11PolarDomain8m_radius": ["double", "address"],
-    "ritual_set_11PolarDomain8m_radius": ["nothing", "address", "double"]
+    "ritual_set_11PolarDomain8m_radius": ["nothing", "address", "double"],
+    "ritual_ZN11PolarDomainC1EP7QObject": ["address", "address"],
+    "ritual_own_ZNK11PolarDomain22calculateGeometryPointERK7QPointFRb": [
+      "address", "address", "address", "address"
+    ]
   }
 }

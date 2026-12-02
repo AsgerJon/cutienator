@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -176,9 +176,13 @@ class DeclarativeXySeries(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19DeclarativeXySeries17componentCompleteEv',
     )
 
+  @abstract
   def xySeries(self) -> Optional[QXYSeries]:
     """
-    Calls Qt's 'QXYSeries *DeclarativeXySeries::xySeries()'.
+    Qt's 'QXYSeries *DeclarativeXySeries::xySeries()', an abstract method: a
+    class built on DeclarativeXySeries writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/declarativexyseries.html#xySeries
 
@@ -189,12 +193,6 @@ class DeclarativeXySeries(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QXYSeries *DeclarativeXySeries::xySeries()
-    address = self._callAs(
-        'DeclarativeXySeries', 'ritual_ZN19DeclarativeXySeries8xySeriesEv',
-    )
-    from ..QtCharts import QXYSeries
-    return QXYSeries._cuteAt(address)
 
   @overload(float, float)
   def append(self, x: float, y: float) -> None:

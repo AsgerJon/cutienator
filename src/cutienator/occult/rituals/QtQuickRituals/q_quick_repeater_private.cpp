@@ -146,10 +146,13 @@ typedef void * (*CuteQQuickRepeaterPrivateCall14)(const void *, int *);
 typedef void (*CuteQQuickRepeaterPrivateCall15)(const void *, int *);
 typedef void (*CuteQQuickRepeaterPrivateCall16)(const void *, int *);
 typedef void (*CuteQQuickRepeaterPrivateCall17)(const void *, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickRepeaterPrivateCall18)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickRepeaterPrivate : public QQuickRepeaterPrivate {
 public:
   using QQuickRepeaterPrivate::QQuickRepeaterPrivate;
-  void *taken[18] = {};
+  void *taken[19] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN17QQuickItemPrivate17addPointerHandlerEP20QQuickPointerHandler")) {
@@ -228,6 +231,12 @@ public:
       taken[17] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[18] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -439,6 +448,19 @@ public:
     }
     QQuickItemPrivate::dumpItemTree(indent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[18]) {
+      int handled = 0;
+      CuteQQuickRepeaterPrivateCall18 call = reinterpret_cast<CuteQQuickRepeaterPrivateCall18>(taken[18]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickRepeater *QQuickRepeaterPrivate::q_func()

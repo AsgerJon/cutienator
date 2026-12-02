@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -274,17 +274,17 @@ class QAbstractCollisionShape(QQuick3DNode):
         'ritual_ZNK23QAbstractCollisionShape15enableDebugDrawEv',
     )
 
+  @abstract
   def isStaticShape(self) -> bool:
     """
-    Calls Qt's 'bool QAbstractCollisionShape::isStaticShape() const'.
+    Qt's 'bool QAbstractCollisionShape::isStaticShape() const', an abstract
+    method: a class built on QAbstractCollisionShape writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractcollisionshape.html#isStaticShape
     """
-    #  bool QAbstractCollisionShape::isStaticShape() const
-    return self.uglySide.call(
-        'ritual_ZNK23QAbstractCollisionShape13isStaticShapeEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,10 +410,13 @@ class QAbstractCollisionShape(QQuick3DNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def getPhysXGeometry(self) -> Optional[int]:
     """
-    Calls Qt's 'physx::PxGeometry
-    *QAbstractCollisionShape::getPhysXGeometry()'.
+    Qt's 'physx::PxGeometry *QAbstractCollisionShape::getPhysXGeometry()', an
+    abstract method: a class built on QAbstractCollisionShape writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractcollisionshape.html#getPhysXGeometry
@@ -425,10 +428,6 @@ class QAbstractCollisionShape(QQuick3DNode):
       The address Qt gave back, a 'physx::PxGeometry *', as a number; None
       when Qt gave back no address.
     """
-    #  physx::PxGeometry *QAbstractCollisionShape::getPhysXGeometry()
-    return self.uglySide.call(
-        'ritual_ZN23QAbstractCollisionShape16getPhysXGeometryEv',
-    )
 
   @overload(bool)
   def enableDebugDrawChanged(self, enableDebugDraw: bool) -> None:

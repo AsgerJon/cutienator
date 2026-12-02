@@ -77,6 +77,12 @@
     ],
     "ritual_set_13QSvgFontStyle15m_textAnchorSet": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_own_ZN13QSvgFontStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN13QSvgFontStyle6revertEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

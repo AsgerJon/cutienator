@@ -293,8 +293,11 @@ class QDeclarativeGeoMapPainterPath(QQuickCurve):
     """
     #  void QDeclarativeGeoMapPainterPath::addToPath(QPainterPath &path,
     #      const QQuickPathData &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN29QDeclarativeGeoMapPainterPath9addToPathER12QPainterPath'
-        'RK14QQuickPathData',
-        self._addressOf(path), self._valueOf(a1),
-    )
+        'RK14QQuickPathData')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN29QDeclarativeGeoMapPainterPath9addToPathER12QPaint'
+          'erPathRK14QQuickPathData')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(a1))

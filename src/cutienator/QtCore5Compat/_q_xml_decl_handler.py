@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -116,9 +116,13 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def errorString(self) -> str:
     """
-    Calls Qt's 'QString QXmlDeclHandler::errorString() const'.
+    Qt's 'QString QXmlDeclHandler::errorString() const', an abstract method:
+    a class built on QXmlDeclHandler writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmldeclhandler.html#errorString
 
@@ -128,10 +132,6 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QXmlDeclHandler::errorString() const
-    return self._callAs(
-        'QXmlDeclHandler', 'ritual_ZNK15QXmlDeclHandler11errorStringEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,6 +184,7 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, str, str, str, str)
+  @abstract
   def attributeDecl(
       self,
       eName: str,
@@ -193,9 +194,11 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
       value: str,
   ) -> bool:
     """
-    Calls Qt's 'bool QXmlDeclHandler::attributeDecl(const QString &eName,
-    const QString &aName, const QString &type, const QString &valueDefault,
-    const QString &value)'.
+    Qt's 'bool QXmlDeclHandler::attributeDecl(const QString &eName, const
+    QString &aName, const QString &type, const QString &valueDefault, const
+    QString &value)', an abstract method: a class built on QXmlDeclHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmldeclhandler.html#attributeDecl
 
@@ -217,20 +220,15 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
     value : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlDeclHandler::attributeDecl(const QString &eName, const
-    #      QString &aName, const QString &type, const QString &valueDefault,
-    #      const QString &value)
-    return self._callAs(
-        'QXmlDeclHandler',
-        'ritual_ZN15QXmlDeclHandler13attributeDeclERK7QStringS2_S2_S2_S2_',
-        eName, aName, type, valueDefault, value,
-    )
 
   @overload(str, str)
+  @abstract
   def internalEntityDecl(self, name: str, value: str) -> bool:
     """
-    Calls Qt's 'bool QXmlDeclHandler::internalEntityDecl(const QString &name,
-    const QString &value)'.
+    Qt's 'bool QXmlDeclHandler::internalEntityDecl(const QString &name, const
+    QString &value)', an abstract method: a class built on QXmlDeclHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmldeclhandler.html#internalEntityDecl
@@ -244,15 +242,9 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
     value : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlDeclHandler::internalEntityDecl(const QString &name, const
-    #      QString &value)
-    return self._callAs(
-        'QXmlDeclHandler',
-        'ritual_ZN15QXmlDeclHandler18internalEntityDeclERK7QStringS2_',
-        name, value,
-    )
 
   @overload(str, str, str)
+  @abstract
   def externalEntityDecl(
       self,
       name: str,
@@ -260,8 +252,10 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
       systemId: str,
   ) -> bool:
     """
-    Calls Qt's 'bool QXmlDeclHandler::externalEntityDecl(const QString &name,
-    const QString &publicId, const QString &systemId)'.
+    Qt's 'bool QXmlDeclHandler::externalEntityDecl(const QString &name, const
+    QString &publicId, const QString &systemId)', an abstract method: a class
+    built on QXmlDeclHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmldeclhandler.html#externalEntityDecl
@@ -278,10 +272,3 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
     systemId : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlDeclHandler::externalEntityDecl(const QString &name, const
-    #      QString &publicId, const QString &systemId)
-    return self._callAs(
-        'QXmlDeclHandler',
-        'ritual_ZN15QXmlDeclHandler18externalEntityDeclERK7QStringS2_S2_',
-        name, publicId, systemId,
-    )

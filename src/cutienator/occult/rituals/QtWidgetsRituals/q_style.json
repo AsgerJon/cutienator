@@ -136,6 +136,9 @@
     "ritual_own_ZNK6QStyle14drawItemPixmapEP8QPainterRK5QRectiRK7QPixmap": [
       "nothing", "address", "address", "address", "int", "address"
     ],
-    "ritual_own_ZNK6QStyle15standardPaletteEv": ["address", "address"]
+    "ritual_own_ZNK6QStyle15standardPaletteEv": ["address", "address"],
+    "ritual_own_ZN6QStyle6polishER8QPalette": [
+      "nothing", "address", "address"
+    ]
   }
 }

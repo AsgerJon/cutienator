@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -194,10 +194,13 @@ class QDBusVirtualObject(QObject):
     return QMetaObject._cuteAt(address)
 
   @overload(str)
+  @abstract
   def introspect(self, path: str) -> str:
     """
-    Calls Qt's 'QString QDBusVirtualObject::introspect(const QString &path)
-    const'.
+    Qt's 'QString QDBusVirtualObject::introspect(const QString &path) const',
+    an abstract method: a class built on QDBusVirtualObject writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbusvirtualobject.html#introspect
 
@@ -213,10 +216,6 @@ class QDBusVirtualObject(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QDBusVirtualObject::introspect(const QString &path) const
-    return self.uglySide.call(
-        'ritual_ZNK18QDBusVirtualObject10introspectERK7QString', path,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,14 +279,17 @@ class QDBusVirtualObject(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QDBusMessage, QDBusConnection)
+  @abstract
   def handleMessage(
       self,
       message: QDBusMessage,
       connection: QDBusConnection,
   ) -> bool:
     """
-    Calls Qt's 'bool QDBusVirtualObject::handleMessage(const QDBusMessage
-    &message, const QDBusConnection &connection)'.
+    Qt's 'bool QDBusVirtualObject::handleMessage(const QDBusMessage &message,
+    const QDBusConnection &connection)', an abstract method: a class built on
+    QDBusVirtualObject writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdbusvirtualobject.html#handleMessage
@@ -303,10 +305,3 @@ class QDBusVirtualObject(QObject):
       Passed on as a value: Qt reads the C++ QDBusConnection, which stays
       Python's own.
     """
-    #  bool QDBusVirtualObject::handleMessage(const QDBusMessage &message,
-    #      const QDBusConnection &connection)
-    return self.uglySide.call(
-        'ritual_ZN18QDBusVirtualObject13handleMessageERK12QDBusMessageRK15Q'
-        'DBusConnection',
-        self._valueOf(message), self._valueOf(connection),
-    )

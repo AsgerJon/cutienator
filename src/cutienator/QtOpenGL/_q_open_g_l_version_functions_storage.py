@@ -7,7 +7,6 @@ QOpenGLVersionFunctionsStorage binding of the Qt C++
 #  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS

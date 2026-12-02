@@ -317,11 +317,14 @@ class QQuickPathSvg(QQuickCurve):
     """
     #  void QQuickPathSvg::addToPath(QPainterPath &path, const QQuickPathData
     #      &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN13QQuickPathSvg9addToPathER12QPainterPathRK14QQuickPathDa'
-        'ta',
-        self._addressOf(path), self._valueOf(a1),
-    )
+        'ta')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QQuickPathSvg9addToPathER12QPainterPathRK14QQuick'
+          'PathData')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(a1))
 
   def pathChanged(self) -> None:
     """

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -112,10 +112,13 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def createWidget(self, parent: Optional[QWidget]) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *QItemEditorCreatorBase::createWidget(QWidget
-    *parent) const'.
+    Qt's 'QWidget *QItemEditorCreatorBase::createWidget(QWidget *parent)
+    const', an abstract method: a class built on QItemEditorCreatorBase
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemeditorcreatorbase.html#createWidget
@@ -134,18 +137,14 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QItemEditorCreatorBase::createWidget(QWidget *parent) const
-    address = self.uglySide.call(
-        'ritual_ZNK22QItemEditorCreatorBase12createWidgetEP7QWidget',
-        self._addressOf(parent),
-    )
-    from . import QWidget
-    return QWidget._cuteAt(address)
 
+  @abstract
   def valuePropertyName(self) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QItemEditorCreatorBase::valuePropertyName()
-    const'.
+    Qt's 'QByteArray QItemEditorCreatorBase::valuePropertyName() const', an
+    abstract method: a class built on QItemEditorCreatorBase writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemeditorcreatorbase.html#valuePropertyName
@@ -156,12 +155,6 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QItemEditorCreatorBase::valuePropertyName() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QItemEditorCreatorBase17valuePropertyNameEv',
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

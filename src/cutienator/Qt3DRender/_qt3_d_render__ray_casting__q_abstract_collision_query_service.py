@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -395,6 +395,7 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
       WAIT['Qt3DRender.RayCasting.QBoundingVolumeProvider'],
   )
   @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], QueryMode, NoneType)
+  @abstract
   def query(
       self,
       ray: Qt3DRender.RayCasting.QRay3D,
@@ -402,9 +403,12 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
       provider: Optional[Qt3DRender.RayCasting.QBoundingVolumeProvider],
   ) -> int:
     """
-    Calls Qt's 'QQueryHandle
+    Qt's 'QQueryHandle
     Qt3DRender::RayCasting::QAbstractCollisionQueryService::query(const
-    QRay3D &ray, QueryMode mode, QBoundingVolumeProvider *provider)'.
+    QRay3D &ray, QueryMode mode, QBoundingVolumeProvider *provider)', an
+    abstract method: a class built on QAbstractCollisionQueryService writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-raycasting-qabstractcollisionqueryservice.html
@@ -423,30 +427,25 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  QQueryHandle
-    #      Qt3DRender::RayCasting::QAbstractCollisionQueryService::query(
-    #      const QRay3D &ray, QueryMode mode, QBoundingVolumeProvider
-    #      *provider)
-    return self.uglySide.call(
-        'ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService5'
-        'queryERKNS0_6QRay3DENS1_9QueryModeEPNS0_23QBoundingVolumeProviderE',
-        self._valueOf(ray), mode.value, self._addressOf(provider),
-    )
 
   @overload(
       WAIT['Qt3DRender.RayCasting.QRay3D'],
       WAIT['Qt3DRender.RayCasting.QBoundingVolume'],
   )
   @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType)
+  @abstract
   def query(
       self,
       ray: Qt3DRender.RayCasting.QRay3D,
       volume: Optional[Qt3DRender.RayCasting.QBoundingVolume],
   ) -> Qt3DRender.RayCasting.QCollisionQueryResult.Hit:
     """
-    Calls Qt's 'QCollisionQueryResult::Hit
+    Qt's 'QCollisionQueryResult::Hit
     Qt3DRender::RayCasting::QAbstractCollisionQueryService::query(const
-    QRay3D &ray, const QBoundingVolume *volume)'.
+    QRay3D &ray, const QBoundingVolume *volume)', an abstract method: a class
+    built on QAbstractCollisionQueryService writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-raycasting-qabstractcollisionqueryservice.html
@@ -469,25 +468,20 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
       A new cute Qt3DRender::RayCasting::QCollisionQueryResult::Hit around
       the copy Qt gave back. Python owns it.
     """
-    #  QCollisionQueryResult::Hit
-    #      Qt3DRender::RayCasting::QAbstractCollisionQueryService::query(
-    #      const QRay3D &ray, const QBoundingVolume *volume)
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService5'
-        'queryERKNS0_6QRay3DEPKNS0_15QBoundingVolumeE',
-        self._valueOf(ray), self._addressOf(volume),
-    )
-    return Qt3DRender.RayCasting.QCollisionQueryResult.Hit._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def fetchResult(
       self,
       handle: int,
   ) -> Qt3DRender.RayCasting.QCollisionQueryResult:
     """
-    Calls Qt's 'QCollisionQueryResult
+    Qt's 'QCollisionQueryResult
     Qt3DRender::RayCasting::QAbstractCollisionQueryService::fetchResult(const
-    QQueryHandle &handle)'.
+    QQueryHandle &handle)', an abstract method: a class built on
+    QAbstractCollisionQueryService writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-raycasting-qabstractcollisionqueryservice.html
@@ -505,15 +499,6 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
       A new cute Qt3DRender::RayCasting::QCollisionQueryResult around the
       copy Qt gave back. Python owns it.
     """
-    #  QCollisionQueryResult
-    #      Qt3DRender::RayCasting::QAbstractCollisionQueryService::
-    #      fetchResult(const QQueryHandle &handle)
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService1'
-        '1fetchResultERKi',
-        handle,
-    )
-    return Qt3DRender.RayCasting.QCollisionQueryResult._cuteOwning(address)
 
   @overload(
       WAIT['Qt3DRender.RayCasting.QCollisionQueryResult'],

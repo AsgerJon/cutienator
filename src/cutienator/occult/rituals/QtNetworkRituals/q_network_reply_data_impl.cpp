@@ -235,44 +235,47 @@ typedef qint64 (*CuteQNetworkReplyDataImplCall5)(const void *, char *, qint64, i
 typedef void (*CuteQNetworkReplyDataImplCall6)(const void *, qint64, int *);
 typedef void (*CuteQNetworkReplyDataImplCall7)(const void *, int *);
 #if QT_CONFIG(ssl)
-typedef void (*CuteQNetworkReplyDataImplCall8)(const void *, const QSslConfiguration *, int *);
+typedef void (*CuteQNetworkReplyDataImplCall8)(const void *, QSslConfiguration *, int *);
 #endif  // QT_CONFIG(ssl)
-typedef bool (*CuteQNetworkReplyDataImplCall9)(const void *, int, int *);
-typedef qint64 (*CuteQNetworkReplyDataImplCall10)(const void *, int *);
-typedef bool (*CuteQNetworkReplyDataImplCall11)(const void *, qint64, int *);
-typedef bool (*CuteQNetworkReplyDataImplCall12)(const void *, int *);
+#if QT_CONFIG(ssl)
+typedef void (*CuteQNetworkReplyDataImplCall9)(const void *, const QSslConfiguration *, int *);
+#endif  // QT_CONFIG(ssl)
+typedef bool (*CuteQNetworkReplyDataImplCall10)(const void *, int, int *);
+typedef qint64 (*CuteQNetworkReplyDataImplCall11)(const void *, int *);
+typedef bool (*CuteQNetworkReplyDataImplCall12)(const void *, qint64, int *);
 typedef bool (*CuteQNetworkReplyDataImplCall13)(const void *, int *);
-typedef qint64 (*CuteQNetworkReplyDataImplCall14)(const void *, int *);
-typedef bool (*CuteQNetworkReplyDataImplCall15)(const void *, int *);
-typedef bool (*CuteQNetworkReplyDataImplCall16)(const void *, int, int *);
+typedef bool (*CuteQNetworkReplyDataImplCall14)(const void *, int *);
+typedef qint64 (*CuteQNetworkReplyDataImplCall15)(const void *, int *);
+typedef bool (*CuteQNetworkReplyDataImplCall16)(const void *, int *);
 typedef bool (*CuteQNetworkReplyDataImplCall17)(const void *, int, int *);
-typedef qint64 (*CuteQNetworkReplyDataImplCall18)(const void *, char *, qint64, int *);
-typedef qint64 (*CuteQNetworkReplyDataImplCall19)(const void *, qint64, int *);
+typedef bool (*CuteQNetworkReplyDataImplCall18)(const void *, int, int *);
+typedef qint64 (*CuteQNetworkReplyDataImplCall19)(const void *, char *, qint64, int *);
+typedef qint64 (*CuteQNetworkReplyDataImplCall20)(const void *, qint64, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQNetworkReplyDataImplCall20)(const void *, QEvent *, int *);
+typedef bool (*CuteQNetworkReplyDataImplCall21)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQNetworkReplyDataImplCall21)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQNetworkReplyDataImplCall22)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNetworkReplyDataImplCall22)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQNetworkReplyDataImplCall23)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNetworkReplyDataImplCall23)(const void *, QChildEvent *, int *);
+typedef void (*CuteQNetworkReplyDataImplCall24)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNetworkReplyDataImplCall24)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNetworkReplyDataImplCall25)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQNetworkReplyDataImplCall25)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQNetworkReplyDataImplCall26)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQNetworkReplyDataImplCall27)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQNetworkReplyDataImpl : public QNetworkReplyDataImpl {
 public:
   using QNetworkReplyDataImpl::QNetworkReplyDataImpl;
-  void *taken[27] = {};
+  void *taken[28] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN13QNetworkReply5abortEv")) {
@@ -308,94 +311,100 @@ public:
       return true;
     }
 #if QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZN13QNetworkReply33setSslConfigurationImplementationERK17QSslConfiguration")) {
+    if (!std::strcmp(key, "_ZNK13QNetworkReply30sslConfigurationImplementationER17QSslConfiguration")) {
       taken[8] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE")) {
+#if QT_CONFIG(ssl)
+    if (!std::strcmp(key, "_ZN13QNetworkReply33setSslConfigurationImplementationERK17QSslConfiguration")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
+#endif  // QT_CONFIG(ssl)
+    if (!std::strcmp(key, "_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice5atEndEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice5atEndEv")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice12bytesToWriteEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice11canReadLineEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice12bytesToWriteEv")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice16waitForReadyReadEi")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice11canReadLineEv")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice19waitForBytesWrittenEi")) {
+    if (!std::strcmp(key, "_ZN9QIODevice16waitForReadyReadEi")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
+    if (!std::strcmp(key, "_ZN9QIODevice19waitForBytesWrittenEi")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
       taken[19] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+      taken[20] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[20] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[22] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[24] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[25] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[26] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -491,13 +500,27 @@ public:
   }
 
 #if QT_CONFIG(ssl)
+  //  void QNetworkReply::sslConfigurationImplementation(QSslConfiguration
+  //      &a0) const
+  void sslConfigurationImplementation(QSslConfiguration &a0) const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQNetworkReplyDataImplCall8 call = reinterpret_cast<CuteQNetworkReplyDataImplCall8>(taken[8]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QNetworkReply::sslConfigurationImplementation(a0);
+  }
+#endif  // QT_CONFIG(ssl)
+
+#if QT_CONFIG(ssl)
   //  void QNetworkReply::setSslConfigurationImplementation(const
   //      QSslConfiguration &a0)
   void setSslConfigurationImplementation(
       const QSslConfiguration &a0) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall8 call = reinterpret_cast<CuteQNetworkReplyDataImplCall8>(taken[8]);
+      CuteQNetworkReplyDataImplCall9 call = reinterpret_cast<CuteQNetworkReplyDataImplCall9>(taken[9]);
       call(this, &a0, &handled);
       if (handled) return;
     }
@@ -507,9 +530,9 @@ public:
 
   //  bool QIODevice::open(QIODeviceBase::OpenMode mode)
   bool open(QIODeviceBase::OpenMode mode) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall9 call = reinterpret_cast<CuteQNetworkReplyDataImplCall9>(taken[9]);
+      CuteQNetworkReplyDataImplCall10 call = reinterpret_cast<CuteQNetworkReplyDataImplCall10>(taken[10]);
       bool given = call(this, static_cast<int>(mode.toInt()), &handled);
       if (handled) return given;
     }
@@ -518,9 +541,9 @@ public:
 
   //  qint64 QIODevice::pos() const
   qint64 pos() const override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall10 call = reinterpret_cast<CuteQNetworkReplyDataImplCall10>(taken[10]);
+      CuteQNetworkReplyDataImplCall11 call = reinterpret_cast<CuteQNetworkReplyDataImplCall11>(taken[11]);
       qint64 given = call(this, &handled);
       if (handled) return given;
     }
@@ -529,9 +552,9 @@ public:
 
   //  bool QIODevice::seek(qint64 pos)
   bool seek(qint64 pos) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall11 call = reinterpret_cast<CuteQNetworkReplyDataImplCall11>(taken[11]);
+      CuteQNetworkReplyDataImplCall12 call = reinterpret_cast<CuteQNetworkReplyDataImplCall12>(taken[12]);
       bool given = call(this, pos, &handled);
       if (handled) return given;
     }
@@ -540,9 +563,9 @@ public:
 
   //  bool QIODevice::atEnd() const
   bool atEnd() const override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall12 call = reinterpret_cast<CuteQNetworkReplyDataImplCall12>(taken[12]);
+      CuteQNetworkReplyDataImplCall13 call = reinterpret_cast<CuteQNetworkReplyDataImplCall13>(taken[13]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -551,9 +574,9 @@ public:
 
   //  bool QIODevice::reset()
   bool reset() override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall13 call = reinterpret_cast<CuteQNetworkReplyDataImplCall13>(taken[13]);
+      CuteQNetworkReplyDataImplCall14 call = reinterpret_cast<CuteQNetworkReplyDataImplCall14>(taken[14]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -562,9 +585,9 @@ public:
 
   //  qint64 QIODevice::bytesToWrite() const
   qint64 bytesToWrite() const override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall14 call = reinterpret_cast<CuteQNetworkReplyDataImplCall14>(taken[14]);
+      CuteQNetworkReplyDataImplCall15 call = reinterpret_cast<CuteQNetworkReplyDataImplCall15>(taken[15]);
       qint64 given = call(this, &handled);
       if (handled) return given;
     }
@@ -573,9 +596,9 @@ public:
 
   //  bool QIODevice::canReadLine() const
   bool canReadLine() const override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall15 call = reinterpret_cast<CuteQNetworkReplyDataImplCall15>(taken[15]);
+      CuteQNetworkReplyDataImplCall16 call = reinterpret_cast<CuteQNetworkReplyDataImplCall16>(taken[16]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -584,9 +607,9 @@ public:
 
   //  bool QIODevice::waitForReadyRead(int msecs)
   bool waitForReadyRead(int msecs) override {
-    if (taken[16]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall16 call = reinterpret_cast<CuteQNetworkReplyDataImplCall16>(taken[16]);
+      CuteQNetworkReplyDataImplCall17 call = reinterpret_cast<CuteQNetworkReplyDataImplCall17>(taken[17]);
       bool given = call(this, msecs, &handled);
       if (handled) return given;
     }
@@ -595,9 +618,9 @@ public:
 
   //  bool QIODevice::waitForBytesWritten(int msecs)
   bool waitForBytesWritten(int msecs) override {
-    if (taken[17]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall17 call = reinterpret_cast<CuteQNetworkReplyDataImplCall17>(taken[17]);
+      CuteQNetworkReplyDataImplCall18 call = reinterpret_cast<CuteQNetworkReplyDataImplCall18>(taken[18]);
       bool given = call(this, msecs, &handled);
       if (handled) return given;
     }
@@ -606,9 +629,9 @@ public:
 
   //  qint64 QIODevice::readLineData(char *data, qint64 maxlen)
   qint64 readLineData(char *data, qint64 maxlen) override {
-    if (taken[18]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall18 call = reinterpret_cast<CuteQNetworkReplyDataImplCall18>(taken[18]);
+      CuteQNetworkReplyDataImplCall19 call = reinterpret_cast<CuteQNetworkReplyDataImplCall19>(taken[19]);
       qint64 given = call(this, data, maxlen, &handled);
       if (handled) return given;
     }
@@ -617,9 +640,9 @@ public:
 
   //  qint64 QIODevice::skipData(qint64 maxSize)
   qint64 skipData(qint64 maxSize) override {
-    if (taken[19]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall19 call = reinterpret_cast<CuteQNetworkReplyDataImplCall19>(taken[19]);
+      CuteQNetworkReplyDataImplCall20 call = reinterpret_cast<CuteQNetworkReplyDataImplCall20>(taken[20]);
       qint64 given = call(this, maxSize, &handled);
       if (handled) return given;
     }
@@ -629,9 +652,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[20]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall20 call = reinterpret_cast<CuteQNetworkReplyDataImplCall20>(taken[20]);
+      CuteQNetworkReplyDataImplCall21 call = reinterpret_cast<CuteQNetworkReplyDataImplCall21>(taken[21]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -642,9 +665,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[21]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall21 call = reinterpret_cast<CuteQNetworkReplyDataImplCall21>(taken[21]);
+      CuteQNetworkReplyDataImplCall22 call = reinterpret_cast<CuteQNetworkReplyDataImplCall22>(taken[22]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -655,9 +678,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[22]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall22 call = reinterpret_cast<CuteQNetworkReplyDataImplCall22>(taken[22]);
+      CuteQNetworkReplyDataImplCall23 call = reinterpret_cast<CuteQNetworkReplyDataImplCall23>(taken[23]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -668,9 +691,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[23]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall23 call = reinterpret_cast<CuteQNetworkReplyDataImplCall23>(taken[23]);
+      CuteQNetworkReplyDataImplCall24 call = reinterpret_cast<CuteQNetworkReplyDataImplCall24>(taken[24]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -681,9 +704,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[24]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall24 call = reinterpret_cast<CuteQNetworkReplyDataImplCall24>(taken[24]);
+      CuteQNetworkReplyDataImplCall25 call = reinterpret_cast<CuteQNetworkReplyDataImplCall25>(taken[25]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -694,9 +717,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[25]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall25 call = reinterpret_cast<CuteQNetworkReplyDataImplCall25>(taken[25]);
+      CuteQNetworkReplyDataImplCall26 call = reinterpret_cast<CuteQNetworkReplyDataImplCall26>(taken[26]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -707,9 +730,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[26]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQNetworkReplyDataImplCall26 call = reinterpret_cast<CuteQNetworkReplyDataImplCall26>(taken[26]);
+      CuteQNetworkReplyDataImplCall27 call = reinterpret_cast<CuteQNetworkReplyDataImplCall27>(taken[27]);
       call(this, &signal, &handled);
       if (handled) return;
     }

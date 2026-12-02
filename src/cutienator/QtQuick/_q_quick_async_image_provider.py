@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 
 from ..cute import WAIT
@@ -184,15 +184,18 @@ class QQuickAsyncImageProvider(QQuickImageProvider):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, QSize)
+  @abstract
   def requestImageResponse(
       self,
       id: str,
       requestedSize: QSize,
   ) -> Optional[QQuickImageResponse]:
     """
-    Calls Qt's 'QQuickImageResponse
+    Qt's 'QQuickImageResponse
     *QQuickAsyncImageProvider::requestImageResponse(const QString &id, const
-    QSize &requestedSize)'.
+    QSize &requestedSize)', an abstract method: a class built on
+    QQuickAsyncImageProvider writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickasyncimageprovider.html#requestImageResponse
@@ -213,13 +216,3 @@ class QQuickAsyncImageProvider(QQuickImageProvider):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQuickImageResponse
-    #      *QQuickAsyncImageProvider::requestImageResponse(const QString &id,
-    #      const QSize &requestedSize)
-    address = self.uglySide.call(
-        'ritual_ZN24QQuickAsyncImageProvider20requestImageResponseERK7QStri'
-        'ngRK5QSize',
-        id, self._valueOf(requestedSize),
-    )
-    from . import QQuickImageResponse
-    return QQuickImageResponse._cuteAt(address)

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -556,9 +556,13 @@ class QGraphicsEffect(QObject):
 
   @overload(QPainter)
   @overload(NoneType)
+  @abstract
   def draw(self, painter: Optional[QPainter]) -> None:
     """
-    Calls Qt's 'void QGraphicsEffect::draw(QPainter *painter)'.
+    Qt's 'void QGraphicsEffect::draw(QPainter *painter)', an abstract method:
+    a class built on QGraphicsEffect writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicseffect.html#draw
 
@@ -569,11 +573,6 @@ class QGraphicsEffect(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QGraphicsEffect::draw(QPainter *painter)
-    self.uglySide.call(
-        'ritual_ZN15QGraphicsEffect4drawEP8QPainter',
-        self._addressOf(painter),
-    )
 
   @overload(ChangeFlags)
   def sourceChanged(self, flags: ChangeFlags) -> None:

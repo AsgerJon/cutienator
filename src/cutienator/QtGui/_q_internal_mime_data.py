@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -407,10 +407,13 @@ class QInternalMimeData(QMimeData):
     return QVariant._cuteOwning(address)
 
   @overload(str)
+  @abstract
   def hasFormat_sys(self, mimeType: str) -> bool:
     """
-    Calls Qt's 'bool QInternalMimeData::hasFormat_sys(const QString
-    &mimeType) const'.
+    Qt's 'bool QInternalMimeData::hasFormat_sys(const QString &mimeType)
+    const', an abstract method: a class built on QInternalMimeData writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qinternalmimedata.html#hasFormat_sys
@@ -421,10 +424,6 @@ class QInternalMimeData(QMimeData):
     mimeType : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QInternalMimeData::hasFormat_sys(const QString &mimeType) const
-    return self.uglySide.call(
-        'ritual_ZNK17QInternalMimeData13hasFormat_sysERK7QString', mimeType,
-    )
 
   def formats_sys(self) -> QStringList:
     """
@@ -445,10 +444,13 @@ class QInternalMimeData(QMimeData):
     return QStringList._cuteOwning(address)
 
   @overload(str, QMetaType)
+  @abstract
   def retrieveData_sys(self, mimeType: str, type: QMetaType) -> QVariant:
     """
-    Calls Qt's 'QVariant QInternalMimeData::retrieveData_sys(const QString
-    &mimeType, QMetaType type) const'.
+    Qt's 'QVariant QInternalMimeData::retrieveData_sys(const QString
+    &mimeType, QMetaType type) const', an abstract method: a class built on
+    QInternalMimeData writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qinternalmimedata.html#retrieveData_sys
@@ -469,15 +471,6 @@ class QInternalMimeData(QMimeData):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QInternalMimeData::retrieveData_sys(const QString &mimeType,
-    #      QMetaType type) const
-    address = self.uglySide.call(
-        'ritual_ZNK17QInternalMimeData16retrieveData_sysERK7QString9QMetaTy'
-        'pe',
-        mimeType, self._valueOf(type),
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -17,84 +17,121 @@
 //  A QAbstractHttpServer that Python can take functions over in. Every QAbstractHttpServer
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
+typedef bool (*CuteQAbstractHttpServerCall0)(const void *, const QHttpServerRequest *, QHttpServerResponder *, int *);
+typedef void (*CuteQAbstractHttpServerCall1)(const void *, const QHttpServerRequest *, QHttpServerResponder *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQAbstractHttpServerCall0)(const void *, QEvent *, int *);
+typedef bool (*CuteQAbstractHttpServerCall2)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQAbstractHttpServerCall1)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQAbstractHttpServerCall3)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractHttpServerCall2)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQAbstractHttpServerCall4)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractHttpServerCall3)(const void *, QChildEvent *, int *);
+typedef void (*CuteQAbstractHttpServerCall5)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractHttpServerCall4)(const void *, QEvent *, int *);
+typedef void (*CuteQAbstractHttpServerCall6)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractHttpServerCall5)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQAbstractHttpServerCall7)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractHttpServerCall6)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQAbstractHttpServerCall8)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQAbstractHttpServer : public QAbstractHttpServer {
 public:
   using QAbstractHttpServer::QAbstractHttpServer;
-  void *taken[7] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN19QAbstractHttpServer13handleRequestERK18QHttpServerRequestR20QHttpServerResponder")) {
       taken[0] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN19QAbstractHttpServer14missingHandlerERK18QHttpServerRequestR20QHttpServerResponder")) {
       taken[1] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[6] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[7] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
   }
 
-#if !defined(QT_NO_QOBJECT)
-  //  bool QObject::event(QEvent *event)
-  bool event(QEvent *event) override {
+  //  bool QAbstractHttpServer::handleRequest(const QHttpServerRequest
+  //      &request, QHttpServerResponder &responder)
+  bool handleRequest(
+      const QHttpServerRequest &request,
+      QHttpServerResponder &responder) override {
     if (taken[0]) {
       int handled = 0;
       CuteQAbstractHttpServerCall0 call = reinterpret_cast<CuteQAbstractHttpServerCall0>(taken[0]);
+      bool given = call(this, &request, &responder, &handled);
+      if (handled) return given;
+    }
+    return bool();
+  }
+
+  //  void QAbstractHttpServer::missingHandler(const QHttpServerRequest
+  //      &request, QHttpServerResponder &responder)
+  void missingHandler(
+      const QHttpServerRequest &request,
+      QHttpServerResponder &responder) override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQAbstractHttpServerCall1 call = reinterpret_cast<CuteQAbstractHttpServerCall1>(taken[1]);
+      call(this, &request, &responder, &handled);
+      if (handled) return;
+    }
+  }
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::event(QEvent *event)
+  bool event(QEvent *event) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQAbstractHttpServerCall2 call = reinterpret_cast<CuteQAbstractHttpServerCall2>(taken[2]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -105,9 +142,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[1]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQAbstractHttpServerCall1 call = reinterpret_cast<CuteQAbstractHttpServerCall1>(taken[1]);
+      CuteQAbstractHttpServerCall3 call = reinterpret_cast<CuteQAbstractHttpServerCall3>(taken[3]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -118,9 +155,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[2]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQAbstractHttpServerCall2 call = reinterpret_cast<CuteQAbstractHttpServerCall2>(taken[2]);
+      CuteQAbstractHttpServerCall4 call = reinterpret_cast<CuteQAbstractHttpServerCall4>(taken[4]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -131,9 +168,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[3]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQAbstractHttpServerCall3 call = reinterpret_cast<CuteQAbstractHttpServerCall3>(taken[3]);
+      CuteQAbstractHttpServerCall5 call = reinterpret_cast<CuteQAbstractHttpServerCall5>(taken[5]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -144,9 +181,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[4]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQAbstractHttpServerCall4 call = reinterpret_cast<CuteQAbstractHttpServerCall4>(taken[4]);
+      CuteQAbstractHttpServerCall6 call = reinterpret_cast<CuteQAbstractHttpServerCall6>(taken[6]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -157,9 +194,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[5]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQAbstractHttpServerCall5 call = reinterpret_cast<CuteQAbstractHttpServerCall5>(taken[5]);
+      CuteQAbstractHttpServerCall7 call = reinterpret_cast<CuteQAbstractHttpServerCall7>(taken[7]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -170,9 +207,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[6]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQAbstractHttpServerCall6 call = reinterpret_cast<CuteQAbstractHttpServerCall6>(taken[6]);
+      CuteQAbstractHttpServerCall8 call = reinterpret_cast<CuteQAbstractHttpServerCall8>(taken[8]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -347,4 +384,24 @@ bool ritual_take_QAbstractHttpServer(
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QAbstractHttpServer__QList_quint16(QList<quint16> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QAbstractHttpServer::QAbstractHttpServer(QObject *parent)
+extern "C" Q_DECL_EXPORT
+QAbstractHttpServer *ritual_ZN19QAbstractHttpServerC1EP7QObject(
+    QObject *parent) {
+  return new CuteQAbstractHttpServer(parent);
+}
+
+//  QAbstractHttpServer::QAbstractHttpServer(QAbstractHttpServerPrivate &dd,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QAbstractHttpServer *ritual_ZN19QAbstractHttpServerC1ER26QAbstractHttpServerPrivateP7QObject(
+    QAbstractHttpServerPrivate *dd,
+    QObject *parent) {
+  return new CuteQAbstractHttpServer(*dd, parent);
 }

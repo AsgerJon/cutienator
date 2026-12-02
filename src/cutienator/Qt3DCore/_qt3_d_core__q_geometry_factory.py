@@ -16,7 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from . import Qt3DCore
@@ -115,10 +115,13 @@ class QGeometryFactory(Qt3DCore.QAbstractFunctor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
+  @abstract
   def equals(self, other: QGeometryFactory) -> bool:
     """
-    Calls Qt's 'bool Qt3DCore::QGeometryFactory::equals(const
-    QGeometryFactory &other) const'.
+    Qt's 'bool Qt3DCore::QGeometryFactory::equals(const QGeometryFactory
+    &other) const', an abstract method: a class built on QGeometryFactory
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qgeometryfactory.html#equals
@@ -130,12 +133,6 @@ class QGeometryFactory(Qt3DCore.QAbstractFunctor):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  bool Qt3DCore::QGeometryFactory::equals(const QGeometryFactory &other)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK8Qt3DCore16QGeometryFactory6equalsERKS0_',
-        self._addressOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

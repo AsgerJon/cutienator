@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -460,17 +460,17 @@ class QLowEnergyControllerPrivate(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def mtu(self) -> int:
     """
-    Calls Qt's 'int QLowEnergyControllerPrivate::mtu() const'.
+    Qt's 'int QLowEnergyControllerPrivate::mtu() const', an abstract method:
+    a class built on QLowEnergyControllerPrivate writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html#mtu
     """
-    #  int QLowEnergyControllerPrivate::mtu() const
-    return self.uglySide.call(
-        'ritual_ZNK27QLowEnergyControllerPrivate3mtuEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -721,62 +721,67 @@ class QLowEnergyControllerPrivate(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def init(self) -> None:
     """
-    Calls Qt's 'void QLowEnergyControllerPrivate::init()'.
+    Qt's 'void QLowEnergyControllerPrivate::init()', an abstract method: a
+    class built on QLowEnergyControllerPrivate writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html#init
     """
-    #  void QLowEnergyControllerPrivate::init()
-    self.uglySide.call('ritual_ZN27QLowEnergyControllerPrivate4initEv')
 
+  @abstract
   def connectToDevice(self) -> None:
     """
-    Calls Qt's 'void QLowEnergyControllerPrivate::connectToDevice()'.
+    Qt's 'void QLowEnergyControllerPrivate::connectToDevice()', an abstract
+    method: a class built on QLowEnergyControllerPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html#connectToDevice
     """
-    #  void QLowEnergyControllerPrivate::connectToDevice()
-    self.uglySide.call(
-        'ritual_ZN27QLowEnergyControllerPrivate15connectToDeviceEv',
-    )
 
+  @abstract
   def disconnectFromDevice(self) -> None:
     """
-    Calls Qt's 'void QLowEnergyControllerPrivate::disconnectFromDevice()'.
+    Qt's 'void QLowEnergyControllerPrivate::disconnectFromDevice()', an
+    abstract method: a class built on QLowEnergyControllerPrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html
     """
-    #  void QLowEnergyControllerPrivate::disconnectFromDevice()
-    self.uglySide.call(
-        'ritual_ZN27QLowEnergyControllerPrivate20disconnectFromDeviceEv',
-    )
 
+  @abstract
   def discoverServices(self) -> None:
     """
-    Calls Qt's 'void QLowEnergyControllerPrivate::discoverServices()'.
+    Qt's 'void QLowEnergyControllerPrivate::discoverServices()', an abstract
+    method: a class built on QLowEnergyControllerPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html#discoverServices
     """
-    #  void QLowEnergyControllerPrivate::discoverServices()
-    self.uglySide.call(
-        'ritual_ZN27QLowEnergyControllerPrivate16discoverServicesEv',
-    )
 
   @overload(QBluetoothUuid, QLowEnergyService.DiscoveryMode)
+  @abstract
   def discoverServiceDetails(
       self,
       service: QBluetoothUuid,
       mode: QLowEnergyService.DiscoveryMode,
   ) -> None:
     """
-    Calls Qt's 'void
-    QLowEnergyControllerPrivate::discoverServiceDetails(const QBluetoothUuid
-    &service, QLowEnergyService::DiscoveryMode mode)'.
+    Qt's 'void QLowEnergyControllerPrivate::discoverServiceDetails(const
+    QBluetoothUuid &service, QLowEnergyService::DiscoveryMode mode)', an
+    abstract method: a class built on QLowEnergyControllerPrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html
@@ -791,18 +796,12 @@ class QLowEnergyControllerPrivate(QObject):
     mode : QLowEnergyService.DiscoveryMode
       Passed on as its number.
     """
-    #  void QLowEnergyControllerPrivate::discoverServiceDetails(const
-    #      QBluetoothUuid &service, QLowEnergyService::DiscoveryMode mode)
-    self.uglySide.call(
-        'ritual_ZN27QLowEnergyControllerPrivate22discoverServiceDetailsERK1'
-        '4QBluetoothUuidN17QLowEnergyService13DiscoveryModeE',
-        self._valueOf(service), mode.value,
-    )
 
   @overload(
       QLowEnergyAdvertisingParameters, QLowEnergyAdvertisingData,
       QLowEnergyAdvertisingData,
   )
+  @abstract
   def startAdvertising(
       self,
       params: QLowEnergyAdvertisingParameters,
@@ -810,9 +809,12 @@ class QLowEnergyControllerPrivate(QObject):
       scanResponseData: QLowEnergyAdvertisingData,
   ) -> None:
     """
-    Calls Qt's 'void QLowEnergyControllerPrivate::startAdvertising(const
+    Qt's 'void QLowEnergyControllerPrivate::startAdvertising(const
     QLowEnergyAdvertisingParameters &params, const QLowEnergyAdvertisingData
-    &advertisingData, const QLowEnergyAdvertisingData &scanResponseData)'.
+    &advertisingData, const QLowEnergyAdvertisingData &scanResponseData)', an
+    abstract method: a class built on QLowEnergyControllerPrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html#startAdvertising
@@ -832,38 +834,31 @@ class QLowEnergyControllerPrivate(QObject):
       Passed on as a value: Qt reads the C++ QLowEnergyAdvertisingData, which
       stays Python's own.
     """
-    #  void QLowEnergyControllerPrivate::startAdvertising(const
-    #      QLowEnergyAdvertisingParameters &params, const
-    #      QLowEnergyAdvertisingData &advertisingData, const
-    #      QLowEnergyAdvertisingData &scanResponseData)
-    self.uglySide.call(
-        'ritual_ZN27QLowEnergyControllerPrivate16startAdvertisingERK31QLowE'
-        'nergyAdvertisingParametersRK25QLowEnergyAdvertisingDataS5_',
-        self._valueOf(params), self._valueOf(advertisingData),
-        self._valueOf(scanResponseData),
-    )
 
+  @abstract
   def stopAdvertising(self) -> None:
     """
-    Calls Qt's 'void QLowEnergyControllerPrivate::stopAdvertising()'.
+    Qt's 'void QLowEnergyControllerPrivate::stopAdvertising()', an abstract
+    method: a class built on QLowEnergyControllerPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html#stopAdvertising
     """
-    #  void QLowEnergyControllerPrivate::stopAdvertising()
-    self.uglySide.call(
-        'ritual_ZN27QLowEnergyControllerPrivate15stopAdvertisingEv',
-    )
 
   @overload(QLowEnergyConnectionParameters)
+  @abstract
   def requestConnectionUpdate(
       self,
       params: QLowEnergyConnectionParameters,
   ) -> None:
     """
-    Calls Qt's 'void
-    QLowEnergyControllerPrivate::requestConnectionUpdate(const
-    QLowEnergyConnectionParameters &params)'.
+    Qt's 'void QLowEnergyControllerPrivate::requestConnectionUpdate(const
+    QLowEnergyConnectionParameters &params)', an abstract method: a class
+    built on QLowEnergyControllerPrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html
@@ -875,24 +870,20 @@ class QLowEnergyControllerPrivate(QObject):
       Passed on as a value: Qt reads the C++ QLowEnergyConnectionParameters,
       which stays Python's own.
     """
-    #  void QLowEnergyControllerPrivate::requestConnectionUpdate(const
-    #      QLowEnergyConnectionParameters &params)
-    self.uglySide.call(
-        'ritual_ZN27QLowEnergyControllerPrivate23requestConnectionUpdateERK'
-        '30QLowEnergyConnectionParameters',
-        self._valueOf(params),
-    )
 
   @overload(QLowEnergyServiceData, int)
+  @abstract
   def addToGenericAttributeList(
       self,
       service: QLowEnergyServiceData,
       startHandle: int,
   ) -> None:
     """
-    Calls Qt's 'void
-    QLowEnergyControllerPrivate::addToGenericAttributeList(const
-    QLowEnergyServiceData &service, QLowEnergyHandle startHandle)'.
+    Qt's 'void QLowEnergyControllerPrivate::addToGenericAttributeList(const
+    QLowEnergyServiceData &service, QLowEnergyHandle startHandle)', an
+    abstract method: a class built on QLowEnergyControllerPrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html
@@ -907,13 +898,6 @@ class QLowEnergyControllerPrivate(QObject):
     startHandle : int
       Passed on as it is.
     """
-    #  void QLowEnergyControllerPrivate::addToGenericAttributeList(const
-    #      QLowEnergyServiceData &service, QLowEnergyHandle startHandle)
-    self.uglySide.call(
-        'ritual_ZN27QLowEnergyControllerPrivate25addToGenericAttributeListE'
-        'RK21QLowEnergyServiceDatat',
-        self._valueOf(service), startHandle,
-    )
 
   def readRssi(self) -> None:
     """

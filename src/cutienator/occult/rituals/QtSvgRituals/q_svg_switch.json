@@ -22,6 +22,9 @@
     "ritual_get_10QSvgSwitch22m_systemLanguagePrefix": ["text", "address"],
     "ritual_set_10QSvgSwitch22m_systemLanguagePrefix": [
       "nothing", "address", "text"
+    ],
+    "ritual_own_ZN10QSvgSwitch11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

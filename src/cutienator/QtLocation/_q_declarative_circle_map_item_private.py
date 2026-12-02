@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -271,10 +271,14 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
     return QList[QDoubleVector2D]._cuteInside(address, self)
 
   @overload(QPointF)
+  @abstract
   def contains(self, point: QPointF) -> bool:
     """
-    Calls Qt's 'bool QDeclarativeCircleMapItemPrivate::contains(const QPointF
-    &point) const'.
+    Qt's 'bool QDeclarativeCircleMapItemPrivate::contains(const QPointF
+    &point) const', an abstract method: a class built on
+    QDeclarativeCircleMapItemPrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativecirclemapitemprivate.html#contains
@@ -286,12 +290,6 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
     """
-    #  bool QDeclarativeCircleMapItemPrivate::contains(const QPointF &point)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK32QDeclarativeCircleMapItemPrivate8containsERK7QPointF',
-        self._valueOf(point, 'QPointF'),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,113 +373,107 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def onLinePropertiesChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativeCircleMapItemPrivate::onLinePropertiesChanged()'.
+    Qt's 'void QDeclarativeCircleMapItemPrivate::onLinePropertiesChanged()',
+    an abstract method: a class built on QDeclarativeCircleMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativecirclemapitemprivate.html
     """
-    #  void QDeclarativeCircleMapItemPrivate::onLinePropertiesChanged()
-    self.uglySide.call(
-        'ritual_ZN32QDeclarativeCircleMapItemPrivate23onLinePropertiesChang'
-        'edEv',
-    )
 
+  @abstract
   def markSourceDirtyAndUpdate(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativeCircleMapItemPrivate::markSourceDirtyAndUpdate()'.
+    Qt's 'void QDeclarativeCircleMapItemPrivate::markSourceDirtyAndUpdate()',
+    an abstract method: a class built on QDeclarativeCircleMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativecirclemapitemprivate.html
     """
-    #  void QDeclarativeCircleMapItemPrivate::markSourceDirtyAndUpdate()
-    self.uglySide.call(
-        'ritual_ZN32QDeclarativeCircleMapItemPrivate24markSourceDirtyAndUpd'
-        'ateEv',
-    )
 
+  @abstract
   def onMapSet(self) -> None:
     """
-    Calls Qt's 'void QDeclarativeCircleMapItemPrivate::onMapSet()'.
+    Qt's 'void QDeclarativeCircleMapItemPrivate::onMapSet()', an abstract
+    method: a class built on QDeclarativeCircleMapItemPrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativecirclemapitemprivate.html#onMapSet
     """
-    #  void QDeclarativeCircleMapItemPrivate::onMapSet()
-    self.uglySide.call(
-        'ritual_ZN32QDeclarativeCircleMapItemPrivate8onMapSetEv',
-    )
 
+  @abstract
   def onGeoGeometryChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativeCircleMapItemPrivate::onGeoGeometryChanged()'.
+    Qt's 'void QDeclarativeCircleMapItemPrivate::onGeoGeometryChanged()', an
+    abstract method: a class built on QDeclarativeCircleMapItemPrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativecirclemapitemprivate.html
     """
-    #  void QDeclarativeCircleMapItemPrivate::onGeoGeometryChanged()
-    self.uglySide.call(
-        'ritual_ZN32QDeclarativeCircleMapItemPrivate20onGeoGeometryChangedE'
-        'v',
-    )
 
+  @abstract
   def onItemGeometryChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativeCircleMapItemPrivate::onItemGeometryChanged()'.
+    Qt's 'void QDeclarativeCircleMapItemPrivate::onItemGeometryChanged()', an
+    abstract method: a class built on QDeclarativeCircleMapItemPrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativecirclemapitemprivate.html
     """
-    #  void QDeclarativeCircleMapItemPrivate::onItemGeometryChanged()
-    self.uglySide.call(
-        'ritual_ZN32QDeclarativeCircleMapItemPrivate21onItemGeometryChanged'
-        'Ev',
-    )
 
+  @abstract
   def updatePolish(self) -> None:
     """
-    Calls Qt's 'void QDeclarativeCircleMapItemPrivate::updatePolish()'.
+    Qt's 'void QDeclarativeCircleMapItemPrivate::updatePolish()', an abstract
+    method: a class built on QDeclarativeCircleMapItemPrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativecirclemapitemprivate.html#updatePolish
     """
-    #  void QDeclarativeCircleMapItemPrivate::updatePolish()
-    self.uglySide.call(
-        'ritual_ZN32QDeclarativeCircleMapItemPrivate12updatePolishEv',
-    )
 
+  @abstract
   def afterViewportChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativeCircleMapItemPrivate::afterViewportChanged()'.
+    Qt's 'void QDeclarativeCircleMapItemPrivate::afterViewportChanged()', an
+    abstract method: a class built on QDeclarativeCircleMapItemPrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativecirclemapitemprivate.html
     """
-    #  void QDeclarativeCircleMapItemPrivate::afterViewportChanged()
-    self.uglySide.call(
-        'ritual_ZN32QDeclarativeCircleMapItemPrivate20afterViewportChangedE'
-        'v',
-    )
 
   @overload(QSGNode, QQuickItem.UpdatePaintNodeData)
   @overload(QSGNode, NoneType)
   @overload(NoneType, QQuickItem.UpdatePaintNodeData)
   @overload(NoneType, NoneType)
+  @abstract
   def updateMapItemPaintNode(
       self,
       oldNode: Optional[QSGNode],
       data: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
-    Calls Qt's 'QSGNode
+    Qt's 'QSGNode
     *QDeclarativeCircleMapItemPrivate::updateMapItemPaintNode(QSGNode
-    *oldNode, QQuickItem::UpdatePaintNodeData *data)'.
+    *oldNode, QQuickItem::UpdatePaintNodeData *data)', an abstract method: a
+    class built on QDeclarativeCircleMapItemPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativecirclemapitemprivate.html
@@ -504,16 +496,6 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGNode
-    #      *QDeclarativeCircleMapItemPrivate::updateMapItemPaintNode(QSGNode
-    #      *oldNode, QQuickItem::UpdatePaintNodeData *data)
-    address = self.uglySide.call(
-        'ritual_ZN32QDeclarativeCircleMapItemPrivate22updateMapItemPaintNod'
-        'eEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE',
-        self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
-    )
-    from ..QtQuick import QSGNode
-    return QSGNode._cuteAt(address)
 
   def updateCirclePath(self) -> None:
     """

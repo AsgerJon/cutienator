@@ -355,26 +355,29 @@ typedef void (*CuteQQuickTextFieldPrivateCall21)(const void *, bool, int *);
 typedef void * (*CuteQQuickTextFieldPrivateCall22)(const void *, int *);
 typedef void (*CuteQQuickTextFieldPrivateCall23)(const void *, int *);
 typedef void (*CuteQQuickTextFieldPrivateCall24)(const void *, int, int *);
-typedef void (*CuteQQuickTextFieldPrivateCall25)(const void *, QQuickItem *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickTextFieldPrivateCall25)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 typedef void (*CuteQQuickTextFieldPrivateCall26)(const void *, QQuickItem *, int *);
 typedef void (*CuteQQuickTextFieldPrivateCall27)(const void *, QQuickItem *, int *);
 typedef void (*CuteQQuickTextFieldPrivateCall28)(const void *, QQuickItem *, int *);
-typedef void (*CuteQQuickTextFieldPrivateCall29)(const void *, QQuickItem *, QQuickItem *, int *);
+typedef void (*CuteQQuickTextFieldPrivateCall29)(const void *, QQuickItem *, int *);
 typedef void (*CuteQQuickTextFieldPrivateCall30)(const void *, QQuickItem *, QQuickItem *, int *);
 typedef void (*CuteQQuickTextFieldPrivateCall31)(const void *, QQuickItem *, QQuickItem *, int *);
-typedef void (*CuteQQuickTextFieldPrivateCall32)(const void *, QQuickItem *, int *);
-typedef void (*CuteQQuickTextFieldPrivateCall33)(const void *, QQuickItem *, int, int *);
-typedef void (*CuteQQuickTextFieldPrivateCall34)(const void *, QQuickItem *, int *);
-typedef void (*CuteQQuickTextFieldPrivateCall35)(const void *, QQuickItem *, QQuickItem *, int *);
-typedef void * (*CuteQQuickTextFieldPrivateCall36)(const void *, int *);
-typedef bool (*CuteQQuickTextFieldPrivateCall37)(const void *, const QObject *, int *);
-typedef QString * (*CuteQQuickTextFieldPrivateCall38)(const void *, int *);
-typedef void (*CuteQQuickTextFieldPrivateCall39)(const void *, QQuickItem *, int *);
+typedef void (*CuteQQuickTextFieldPrivateCall32)(const void *, QQuickItem *, QQuickItem *, int *);
+typedef void (*CuteQQuickTextFieldPrivateCall33)(const void *, QQuickItem *, int *);
+typedef void (*CuteQQuickTextFieldPrivateCall34)(const void *, QQuickItem *, int, int *);
+typedef void (*CuteQQuickTextFieldPrivateCall35)(const void *, QQuickItem *, int *);
+typedef void (*CuteQQuickTextFieldPrivateCall36)(const void *, QQuickItem *, QQuickItem *, int *);
+typedef void * (*CuteQQuickTextFieldPrivateCall37)(const void *, int *);
+typedef bool (*CuteQQuickTextFieldPrivateCall38)(const void *, const QObject *, int *);
+typedef QString * (*CuteQQuickTextFieldPrivateCall39)(const void *, int *);
 typedef void (*CuteQQuickTextFieldPrivateCall40)(const void *, QQuickItem *, int *);
+typedef void (*CuteQQuickTextFieldPrivateCall41)(const void *, QQuickItem *, int *);
 class CuteQQuickTextFieldPrivate : public QQuickTextFieldPrivate {
 public:
   using QQuickTextFieldPrivate::QQuickTextFieldPrivate;
-  void *taken[41] = {};
+  void *taken[42] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK17QQuickItemPrivate16getImplicitWidthEv")) {
@@ -483,68 +486,74 @@ public:
       taken[24] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener23itemSiblingOrderChangedEP10QQuickItem")) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
       taken[25] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener21itemVisibilityChangedEP10QQuickItem")) {
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener23itemSiblingOrderChangedEP10QQuickItem")) {
       taken[26] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener18itemEnabledChangedEP10QQuickItem")) {
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener21itemVisibilityChangedEP10QQuickItem")) {
       taken[27] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener18itemOpacityChangedEP10QQuickItem")) {
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener18itemEnabledChangedEP10QQuickItem")) {
       taken[28] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener14itemChildAddedEP10QQuickItemS1_")) {
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener18itemOpacityChangedEP10QQuickItem")) {
       taken[29] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener16itemChildRemovedEP10QQuickItemS1_")) {
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener14itemChildAddedEP10QQuickItemS1_")) {
       taken[30] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener17itemParentChangedEP10QQuickItemS1_")) {
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener16itemChildRemovedEP10QQuickItemS1_")) {
       taken[31] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener19itemRotationChangedEP10QQuickItem")) {
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener17itemParentChangedEP10QQuickItemS1_")) {
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener16itemFocusChangedEP10QQuickItemN2Qt11FocusReasonE")) {
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener19itemRotationChangedEP10QQuickItem")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener16itemScaleChangedEP10QQuickItem")) {
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener16itemFocusChangedEP10QQuickItemN2Qt11FocusReasonE")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener20itemTransformChangedEP10QQuickItemS1_")) {
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener16itemScaleChangedEP10QQuickItem")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener13anchorPrivateEv")) {
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener20itemTransformChangedEP10QQuickItemS1_")) {
       taken[36] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK24QQuickItemChangeListener11baseDeletedEPK7QObject")) {
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener13anchorPrivateEv")) {
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK24QQuickItemChangeListener9debugNameEv")) {
+    if (!std::strcmp(key, "_ZNK24QQuickItemChangeListener11baseDeletedEPK7QObject")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener13addSourceItemEP10QQuickItem")) {
+    if (!std::strcmp(key, "_ZNK24QQuickItemChangeListener9debugNameEv")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener16removeSourceItemEP10QQuickItem")) {
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener13addSourceItemEP10QQuickItem")) {
       taken[40] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN24QQuickItemChangeListener16removeSourceItemEP10QQuickItem")) {
+      taken[41] = call;
       return true;
     }
     return false;
@@ -844,12 +853,25 @@ public:
     QQuickItemPrivate::dumpItemTree(indent);
   }
 
-  //  void QQuickItemChangeListener::itemSiblingOrderChanged(QQuickItem
-  //      *a0)
-  void itemSiblingOrderChanged(QQuickItem *a0) override {
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
     if (taken[25]) {
       int handled = 0;
       CuteQQuickTextFieldPrivateCall25 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall25>(taken[25]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+
+  //  void QQuickItemChangeListener::itemSiblingOrderChanged(QQuickItem
+  //      *a0)
+  void itemSiblingOrderChanged(QQuickItem *a0) override {
+    if (taken[26]) {
+      int handled = 0;
+      CuteQQuickTextFieldPrivateCall26 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall26>(taken[26]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -858,9 +880,9 @@ public:
 
   //  void QQuickItemChangeListener::itemVisibilityChanged(QQuickItem *a0)
   void itemVisibilityChanged(QQuickItem *a0) override {
-    if (taken[26]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall26 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall26>(taken[26]);
+      CuteQQuickTextFieldPrivateCall27 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall27>(taken[27]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -869,9 +891,9 @@ public:
 
   //  void QQuickItemChangeListener::itemEnabledChanged(QQuickItem *a0)
   void itemEnabledChanged(QQuickItem *a0) override {
-    if (taken[27]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall27 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall27>(taken[27]);
+      CuteQQuickTextFieldPrivateCall28 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall28>(taken[28]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -880,9 +902,9 @@ public:
 
   //  void QQuickItemChangeListener::itemOpacityChanged(QQuickItem *a0)
   void itemOpacityChanged(QQuickItem *a0) override {
-    if (taken[28]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall28 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall28>(taken[28]);
+      CuteQQuickTextFieldPrivateCall29 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall29>(taken[29]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -892,9 +914,9 @@ public:
   //  void QQuickItemChangeListener::itemChildAdded(QQuickItem *a0,
   //      QQuickItem *a1)
   void itemChildAdded(QQuickItem *a0, QQuickItem *a1) override {
-    if (taken[29]) {
+    if (taken[30]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall29 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall29>(taken[29]);
+      CuteQQuickTextFieldPrivateCall30 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall30>(taken[30]);
       call(this, a0, a1, &handled);
       if (handled) return;
     }
@@ -904,9 +926,9 @@ public:
   //  void QQuickItemChangeListener::itemChildRemoved(QQuickItem *a0,
   //      QQuickItem *a1)
   void itemChildRemoved(QQuickItem *a0, QQuickItem *a1) override {
-    if (taken[30]) {
+    if (taken[31]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall30 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall30>(taken[30]);
+      CuteQQuickTextFieldPrivateCall31 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall31>(taken[31]);
       call(this, a0, a1, &handled);
       if (handled) return;
     }
@@ -916,9 +938,9 @@ public:
   //  void QQuickItemChangeListener::itemParentChanged(QQuickItem *a0,
   //      QQuickItem *a1)
   void itemParentChanged(QQuickItem *a0, QQuickItem *a1) override {
-    if (taken[31]) {
+    if (taken[32]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall31 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall31>(taken[31]);
+      CuteQQuickTextFieldPrivateCall32 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall32>(taken[32]);
       call(this, a0, a1, &handled);
       if (handled) return;
     }
@@ -927,9 +949,9 @@ public:
 
   //  void QQuickItemChangeListener::itemRotationChanged(QQuickItem *a0)
   void itemRotationChanged(QQuickItem *a0) override {
-    if (taken[32]) {
+    if (taken[33]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall32 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall32>(taken[32]);
+      CuteQQuickTextFieldPrivateCall33 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall33>(taken[33]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -939,9 +961,9 @@ public:
   //  void QQuickItemChangeListener::itemFocusChanged(QQuickItem *a0,
   //      Qt::FocusReason a1)
   void itemFocusChanged(QQuickItem *a0, Qt::FocusReason a1) override {
-    if (taken[33]) {
+    if (taken[34]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall33 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall33>(taken[33]);
+      CuteQQuickTextFieldPrivateCall34 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall34>(taken[34]);
       call(this, a0, static_cast<int>(a1), &handled);
       if (handled) return;
     }
@@ -950,9 +972,9 @@ public:
 
   //  void QQuickItemChangeListener::itemScaleChanged(QQuickItem *a0)
   void itemScaleChanged(QQuickItem *a0) override {
-    if (taken[34]) {
+    if (taken[35]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall34 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall34>(taken[34]);
+      CuteQQuickTextFieldPrivateCall35 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall35>(taken[35]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -962,9 +984,9 @@ public:
   //  void QQuickItemChangeListener::itemTransformChanged(QQuickItem *a0,
   //      QQuickItem *a1)
   void itemTransformChanged(QQuickItem *a0, QQuickItem *a1) override {
-    if (taken[35]) {
+    if (taken[36]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall35 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall35>(taken[35]);
+      CuteQQuickTextFieldPrivateCall36 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall36>(taken[36]);
       call(this, a0, a1, &handled);
       if (handled) return;
     }
@@ -973,9 +995,9 @@ public:
 
   //  QQuickAnchorsPrivate *QQuickItemChangeListener::anchorPrivate()
   QQuickAnchorsPrivate *anchorPrivate() override {
-    if (taken[36]) {
+    if (taken[37]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall36 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall36>(taken[36]);
+      CuteQQuickTextFieldPrivateCall37 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall37>(taken[37]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QQuickAnchorsPrivate *>(given);
     }
@@ -985,9 +1007,9 @@ public:
   //  bool QQuickItemChangeListener::baseDeleted(const QObject *caller)
   //      const
   bool baseDeleted(const QObject *caller) const override {
-    if (taken[37]) {
+    if (taken[38]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall37 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall37>(taken[37]);
+      CuteQQuickTextFieldPrivateCall38 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall38>(taken[38]);
       bool given = call(this, caller, &handled);
       if (handled) return given;
     }
@@ -996,9 +1018,9 @@ public:
 
   //  QString QQuickItemChangeListener::debugName() const
   QString debugName() const override {
-    if (taken[38]) {
+    if (taken[39]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall38 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall38>(taken[38]);
+      CuteQQuickTextFieldPrivateCall39 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall39>(taken[39]);
       QString * given = call(this, &handled);
       if (handled && given) {
         QString back(*given);
@@ -1011,9 +1033,9 @@ public:
 
   //  void QQuickItemChangeListener::addSourceItem(QQuickItem *a0)
   void addSourceItem(QQuickItem *a0) override {
-    if (taken[39]) {
+    if (taken[40]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall39 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall39>(taken[39]);
+      CuteQQuickTextFieldPrivateCall40 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall40>(taken[40]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -1022,9 +1044,9 @@ public:
 
   //  void QQuickItemChangeListener::removeSourceItem(QQuickItem *a0)
   void removeSourceItem(QQuickItem *a0) override {
-    if (taken[40]) {
+    if (taken[41]) {
       int handled = 0;
-      CuteQQuickTextFieldPrivateCall40 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall40>(taken[40]);
+      CuteQQuickTextFieldPrivateCall41 call = reinterpret_cast<CuteQQuickTextFieldPrivateCall41>(taken[41]);
       call(this, a0, &handled);
       if (handled) return;
     }

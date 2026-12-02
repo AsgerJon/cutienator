@@ -94,6 +94,11 @@ class QMorphingAnimationPrivate(Qt3DAnimation.QAbstractAnimationPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QMorphingAnimationPrivate'
 
+  #  A C++ Qt3DAnimation::QMorphingAnimationPrivate Python makes is of a C++
+  #  class of ours, in which Python can take functions over. This ritual
+  #  hands one over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_Qt3DAnimation_QMorphingAnimationPrivate'
+
   #  Fallback Variables
 
   #  Private Variables

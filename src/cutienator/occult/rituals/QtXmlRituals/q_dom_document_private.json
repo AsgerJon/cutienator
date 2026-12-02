@@ -29,6 +29,16 @@
     "ritual_get_19QDomDocumentPrivate12nodeListTime": ["long", "address"],
     "ritual_set_19QDomDocumentPrivate12nodeListTime": [
       "nothing", "address", "long"
+    ],
+    "ritual_ZN19QDomDocumentPrivateC1Ev": ["address"],
+    "ritual_ZN19QDomDocumentPrivateC1ERK7QString": ["address", "text"],
+    "ritual_ZN19QDomDocumentPrivateC1EP23QDomDocumentTypePrivate": [
+      "address", "address"
+    ],
+    "ritual_ZN19QDomDocumentPrivateC1EPS_b": ["address", "address", "bool"],
+    "ritual_ZN19QDomDocumentPrivateC1ERKS_": ["address", "address"],
+    "ritual_own_ZN19QDomDocumentPrivate9cloneNodeEb": [
+      "address", "address", "bool"
     ]
   }
 }

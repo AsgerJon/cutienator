@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -1045,10 +1045,13 @@ class QAbstractItemView(QAbstractScrollArea):
     ))
 
   @overload(QModelIndex)
+  @abstract
   def visualRect(self, index: QModelIndex) -> QRect:
     """
-    Calls Qt's 'QRect QAbstractItemView::visualRect(const QModelIndex &index)
-    const'.
+    Qt's 'QRect QAbstractItemView::visualRect(const QModelIndex &index)
+    const', an abstract method: a class built on QAbstractItemView writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#visualRect
 
@@ -1065,19 +1068,15 @@ class QAbstractItemView(QAbstractScrollArea):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect QAbstractItemView::visualRect(const QModelIndex &index) const
-    address = self.uglySide.call(
-        'ritual_ZNK17QAbstractItemView10visualRectERK11QModelIndex',
-        self._valueOf(index),
-    )
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
   @overload(QPoint)
+  @abstract
   def indexAt(self, point: QPoint) -> QModelIndex:
     """
-    Calls Qt's 'QModelIndex QAbstractItemView::indexAt(const QPoint &point)
-    const'.
+    Qt's 'QModelIndex QAbstractItemView::indexAt(const QPoint &point) const',
+    an abstract method: a class built on QAbstractItemView writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#indexAt
 
@@ -1094,13 +1093,6 @@ class QAbstractItemView(QAbstractScrollArea):
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
     """
-    #  QModelIndex QAbstractItemView::indexAt(const QPoint &point) const
-    address = self.uglySide.call(
-        'ritual_ZNK17QAbstractItemView7indexAtERK6QPoint',
-        self._valueOf(point),
-    )
-    from ..QtCore import QModelIndex
-    return QModelIndex._cuteOwning(address)
 
   @overload(QModelIndex)
   def sizeHintForIndex(self, index: QModelIndex) -> QSize:
@@ -1392,35 +1384,38 @@ class QAbstractItemView(QAbstractScrollArea):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @abstract
   def horizontalOffset(self) -> int:
     """
-    Calls Qt's 'int QAbstractItemView::horizontalOffset() const'.
+    Qt's 'int QAbstractItemView::horizontalOffset() const', an abstract
+    method: a class built on QAbstractItemView writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemview.html#horizontalOffset
     """
-    #  int QAbstractItemView::horizontalOffset() const
-    return self.uglySide.call(
-        'ritual_ZNK17QAbstractItemView16horizontalOffsetEv',
-    )
 
+  @abstract
   def verticalOffset(self) -> int:
     """
-    Calls Qt's 'int QAbstractItemView::verticalOffset() const'.
+    Qt's 'int QAbstractItemView::verticalOffset() const', an abstract method:
+    a class built on QAbstractItemView writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemview.html#verticalOffset
     """
-    #  int QAbstractItemView::verticalOffset() const
-    return self.uglySide.call(
-        'ritual_ZNK17QAbstractItemView14verticalOffsetEv',
-    )
 
   @overload(QModelIndex)
+  @abstract
   def isIndexHidden(self, index: QModelIndex) -> bool:
     """
-    Calls Qt's 'bool QAbstractItemView::isIndexHidden(const QModelIndex
-    &index) const'.
+    Qt's 'bool QAbstractItemView::isIndexHidden(const QModelIndex &index)
+    const', an abstract method: a class built on QAbstractItemView writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemview.html#isIndexHidden
@@ -1432,17 +1427,15 @@ class QAbstractItemView(QAbstractScrollArea):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
-    #  bool QAbstractItemView::isIndexHidden(const QModelIndex &index) const
-    return self.uglySide.call(
-        'ritual_ZNK17QAbstractItemView13isIndexHiddenERK11QModelIndex',
-        self._valueOf(index),
-    )
 
   @overload(QItemSelection)
+  @abstract
   def visualRegionForSelection(self, selection: QItemSelection) -> QRegion:
     """
-    Calls Qt's 'QRegion QAbstractItemView::visualRegionForSelection(const
-    QItemSelection &selection) const'.
+    Qt's 'QRegion QAbstractItemView::visualRegionForSelection(const
+    QItemSelection &selection) const', an abstract method: a class built on
+    QAbstractItemView writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemview.html#visualRegionForSelection
@@ -1460,15 +1453,6 @@ class QAbstractItemView(QAbstractScrollArea):
     QRegion
       A new cute QRegion around the copy Qt gave back. Python owns it.
     """
-    #  QRegion QAbstractItemView::visualRegionForSelection(const
-    #      QItemSelection &selection) const
-    address = self.uglySide.call(
-        'ritual_ZNK17QAbstractItemView24visualRegionForSelectionERK14QItemS'
-        'election',
-        self._valueOf(selection),
-    )
-    from ..QtGui import QRegion
-    return QRegion._cuteOwning(address)
 
   def selectedIndexes(self) -> QList[QModelIndex]:
     """
@@ -2221,14 +2205,18 @@ class QAbstractItemView(QAbstractScrollArea):
     )
 
   @overload(QRect, QItemSelectionModel.SelectionFlags)
+  @abstract
   def setSelection(
       self,
       rect: QRect,
       command: QItemSelectionModel.SelectionFlags,
   ) -> None:
     """
-    Calls Qt's 'void QAbstractItemView::setSelection(const QRect &rect,
-    QItemSelectionModel::SelectionFlags command)'.
+    Qt's 'void QAbstractItemView::setSelection(const QRect &rect,
+    QItemSelectionModel::SelectionFlags command)', an abstract method: a
+    class built on QAbstractItemView writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemview.html#setSelection
@@ -2242,13 +2230,6 @@ class QAbstractItemView(QAbstractScrollArea):
     command : QItemSelectionModel.SelectionFlags
       Passed on as its number.
     """
-    #  void QAbstractItemView::setSelection(const QRect &rect,
-    #      QItemSelectionModel::SelectionFlags command)
-    self.uglySide.call(
-        'ritual_ZN17QAbstractItemView12setSelectionERK5QRect6QFlagsIN19QIte'
-        'mSelectionModel13SelectionFlagEE',
-        self._valueOf(rect), command.value,
-    )
 
   @overload(State)
   def setState(self, state: State) -> None:
@@ -2426,16 +2407,14 @@ class QAbstractItemView(QAbstractScrollArea):
       ritual = 'ritual_own_ZN17QAbstractItemView14keyboardSearchERK7QString'
     self.uglySide.call(ritual, search)
 
-  @overload(QModelIndex)
   @overload(QModelIndex, ScrollHint)
-  def scrollTo(
-      self,
-      index: QModelIndex,
-      hint: ScrollHint = ScrollHint.EnsureVisible,
-  ) -> None:
+  @abstract
+  def scrollTo(self, index: QModelIndex, hint: ScrollHint) -> None:
     """
-    Calls Qt's 'void QAbstractItemView::scrollTo(const QModelIndex &index,
-    ScrollHint hint)'.
+    Qt's 'void QAbstractItemView::scrollTo(const QModelIndex &index,
+    ScrollHint hint)', an abstract method: a class built on QAbstractItemView
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#scrollTo
 
@@ -2447,16 +2426,8 @@ class QAbstractItemView(QAbstractScrollArea):
       Python's own.
 
     hint : ScrollHint
-      Passed on as its number. May be left out, as in Qt: it is then
-      ScrollHint.EnsureVisible.
+      Passed on as its number.
     """
-    #  void QAbstractItemView::scrollTo(const QModelIndex &index, ScrollHint
-    #      hint)
-    self.uglySide.call(
-        'ritual_ZN17QAbstractItemView8scrollToERK11QModelIndexNS_10ScrollHi'
-        'ntE',
-        self._valueOf(index), hint.value,
-    )
 
   @overload(QModelIndex)
   def openPersistentEditor(self, index: QModelIndex) -> None:
@@ -3172,14 +3143,18 @@ class QAbstractItemView(QAbstractScrollArea):
     )
 
   @overload(CursorAction, Qt.KeyboardModifiers)
+  @abstract
   def moveCursor(
       self,
       cursorAction: CursorAction,
       modifiers: Qt.KeyboardModifiers,
   ) -> QModelIndex:
     """
-    Calls Qt's 'QModelIndex QAbstractItemView::moveCursor(CursorAction
-    cursorAction, Qt::KeyboardModifiers modifiers)'.
+    Qt's 'QModelIndex QAbstractItemView::moveCursor(CursorAction
+    cursorAction, Qt::KeyboardModifiers modifiers)', an abstract method: a
+    class built on QAbstractItemView writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#moveCursor
 
@@ -3198,15 +3173,6 @@ class QAbstractItemView(QAbstractScrollArea):
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
     """
-    #  QModelIndex QAbstractItemView::moveCursor(CursorAction cursorAction,
-    #      Qt::KeyboardModifiers modifiers)
-    address = self.uglySide.call(
-        'ritual_ZN17QAbstractItemView10moveCursorENS_12CursorActionE6QFlags'
-        'IN2Qt16KeyboardModifierEE',
-        cursorAction.value, modifiers.value,
-    )
-    from ..QtCore import QModelIndex
-    return QModelIndex._cuteOwning(address)
 
   @overload(Qt.DropActions)
   def startDrag(self, supportedActions: Qt.DropActions) -> None:

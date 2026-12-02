@@ -327,9 +327,15 @@ class QSvgCompOpStyle(QSvgStyleProperty):
     """
     #  void QSvgCompOpStyle::apply(QPainter *p, const QSvgNode *node,
     #      QSvgExtraStates &states)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN15QSvgCompOpStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtra'
-        'States',
+        'States')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QSvgCompOpStyle5applyEP8QPainterPK8QSvgNodeR15QSv'
+          'gExtraStates')
+    self.uglySide.call(
+        ritual,
         self._addressOf(p), self._addressOf(node), self._addressOf(states),
     )
 
@@ -354,10 +360,12 @@ class QSvgCompOpStyle(QSvgStyleProperty):
       change: the change is seen in the object.
     """
     #  void QSvgCompOpStyle::revert(QPainter *p, QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN15QSvgCompOpStyle6revertEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = 'ritual_ZN15QSvgCompOpStyle6revertEP8QPainterR15QSvgExtraStates'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QSvgCompOpStyle6revertEP8QPainterR15QSvgExtraStat'
+          'es')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))
 
   @staticmethod
   def compOp(*__, **_) -> Never:

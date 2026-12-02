@@ -85,6 +85,11 @@ class QSGOpaqueTextureMaterialRhiShader(QSGMaterialShader):
   #  'CuteSpace'.
   __implicit_from__ = ('int',)
 
+  #  A C++ QSGOpaqueTextureMaterialRhiShader Python makes is of a C++ class
+  #  of ours, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QSGOpaqueTextureMaterialRhiShader'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -191,9 +196,15 @@ class QSGOpaqueTextureMaterialRhiShader(QSGMaterialShader):
     """
     #  bool QSGOpaqueTextureMaterialRhiShader::updateUniformData(RenderState
     #      &state, QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN33QSGOpaqueTextureMaterialRhiShader17updateUniformDataERN'
-        '17QSGMaterialShader11RenderStateEP11QSGMaterialS4_',
+        '17QSGMaterialShader11RenderStateEP11QSGMaterialS4_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN33QSGOpaqueTextureMaterialRhiShader17updateUniformD'
+          'ataERN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_')
+    return self.uglySide.call(
+        ritual,
         self._addressOf(state), self._addressOf(newMaterial),
         self._addressOf(oldMaterial),
     )

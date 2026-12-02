@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -254,10 +254,13 @@ class QAbstractFileEngineIterator(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK27QAbstractFileEngineIterator7filtersEv',
     ))
 
+  @abstract
   def currentFileName(self) -> str:
     """
-    Calls Qt's 'QString QAbstractFileEngineIterator::currentFileName()
-    const'.
+    Qt's 'QString QAbstractFileEngineIterator::currentFileName() const', an
+    abstract method: a class built on QAbstractFileEngineIterator writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractfileengineiterator.html#currentFileName
@@ -268,10 +271,6 @@ class QAbstractFileEngineIterator(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QAbstractFileEngineIterator::currentFileName() const
-    return self.uglySide.call(
-        'ritual_ZNK27QAbstractFileEngineIterator15currentFileNameEv',
-    )
 
   def currentFileInfo(self) -> QFileInfo:
     """
@@ -510,14 +509,14 @@ class QAbstractFileEngineIterator(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def advance(self) -> bool:
     """
-    Calls Qt's 'bool QAbstractFileEngineIterator::advance()'.
+    Qt's 'bool QAbstractFileEngineIterator::advance()', an abstract method: a
+    class built on QAbstractFileEngineIterator writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractfileengineiterator.html#advance
     """
-    #  bool QAbstractFileEngineIterator::advance()
-    return self.uglySide.call(
-        'ritual_ZN27QAbstractFileEngineIterator7advanceEv',
-    )

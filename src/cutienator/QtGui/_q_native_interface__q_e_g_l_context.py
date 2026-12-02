@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -344,10 +344,13 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def nativeContext(self) -> Optional[int]:
     """
-    Calls Qt's 'EGLContext QNativeInterface::QEGLContext::nativeContext()
-    const'.
+    Qt's 'EGLContext QNativeInterface::QEGLContext::nativeContext() const',
+    an abstract method: a class built on QEGLContext writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qeglcontext.html#nativeContext
@@ -359,14 +362,14 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'EGLContext', as a number; None when Qt
       gave back no address.
     """
-    #  EGLContext QNativeInterface::QEGLContext::nativeContext() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface11QEGLContext13nativeContextEv',
-    )
 
+  @abstract
   def config(self) -> Optional[int]:
     """
-    Calls Qt's 'EGLConfig QNativeInterface::QEGLContext::config() const'.
+    Qt's 'EGLConfig QNativeInterface::QEGLContext::config() const', an
+    abstract method: a class built on QEGLContext writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qeglcontext.html#config
@@ -378,14 +381,14 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'EGLConfig', as a number; None when Qt gave
       back no address.
     """
-    #  EGLConfig QNativeInterface::QEGLContext::config() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface11QEGLContext6configEv',
-    )
 
+  @abstract
   def display(self) -> Optional[int]:
     """
-    Calls Qt's 'EGLDisplay QNativeInterface::QEGLContext::display() const'.
+    Qt's 'EGLDisplay QNativeInterface::QEGLContext::display() const', an
+    abstract method: a class built on QEGLContext writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qeglcontext.html#display
@@ -397,10 +400,6 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'EGLDisplay', as a number; None when Qt
       gave back no address.
     """
-    #  EGLDisplay QNativeInterface::QEGLContext::display() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface11QEGLContext7displayEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,14 +452,14 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def invalidateContext(self) -> None:
     """
-    Calls Qt's 'void QNativeInterface::QEGLContext::invalidateContext()'.
+    Qt's 'void QNativeInterface::QEGLContext::invalidateContext()', an
+    abstract method: a class built on QEGLContext writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qeglcontext.html
     """
-    #  void QNativeInterface::QEGLContext::invalidateContext()
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface11QEGLContext17invalidateContextEv',
-    )

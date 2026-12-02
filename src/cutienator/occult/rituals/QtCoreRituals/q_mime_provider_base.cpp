@@ -87,24 +87,39 @@ typedef bool (*CuteQMimeProviderBaseCall1)(const void *, int *);
 typedef bool (*CuteQMimeProviderBaseCall2)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(mimetype)
 #if QT_CONFIG(mimetype)
-typedef QString * (*CuteQMimeProviderBaseCall3)(const void *, const QString *, int *);
+typedef void (*CuteQMimeProviderBaseCall3)(const void *, const QString *, QMimeGlobMatchResult *, int *);
 #endif  // QT_CONFIG(mimetype)
 #if QT_CONFIG(mimetype)
-typedef bool (*CuteQMimeProviderBaseCall4)(const void *, const QString *, int *);
+typedef void (*CuteQMimeProviderBaseCall4)(const void *, const QString *, QStringList *, int *);
 #endif  // QT_CONFIG(mimetype)
 #if QT_CONFIG(mimetype)
 typedef QString * (*CuteQMimeProviderBaseCall5)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(mimetype)
 #if QT_CONFIG(mimetype)
-typedef QString * (*CuteQMimeProviderBaseCall6)(const void *, const QString *, int *);
+typedef void (*CuteQMimeProviderBaseCall6)(const void *, const QString *, QStringList *, int *);
 #endif  // QT_CONFIG(mimetype)
 #if QT_CONFIG(mimetype)
-typedef void (*CuteQMimeProviderBaseCall7)(const void *, int *);
+typedef void (*CuteQMimeProviderBaseCall7)(const void *, const QByteArray *, QMimeMagicResult *, int *);
+#endif  // QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+typedef void (*CuteQMimeProviderBaseCall8)(const void *, QList<QMimeType> *, int *);
+#endif  // QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+typedef bool (*CuteQMimeProviderBaseCall9)(const void *, const QString *, int *);
+#endif  // QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+typedef QString * (*CuteQMimeProviderBaseCall10)(const void *, const QString *, int *);
+#endif  // QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+typedef QString * (*CuteQMimeProviderBaseCall11)(const void *, const QString *, int *);
+#endif  // QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+typedef void (*CuteQMimeProviderBaseCall12)(const void *, int *);
 #endif  // QT_CONFIG(mimetype)
 class CuteQMimeProviderBase : public QMimeProviderBase {
 public:
   using QMimeProviderBase::QMimeProviderBase;
-  void *taken[8] = {};
+  void *taken[13] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(mimetype)
@@ -126,32 +141,62 @@ public:
     }
 #endif  // QT_CONFIG(mimetype)
 #if QT_CONFIG(mimetype)
-    if (!std::strcmp(key, "_ZN17QMimeProviderBase12resolveAliasERK7QString")) {
+    if (!std::strcmp(key, "_ZN17QMimeProviderBase18addFileNameMatchesERK7QStringR20QMimeGlobMatchResult")) {
       taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(mimetype)
 #if QT_CONFIG(mimetype)
-    if (!std::strcmp(key, "_ZN17QMimeProviderBase16hasGlobDeleteAllERK7QString")) {
+    if (!std::strcmp(key, "_ZN17QMimeProviderBase10addParentsERK7QStringR5QListIS0_E")) {
       taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(mimetype)
 #if QT_CONFIG(mimetype)
-    if (!std::strcmp(key, "_ZN17QMimeProviderBase4iconERK7QString")) {
+    if (!std::strcmp(key, "_ZN17QMimeProviderBase12resolveAliasERK7QString")) {
       taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(mimetype)
 #if QT_CONFIG(mimetype)
-    if (!std::strcmp(key, "_ZN17QMimeProviderBase11genericIconERK7QString")) {
+    if (!std::strcmp(key, "_ZN17QMimeProviderBase10addAliasesERK7QStringR5QListIS0_E")) {
       taken[6] = call;
       return true;
     }
 #endif  // QT_CONFIG(mimetype)
 #if QT_CONFIG(mimetype)
-    if (!std::strcmp(key, "_ZN17QMimeProviderBase12ensureLoadedEv")) {
+    if (!std::strcmp(key, "_ZN17QMimeProviderBase11findByMagicERK10QByteArrayR16QMimeMagicResult")) {
       taken[7] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+    if (!std::strcmp(key, "_ZN17QMimeProviderBase15addAllMimeTypesER5QListI9QMimeTypeE")) {
+      taken[8] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+    if (!std::strcmp(key, "_ZN17QMimeProviderBase16hasGlobDeleteAllERK7QString")) {
+      taken[9] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+    if (!std::strcmp(key, "_ZN17QMimeProviderBase4iconERK7QString")) {
+      taken[10] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+    if (!std::strcmp(key, "_ZN17QMimeProviderBase11genericIconERK7QString")) {
+      taken[11] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+    if (!std::strcmp(key, "_ZN17QMimeProviderBase12ensureLoadedEv")) {
+      taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(mimetype)
@@ -167,7 +212,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(mimetype)
 
@@ -180,7 +225,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(mimetype)
 
@@ -193,43 +238,41 @@ public:
       bool given = call(this, &name, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
+  }
+#endif  // QT_CONFIG(mimetype)
+
+#if QT_CONFIG(mimetype)
+  //  void QMimeProviderBase::addFileNameMatches(const QString &fileName,
+  //      QMimeGlobMatchResult &result)
+  void addFileNameMatches(
+      const QString &fileName,
+      QMimeGlobMatchResult &result) override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQMimeProviderBaseCall3 call = reinterpret_cast<CuteQMimeProviderBaseCall3>(taken[3]);
+      call(this, &fileName, &result, &handled);
+      if (handled) return;
+    }
+  }
+#endif  // QT_CONFIG(mimetype)
+
+#if QT_CONFIG(mimetype)
+  //  void QMimeProviderBase::addParents(const QString &mime, QStringList
+  //      &result)
+  void addParents(const QString &mime, QStringList &result) override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQMimeProviderBaseCall4 call = reinterpret_cast<CuteQMimeProviderBaseCall4>(taken[4]);
+      call(this, &mime, &result, &handled);
+      if (handled) return;
+    }
   }
 #endif  // QT_CONFIG(mimetype)
 
 #if QT_CONFIG(mimetype)
   //  QString QMimeProviderBase::resolveAlias(const QString &name)
   QString resolveAlias(const QString &name) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQMimeProviderBaseCall3 call = reinterpret_cast<CuteQMimeProviderBaseCall3>(taken[3]);
-      QString * given = call(this, &name, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
-      }
-    }
-    return {};
-  }
-#endif  // QT_CONFIG(mimetype)
-
-#if QT_CONFIG(mimetype)
-  //  bool QMimeProviderBase::hasGlobDeleteAll(const QString &name)
-  bool hasGlobDeleteAll(const QString &name) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQMimeProviderBaseCall4 call = reinterpret_cast<CuteQMimeProviderBaseCall4>(taken[4]);
-      bool given = call(this, &name, &handled);
-      if (handled) return given;
-    }
-    return {};
-  }
-#endif  // QT_CONFIG(mimetype)
-
-#if QT_CONFIG(mimetype)
-  //  QString QMimeProviderBase::icon(const QString &name)
-  QString icon(const QString &name) override {
     if (taken[5]) {
       int handled = 0;
       CuteQMimeProviderBaseCall5 call = reinterpret_cast<CuteQMimeProviderBaseCall5>(taken[5]);
@@ -240,16 +283,69 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
   }
 #endif  // QT_CONFIG(mimetype)
 
 #if QT_CONFIG(mimetype)
-  //  QString QMimeProviderBase::genericIcon(const QString &name)
-  QString genericIcon(const QString &name) override {
+  //  void QMimeProviderBase::addAliases(const QString &name, QStringList
+  //      &result)
+  void addAliases(const QString &name, QStringList &result) override {
     if (taken[6]) {
       int handled = 0;
       CuteQMimeProviderBaseCall6 call = reinterpret_cast<CuteQMimeProviderBaseCall6>(taken[6]);
+      call(this, &name, &result, &handled);
+      if (handled) return;
+    }
+  }
+#endif  // QT_CONFIG(mimetype)
+
+#if QT_CONFIG(mimetype)
+  //  void QMimeProviderBase::findByMagic(const QByteArray &data,
+  //      QMimeMagicResult &result)
+  void findByMagic(
+      const QByteArray &data,
+      QMimeMagicResult &result) override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQMimeProviderBaseCall7 call = reinterpret_cast<CuteQMimeProviderBaseCall7>(taken[7]);
+      call(this, &data, &result, &handled);
+      if (handled) return;
+    }
+  }
+#endif  // QT_CONFIG(mimetype)
+
+#if QT_CONFIG(mimetype)
+  //  void QMimeProviderBase::addAllMimeTypes(QList<QMimeType> &result)
+  void addAllMimeTypes(QList<QMimeType> &result) override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQMimeProviderBaseCall8 call = reinterpret_cast<CuteQMimeProviderBaseCall8>(taken[8]);
+      call(this, &result, &handled);
+      if (handled) return;
+    }
+  }
+#endif  // QT_CONFIG(mimetype)
+
+#if QT_CONFIG(mimetype)
+  //  bool QMimeProviderBase::hasGlobDeleteAll(const QString &name)
+  bool hasGlobDeleteAll(const QString &name) override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQMimeProviderBaseCall9 call = reinterpret_cast<CuteQMimeProviderBaseCall9>(taken[9]);
+      bool given = call(this, &name, &handled);
+      if (handled) return given;
+    }
+    return bool();
+  }
+#endif  // QT_CONFIG(mimetype)
+
+#if QT_CONFIG(mimetype)
+  //  QString QMimeProviderBase::icon(const QString &name)
+  QString icon(const QString &name) override {
+    if (taken[10]) {
+      int handled = 0;
+      CuteQMimeProviderBaseCall10 call = reinterpret_cast<CuteQMimeProviderBaseCall10>(taken[10]);
       QString * given = call(this, &name, &handled);
       if (handled && given) {
         QString back(*given);
@@ -257,16 +353,33 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
+  }
+#endif  // QT_CONFIG(mimetype)
+
+#if QT_CONFIG(mimetype)
+  //  QString QMimeProviderBase::genericIcon(const QString &name)
+  QString genericIcon(const QString &name) override {
+    if (taken[11]) {
+      int handled = 0;
+      CuteQMimeProviderBaseCall11 call = reinterpret_cast<CuteQMimeProviderBaseCall11>(taken[11]);
+      QString * given = call(this, &name, &handled);
+      if (handled && given) {
+        QString back(*given);
+        delete given;
+        return back;
+      }
+    }
+    return QString();
   }
 #endif  // QT_CONFIG(mimetype)
 
 #if QT_CONFIG(mimetype)
   //  void QMimeProviderBase::ensureLoaded()
   void ensureLoaded() override {
-    if (taken[7]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQMimeProviderBaseCall7 call = reinterpret_cast<CuteQMimeProviderBaseCall7>(taken[7]);
+      CuteQMimeProviderBaseCall12 call = reinterpret_cast<CuteQMimeProviderBaseCall12>(taken[12]);
       call(this, &handled);
       if (handled) return;
     }

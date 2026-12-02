@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -1663,9 +1663,13 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN12QQmlDataBlob15resetTypeLoaderEv')
 
   @overload(SourceCodeData)
+  @abstract
   def dataReceived(self, data: SourceCodeData) -> None:
     """
-    Calls Qt's 'void QQmlDataBlob::dataReceived(const SourceCodeData &a0)'.
+    Qt's 'void QQmlDataBlob::dataReceived(const SourceCodeData &a0)', an
+    abstract method: a class built on QQmlDataBlob writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmldatablob.html#dataReceived
 
@@ -1676,21 +1680,19 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QQmlDataBlob::SourceCodeData,
       which stays Python's own.
     """
-    #  void QQmlDataBlob::dataReceived(const SourceCodeData &a0)
-    self.uglySide.call(
-        'ritual_ZN12QQmlDataBlob12dataReceivedERKNS_14SourceCodeDataE',
-        self._valueOf(data),
-    )
 
   @overload(WAIT['QQmlPrivate.CachedQmlUnit'])
   @overload(NoneType)
+  @abstract
   def initializeFromCachedUnit(
       self,
       a0: Optional[QQmlPrivate.CachedQmlUnit],
   ) -> None:
     """
-    Calls Qt's 'void QQmlDataBlob::initializeFromCachedUnit(const
-    QQmlPrivate::CachedQmlUnit *a0)'.
+    Qt's 'void QQmlDataBlob::initializeFromCachedUnit(const
+    QQmlPrivate::CachedQmlUnit *a0)', an abstract method: a class built on
+    QQmlDataBlob writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldatablob.html#initializeFromCachedUnit
@@ -1702,13 +1704,6 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlDataBlob::initializeFromCachedUnit(const
-    #      QQmlPrivate::CachedQmlUnit *a0)
-    self.uglySide.call(
-        'ritual_ZN12QQmlDataBlob24initializeFromCachedUnitEPKN11QQmlPrivate'
-        '13CachedQmlUnitE',
-        self._addressOf(a0),
-    )
 
   def done(self) -> None:
     """

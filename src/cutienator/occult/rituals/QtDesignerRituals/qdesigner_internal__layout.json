@@ -128,6 +128,9 @@
     "ritual_set_18qdesigner_internal6Layout22m_reparentLayoutWidget": [
       "nothing", "address", "bool"
     ],
-    "ritual_get_18qdesigner_internal6Layout9m_isBreak": ["bool", "address"]
+    "ritual_get_18qdesigner_internal6Layout9m_isBreak": ["bool", "address"],
+    "ritual_own_ZN18qdesigner_internal6Layout13prepareLayoutERbS1_": [
+      "bool", "address", "address", "address"
+    ]
   }
 }

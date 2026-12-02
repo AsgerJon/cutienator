@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -238,18 +238,17 @@ class QAbstractAnimationTimer(QObject):
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def runningAnimationCount(self) -> int:
     """
-    Calls Qt's 'qsizetype QAbstractAnimationTimer::runningAnimationCount()
-    const'.
+    Qt's 'qsizetype QAbstractAnimationTimer::runningAnimationCount() const',
+    an abstract method: a class built on QAbstractAnimationTimer writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractanimationtimer.html#runningAnimationCount
     """
-    #  qsizetype QAbstractAnimationTimer::runningAnimationCount() const
-    return self.uglySide.call(
-        'ritual_ZNK23QAbstractAnimationTimer21runningAnimationCountEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,10 +341,13 @@ class QAbstractAnimationTimer(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def updateAnimationsTime(self, delta: int) -> None:
     """
-    Calls Qt's 'void QAbstractAnimationTimer::updateAnimationsTime(qint64
-    delta)'.
+    Qt's 'void QAbstractAnimationTimer::updateAnimationsTime(qint64 delta)',
+    an abstract method: a class built on QAbstractAnimationTimer writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractanimationtimer.html#updateAnimationsTime
@@ -356,22 +358,18 @@ class QAbstractAnimationTimer(QObject):
     delta : int
       Passed on as it is.
     """
-    #  void QAbstractAnimationTimer::updateAnimationsTime(qint64 delta)
-    self.uglySide.call(
-        'ritual_ZN23QAbstractAnimationTimer20updateAnimationsTimeEx', delta,
-    )
 
+  @abstract
   def restartAnimationTimer(self) -> None:
     """
-    Calls Qt's 'void QAbstractAnimationTimer::restartAnimationTimer()'.
+    Qt's 'void QAbstractAnimationTimer::restartAnimationTimer()', an abstract
+    method: a class built on QAbstractAnimationTimer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractanimationtimer.html#restartAnimationTimer
     """
-    #  void QAbstractAnimationTimer::restartAnimationTimer()
-    self.uglySide.call(
-        'ritual_ZN23QAbstractAnimationTimer21restartAnimationTimerEv',
-    )
 
 
 #  Qt's 'QList<QAbstractAnimationTimer *>': the list of

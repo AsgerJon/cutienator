@@ -630,10 +630,13 @@ typedef void (*CuteQTreeViewPrivateCall33)(const void *, int *);
 typedef void (*CuteQTreeViewPrivateCall34)(const void *, int *);
 typedef bool (*CuteQTreeViewPrivateCall35)(const void *, int *);
 typedef bool (*CuteQTreeViewPrivateCall36)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQTreeViewPrivateCall37)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQTreeViewPrivate : public QTreeViewPrivate {
 public:
   using QTreeViewPrivate::QTreeViewPrivate;
-  void *taken[37] = {};
+  void *taken[38] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemviews)
@@ -842,6 +845,12 @@ public:
       taken[36] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[37] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -1354,6 +1363,19 @@ public:
     }
     return QWidgetPrivate::toggleStereoTargetBuffer();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[37]) {
+      int handled = 0;
+      CuteQTreeViewPrivateCall37 call = reinterpret_cast<CuteQTreeViewPrivateCall37>(taken[37]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QTreeView *QTreeViewPrivate::q_func()
@@ -2397,6 +2419,26 @@ void ritual_set_16QTreeViewPrivate20sortHeaderConnection(
     const QMetaObject::Connection *value) {
   self->sortHeaderConnection = *value;
 }
+
+#endif  // QT_CONFIG(treeview)
+#endif  // QT_CONFIG(treeview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(treeview)
+#if QT_CONFIG(treeview)
+
+#if QT_CONFIG(draganddrop)
+#if QT_CONFIG(scrollarea)
+//  QTreeViewPrivate::QTreeViewPrivate()
+extern "C" Q_DECL_EXPORT
+QTreeViewPrivate *ritual_ZN16QTreeViewPrivateC1Ev() {
+  return new CuteQTreeViewPrivate();
+}
+#endif  // QT_CONFIG(scrollarea)
+#endif  // QT_CONFIG(draganddrop)
 
 #endif  // QT_CONFIG(treeview)
 #endif  // QT_CONFIG(treeview)

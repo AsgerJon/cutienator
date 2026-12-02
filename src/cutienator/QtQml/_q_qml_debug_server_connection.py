@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -237,17 +237,17 @@ class QQmlDebugServerConnection(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def isConnected(self) -> bool:
     """
-    Calls Qt's 'bool QQmlDebugServerConnection::isConnected() const'.
+    Qt's 'bool QQmlDebugServerConnection::isConnected() const', an abstract
+    method: a class built on QQmlDebugServerConnection writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugserverconnection.html#isConnected
     """
-    #  bool QQmlDebugServerConnection::isConnected() const
-    return self.uglySide.call(
-        'ritual_ZNK25QQmlDebugServerConnection11isConnectedEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,10 +255,13 @@ class QQmlDebugServerConnection(QObject):
 
   @overload(QQmlDebugServer)
   @overload(NoneType)
+  @abstract
   def setServer(self, server: Optional[QQmlDebugServer]) -> None:
     """
-    Calls Qt's 'void QQmlDebugServerConnection::setServer(QQmlDebugServer
-    *server)'.
+    Qt's 'void QQmlDebugServerConnection::setServer(QQmlDebugServer
+    *server)', an abstract method: a class built on QQmlDebugServerConnection
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugserverconnection.html#setServer
@@ -270,13 +273,9 @@ class QQmlDebugServerConnection(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlDebugServerConnection::setServer(QQmlDebugServer *server)
-    self.uglySide.call(
-        'ritual_ZN25QQmlDebugServerConnection9setServerEP15QQmlDebugServer',
-        self._addressOf(server),
-    )
 
   @overload(int, int, bool, str)
+  @abstract
   def setPortRange(
       self,
       portFrom: int,
@@ -285,8 +284,11 @@ class QQmlDebugServerConnection(QObject):
       hostaddress: str,
   ) -> bool:
     """
-    Calls Qt's 'bool QQmlDebugServerConnection::setPortRange(int portFrom,
-    int portTo, bool block, const QString &hostaddress)'.
+    Qt's 'bool QQmlDebugServerConnection::setPortRange(int portFrom, int
+    portTo, bool block, const QString &hostaddress)', an abstract method: a
+    class built on QQmlDebugServerConnection writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugserverconnection.html#setPortRange
@@ -306,18 +308,16 @@ class QQmlDebugServerConnection(QObject):
     hostaddress : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QQmlDebugServerConnection::setPortRange(int portFrom, int portTo,
-    #      bool block, const QString &hostaddress)
-    return self.uglySide.call(
-        'ritual_ZN25QQmlDebugServerConnection12setPortRangeEiibRK7QString',
-        portFrom, portTo, block, hostaddress,
-    )
 
   @overload(str, bool)
+  @abstract
   def setFileName(self, fileName: str, block: bool) -> bool:
     """
-    Calls Qt's 'bool QQmlDebugServerConnection::setFileName(const QString
-    &fileName, bool block)'.
+    Qt's 'bool QQmlDebugServerConnection::setFileName(const QString
+    &fileName, bool block)', an abstract method: a class built on
+    QQmlDebugServerConnection writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugserverconnection.html#setFileName
@@ -331,12 +331,6 @@ class QQmlDebugServerConnection(QObject):
     block : bool
       Passed on as it is.
     """
-    #  bool QQmlDebugServerConnection::setFileName(const QString &fileName,
-    #      bool block)
-    return self.uglySide.call(
-        'ritual_ZN25QQmlDebugServerConnection11setFileNameERK7QStringb',
-        fileName, block,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,34 +389,38 @@ class QQmlDebugServerConnection(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def disconnect(self) -> None:
     """
-    Calls Qt's 'void QQmlDebugServerConnection::disconnect()'.
+    Qt's 'void QQmlDebugServerConnection::disconnect()', an abstract method:
+    a class built on QQmlDebugServerConnection writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugserverconnection.html#disconnect
     """
-    #  void QQmlDebugServerConnection::disconnect()
-    self.uglySide.call('ritual_ZN25QQmlDebugServerConnection10disconnectEv')
 
+  @abstract
   def waitForConnection(self) -> None:
     """
-    Calls Qt's 'void QQmlDebugServerConnection::waitForConnection()'.
+    Qt's 'void QQmlDebugServerConnection::waitForConnection()', an abstract
+    method: a class built on QQmlDebugServerConnection writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugserverconnection.html#waitForConnection
     """
-    #  void QQmlDebugServerConnection::waitForConnection()
-    self.uglySide.call(
-        'ritual_ZN25QQmlDebugServerConnection17waitForConnectionEv',
-    )
 
+  @abstract
   def flush(self) -> None:
     """
-    Calls Qt's 'void QQmlDebugServerConnection::flush()'.
+    Qt's 'void QQmlDebugServerConnection::flush()', an abstract method: a
+    class built on QQmlDebugServerConnection writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugserverconnection.html#flush
     """
-    #  void QQmlDebugServerConnection::flush()
-    self.uglySide.call('ritual_ZN25QQmlDebugServerConnection5flushEv')

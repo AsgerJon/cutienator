@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtNetwork import QHttp2Configuration, QLocalServer, QTcpServer
@@ -26,6 +26,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractHttpServerPrivate = WAIT['QAbstractHttpServerPrivate']
   QHttp2Configuration = WAIT['QHttp2Configuration']
   QHttpServerConfiguration = WAIT['QHttpServerConfiguration']
   QHttpServerRequest = WAIT['QHttpServerRequest']
@@ -53,8 +54,8 @@ class QAbstractHttpServer(QObject):
   Python can call so far, 13 names in all: 'metaObject', 'tr', 'serverPorts',
   'bind', 'servers', 'localServers', 'http2Configuration',
   'setHttp2Configuration', 'setConfiguration', 'configuration',
-  'handleRequest', 'missingHandler', 'd_func'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'handleRequest', 'missingHandler', 'd_func'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +73,7 @@ class QAbstractHttpServer(QObject):
   What has no ritual
   ------------------
 
-  4 of the 22 functions Qt declares: 2 not a gap; 2 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 22 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -90,9 +89,6 @@ class QAbstractHttpServer(QObject):
   - Qt tells when it has removed the C++ QAbstractHttpServer. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractHttpServer that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,23 +146,39 @@ class QAbstractHttpServer(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractHttpServer'
 
+  #  What C++ makes a QAbstractHttpServer of, unasked, where a
+  #  QAbstractHttpServer is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QAbstractHttpServer is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractHttpServerPrivate',)
+
   #  A C++ QAbstractHttpServer Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractHttpServer'
 
   #  The functions Qt calls itself that QAbstractHttpServer is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'handleRequest': (
-          'bool QAbstractHttpServer::handleRequest(const '
-          'QHttpServerRequest &, QHttpServerResponder &)',
+          ('_ZN19QAbstractHttpServer13handleRequestERK18QHttpServerRequestR'
+           '20QHttpServerResponder',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtHttpServer:QHttpServerRequest'),
+               ('address', 'address', 'QtHttpServer:QHttpServerResponder'),
+           )),
       ),
       'missingHandler': (
-          'void QAbstractHttpServer::missingHandler(const '
-          'QHttpServerRequest &, QHttpServerResponder &)',
+          ('_ZN19QAbstractHttpServer14missingHandlerERK18QHttpServerRequest'
+           'R20QHttpServerResponder',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtHttpServer:QHttpServerRequest'),
+               ('address', 'address', 'QtHttpServer:QHttpServerResponder'),
+           )),
       ),
   }
 
@@ -371,27 +383,65 @@ class QAbstractHttpServer(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    - Qt's 'QAbstractHttpServer::QAbstractHttpServer(QObject *parent)': the
-      class is abstract, so C++ cannot make one, and the C++ class of ours
-      does not fill in every function it leaves open.
-    - Qt's
-      'QAbstractHttpServer::QAbstractHttpServer(QAbstractHttpServerPrivate
-      &dd, QObject *parent)': the class is abstract, so C++ cannot make one,
-      and the C++ class of ours does not fill in every function it leaves
-      open.
+    Notes what was given, for Qt's
+    'QAbstractHttpServer::QAbstractHttpServer(QObject *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracthttpserver.html#QAbstractHttpServer
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QAbstractHttpServer.__init__' has no cute function yet. Qt's "
-        "'QAbstractHttpServer::QAbstractHttpServer(QObject *parent)': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open. Qt's "
-        "'QAbstractHttpServer::QAbstractHttpServer(QAbstractHttpServerPrivat"
-        "e &dd, QObject *parent)': the class is abstract, so C++ cannot "
-        "make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QAbstractHttpServer::QAbstractHttpServer(QObject *parent)
+    self._noteCreation(QAbstractHttpServer, lambda: Rituals.call(
+        'ritual_ZN19QAbstractHttpServerC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QAbstractHttpServerPrivate)
+  @overload(QAbstractHttpServerPrivate, QObject)
+  @overload(QAbstractHttpServerPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractHttpServerPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractHttpServer::QAbstractHttpServer(QAbstractHttpServerPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracthttpserver.html#QAbstractHttpServer
+
+    Parameters
+    ----------
+
+    dd : QAbstractHttpServerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAbstractHttpServer::QAbstractHttpServer(QAbstractHttpServerPrivate
+    #      &dd, QObject *parent)
+    self._noteCreation(QAbstractHttpServer, lambda: Rituals.call(
+        'ritual_ZN19QAbstractHttpServerC1ER26QAbstractHttpServerPrivateP7QO'
+        'bject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,14 +505,18 @@ class QAbstractHttpServer(QObject):
     )
 
   @overload(QHttpServerRequest, QHttpServerResponder)
+  @abstract
   def handleRequest(
       self,
       request: QHttpServerRequest,
       responder: QHttpServerResponder,
   ) -> bool:
     """
-    Calls Qt's 'bool QAbstractHttpServer::handleRequest(const
-    QHttpServerRequest &request, QHttpServerResponder &responder)'.
+    Qt's 'bool QAbstractHttpServer::handleRequest(const QHttpServerRequest
+    &request, QHttpServerResponder &responder)', an abstract method: a class
+    built on QAbstractHttpServer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracthttpserver.html#handleRequest
@@ -478,23 +532,20 @@ class QAbstractHttpServer(QObject):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  bool QAbstractHttpServer::handleRequest(const QHttpServerRequest
-    #      &request, QHttpServerResponder &responder)
-    return self.uglySide.call(
-        'ritual_ZN19QAbstractHttpServer13handleRequestERK18QHttpServerReque'
-        'stR20QHttpServerResponder',
-        self._valueOf(request), self._addressOf(responder),
-    )
 
   @overload(QHttpServerRequest, QHttpServerResponder)
+  @abstract
   def missingHandler(
       self,
       request: QHttpServerRequest,
       responder: QHttpServerResponder,
   ) -> None:
     """
-    Calls Qt's 'void QAbstractHttpServer::missingHandler(const
-    QHttpServerRequest &request, QHttpServerResponder &responder)'.
+    Qt's 'void QAbstractHttpServer::missingHandler(const QHttpServerRequest
+    &request, QHttpServerResponder &responder)', an abstract method: a class
+    built on QAbstractHttpServer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracthttpserver.html#missingHandler
@@ -510,13 +561,6 @@ class QAbstractHttpServer(QObject):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QAbstractHttpServer::missingHandler(const QHttpServerRequest
-    #      &request, QHttpServerResponder &responder)
-    self.uglySide.call(
-        'ritual_ZN19QAbstractHttpServer14missingHandlerERK18QHttpServerRequ'
-        'estR20QHttpServerResponder',
-        self._valueOf(request), self._addressOf(responder),
-    )
 
   def d_func(self) -> Optional[QAbstractHttpServerPrivate]:
     """

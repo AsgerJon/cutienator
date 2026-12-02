@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -338,35 +338,39 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def bytesFree(self) -> int:
     """
-    Calls Qt's 'qsizetype QPlatformAudioSink::bytesFree() const'.
+    Qt's 'qsizetype QPlatformAudioSink::bytesFree() const', an abstract
+    method: a class built on QPlatformAudioSink writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosink.html#bytesFree
     """
-    #  qsizetype QPlatformAudioSink::bytesFree() const
-    return self.uglySide.call('ritual_ZNK18QPlatformAudioSink9bytesFreeEv')
 
+  @abstract
   def bufferSize(self) -> int:
     """
-    Calls Qt's 'qsizetype QPlatformAudioSink::bufferSize() const'.
+    Qt's 'qsizetype QPlatformAudioSink::bufferSize() const', an abstract
+    method: a class built on QPlatformAudioSink writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosink.html#bufferSize
     """
-    #  qsizetype QPlatformAudioSink::bufferSize() const
-    return self.uglySide.call('ritual_ZNK18QPlatformAudioSink10bufferSizeEv')
 
+  @abstract
   def processedUSecs(self) -> int:
     """
-    Calls Qt's 'qint64 QPlatformAudioSink::processedUSecs() const'.
+    Qt's 'qint64 QPlatformAudioSink::processedUSecs() const', an abstract
+    method: a class built on QPlatformAudioSink writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformaudiosink.html#processedUSecs
     """
-    #  qint64 QPlatformAudioSink::processedUSecs() const
-    return self.uglySide.call(
-        'ritual_ZNK18QPlatformAudioSink14processedUSecsEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,9 +391,13 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
     )
 
   @overload(int)
+  @abstract
   def setBufferSize(self, value: int) -> None:
     """
-    Calls Qt's 'void QPlatformAudioSink::setBufferSize(qsizetype value)'.
+    Qt's 'void QPlatformAudioSink::setBufferSize(qsizetype value)', an
+    abstract method: a class built on QPlatformAudioSink writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformaudiosink.html#setBufferSize
@@ -400,10 +408,6 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
     value : int
       Passed on as it is.
     """
-    #  void QPlatformAudioSink::setBufferSize(qsizetype value)
-    self.uglySide.call(
-        'ritual_ZN18QPlatformAudioSink13setBufferSizeEx', value,
-    )
 
   @overload(QtMultimediaPrivate.AudioEndpointRole)
   def setRole(self, a0: QtMultimediaPrivate.AudioEndpointRole) -> None:
@@ -502,9 +506,13 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
 
   @overload(QIODevice)
   @overload(NoneType)
+  @abstract
   def start(self, device: Optional[QIODevice]) -> None:
     """
-    Calls Qt's 'void QPlatformAudioSink::start(QIODevice *device)'.
+    Qt's 'void QPlatformAudioSink::start(QIODevice *device)', an abstract
+    method: a class built on QPlatformAudioSink writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosink.html#start
 
@@ -515,16 +523,15 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformAudioSink::start(QIODevice *device)
-    self.uglySide.call(
-        'ritual_ZN18QPlatformAudioSink5startEP9QIODevice',
-        self._addressOf(device),
-    )
 
   @overload()
+  @abstract
   def start(self) -> Optional[QIODevice]:
     """
-    Calls Qt's 'QIODevice *QPlatformAudioSink::start()'.
+    Qt's 'QIODevice *QPlatformAudioSink::start()', an abstract method: a
+    class built on QPlatformAudioSink writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosink.html#start
 
@@ -535,46 +542,49 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QIODevice *QPlatformAudioSink::start()
-    address = self.uglySide.call('ritual_ZN18QPlatformAudioSink5startEv')
-    from ..QtCore import QIODevice
-    return QIODevice._cuteAt(address)
 
+  @abstract
   def stop(self) -> None:
     """
-    Calls Qt's 'void QPlatformAudioSink::stop()'.
+    Qt's 'void QPlatformAudioSink::stop()', an abstract method: a class built
+    on QPlatformAudioSink writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosink.html#stop
     """
-    #  void QPlatformAudioSink::stop()
-    self.uglySide.call('ritual_ZN18QPlatformAudioSink4stopEv')
 
+  @abstract
   def reset(self) -> None:
     """
-    Calls Qt's 'void QPlatformAudioSink::reset()'.
+    Qt's 'void QPlatformAudioSink::reset()', an abstract method: a class
+    built on QPlatformAudioSink writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosink.html#reset
     """
-    #  void QPlatformAudioSink::reset()
-    self.uglySide.call('ritual_ZN18QPlatformAudioSink5resetEv')
 
+  @abstract
   def suspend(self) -> None:
     """
-    Calls Qt's 'void QPlatformAudioSink::suspend()'.
+    Qt's 'void QPlatformAudioSink::suspend()', an abstract method: a class
+    built on QPlatformAudioSink writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosink.html#suspend
     """
-    #  void QPlatformAudioSink::suspend()
-    self.uglySide.call('ritual_ZN18QPlatformAudioSink7suspendEv')
 
+  @abstract
   def resume(self) -> None:
     """
-    Calls Qt's 'void QPlatformAudioSink::resume()'.
+    Qt's 'void QPlatformAudioSink::resume()', an abstract method: a class
+    built on QPlatformAudioSink writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosink.html#resume
     """
-    #  void QPlatformAudioSink::resume()
-    self.uglySide.call('ritual_ZN18QPlatformAudioSink6resumeEv')
 
   def hasCallbackAPI(self) -> bool:
     """

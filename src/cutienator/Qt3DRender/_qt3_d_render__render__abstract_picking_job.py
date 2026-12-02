@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -640,17 +640,17 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def runHelper(self) -> bool:
     """
-    Calls Qt's 'bool Qt3DRender::Render::AbstractPickingJob::runHelper()'.
+    Qt's 'bool Qt3DRender::Render::AbstractPickingJob::runHelper()', an
+    abstract method: a class built on AbstractPickingJob writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractpickingjob.html
     """
-    #  bool Qt3DRender::Render::AbstractPickingJob::runHelper()
-    return self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render18AbstractPickingJob9runHelperEv',
-    )
 
   def run(self) -> None:
     """

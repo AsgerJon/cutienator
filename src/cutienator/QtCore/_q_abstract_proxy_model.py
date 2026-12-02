@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -262,10 +262,13 @@ class QAbstractProxyModel(QAbstractItemModel):
     return QAbstractItemModel._cuteAt(address)
 
   @overload(QModelIndex)
+  @abstract
   def mapToSource(self, proxyIndex: QModelIndex) -> QModelIndex:
     """
-    Calls Qt's 'QModelIndex QAbstractProxyModel::mapToSource(const
-    QModelIndex &proxyIndex) const'.
+    Qt's 'QModelIndex QAbstractProxyModel::mapToSource(const QModelIndex
+    &proxyIndex) const', an abstract method: a class built on
+    QAbstractProxyModel writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractproxymodel.html#mapToSource
@@ -283,20 +286,15 @@ class QAbstractProxyModel(QAbstractItemModel):
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
     """
-    #  QModelIndex QAbstractProxyModel::mapToSource(const QModelIndex
-    #      &proxyIndex) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QAbstractProxyModel11mapToSourceERK11QModelIndex',
-        self._valueOf(proxyIndex),
-    )
-    from . import QModelIndex
-    return QModelIndex._cuteOwning(address)
 
   @overload(QModelIndex)
+  @abstract
   def mapFromSource(self, sourceIndex: QModelIndex) -> QModelIndex:
     """
-    Calls Qt's 'QModelIndex QAbstractProxyModel::mapFromSource(const
-    QModelIndex &sourceIndex) const'.
+    Qt's 'QModelIndex QAbstractProxyModel::mapFromSource(const QModelIndex
+    &sourceIndex) const', an abstract method: a class built on
+    QAbstractProxyModel writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractproxymodel.html#mapFromSource
@@ -314,14 +312,6 @@ class QAbstractProxyModel(QAbstractItemModel):
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
     """
-    #  QModelIndex QAbstractProxyModel::mapFromSource(const QModelIndex
-    #      &sourceIndex) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QAbstractProxyModel13mapFromSourceERK11QModelIndex',
-        self._valueOf(sourceIndex),
-    )
-    from . import QModelIndex
-    return QModelIndex._cuteOwning(address)
 
   @overload(QItemSelection)
   def mapSelectionToSource(

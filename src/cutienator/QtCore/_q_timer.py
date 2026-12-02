@@ -4,7 +4,8 @@ QTimer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qtimer.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'callOnTimeout', written by
+#  hand on 2026-12-01 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -804,13 +805,28 @@ class QTimer(QObject):
         "no cute class: the property is read and written by its own getter "
         "and setter.")
 
-  @staticmethod
-  def callOnTimeout(*__, **_) -> Never:
+  def callOnTimeout(self, slot: Any, type_: Any = None) -> Any:
     """
-    Qt's 'QTimer::callOnTimeout': a template: a pattern and no single
-    function.
+    Connects a function to 'timeout', as Qt's template 'QMetaObject::
+    Connection QTimer::callOnTimeout(Args &&...args)' connects a functor.
+    Written by hand: a template is no single function the generator can
+    call; this is 'self.timeout.connect(slot, type_)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#callOnTimeout
+
+    Parameters
+    ----------
+
+    slot : Any
+      The function, called at each timeout.
+
+    type_ : Any
+      A 'Qt.ConnectionType'; 'AutoConnection' when left out.
+
+    Returns
+    -------
+
+    QMetaObject.Connection
+      The connection Qt made.
     """
-    raise NotImplementedError(
-        "'QTimer.callOnTimeout' has no cute function yet. Qt's "
-        "'QTimer::callOnTimeout': a template: a pattern and no single "
-        "function.")
+    return self.timeout.connect(slot, type_)

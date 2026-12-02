@@ -320,11 +320,14 @@ class QQuickPathMultiline(QQuickCurve):
     """
     #  void QQuickPathMultiline::addToPath(QPainterPath &path, const
     #      QQuickPathData &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN19QQuickPathMultiline9addToPathER12QPainterPathRK14QQuick'
-        'PathData',
-        self._addressOf(path), self._valueOf(a1),
-    )
+        'PathData')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QQuickPathMultiline9addToPathER12QPainterPathRK14'
+          'QQuickPathData')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(a1))
 
   def pathsChanged(self) -> None:
     """

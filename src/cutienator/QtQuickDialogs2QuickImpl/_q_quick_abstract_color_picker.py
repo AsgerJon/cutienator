@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -686,10 +686,13 @@ class QQuickAbstractColorPicker(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QPointF)
+  @abstract
   def colorAt(self, pos: QPointF) -> QColor:
     """
-    Calls Qt's 'QColor QQuickAbstractColorPicker::colorAt(const QPointF
-    &pos)'.
+    Qt's 'QColor QQuickAbstractColorPicker::colorAt(const QPointF &pos)', an
+    abstract method: a class built on QQuickAbstractColorPicker writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractcolorpicker.html#colorAt
@@ -707,13 +710,6 @@ class QQuickAbstractColorPicker(CuteMixin, metaclass=MetaCute):
     QColor
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
-    #  QColor QQuickAbstractColorPicker::colorAt(const QPointF &pos)
-    address = self.uglySide.call(
-        'ritual_ZN25QQuickAbstractColorPicker7colorAtERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
-    )
-    from ..QtGui import QColor
-    return QColor._cuteOwning(address)
 
   def componentComplete(self) -> None:
     """

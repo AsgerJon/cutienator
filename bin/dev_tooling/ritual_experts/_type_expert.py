@@ -175,7 +175,7 @@ class TypeExpert(RitualExpert):
     Says how a function Python takes over in a cute class takes back
     what the Python function gives of the type: the C++ type taken, its
     word with what it is, and what the function gives Qt made of
-    'given'. None where it cannot be taken back yet.
+    'cuteGiven'. None where it cannot be taken back yet.
     """
     return None
 

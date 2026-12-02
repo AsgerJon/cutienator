@@ -423,10 +423,11 @@ class QLottieShapeTransform(QLottieBasicTransform):
       change: the change is seen in the object.
     """
     #  void QLottieShapeTransform::render(QLottieRenderer &renderer) const
-    self.uglySide.call(
-        'ritual_ZNK21QLottieShapeTransform6renderER15QLottieRenderer',
-        self._addressOf(renderer),
-    )
+    ritual = 'ritual_ZNK21QLottieShapeTransform6renderER15QLottieRenderer'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QLottieShapeTransform6renderER15QLottieRenderer')
+    self.uglySide.call(ritual, self._addressOf(renderer))
 
   @staticmethod
   def skewAxisProperty(*__, **_) -> Never:

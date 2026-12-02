@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -163,11 +163,14 @@ class QAbstractPhysicalDeviceBackendNode(Qt3DInput.Input.BackendNode):
     return Qt3DInput.QInputAspect._cuteAt(address)
 
   @overload(int)
+  @abstract
   def axisValue(self, axisIdentifier: int) -> float:
     """
-    Calls Qt's 'float
-    Qt3DInput::QAbstractPhysicalDeviceBackendNode::axisValue(int
-    axisIdentifier) const'.
+    Qt's 'float Qt3DInput::QAbstractPhysicalDeviceBackendNode::axisValue(int
+    axisIdentifier) const', an abstract method: a class built on
+    QAbstractPhysicalDeviceBackendNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dinput-qabstractphysicaldevicebackendnode.html
@@ -178,20 +181,17 @@ class QAbstractPhysicalDeviceBackendNode(Qt3DInput.Input.BackendNode):
     axisIdentifier : int
       Passed on as it is.
     """
-    #  float Qt3DInput::QAbstractPhysicalDeviceBackendNode::axisValue(int
-    #      axisIdentifier) const
-    return self.uglySide.call(
-        'ritual_ZNK9Qt3DInput34QAbstractPhysicalDeviceBackendNode9axisValue'
-        'Ei',
-        axisIdentifier,
-    )
 
   @overload(int)
+  @abstract
   def isButtonPressed(self, buttonIdentifier: int) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     Qt3DInput::QAbstractPhysicalDeviceBackendNode::isButtonPressed(int
-    buttonIdentifier) const'.
+    buttonIdentifier) const', an abstract method: a class built on
+    QAbstractPhysicalDeviceBackendNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dinput-qabstractphysicaldevicebackendnode.html
@@ -202,14 +202,6 @@ class QAbstractPhysicalDeviceBackendNode(Qt3DInput.Input.BackendNode):
     buttonIdentifier : int
       Passed on as it is.
     """
-    #  bool
-    #      Qt3DInput::QAbstractPhysicalDeviceBackendNode::isButtonPressed(int
-    #      buttonIdentifier) const
-    return self.uglySide.call(
-        'ritual_ZNK9Qt3DInput34QAbstractPhysicalDeviceBackendNode15isButton'
-        'PressedEi',
-        buttonIdentifier,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

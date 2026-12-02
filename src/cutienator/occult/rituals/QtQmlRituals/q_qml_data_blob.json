@@ -124,6 +124,12 @@
     "ritual_list_add_QQmlDataBlob_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QQmlDataBlob_ptr": ["long long", "address"],
     "ritual_list_at_QQmlDataBlob_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_QQmlDataBlob_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQmlDataBlob_ptr": ["nothing", "address"],
+    "ritual_own_ZN12QQmlDataBlob15dependencyErrorERK14QQmlRefPointerIS_E": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN12QQmlDataBlob18dependencyCompleteERK14QQmlRefPointerIS_E": [
+      "nothing", "address", "address"
+    ]
   }
 }

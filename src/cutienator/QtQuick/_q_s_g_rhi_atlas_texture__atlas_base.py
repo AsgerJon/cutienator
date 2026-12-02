@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -596,31 +596,34 @@ class AtlasBase(QObject):
         self._addressOf(t),
     )
 
+  @abstract
   def generateTexture(self) -> bool:
     """
-    Calls Qt's 'bool QSGRhiAtlasTexture::AtlasBase::generateTexture()'.
+    Qt's 'bool QSGRhiAtlasTexture::AtlasBase::generateTexture()', an abstract
+    method: a class built on AtlasBase writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrhiatlastexture-atlasbase.html#generateTexture
     """
-    #  bool QSGRhiAtlasTexture::AtlasBase::generateTexture()
-    return self.uglySide.call(
-        'ritual_ZN18QSGRhiAtlasTexture9AtlasBase15generateTextureEv',
-    )
 
   @overload(WAIT['QSGRhiAtlasTexture.TextureBase'], QRhiResourceUpdateBatch)
   @overload(WAIT['QSGRhiAtlasTexture.TextureBase'], NoneType)
   @overload(NoneType, QRhiResourceUpdateBatch)
   @overload(NoneType, NoneType)
+  @abstract
   def enqueueTextureUpload(
       self,
       t: Optional[QSGRhiAtlasTexture.TextureBase],
       resourceUpdates: Optional[QRhiResourceUpdateBatch],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QSGRhiAtlasTexture::AtlasBase::enqueueTextureUpload(TextureBase *t,
-    QRhiResourceUpdateBatch *resourceUpdates)'.
+    QRhiResourceUpdateBatch *resourceUpdates)', an abstract method: a class
+    built on AtlasBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrhiatlastexture-atlasbase.html
@@ -636,10 +639,3 @@ class AtlasBase(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGRhiAtlasTexture::AtlasBase::enqueueTextureUpload(TextureBase
-    #      *t, QRhiResourceUpdateBatch *resourceUpdates)
-    self.uglySide.call(
-        'ritual_ZN18QSGRhiAtlasTexture9AtlasBase20enqueueTextureUploadEPNS_'
-        '11TextureBaseEP23QRhiResourceUpdateBatch',
-        self._addressOf(t), self._addressOf(resourceUpdates),
-    )

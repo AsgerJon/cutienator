@@ -212,6 +212,12 @@
     "ritual_own_ZNK16QAbstractSpinBox15initStyleOptionEP19QStyleOptionSpinBox": [
       "nothing", "address", "address"
     ],
-    "ritual_own_ZNK16QAbstractSpinBox11stepEnabledEv": ["int", "address"]
+    "ritual_own_ZNK16QAbstractSpinBox11stepEnabledEv": ["int", "address"],
+    "ritual_own_ZNK16QAbstractSpinBox8validateER7QStringRi": [
+      "int", "address", "address", "address"
+    ],
+    "ritual_own_ZNK16QAbstractSpinBox5fixupER7QString": [
+      "nothing", "address", "address"
+    ]
   }
 }

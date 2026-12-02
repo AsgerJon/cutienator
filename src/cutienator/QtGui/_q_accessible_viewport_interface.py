@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -123,9 +123,13 @@ class QAccessibleViewportInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def contentSize(self) -> QSizeF:
     """
-    Calls Qt's 'QSizeF QAccessibleViewportInterface::contentSize() const'.
+    Qt's 'QSizeF QAccessibleViewportInterface::contentSize() const', an
+    abstract method: a class built on QAccessibleViewportInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleviewportinterface.html#contentSize
@@ -136,17 +140,14 @@ class QAccessibleViewportInterface(CuteMixin, metaclass=MetaCute):
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
-    #  QSizeF QAccessibleViewportInterface::contentSize() const
-    address = self._callAs(
-        'QAccessibleViewportInterface',
-        'ritual_ZNK28QAccessibleViewportInterface11contentSizeEv',
-    )
-    from ..QtCore import QSizeF
-    return QSizeF._cuteOwning(address)
 
+  @abstract
   def position(self) -> QPointF:
     """
-    Calls Qt's 'QPointF QAccessibleViewportInterface::position() const'.
+    Qt's 'QPointF QAccessibleViewportInterface::position() const', an
+    abstract method: a class built on QAccessibleViewportInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleviewportinterface.html#position
@@ -157,17 +158,14 @@ class QAccessibleViewportInterface(CuteMixin, metaclass=MetaCute):
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
     """
-    #  QPointF QAccessibleViewportInterface::position() const
-    address = self._callAs(
-        'QAccessibleViewportInterface',
-        'ritual_ZNK28QAccessibleViewportInterface8positionEv',
-    )
-    from ..QtCore import QPointF
-    return QPointF._cuteOwning(address)
 
+  @abstract
   def viewportSize(self) -> QSizeF:
     """
-    Calls Qt's 'QSizeF QAccessibleViewportInterface::viewportSize() const'.
+    Qt's 'QSizeF QAccessibleViewportInterface::viewportSize() const', an
+    abstract method: a class built on QAccessibleViewportInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleviewportinterface.html#viewportSize
@@ -178,36 +176,31 @@ class QAccessibleViewportInterface(CuteMixin, metaclass=MetaCute):
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
-    #  QSizeF QAccessibleViewportInterface::viewportSize() const
-    address = self._callAs(
-        'QAccessibleViewportInterface',
-        'ritual_ZNK28QAccessibleViewportInterface12viewportSizeEv',
-    )
-    from ..QtCore import QSizeF
-    return QSizeF._cuteOwning(address)
 
+  @abstract
   def isIndexed(self) -> bool:
     """
-    Calls Qt's 'bool QAccessibleViewportInterface::isIndexed() const'.
+    Qt's 'bool QAccessibleViewportInterface::isIndexed() const', an abstract
+    method: a class built on QAccessibleViewportInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleviewportinterface.html#isIndexed
     """
-    #  bool QAccessibleViewportInterface::isIndexed() const
-    return self._callAs(
-        'QAccessibleViewportInterface',
-        'ritual_ZNK28QAccessibleViewportInterface9isIndexedEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPointF)
+  @abstract
   def setPosition(self, position: QPointF) -> None:
     """
-    Calls Qt's 'void QAccessibleViewportInterface::setPosition(QPointF
-    position)'.
+    Qt's 'void QAccessibleViewportInterface::setPosition(QPointF position)',
+    an abstract method: a class built on QAccessibleViewportInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleviewportinterface.html#setPosition
@@ -219,12 +212,6 @@ class QAccessibleViewportInterface(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
     """
-    #  void QAccessibleViewportInterface::setPosition(QPointF position)
-    self._callAs(
-        'QAccessibleViewportInterface',
-        'ritual_ZN28QAccessibleViewportInterface11setPositionE7QPointF',
-        self._valueOf(position, 'QPointF'),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -156,13 +156,16 @@ class QSensorBackendFactory(CuteMixin, metaclass=MetaCute):
 
   @overload(QSensor)
   @overload(NoneType)
+  @abstract
   def createBackend(
       self,
       sensor: Optional[QSensor],
   ) -> Optional[QSensorBackend]:
     """
-    Calls Qt's 'QSensorBackend *QSensorBackendFactory::createBackend(QSensor
-    *sensor)'.
+    Qt's 'QSensorBackend *QSensorBackendFactory::createBackend(QSensor
+    *sensor)', an abstract method: a class built on QSensorBackendFactory
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsensorbackendfactory.html#createBackend
@@ -181,10 +184,3 @@ class QSensorBackendFactory(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSensorBackend *QSensorBackendFactory::createBackend(QSensor *sensor)
-    address = self.uglySide.call(
-        'ritual_ZN21QSensorBackendFactory13createBackendEP7QSensor',
-        self._addressOf(sensor),
-    )
-    from . import QSensorBackend
-    return QSensorBackend._cuteAt(address)

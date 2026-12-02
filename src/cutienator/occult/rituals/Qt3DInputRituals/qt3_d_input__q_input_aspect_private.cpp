@@ -272,10 +272,13 @@ typedef void (*CuteQt3DInput_QInputAspectPrivateCall0)(const void *, int *);
 typedef void (*CuteQt3DInput_QInputAspectPrivateCall1)(const void *, int *);
 typedef void (*CuteQt3DInput_QInputAspectPrivateCall2)(const void *, Qt3DCore::QNode *, Qt3DCore::QBackendNode *, bool, int *);
 typedef void (*CuteQt3DInput_QInputAspectPrivateCall3)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQt3DInput_QInputAspectPrivateCall4)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQt3DInput_QInputAspectPrivate : public Qt3DInput::QInputAspectPrivate {
 public:
   using Qt3DInput::QInputAspectPrivate::QInputAspectPrivate;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN8Qt3DCore27QAspectJobProviderInterface8jobsDoneEv")) {
@@ -294,6 +297,12 @@ public:
       taken[3] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[4] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -344,6 +353,19 @@ public:
     }
     Qt3DCore::QAbstractAspectPrivate::onEngineAboutToShutdown();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQt3DInput_QInputAspectPrivateCall4 call = reinterpret_cast<CuteQt3DInput_QInputAspectPrivateCall4>(taken[4]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QInputAspect *Qt3DInput::QInputAspectPrivate::q_func()

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -123,9 +123,13 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def currentValue(self) -> QVariant:
     """
-    Calls Qt's 'QVariant QAccessibleValueInterface::currentValue() const'.
+    Qt's 'QVariant QAccessibleValueInterface::currentValue() const', an
+    abstract method: a class built on QAccessibleValueInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblevalueinterface.html#currentValue
@@ -136,17 +140,14 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QAccessibleValueInterface::currentValue() const
-    address = self._callAs(
-        'QAccessibleValueInterface',
-        'ritual_ZNK25QAccessibleValueInterface12currentValueEv',
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
+  @abstract
   def maximumValue(self) -> QVariant:
     """
-    Calls Qt's 'QVariant QAccessibleValueInterface::maximumValue() const'.
+    Qt's 'QVariant QAccessibleValueInterface::maximumValue() const', an
+    abstract method: a class built on QAccessibleValueInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblevalueinterface.html#maximumValue
@@ -157,17 +158,14 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QAccessibleValueInterface::maximumValue() const
-    address = self._callAs(
-        'QAccessibleValueInterface',
-        'ritual_ZNK25QAccessibleValueInterface12maximumValueEv',
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
+  @abstract
   def minimumValue(self) -> QVariant:
     """
-    Calls Qt's 'QVariant QAccessibleValueInterface::minimumValue() const'.
+    Qt's 'QVariant QAccessibleValueInterface::minimumValue() const', an
+    abstract method: a class built on QAccessibleValueInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblevalueinterface.html#minimumValue
@@ -178,17 +176,14 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QAccessibleValueInterface::minimumValue() const
-    address = self._callAs(
-        'QAccessibleValueInterface',
-        'ritual_ZNK25QAccessibleValueInterface12minimumValueEv',
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
+  @abstract
   def minimumStepSize(self) -> QVariant:
     """
-    Calls Qt's 'QVariant QAccessibleValueInterface::minimumStepSize() const'.
+    Qt's 'QVariant QAccessibleValueInterface::minimumStepSize() const', an
+    abstract method: a class built on QAccessibleValueInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblevalueinterface.html#minimumStepSize
@@ -199,23 +194,19 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QAccessibleValueInterface::minimumStepSize() const
-    address = self._callAs(
-        'QAccessibleValueInterface',
-        'ritual_ZNK25QAccessibleValueInterface15minimumStepSizeEv',
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
+  @abstract
   def setCurrentValue(self, value: QVariant) -> None:
     """
-    Calls Qt's 'void QAccessibleValueInterface::setCurrentValue(const
-    QVariant &value)'.
+    Qt's 'void QAccessibleValueInterface::setCurrentValue(const QVariant
+    &value)', an abstract method: a class built on QAccessibleValueInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblevalueinterface.html#setCurrentValue
@@ -227,12 +218,6 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QAccessibleValueInterface::setCurrentValue(const QVariant &value)
-    self._callAs(
-        'QAccessibleValueInterface',
-        'ritual_ZN25QAccessibleValueInterface15setCurrentValueERK8QVariant',
-        self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

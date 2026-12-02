@@ -116,6 +116,9 @@
     "ritual_get_22QPlatformMediaRecorder7m_state": ["int", "address"],
     "ritual_set_22QPlatformMediaRecorder7m_state": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN22QPlatformMediaRecorderC1EP14QMediaRecorder": [
+      "address", "address"
     ]
   }
 }

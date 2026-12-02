@@ -37,10 +37,13 @@ typedef void (*CuteQQuickApplicationWindowPrivateCall12)(const void *, bool, int
 typedef const QRectF * (*CuteQQuickApplicationWindowPrivateCall13)(const void *, const QRectF *, int *);
 typedef bool (*CuteQQuickApplicationWindowPrivateCall14)(const void *, int *);
 typedef bool (*CuteQQuickApplicationWindowPrivateCall15)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickApplicationWindowPrivateCall16)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickApplicationWindowPrivate : public QQuickApplicationWindowPrivate {
 public:
   using QQuickApplicationWindowPrivate::QQuickApplicationWindowPrivate;
-  void *taken[16] = {};
+  void *taken[17] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN30QQuickApplicationWindowPrivate19itemGeometryChangedEP10QQuickItem20QQuickGeometryChangeRK6QRectF")) {
@@ -107,6 +110,12 @@ public:
       taken[15] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[16] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -300,6 +309,19 @@ public:
     }
     return QWindowPrivate::treatAsVisible();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[16]) {
+      int handled = 0;
+      CuteQQuickApplicationWindowPrivateCall16 call = reinterpret_cast<CuteQQuickApplicationWindowPrivateCall16>(taken[16]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickApplicationWindow *QQuickApplicationWindowPrivate::q_func()

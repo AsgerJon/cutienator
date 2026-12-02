@@ -427,10 +427,13 @@ typedef void * (*CuteQQuickIconLabelPrivateCall21)(const void *, int *);
 typedef void (*CuteQQuickIconLabelPrivateCall22)(const void *, int *);
 typedef void (*CuteQQuickIconLabelPrivateCall23)(const void *, int *);
 typedef void (*CuteQQuickIconLabelPrivateCall24)(const void *, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickIconLabelPrivateCall25)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickIconLabelPrivate : public QQuickIconLabelPrivate {
 public:
   using QQuickIconLabelPrivate::QQuickIconLabelPrivate;
-  void *taken[25] = {};
+  void *taken[26] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN22QQuickIconLabelPrivate18updateImplicitSizeEv")) {
@@ -537,6 +540,12 @@ public:
       taken[24] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[25] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -826,6 +835,19 @@ public:
     }
     QQuickItemPrivate::dumpItemTree(indent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[25]) {
+      int handled = 0;
+      CuteQQuickIconLabelPrivateCall25 call = reinterpret_cast<CuteQQuickIconLabelPrivateCall25>(taken[25]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickIconLabel *QQuickIconLabelPrivate::q_func()

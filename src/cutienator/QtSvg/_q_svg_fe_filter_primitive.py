@@ -247,10 +247,15 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
     """
     #  bool QSvgFeFilterPrimitive::shouldDrawNode(QPainter *a0,
     #      QSvgExtraStates &a1) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK21QSvgFeFilterPrimitive14shouldDrawNodeEP8QPainterR15QSv'
-        'gExtraStates',
-        self._addressOf(a0), self._addressOf(a1),
+        'gExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QSvgFeFilterPrimitive14shouldDrawNodeEP8QPainter'
+          'R15QSvgExtraStates')
+    return self.uglySide.call(
+        ritual, self._addressOf(a0), self._addressOf(a1),
     )
 
   @overload(QPainter, QSvgExtraStates)
@@ -286,10 +291,15 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
     """
     #  QRectF QSvgFeFilterPrimitive::internalFastBounds(QPainter *a0,
     #      QSvgExtraStates &a1) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK21QSvgFeFilterPrimitive18internalFastBoundsEP8QPainterR1'
-        '5QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
+        '5QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QSvgFeFilterPrimitive18internalFastBoundsEP8QPai'
+          'nterR15QSvgExtraStates')
+    address = self.uglySide.call(
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -327,10 +337,15 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
     """
     #  QRectF QSvgFeFilterPrimitive::internalBounds(QPainter *a0,
     #      QSvgExtraStates &a1) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK21QSvgFeFilterPrimitive14internalBoundsEP8QPainterR15QSv'
-        'gExtraStates',
-        self._addressOf(p), self._addressOf(a1),
+        'gExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QSvgFeFilterPrimitive14internalBoundsEP8QPainter'
+          'R15QSvgExtraStates')
+    address = self.uglySide.call(
+        ritual, self._addressOf(p), self._addressOf(a1),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -688,11 +703,14 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
     """
     #  void QSvgFeFilterPrimitive::drawCommand(QPainter *a0, QSvgExtraStates
     #      &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN21QSvgFeFilterPrimitive11drawCommandEP8QPainterR15QSvgExt'
-        'raStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+        'raStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QSvgFeFilterPrimitive11drawCommandEP8QPainterR15Q'
+          'SvgExtraStates')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))
 
   @overload(QImage, QPainter, QRectF)
   @overload(QImage, NoneType, QRectF)

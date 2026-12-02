@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -243,9 +243,13 @@ class QSGGlyphNode(QSGVisitableNode):
         'ritual_get_12QSGGlyphNode12m_renderType',
     ))
 
+  @abstract
   def baseLine(self) -> QPointF:
     """
-    Calls Qt's 'QPointF QSGGlyphNode::baseLine() const'.
+    Qt's 'QPointF QSGGlyphNode::baseLine() const', an abstract method: a
+    class built on QSGGlyphNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgglyphnode.html#baseLine
 
@@ -255,10 +259,6 @@ class QSGGlyphNode(QSGVisitableNode):
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
     """
-    #  QPointF QSGGlyphNode::baseLine() const
-    address = self.uglySide.call('ritual_ZNK12QSGGlyphNode8baseLineEv')
-    from ..QtCore import QPointF
-    return QPointF._cuteOwning(address)
 
   def boundingRect(self) -> QRectF:
     """
@@ -333,10 +333,13 @@ class QSGGlyphNode(QSGVisitableNode):
     )
 
   @overload(QPointF, QGlyphRun)
+  @abstract
   def setGlyphs(self, position: QPointF, glyphs: QGlyphRun) -> None:
     """
-    Calls Qt's 'void QSGGlyphNode::setGlyphs(const QPointF &position, const
-    QGlyphRun &glyphs)'.
+    Qt's 'void QSGGlyphNode::setGlyphs(const QPointF &position, const
+    QGlyphRun &glyphs)', an abstract method: a class built on QSGGlyphNode
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgglyphnode.html#setGlyphs
 
@@ -351,17 +354,15 @@ class QSGGlyphNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QGlyphRun, which stays Python's
       own.
     """
-    #  void QSGGlyphNode::setGlyphs(const QPointF &position, const QGlyphRun
-    #      &glyphs)
-    self.uglySide.call(
-        'ritual_ZN12QSGGlyphNode9setGlyphsERK7QPointFRK9QGlyphRun',
-        self._valueOf(position, 'QPointF'), self._valueOf(glyphs),
-    )
 
   @overload(QColor)
+  @abstract
   def setColor(self, color: QColor) -> None:
     """
-    Calls Qt's 'void QSGGlyphNode::setColor(const QColor &color)'.
+    Qt's 'void QSGGlyphNode::setColor(const QColor &color)', an abstract
+    method: a class built on QSGGlyphNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgglyphnode.html#setColor
 
@@ -372,15 +373,15 @@ class QSGGlyphNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QSGGlyphNode::setColor(const QColor &color)
-    self.uglySide.call(
-        'ritual_ZN12QSGGlyphNode8setColorERK6QColor', self._valueOf(color),
-    )
 
   @overload(QQuickText.TextStyle)
+  @abstract
   def setStyle(self, style: QQuickText.TextStyle) -> None:
     """
-    Calls Qt's 'void QSGGlyphNode::setStyle(QQuickText::TextStyle style)'.
+    Qt's 'void QSGGlyphNode::setStyle(QQuickText::TextStyle style)', an
+    abstract method: a class built on QSGGlyphNode writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgglyphnode.html#setStyle
 
@@ -390,16 +391,15 @@ class QSGGlyphNode(QSGVisitableNode):
     style : QQuickText.TextStyle
       Passed on as its number.
     """
-    #  void QSGGlyphNode::setStyle(QQuickText::TextStyle style)
-    self.uglySide.call(
-        'ritual_ZN12QSGGlyphNode8setStyleEN10QQuickText9TextStyleE',
-        style.value,
-    )
 
   @overload(QColor)
+  @abstract
   def setStyleColor(self, color: QColor) -> None:
     """
-    Calls Qt's 'void QSGGlyphNode::setStyleColor(const QColor &color)'.
+    Qt's 'void QSGGlyphNode::setStyleColor(const QColor &color)', an abstract
+    method: a class built on QSGGlyphNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgglyphnode.html#setStyleColor
 
@@ -410,11 +410,6 @@ class QSGGlyphNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QSGGlyphNode::setStyleColor(const QColor &color)
-    self.uglySide.call(
-        'ritual_ZN12QSGGlyphNode13setStyleColorERK6QColor',
-        self._valueOf(color),
-    )
 
   @overload(QRectF)
   def setBoundingRect(self, bounds: QRectF) -> None:
@@ -437,10 +432,13 @@ class QSGGlyphNode(QSGVisitableNode):
     self.uglySide.call(ritual, self._valueOf(bounds))
 
   @overload(AntialiasingMode)
+  @abstract
   def setPreferredAntialiasingMode(self, a0: AntialiasingMode) -> None:
     """
-    Calls Qt's 'void
-    QSGGlyphNode::setPreferredAntialiasingMode(AntialiasingMode a0)'.
+    Qt's 'void QSGGlyphNode::setPreferredAntialiasingMode(AntialiasingMode
+    a0)', an abstract method: a class built on QSGGlyphNode writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgglyphnode.html#setPreferredAntialiasingMode
@@ -451,12 +449,6 @@ class QSGGlyphNode(QSGVisitableNode):
     a0 : AntialiasingMode
       Passed on as its number.
     """
-    #  void QSGGlyphNode::setPreferredAntialiasingMode(AntialiasingMode a0)
-    self.uglySide.call(
-        'ritual_ZN12QSGGlyphNode28setPreferredAntialiasingModeENS_16Antiali'
-        'asingModeE',
-        a0.value,
-    )
 
   @overload(int)
   def setRenderTypeQuality(self, renderTypeQuality: int) -> None:
@@ -544,14 +536,15 @@ class QSGGlyphNode(QSGVisitableNode):
       ritual = 'ritual_own_ZN12QSGGlyphNode7recycleEv'
     self.uglySide.call(ritual)
 
+  @abstract
   def update(self) -> None:
     """
-    Calls Qt's 'void QSGGlyphNode::update()'.
+    Qt's 'void QSGGlyphNode::update()', an abstract method: a class built on
+    QSGGlyphNode writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgglyphnode.html#update
     """
-    #  void QSGGlyphNode::update()
-    self.uglySide.call('ritual_ZN12QSGGlyphNode6updateEv')
 
   @overload(QSGNodeVisitorEx)
   @overload(NoneType)

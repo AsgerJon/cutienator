@@ -50,6 +50,9 @@
     "ritual_get_15QLottieTrimPath12m_isParallel": ["bool", "address"],
     "ritual_set_15QLottieTrimPath12m_isParallel": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZNK15QLottieTrimPath6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

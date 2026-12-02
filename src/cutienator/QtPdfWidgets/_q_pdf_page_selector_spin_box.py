@@ -277,9 +277,11 @@ class QPdfPageSelectorSpinBox(QSpinBox):
     #      &pos) const
     text = Rituals.holdText(text)
     pos = ctypes.c_int(pos)
+    ritual = 'ritual_ZNK23QPdfPageSelectorSpinBox8validateER7QStringRi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK23QPdfPageSelectorSpinBox8validateER7QStringRi'
     given = QValidator.State(self.uglySide.call(
-        'ritual_ZNK23QPdfPageSelectorSpinBox8validateER7QStringRi',
-        text, ctypes.addressof(pos),
+        ritual, text, ctypes.addressof(pos),
     ))
     return given, Rituals.releaseText(text), pos.value
 

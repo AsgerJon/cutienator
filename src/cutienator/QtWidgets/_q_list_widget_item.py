@@ -121,19 +121,6 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QListWidgetItem'
 
   #  The functions Qt calls itself that QListWidgetItem is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'read': (
-          'void QListWidgetItem::read(QDataStream &)',
-      ),
-      'write': (
-          'void QListWidgetItem::write(QDataStream &) const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QListWidgetItem is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -156,6 +143,20 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
            (
                ('int', 'number', ''),
                ('address', 'value', 'QtCore:QVariant'),
+           )),
+      ),
+      'read': (
+          ('_ZN15QListWidgetItem4readER11QDataStream',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QDataStream'),
+           )),
+      ),
+      'write': (
+          ('_ZNK15QListWidgetItem5writeER11QDataStream',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QDataStream'),
            )),
       ),
   }
@@ -1104,10 +1105,10 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QListWidgetItem::read(QDataStream &in)
-    self.uglySide.call(
-        'ritual_ZN15QListWidgetItem4readER11QDataStream',
-        self._addressOf(in_),
-    )
+    ritual = 'ritual_ZN15QListWidgetItem4readER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN15QListWidgetItem4readER11QDataStream'
+    self.uglySide.call(ritual, self._addressOf(in_))
 
   @overload(QDataStream)
   def write(self, out: QDataStream) -> None:
@@ -1124,10 +1125,10 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QListWidgetItem::write(QDataStream &out) const
-    self.uglySide.call(
-        'ritual_ZNK15QListWidgetItem5writeER11QDataStream',
-        self._addressOf(out),
-    )
+    ritual = 'ritual_ZNK15QListWidgetItem5writeER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QListWidgetItem5writeER11QDataStream'
+    self.uglySide.call(ritual, self._addressOf(out))
 
 
 #  Qt's 'QList<QListWidgetItem *>': the list of QListWidgetItem, which

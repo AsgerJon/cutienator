@@ -193,10 +193,15 @@ class QSvgFilterContainer(QSvgStructureNode):
     """
     #  bool QSvgFilterContainer::shouldDrawNode(QPainter *a0, QSvgExtraStates
     #      &a1) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK19QSvgFilterContainer14shouldDrawNodeEP8QPainterR15QSvgE'
-        'xtraStates',
-        self._addressOf(a0), self._addressOf(a1),
+        'xtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QSvgFilterContainer14shouldDrawNodeEP8QPainterR1'
+          '5QSvgExtraStates')
+    return self.uglySide.call(
+        ritual, self._addressOf(a0), self._addressOf(a1),
     )
 
   def type(self) -> QSvgNode.Type:
@@ -547,8 +552,11 @@ class QSvgFilterContainer(QSvgStructureNode):
     """
     #  void QSvgFilterContainer::drawCommand(QPainter *a0, QSvgExtraStates
     #      &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN19QSvgFilterContainer11drawCommandEP8QPainterR15QSvgExtra'
-        'States',
-        self._addressOf(p), self._addressOf(states),
-    )
+        'States')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QSvgFilterContainer11drawCommandEP8QPainterR15QSv'
+          'gExtraStates')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))

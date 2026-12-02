@@ -9,7 +9,7 @@ from types import FunctionType
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import Dispatcher
-from worktoy.mcls import BaseMeta
+from worktoy.mcls import ABCMeta
 from worktoy.waitaminute import TypeException
 
 from . import WAIT, CuteSpace
@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   Family = List[Tuple[type, CuteSpace]]
 
 
-class MetaCute(BaseMeta):
+class MetaCute(ABCMeta):
   """
   MetaCute provides the general 'metaclass' for the 'cutienator' library.
   It makes every cute class, and so it is the one place that sees each

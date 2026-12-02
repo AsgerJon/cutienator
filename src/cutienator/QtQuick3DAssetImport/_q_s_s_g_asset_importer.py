@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -157,12 +157,6 @@ class QSSGAssetImporter(QObject):
       'inputExtensions': (
           'QStringList QSSGAssetImporter::inputExtensions() const',
       ),
-      'import': (
-          'QString QSSGAssetImporter::import(const QString &, const QDir '
-          '&, const QJsonObject &, QStringList *)',
-          'QString QSSGAssetImporter::import(const QUrl &, const '
-          'QJsonObject &, QSSGSceneDesc::Scene &)',
-      ),
   }
 
   #  The functions Qt calls itself that QSSGAssetImporter is the first to
@@ -194,6 +188,17 @@ class QSSGAssetImporter(QObject):
           ('_ZNK17QSSGAssetImporter15typeDescriptionEv',
            ('address', 'text', ''),
            ()),
+      ),
+      'import': (
+          ('_ZN17QSSGAssetImporter6importERK4QUrlRK11QJsonObjectRN13QSSGSce'
+           'neDesc5SceneE',
+           ('address', 'text', ''),
+           (
+               ('address', 'value', 'QtCore:QUrl'),
+               ('address', 'value', 'QtCore:QJsonObject'),
+               ('address', 'address',
+                'QtQuick3DAssetUtils:QSSGSceneDesc.Scene'),
+           )),
       ),
   }
 
@@ -229,9 +234,13 @@ class QSSGAssetImporter(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QSSGAssetImporter::name() const'.
+    Qt's 'QString QSSGAssetImporter::name() const', an abstract method: a
+    class built on QSSGAssetImporter writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qssgassetimporter.html#name
 
@@ -241,8 +250,6 @@ class QSSGAssetImporter(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QSSGAssetImporter::name() const
-    return self.uglySide.call('ritual_ZNK17QSSGAssetImporter4nameEv')
 
   def inputExtensions(self) -> QStringList:
     """
@@ -263,9 +270,13 @@ class QSSGAssetImporter(QObject):
     )
     return QStringList._cuteOwning(address)
 
+  @abstract
   def outputExtension(self) -> str:
     """
-    Calls Qt's 'QString QSSGAssetImporter::outputExtension() const'.
+    Qt's 'QString QSSGAssetImporter::outputExtension() const', an abstract
+    method: a class built on QSSGAssetImporter writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgassetimporter.html#outputExtension
@@ -276,14 +287,14 @@ class QSSGAssetImporter(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QSSGAssetImporter::outputExtension() const
-    return self.uglySide.call(
-        'ritual_ZNK17QSSGAssetImporter15outputExtensionEv',
-    )
 
+  @abstract
   def type(self) -> str:
     """
-    Calls Qt's 'QString QSSGAssetImporter::type() const'.
+    Qt's 'QString QSSGAssetImporter::type() const', an abstract method: a
+    class built on QSSGAssetImporter writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qssgassetimporter.html#type
 
@@ -293,12 +304,14 @@ class QSSGAssetImporter(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QSSGAssetImporter::type() const
-    return self.uglySide.call('ritual_ZNK17QSSGAssetImporter4typeEv')
 
+  @abstract
   def importOptions(self) -> QJsonObject:
     """
-    Calls Qt's 'QJsonObject QSSGAssetImporter::importOptions() const'.
+    Qt's 'QJsonObject QSSGAssetImporter::importOptions() const', an abstract
+    method: a class built on QSSGAssetImporter writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgassetimporter.html#importOptions
@@ -309,16 +322,14 @@ class QSSGAssetImporter(QObject):
     QJsonObject
       A new cute QJsonObject around the copy Qt gave back. Python owns it.
     """
-    #  QJsonObject QSSGAssetImporter::importOptions() const
-    address = self.uglySide.call(
-        'ritual_ZNK17QSSGAssetImporter13importOptionsEv',
-    )
-    from ..QtCore import QJsonObject
-    return QJsonObject._cuteOwning(address)
 
+  @abstract
   def typeDescription(self) -> str:
     """
-    Calls Qt's 'QString QSSGAssetImporter::typeDescription() const'.
+    Qt's 'QString QSSGAssetImporter::typeDescription() const', an abstract
+    method: a class built on QSSGAssetImporter writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgassetimporter.html#typeDescription
@@ -329,10 +340,6 @@ class QSSGAssetImporter(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QSSGAssetImporter::typeDescription() const
-    return self.uglySide.call(
-        'ritual_ZNK17QSSGAssetImporter15typeDescriptionEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,6 +391,7 @@ class QSSGAssetImporter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl, QJsonObject, WAIT['QSSGSceneDesc.Scene'])
+  @abstract
   def import_(
       self,
       url: QUrl,
@@ -391,8 +399,11 @@ class QSSGAssetImporter(QObject):
       scene: QSSGSceneDesc.Scene,
   ) -> str:
     """
-    Calls Qt's 'QString QSSGAssetImporter::import(const QUrl &url, const
-    QJsonObject &options, QSSGSceneDesc::Scene &scene)'.
+    Qt's 'QString QSSGAssetImporter::import(const QUrl &url, const
+    QJsonObject &options, QSSGSceneDesc::Scene &scene)', an abstract method:
+    a class built on QSSGAssetImporter writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qssgassetimporter.html#import
 
@@ -416,28 +427,23 @@ class QSSGAssetImporter(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QSSGAssetImporter::import(const QUrl &url, const QJsonObject
-    #      &options, QSSGSceneDesc::Scene &scene)
-    return self.uglySide.call(
-        'ritual_ZN17QSSGAssetImporter6importERK4QUrlRK11QJsonObjectRN13QSSG'
-        'SceneDesc5SceneE',
-        self._valueOf(url), self._valueOf(options), self._addressOf(scene),
-    )
 
-  @overload(str, QDir, QJsonObject)
   @overload(str, QDir, QJsonObject, int)
   @overload(str, QDir, QJsonObject, NoneType)
+  @abstract
   def import_(
       self,
       sourceFile: str,
       savePath: QDir,
       options: QJsonObject,
-      generatedFiles: Optional[int] = None,
+      generatedFiles: Optional[int],
   ) -> str:
     """
-    Calls Qt's 'QString QSSGAssetImporter::import(const QString &sourceFile,
-    const QDir &savePath, const QJsonObject &options, QStringList
-    *generatedFiles)'.
+    Qt's 'QString QSSGAssetImporter::import(const QString &sourceFile, const
+    QDir &savePath, const QJsonObject &options, QStringList
+    *generatedFiles)', an abstract method: a class built on QSSGAssetImporter
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qssgassetimporter.html#import
 
@@ -457,7 +463,6 @@ class QSSGAssetImporter(QObject):
     generatedFiles : Optional[int]
       The address of a 'QStringList', which no cute class stands for, as a
       number: an int, passed on as it is. None is passed on as no address.
-      May be left out, as in Qt: it is then None.
 
     Returns
     -------
@@ -465,15 +470,6 @@ class QSSGAssetImporter(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QSSGAssetImporter::import(const QString &sourceFile, const
-    #      QDir &savePath, const QJsonObject &options, QStringList
-    #      *generatedFiles)
-    return self.uglySide.call(
-        'ritual_ZN17QSSGAssetImporter6importERK7QStringRK4QDirRK11QJsonObje'
-        'ctP5QListIS0_E',
-        sourceFile, self._valueOf(savePath), self._valueOf(options),
-        generatedFiles,
-    )
 
 
 #  Qt's 'QMap<QString, QSSGAssetImporter *>': the QMap from text to

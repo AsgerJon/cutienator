@@ -68,6 +68,9 @@
     "ritual_get_18QQuickHoverHandler10m_blocking": ["bool", "address"],
     "ritual_set_18QQuickHoverHandler10m_blocking": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN18QQuickHoverHandler16handleEventPointEP13QPointerEventR11QEventPoint": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

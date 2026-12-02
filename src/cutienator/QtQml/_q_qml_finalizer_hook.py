@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -143,18 +143,17 @@ class QQmlFinalizerHook(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def componentFinalized(self) -> None:
     """
-    Calls Qt's 'void QQmlFinalizerHook::componentFinalized()'.
+    Qt's 'void QQmlFinalizerHook::componentFinalized()', an abstract method:
+    a class built on QQmlFinalizerHook writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlfinalizerhook.html#componentFinalized
     """
-    #  void QQmlFinalizerHook::componentFinalized()
-    self._callAs(
-        'QQmlFinalizerHook',
-        'ritual_ZN17QQmlFinalizerHook18componentFinalizedEv',
-    )
 
 
 #  Qt's 'QList<QQmlFinalizerHook *>': the list of QQmlFinalizerHook, which

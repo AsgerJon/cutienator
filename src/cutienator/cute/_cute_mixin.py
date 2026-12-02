@@ -240,11 +240,15 @@ class CuteMixin(BaseObject):
 
     how : str
       What it is: 'number', 'text', 'enum', 'flags', 'address' or
-      'value'.
+      'value'; or 'text reference' or 'number reference' for a 'QString
+      &' or a number by reference, as 'int &', that Qt hands the
+      function to change: the function is given what it holds, and gives
+      back what it is to hold, see '_writeReferences'.
 
     where : str
       Where its cute class or enum is found, as '_findNamed' reads it.
-      Empty for a number and for text.
+      Empty for a number and for text. For a number by reference: its
+      type of C, as 'int'.
 
     handed : Any
       What C++ handed over: the number, the address of Qt's text, the
@@ -266,8 +270,11 @@ class CuteMixin(BaseObject):
     """
     if how == 'number':
       return handed
-    if how == 'text':
+    if how in ('text', 'text reference'):
       return Rituals.takeText(handed)
+    if how == 'number reference':
+      return CuteMixin.__reference_numbers__[where].from_address(
+          handed).value
     wanted = CuteMixin._findNamed(where)
     if how in ('enum', 'flags'):
       return wanted(handed)
@@ -275,6 +282,89 @@ class CuteMixin(BaseObject):
     if found is None or isinstance(found, wanted):
       return found
     return wanted._cuteAnew(handed)
+
+  @staticmethod
+  def _writeReferences(
+      name: str,
+      gives: Tuple[str, str, str],
+      takes: Tuple[Tuple[str, str, str], ...],
+      handed: Tuple[Any, ...],
+      given: Any,
+  ) -> Any:
+    """
+    Writes back what a Python function called by Qt gave for each thing
+    Qt handed it by reference to change, as the text and the place of
+    'QValidator.validate', and gives what is left: what Qt's function
+    gives.
+
+    A function taking such things gives them back after its own result,
+    in the order taken: '(state, text, pos)' for 'validate'. One giving
+    nothing gives them alone, and one of them as it is: 'fixup' gives
+    the text.
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the function, for the message.
+
+    gives : Tuple[str, str, str]
+      What Qt's function gives, as '_handBack' takes it.
+
+    takes : Tuple[Tuple[str, str, str], ...]
+      What Qt's function takes, each as '_cuteOfHanded' reads it.
+
+    handed : Tuple[Any, ...]
+      What C++ handed over, the addresses of the things by reference
+      among it.
+
+    given : Any
+      What the Python function gave back.
+
+    Returns
+    -------
+
+    Any
+      What is left for '_handBack': the result, or None for a function
+      giving nothing.
+
+    Raises
+    ------
+
+    TypeError
+      The function gave back another number of things, or a thing of
+      another type than it was handed.
+    """
+    places = [(index, how, where) for index, (_, how, where) in enumerate(
+        takes) if how in ('text reference', 'number reference')]
+    if not places:
+      return given
+    count = len(places) + (0 if gives[1] == 'nothing' else 1)
+    if count == 1:
+      given = (given,)
+    if not isinstance(given, tuple) or len(given) != count:
+      infoSpec = """'%s' has to give back %d things, %s, as Qt hands it
+      what it may change, but gave %r."""
+      said = ', '.join(['its result'] * (count - len(places)) + [
+          'what it leaves in its argument %d' % (index + 1)
+          for index, _, _ in places])
+      info = infoSpec % (name, count, said, given)
+      raise TypeError(' '.join(info.split()))
+    for (index, how, where), value in zip(places, given[count - len(
+        places):]):
+      if how == 'text reference':
+        Rituals.writeText(handed[index], value)
+        continue
+      kind = CuteMixin.__reference_numbers__[where]
+      wanted = float if kind in (ctypes.c_float, ctypes.c_double) else int
+      if not isinstance(value, wanted) or isinstance(value, bool) and (
+          kind is not ctypes.c_bool):
+        infoSpec = """'%s' has to give back a '%s' for its argument %d,
+        but gave %r."""
+        info = infoSpec % (name, wanted.__name__, index + 1, value)
+        raise TypeError(' '.join(info.split()))
+      kind.from_address(handed[index]).value = value
+    return None if gives[1] == 'nothing' else given[0]
 
   @staticmethod
   def _handBack(name: str, gives: Tuple[str, str, str], given: Any) -> Any:
@@ -367,6 +457,16 @@ class CuteMixin(BaseObject):
   __posted_ritual__ = (
       'ritual_ZN16QCoreApplication16sendPostedEventsEP7QObjecti')
   __deferred_delete__ = 52
+  #  The types of C of the numbers Qt hands a function it calls by
+  #  reference to change, as the 'int &pos' of 'QValidator::validate',
+  #  by the word '__virtual_functions__' names them with.
+  __reference_numbers__ = {
+      'int': ctypes.c_int, 'unsigned int': ctypes.c_uint,
+      'long long': ctypes.c_longlong,
+      'unsigned long long': ctypes.c_ulonglong,
+      'double': ctypes.c_double, 'float': ctypes.c_float,
+      'bool': ctypes.c_bool,
+  }
   #  Whether '_finishDeletes' is set to run as Python ends.
   __finish_noted__: bool = False
   #  In a class whose class of Qt is built on more than one class: for
@@ -888,6 +988,8 @@ class CuteMixin(BaseObject):
             for (_, how, where), one in zip(takes, handed[:-1])
         ]
         given = getattr(cuteSide, name)(*turned)
+        given = CuteMixin._writeReferences(name, gives, takes, handed[:-1],
+                                           given)
         back = CuteMixin._handBack(name, gives, given)
       except BaseException as exception:
         Rituals.keepException(exception)

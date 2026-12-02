@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 
 from ..cute import WAIT
@@ -421,6 +421,7 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
     return self.uglySide.call(ritual)
 
   @overload(QSize, QIcon.Mode, QIcon.State)
+  @abstract
   def filePixmap(
       self,
       size: QSize,
@@ -428,8 +429,10 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
       a2: QIcon.State,
   ) -> QPixmap:
     """
-    Calls Qt's 'QPixmap QAbstractFileIconEngine::filePixmap(const QSize
-    &size, QIcon::Mode mode, QIcon::State a2)'.
+    Qt's 'QPixmap QAbstractFileIconEngine::filePixmap(const QSize &size,
+    QIcon::Mode mode, QIcon::State a2)', an abstract method: a class built on
+    QAbstractFileIconEngine writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractfileiconengine.html#filePixmap
@@ -452,15 +455,6 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
     """
-    #  QPixmap QAbstractFileIconEngine::filePixmap(const QSize &size,
-    #      QIcon::Mode mode, QIcon::State a2)
-    address = self.uglySide.call(
-        'ritual_ZN23QAbstractFileIconEngine10filePixmapERK5QSizeN5QIcon4Mod'
-        'eENS3_5StateE',
-        self._valueOf(size), mode.value, a2.value,
-    )
-    from . import QPixmap
-    return QPixmap._cuteOwning(address)
 
   @staticmethod
   def toSizeList(*__, **_) -> Never:

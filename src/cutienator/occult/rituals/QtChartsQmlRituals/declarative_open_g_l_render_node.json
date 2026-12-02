@@ -235,6 +235,12 @@
     ],
     "ritual_set_27DeclarativeOpenGLRenderNode17m_lastHoverSeries": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN27DeclarativeOpenGLRenderNode13setSeriesDataEbRK5QHashIPK9QXYSeriesP14GLXYSeriesDataE": [
+      "nothing", "address", "bool", "address"
+    ],
+    "ritual_own_ZN27DeclarativeOpenGLRenderNode23takeMouseEventResponsesER5QListI18MouseEventResponseE": [
+      "nothing", "address", "address"
     ]
   }
 }

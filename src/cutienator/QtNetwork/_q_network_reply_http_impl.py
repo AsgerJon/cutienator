@@ -432,11 +432,14 @@ class QNetworkReplyHttpImpl(QNetworkReply):
     """
     #  void QNetworkReplyHttpImpl::sslConfigurationImplementation(
     #      QSslConfiguration &configuration) const
-    self.uglySide.call(
+    ritual = (
         'ritual_ZNK21QNetworkReplyHttpImpl30sslConfigurationImplementationE'
-        'R17QSslConfiguration',
-        self._addressOf(configuration),
-    )
+        'R17QSslConfiguration')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QNetworkReplyHttpImpl30sslConfigurationImplement'
+          'ationER17QSslConfiguration')
+    self.uglySide.call(ritual, self._addressOf(configuration))
 
   def startHttpRequest(self) -> None:
     """

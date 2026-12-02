@@ -17,39 +17,108 @@
 //  A QSvgSymbolLike that Python can take functions over in. Every QSvgSymbolLike
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef bool (*CuteQSvgSymbolLikeCall0)(const void *, int *);
-typedef bool (*CuteQSvgSymbolLikeCall1)(const void *, const QPainter *, const QSvgExtraStates *, int *);
-typedef int (*CuteQSvgSymbolLikeCall2)(const void *, int *);
+typedef void (*CuteQSvgSymbolLikeCall0)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgSymbolLikeCall1)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgSymbolLikeCall2)(const void *, int *);
+typedef const QRectF * (*CuteQSvgSymbolLikeCall3)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgSymbolLikeCall4)(const void *, const QPainter *, const QSvgExtraStates *, int *);
+typedef int (*CuteQSvgSymbolLikeCall5)(const void *, int *);
+typedef const QRectF * (*CuteQSvgSymbolLikeCall6)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgSymbolLikeCall7)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgSymbolLikeCall8)(const void *, QPainter *, QSvgExtraStates *, int *);
 class CuteQSvgSymbolLike : public QSvgSymbolLike {
 public:
   using QSvgSymbolLike::QSvgSymbolLike;
-  void *taken[3] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+    if (!std::strcmp(key, "_ZN8QSvgNode11drawCommandEP8QPainterR15QSvgExtraStates")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
       taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
+      taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates")) {
+      taken[8] = call;
       return true;
     }
     return false;
   }
 
-  //  bool QSvgSymbolLike::requiresGroupRendering() const
-  bool requiresGroupRendering() const override {
+  //  void QSvgSymbolLike::drawCommand(QPainter *a0, QSvgExtraStates &a1)
+  void drawCommand(QPainter *a0, QSvgExtraStates &a1) override {
     if (taken[0]) {
       int handled = 0;
       CuteQSvgSymbolLikeCall0 call = reinterpret_cast<CuteQSvgSymbolLikeCall0>(taken[0]);
+      call(this, a0, &a1, &handled);
+      if (handled) return;
+    }
+    QSvgSymbolLike::drawCommand(a0, a1);
+  }
+
+  //  QRectF QSvgSymbolLike::decoratedInternalBounds(QPainter *p,
+  //      QSvgExtraStates &states) const
+  QRectF decoratedInternalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQSvgSymbolLikeCall1 call = reinterpret_cast<CuteQSvgSymbolLikeCall1>(taken[1]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgSymbolLike::decoratedInternalBounds(p, states);
+  }
+
+  //  bool QSvgSymbolLike::requiresGroupRendering() const
+  bool requiresGroupRendering() const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQSvgSymbolLikeCall2 call = reinterpret_cast<CuteQSvgSymbolLikeCall2>(taken[2]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
     return QSvgSymbolLike::requiresGroupRendering();
+  }
+
+  //  QRectF QSvgStructureNode::internalBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF internalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQSvgSymbolLikeCall3 call = reinterpret_cast<CuteQSvgSymbolLikeCall3>(taken[3]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgStructureNode::internalBounds(p, states);
   }
 
   //  bool QSvgNode::separateFillStroke(const QPainter *a0, const
@@ -57,9 +126,9 @@ public:
   bool separateFillStroke(
       const QPainter *a0,
       const QSvgExtraStates &a1) const override {
-    if (taken[1]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQSvgSymbolLikeCall1 call = reinterpret_cast<CuteQSvgSymbolLikeCall1>(taken[1]);
+      CuteQSvgSymbolLikeCall4 call = reinterpret_cast<CuteQSvgSymbolLikeCall4>(taken[4]);
       bool given = call(this, a0, &a1, &handled);
       if (handled) return given;
     }
@@ -68,13 +137,53 @@ public:
 
   //  Type QSvgNode::type() const
   QSvgNode::Type type() const override {
-    if (taken[2]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQSvgSymbolLikeCall2 call = reinterpret_cast<CuteQSvgSymbolLikeCall2>(taken[2]);
+      CuteQSvgSymbolLikeCall5 call = reinterpret_cast<CuteQSvgSymbolLikeCall5>(taken[5]);
       int given = call(this, &handled);
       if (handled) return static_cast<QSvgNode::Type>(given);
     }
-    return {};
+    return QSvgNode::Type();
+  }
+
+  //  QRectF QSvgNode::internalFastBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF internalFastBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQSvgSymbolLikeCall6 call = reinterpret_cast<CuteQSvgSymbolLikeCall6>(taken[6]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgNode::internalFastBounds(p, states);
+  }
+
+  //  QRectF QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF decoratedBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQSvgSymbolLikeCall7 call = reinterpret_cast<CuteQSvgSymbolLikeCall7>(taken[7]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgNode::decoratedBounds(p, states);
+  }
+
+  //  bool QSvgNode::shouldDrawNode(QPainter *p, QSvgExtraStates &states)
+  //      const
+  bool shouldDrawNode(QPainter *p, QSvgExtraStates &states) const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQSvgSymbolLikeCall8 call = reinterpret_cast<CuteQSvgSymbolLikeCall8>(taken[8]);
+      bool given = call(this, p, &states, &handled);
+      if (handled) return given;
+    }
+    return QSvgNode::shouldDrawNode(p, states);
   }
 };
 
@@ -275,4 +384,30 @@ void ritual_set_14QSvgSymbolLike10m_overflow(
     QSvgSymbolLike *self,
     QSvgSymbolLike::Overflow value) {
   self->m_overflow = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QSvgSymbolLike::drawCommand(QPainter *a0, QSvgExtraStates &a1)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN14QSvgSymbolLike11drawCommandEP8QPainterR15QSvgExtraStates(
+    QSvgSymbolLike *self,
+    QPainter *a0,
+    QSvgExtraStates *a1) {
+  self->QSvgSymbolLike::drawCommand(a0, *a1);
+}
+
+//  QRectF QSvgSymbolLike::decoratedInternalBounds(QPainter *p,
+//      QSvgExtraStates &states) const
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_own_ZNK14QSvgSymbolLike23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates(
+    const QSvgSymbolLike *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  return new QRectF(
+      self->QSvgSymbolLike::decoratedInternalBounds(
+          p,
+          *states));
 }

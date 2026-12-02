@@ -179,6 +179,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_17QTableViewPrivate5spans": ["address", "address"],
-    "ritual_set_17QTableViewPrivate5spans": ["nothing", "address", "address"]
+    "ritual_set_17QTableViewPrivate5spans": ["nothing", "address", "address"],
+    "ritual_ZN17QTableViewPrivateC1Ev": ["address"]
   }
 }

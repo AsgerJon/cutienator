@@ -16,7 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -1805,34 +1805,29 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK26QSGDistanceFieldGlyphCache17renderTypeQualityEv',
     )
 
+  @abstract
   def eightBitFormatIsAlphaSwizzled(self) -> bool:
     """
-    Calls Qt's 'bool
-    QSGDistanceFieldGlyphCache::eightBitFormatIsAlphaSwizzled() const'.
+    Qt's 'bool QSGDistanceFieldGlyphCache::eightBitFormatIsAlphaSwizzled()
+    const', an abstract method: a class built on QSGDistanceFieldGlyphCache
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgdistancefieldglyphcache.html
     """
-    #  bool QSGDistanceFieldGlyphCache::eightBitFormatIsAlphaSwizzled() const
-    return self.uglySide.call(
-        'ritual_ZNK26QSGDistanceFieldGlyphCache29eightBitFormatIsAlphaSwizz'
-        'ledEv',
-    )
 
+  @abstract
   def screenSpaceDerivativesSupported(self) -> bool:
     """
-    Calls Qt's 'bool
-    QSGDistanceFieldGlyphCache::screenSpaceDerivativesSupported() const'.
+    Qt's 'bool QSGDistanceFieldGlyphCache::screenSpaceDerivativesSupported()
+    const', an abstract method: a class built on QSGDistanceFieldGlyphCache
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgdistancefieldglyphcache.html
     """
-    #  bool QSGDistanceFieldGlyphCache::screenSpaceDerivativesSupported()
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK26QSGDistanceFieldGlyphCache31screenSpaceDerivativesSupp'
-        'ortedEv',
-    )
 
   def isActive(self) -> bool:
     """

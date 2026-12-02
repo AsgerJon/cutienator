@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -75,10 +75,9 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   'setCurrentCellFromIndicatorOnEmptyCell', 'setCurrentCellFromIndicator',
   'extendedGeometry', 'supportsIndicatorOrientation', 'itemInfo', 'layout',
   'gridLayout', 'widget', 'setInsertMode', 'hideIndicator', 'showIndicator'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's
-  qdesigner_internal::QLayoutSupport that Python can read are attributes, 4
-  in all: 'm_formWindow', 'm_helper', 'm_currentIndex',
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's qdesigner_internal::QLayoutSupport that Python can read are
+  attributes, 4 in all: 'm_formWindow', 'm_helper', 'm_currentIndex',
   'm_currentInsertMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -102,9 +101,7 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   What has no ritual
   ------------------
 
-  3 of the 38 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 38 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -121,7 +118,7 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's qdesigner_internal::QLayoutSupport that has no cute
-    function yet, '__init__', 'setCurrentCell', holds a function that raises
+    function yet, 'setCurrentCell', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -823,10 +820,13 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     return QList[QWidget]._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def extendedGeometry(self, index: int) -> QRect:
     """
-    Calls Qt's 'QRect
-    qdesigner_internal::QLayoutSupport::extendedGeometry(int index) const'.
+    Qt's 'QRect qdesigner_internal::QLayoutSupport::extendedGeometry(int
+    index) const', an abstract method: a class built on QLayoutSupport writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qlayoutsupport.html
@@ -843,24 +843,19 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect qdesigner_internal::QLayoutSupport::extendedGeometry(int index)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal14QLayoutSupport16extendedGeometryEi',
-        index,
-    )
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
   @overload(Qt.Orientation)
+  @abstract
   def supportsIndicatorOrientation(
       self,
       indicatorOrientation: Qt.Orientation,
   ) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     qdesigner_internal::QLayoutSupport::supportsIndicatorOrientation(Qt::
-    Orientation indicatorOrientation) const'.
+    Orientation indicatorOrientation) const', an abstract method: a class
+    built on QLayoutSupport writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qlayoutsupport.html
@@ -871,13 +866,6 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     indicatorOrientation : Qt.Orientation
       Passed on as its number.
     """
-    #  bool qdesigner_internal::QLayoutSupport::supportsIndicatorOrientation(
-    #      Qt::Orientation indicatorOrientation) const
-    return self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal14QLayoutSupport28supportsIndicatorO'
-        'rientationEN2Qt11OrientationE',
-        indicatorOrientation.value,
-    )
 
   @overload(int)
   def itemInfo(self, index: int) -> QRect:
@@ -1050,10 +1038,14 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     )
 
   @overload(int)
+  @abstract
   def setCurrentCellFromIndicatorOnEmptyCell(self, index: int) -> None:
     """
-    Calls Qt's 'void qdesigner_internal::QLayoutSupport::
-    setCurrentCellFromIndicatorOnEmptyCell(int index)'.
+    Qt's 'void qdesigner_internal::QLayoutSupport::
+    setCurrentCellFromIndicatorOnEmptyCell(int index)', an abstract method: a
+    class built on QLayoutSupport writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qlayoutsupport.html
@@ -1064,15 +1056,9 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     index : int
       Passed on as it is.
     """
-    #  void qdesigner_internal::QLayoutSupport::
-    #      setCurrentCellFromIndicatorOnEmptyCell(int index)
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal14QLayoutSupport38setCurrentCellFromI'
-        'ndicatorOnEmptyCellEi',
-        index,
-    )
 
   @overload(Qt.Orientation, int, int)
+  @abstract
   def setCurrentCellFromIndicator(
       self,
       indicatorOrientation: Qt.Orientation,
@@ -1080,9 +1066,12 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
       increment: int,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     qdesigner_internal::QLayoutSupport::setCurrentCellFromIndicator(Qt::
-    Orientation indicatorOrientation, int index, int increment)'.
+    Orientation indicatorOrientation, int index, int increment)', an abstract
+    method: a class built on QLayoutSupport writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qlayoutsupport.html
@@ -1099,13 +1088,6 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     increment : int
       Passed on as it is.
     """
-    #  void qdesigner_internal::QLayoutSupport::setCurrentCellFromIndicator(
-    #      Qt::Orientation indicatorOrientation, int index, int increment)
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal14QLayoutSupport27setCurrentCellFromI'
-        'ndicatorEN2Qt11OrientationEii',
-        indicatorOrientation.value, index, increment,
-    )
 
   @overload(QDesignerLayoutDecorationExtension.InsertMode)
   def setInsertMode(
@@ -1144,23 +1126,100 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      QDesignerFormWindowInterface, QWidget,
+      WAIT['qdesigner_internal.LayoutHelper'],
+  )
+  @overload(QDesignerFormWindowInterface, QWidget, NoneType)
+  @overload(
+      QDesignerFormWindowInterface, NoneType,
+      WAIT['qdesigner_internal.LayoutHelper'],
+  )
+  @overload(QDesignerFormWindowInterface, NoneType, NoneType)
+  @overload(NoneType, QWidget, WAIT['qdesigner_internal.LayoutHelper'])
+  @overload(NoneType, QWidget, NoneType)
+  @overload(NoneType, NoneType, WAIT['qdesigner_internal.LayoutHelper'])
+  @overload(NoneType, NoneType, NoneType)
+  @overload(
+      QDesignerFormWindowInterface, QWidget,
+      WAIT['qdesigner_internal.LayoutHelper'], QObject,
+  )
+  @overload(
+      QDesignerFormWindowInterface, QWidget,
+      WAIT['qdesigner_internal.LayoutHelper'], NoneType,
+  )
+  @overload(QDesignerFormWindowInterface, QWidget, NoneType, QObject)
+  @overload(QDesignerFormWindowInterface, QWidget, NoneType, NoneType)
+  @overload(
+      QDesignerFormWindowInterface, NoneType,
+      WAIT['qdesigner_internal.LayoutHelper'], QObject,
+  )
+  @overload(
+      QDesignerFormWindowInterface, NoneType,
+      WAIT['qdesigner_internal.LayoutHelper'], NoneType,
+  )
+  @overload(QDesignerFormWindowInterface, NoneType, NoneType, QObject)
+  @overload(QDesignerFormWindowInterface, NoneType, NoneType, NoneType)
+  @overload(
+      NoneType, QWidget, WAIT['qdesigner_internal.LayoutHelper'], QObject,
+  )
+  @overload(
+      NoneType, QWidget, WAIT['qdesigner_internal.LayoutHelper'], NoneType,
+  )
+  @overload(NoneType, QWidget, NoneType, QObject)
+  @overload(NoneType, QWidget, NoneType, NoneType)
+  @overload(
+      NoneType, NoneType, WAIT['qdesigner_internal.LayoutHelper'], QObject,
+  )
+  @overload(
+      NoneType, NoneType, WAIT['qdesigner_internal.LayoutHelper'], NoneType,
+  )
+  @overload(NoneType, NoneType, NoneType, QObject)
+  @overload(NoneType, NoneType, NoneType, NoneType)
+  def __init__(
+      self,
+      formWindow: Optional[QDesignerFormWindowInterface],
+      widget: Optional[QWidget],
+      helper: Optional[qdesigner_internal.LayoutHelper],
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'qdesigner_internal::QLayoutSupport::QLayoutSupport(
+    Notes what was given, for Qt's
+    'qdesigner_internal::QLayoutSupport::QLayoutSupport(
     QDesignerFormWindowInterface *formWindow, QWidget *widget, LayoutHelper
-    *helper, QObject *parent)': the class is abstract, so C++ cannot make
-    one, and the C++ class of ours does not fill in every function it leaves
-    open.
+    *helper, QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qlayoutsupport.html
+
+    Parameters
+    ----------
+
+    formWindow : Optional[QDesignerFormWindowInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    helper : Optional[qdesigner_internal.LayoutHelper]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'qdesigner_internal.QLayoutSupport.__init__' has no cute function "
-        "yet. Qt's "
-        "'qdesigner_internal::QLayoutSupport::QLayoutSupport(QDesignerFormWi"
-        "ndowInterface *formWindow, QWidget *widget, LayoutHelper *helper, "
-        "QObject *parent)': the class is abstract, so C++ cannot make one, "
-        "and the C++ class of ours does not fill in every function it "
-        "leaves open.")
+    #  qdesigner_internal::QLayoutSupport::QLayoutSupport(
+    #      QDesignerFormWindowInterface *formWindow, QWidget *widget,
+    #      LayoutHelper *helper, QObject *parent)
+    self._noteCreation(QLayoutSupport, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal14QLayoutSupportC1EP28QDesignerFormWi'
+        'ndowInterfaceP7QWidgetPNS_12LayoutHelperEP7QObject',
+        self._addressOf(formWindow), self._addressOf(widget),
+        self._addressOf(helper), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

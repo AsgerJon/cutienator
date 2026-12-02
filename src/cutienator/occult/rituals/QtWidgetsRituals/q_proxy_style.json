@@ -158,6 +158,9 @@
     ],
     "ritual_own_ZN11QProxyStyle5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_own_ZN11QProxyStyle6polishER8QPalette": [
+      "nothing", "address", "address"
     ]
   }
 }

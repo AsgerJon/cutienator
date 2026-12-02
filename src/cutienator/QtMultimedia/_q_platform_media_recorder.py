@@ -14,15 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QMediaRecorder
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QIODevice, QUrl
   from . import QMediaEncoderSettings, QMediaMetaData
@@ -55,24 +56,16 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
   'actualLocation', 'clearActualLocation', 'clearError', 'outputDevice',
   'setOutputDevice', 'updateAutoStop', 'stateChanged', 'durationChanged',
   'actualLocationChanged', 'updateError', 'metaDataChanged', 'mediaRecorder',
-  'findActualLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QPlatformMediaRecorder that Python can read are attributes, 5 in all: 'q',
-  'm_actualLocation', 'm_outputLocation', 'm_duration', 'm_state'; see the
-  section 'NAMESPACE'.
+  'findActualLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QPlatformMediaRecorder that Python can read are
+  attributes, 5 in all: 'q', 'm_actualLocation', 'm_outputLocation',
+  'm_duration', 'm_state'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPlatformMediaRecorder::~QPlatformMediaRecorder()': the destructor:
     Python never removes a C++ QPlatformMediaRecorder.
-
-  What has no ritual
-  ------------------
-
-  1 of the 28 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -85,9 +78,6 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPlatformMediaRecorder.
-  - Each name of Qt's QPlatformMediaRecorder that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,16 +98,6 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QPlatformMediaRecorder'
 
   #  The functions Qt calls itself that QPlatformMediaRecorder is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'record': (
-          'void QPlatformMediaRecorder::record(QMediaEncoderSettings &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QPlatformMediaRecorder is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -133,6 +113,13 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
           ('_ZNK22QPlatformMediaRecorder5stateEv',
            ('int', 'enum', 'QtMultimedia:QMediaRecorder.RecorderState'),
            ()),
+      ),
+      'record': (
+          ('_ZN22QPlatformMediaRecorder6recordER21QMediaEncoderSettings',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtMultimedia:QMediaEncoderSettings'),
+           )),
       ),
       'pause': (
           ('_ZN22QPlatformMediaRecorder5pauseEv',
@@ -264,10 +251,13 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QUrl)
+  @abstract
   def isLocationWritable(self, location: QUrl) -> bool:
     """
-    Calls Qt's 'bool QPlatformMediaRecorder::isLocationWritable(const QUrl
-    &location) const'.
+    Qt's 'bool QPlatformMediaRecorder::isLocationWritable(const QUrl
+    &location) const', an abstract method: a class built on
+    QPlatformMediaRecorder writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediarecorder.html#isLocationWritable
@@ -278,12 +268,6 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
     location : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
-    #  bool QPlatformMediaRecorder::isLocationWritable(const QUrl &location)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK22QPlatformMediaRecorder18isLocationWritableERK4QUrl',
-        self._valueOf(location),
-    )
 
   def state(self) -> QMediaRecorder.RecorderState:
     """
@@ -625,18 +609,29 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QMediaRecorder)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QMediaRecorder]) -> None:
     """
-    Qt's 'QPlatformMediaRecorder::QPlatformMediaRecorder(QMediaRecorder
-    *parent)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QPlatformMediaRecorder::QPlatformMediaRecorder(QMediaRecorder *parent)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmediarecorder.html#QPlatformMediaRecorder
+
+    Parameters
+    ----------
+
+    parent : Optional[QMediaRecorder]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QPlatformMediaRecorder.__init__' has no cute function yet. Qt's "
-        "'QPlatformMediaRecorder::QPlatformMediaRecorder(QMediaRecorder "
-        "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+    #  QPlatformMediaRecorder::QPlatformMediaRecorder(QMediaRecorder *parent)
+    self._noteCreation(QPlatformMediaRecorder, lambda: Rituals.call(
+        'ritual_ZN22QPlatformMediaRecorderC1EP14QMediaRecorder',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -659,10 +654,13 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QMediaEncoderSettings)
+  @abstract
   def record(self, settings: QMediaEncoderSettings) -> None:
     """
-    Calls Qt's 'void QPlatformMediaRecorder::record(QMediaEncoderSettings
-    &settings)'.
+    Qt's 'void QPlatformMediaRecorder::record(QMediaEncoderSettings
+    &settings)', an abstract method: a class built on QPlatformMediaRecorder
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmediarecorder.html#record
 
@@ -673,11 +671,6 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QPlatformMediaRecorder::record(QMediaEncoderSettings &settings)
-    self.uglySide.call(
-        'ritual_ZN22QPlatformMediaRecorder6recordER21QMediaEncoderSettings',
-        self._addressOf(settings),
-    )
 
   def pause(self) -> None:
     """
@@ -703,14 +696,16 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN22QPlatformMediaRecorder6resumeEv'
     self.uglySide.call(ritual)
 
+  @abstract
   def stop(self) -> None:
     """
-    Calls Qt's 'void QPlatformMediaRecorder::stop()'.
+    Qt's 'void QPlatformMediaRecorder::stop()', an abstract method: a class
+    built on QPlatformMediaRecorder writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmediarecorder.html#stop
     """
-    #  void QPlatformMediaRecorder::stop()
-    self.uglySide.call('ritual_ZN22QPlatformMediaRecorder4stopEv')
 
   def clearActualLocation(self) -> None:
     """

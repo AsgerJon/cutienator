@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -375,10 +375,13 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def nativeContext(self) -> Optional[int]:
     """
-    Calls Qt's 'GLXContext QNativeInterface::QGLXContext::nativeContext()
-    const'.
+    Qt's 'GLXContext QNativeInterface::QGLXContext::nativeContext() const',
+    an abstract method: a class built on QGLXContext writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qglxcontext.html#nativeContext
@@ -390,10 +393,6 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'GLXContext', as a number; None when Qt
       gave back no address.
     """
-    #  GLXContext QNativeInterface::QGLXContext::nativeContext() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface11QGLXContext13nativeContextEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

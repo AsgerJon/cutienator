@@ -2706,6 +2706,11 @@ class QObjectPrivate(QObjectData):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QObjectPrivate'
 
+  #  A C++ QObjectPrivate Python makes is of a C++ class of ours, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QObjectPrivate'
+
   #  The functions Qt calls itself that QObjectPrivate is the first to
   #  declare and that cannot be handed to Python yet, each as Qt declares it.
   #  A class of a program that writes one of them anew is refused, since Qt
@@ -2714,8 +2719,19 @@ class QObjectPrivate(QObjectData):
       'flagsForDumping': (
           'std::string QObjectPrivate::flagsForDumping() const',
       ),
+  }
+
+  #  The functions Qt calls itself that QObjectPrivate is the first to
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'writeToDebugStream': (
-          'void QObjectPrivate::writeToDebugStream(QDebug &) const',
+          ('_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QDebug'),
+           )),
       ),
   }
 
@@ -3226,11 +3242,10 @@ class QObjectPrivate(QObjectData):
       change: the change is seen in the object.
     """
     #  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
-    self._callAs(
-        'QObjectPrivate',
-        'ritual_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug',
-        self._addressOf(dbg),
-    )
+    ritual = 'ritual_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug'
+    self._callAs('QObjectPrivate', ritual, self._addressOf(dbg))
 
   @overload(QMetaProperty)
   def getPropertyAdaptorSlotObject(

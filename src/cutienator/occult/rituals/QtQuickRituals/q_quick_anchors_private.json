@@ -261,6 +261,10 @@
     ],
     "ritual_set_20QQuickAnchorsPrivate22updatingVerticalAnchor": [
       "nothing", "address", "signed char"
+    ],
+    "ritual_ZN20QQuickAnchorsPrivateC1EP10QQuickItem": ["address", "address"],
+    "ritual_own_ZN20QQuickAnchorsPrivate19itemGeometryChangedEP10QQuickItem20QQuickGeometryChangeRK6QRectF": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

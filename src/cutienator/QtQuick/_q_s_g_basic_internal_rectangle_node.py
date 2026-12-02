@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -1102,27 +1102,29 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
       ritual = 'ritual_own_ZN29QSGBasicInternalRectangleNode6updateEv'
     self.uglySide.call(ritual)
 
+  @abstract
   def updateMaterialAntialiasing(self) -> None:
     """
-    Calls Qt's 'void
-    QSGBasicInternalRectangleNode::updateMaterialAntialiasing()'.
+    Qt's 'void QSGBasicInternalRectangleNode::updateMaterialAntialiasing()',
+    an abstract method: a class built on QSGBasicInternalRectangleNode writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgbasicinternalrectanglenode.html
     """
-    #  void QSGBasicInternalRectangleNode::updateMaterialAntialiasing()
-    self.uglySide.call(
-        'ritual_ZN29QSGBasicInternalRectangleNode26updateMaterialAntialiasi'
-        'ngEv',
-    )
 
   @overload(int)
   @overload(NoneType)
+  @abstract
   def updateMaterialBlending(self, state: Optional[int]) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QSGBasicInternalRectangleNode::updateMaterialBlending(QSGNode::DirtyState
-    *state)'.
+    *state)', an abstract method: a class built on
+    QSGBasicInternalRectangleNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgbasicinternalrectanglenode.html
@@ -1135,13 +1137,6 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
       as a number: an int, passed on as it is. None is passed on as no
       address.
     """
-    #  void QSGBasicInternalRectangleNode::updateMaterialBlending(QSGNode::
-    #      DirtyState *state)
-    self.uglySide.call(
-        'ritual_ZN29QSGBasicInternalRectangleNode22updateMaterialBlendingEP'
-        '6QFlagsIN7QSGNode13DirtyStateBitEE',
-        state,
-    )
 
   def updateGeometry(self) -> None:
     """

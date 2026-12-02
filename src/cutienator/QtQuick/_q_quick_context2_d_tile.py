@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -243,9 +243,13 @@ class QQuickContext2DTile(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRect)
+  @abstract
   def setRect(self, r: QRect) -> None:
     """
-    Calls Qt's 'void QQuickContext2DTile::setRect(const QRect &r)'.
+    Qt's 'void QQuickContext2DTile::setRect(const QRect &r)', an abstract
+    method: a class built on QQuickContext2DTile writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickcontext2dtile.html#setRect
 
@@ -255,10 +259,6 @@ class QQuickContext2DTile(CuteMixin, metaclass=MetaCute):
     r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
-    #  void QQuickContext2DTile::setRect(const QRect &r)
-    self.uglySide.call(
-        'ritual_ZN19QQuickContext2DTile7setRectERK5QRect', self._valueOf(r),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

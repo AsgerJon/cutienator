@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
@@ -245,9 +245,12 @@ class QAbstractAxis(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def type(self) -> AxisType:
     """
-    Calls Qt's 'AxisType QAbstractAxis::type() const'.
+    Qt's 'AxisType QAbstractAxis::type() const', an abstract method: a class
+    built on QAbstractAxis writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractaxis.html#type
 
@@ -258,10 +261,6 @@ class QAbstractAxis(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'AxisType(number)' gives.
     """
-    #  AxisType QAbstractAxis::type() const
-    return QAbstractAxis.AxisType(self.uglySide.call(
-        'ritual_ZNK13QAbstractAxis4typeEv',
-    ))
 
   def isVisible(self) -> bool:
     """

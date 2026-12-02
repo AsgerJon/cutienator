@@ -148,6 +148,12 @@
     ],
     "ritual_set_15QSvgStrokeStyle17m_vectorEffectSet": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_own_ZN15QSvgStrokeStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN15QSvgStrokeStyle6revertEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

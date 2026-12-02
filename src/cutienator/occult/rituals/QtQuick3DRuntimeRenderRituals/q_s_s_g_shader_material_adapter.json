@@ -193,6 +193,15 @@
     "ritual_own_ZN25QSSGShaderMaterialAdapter19usesSharedVariablesEv": [
       "bool", "address"
     ],
-    "ritual_ZN25QSSGShaderMaterialAdapterC1Ev": ["address"]
+    "ritual_ZN25QSSGShaderMaterialAdapterC1Ev": ["address"],
+    "ritual_own_ZN25QSSGShaderMaterialAdapter19customShaderSnippetEN15QSSGShaderCache10ShaderTypeER24QSSGShaderLibraryManagerb": [
+      "address", "address", "int", "address", "bool"
+    ],
+    "ritual_own_ZN25QSSGShaderMaterialAdapter23hasCustomShaderFunctionEN15QSSGShaderCache10ShaderTypeERK10QByteArrayR24QSSGShaderLibraryManager": [
+      "bool", "address", "int", "address", "address"
+    ],
+    "ritual_own_ZN25QSSGShaderMaterialAdapter25setCustomPropertyUniformsEPcR21QSSGRhiShaderPipelineRK26QSSGRenderContextInterface": [
+      "nothing", "address", "address", "address", "address"
+    ]
   }
 }

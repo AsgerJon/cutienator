@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -163,29 +163,36 @@ class QGeoShapePrivate(QSharedData):
         'ritual_get_16QGeoShapePrivate4type',
     ))
 
+  @abstract
   def isValid(self) -> bool:
     """
-    Calls Qt's 'bool QGeoShapePrivate::isValid() const'.
+    Qt's 'bool QGeoShapePrivate::isValid() const', an abstract method: a
+    class built on QGeoShapePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoshapeprivate.html#isValid
     """
-    #  bool QGeoShapePrivate::isValid() const
-    return self.uglySide.call('ritual_ZNK16QGeoShapePrivate7isValidEv')
 
+  @abstract
   def isEmpty(self) -> bool:
     """
-    Calls Qt's 'bool QGeoShapePrivate::isEmpty() const'.
+    Qt's 'bool QGeoShapePrivate::isEmpty() const', an abstract method: a
+    class built on QGeoShapePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoshapeprivate.html#isEmpty
     """
-    #  bool QGeoShapePrivate::isEmpty() const
-    return self.uglySide.call('ritual_ZNK16QGeoShapePrivate7isEmptyEv')
 
   @overload(QGeoCoordinate)
+  @abstract
   def contains(self, coordinate: QGeoCoordinate) -> bool:
     """
-    Calls Qt's 'bool QGeoShapePrivate::contains(const QGeoCoordinate
-    &coordinate) const'.
+    Qt's 'bool QGeoShapePrivate::contains(const QGeoCoordinate &coordinate)
+    const', an abstract method: a class built on QGeoShapePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoshapeprivate.html#contains
 
@@ -196,16 +203,14 @@ class QGeoShapePrivate(QSharedData):
       Passed on as a value: Qt reads the C++ QGeoCoordinate, which stays
       Python's own.
     """
-    #  bool QGeoShapePrivate::contains(const QGeoCoordinate &coordinate)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK16QGeoShapePrivate8containsERK14QGeoCoordinate',
-        self._valueOf(coordinate),
-    )
 
+  @abstract
   def center(self) -> QGeoCoordinate:
     """
-    Calls Qt's 'QGeoCoordinate QGeoShapePrivate::center() const'.
+    Qt's 'QGeoCoordinate QGeoShapePrivate::center() const', an abstract
+    method: a class built on QGeoShapePrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoshapeprivate.html#center
 
@@ -215,15 +220,14 @@ class QGeoShapePrivate(QSharedData):
     QGeoCoordinate
       A new cute QGeoCoordinate around the copy Qt gave back. Python owns it.
     """
-    #  QGeoCoordinate QGeoShapePrivate::center() const
-    address = self.uglySide.call('ritual_ZNK16QGeoShapePrivate6centerEv')
-    from . import QGeoCoordinate
-    return QGeoCoordinate._cuteOwning(address)
 
+  @abstract
   def boundingGeoRectangle(self) -> QGeoRectangle:
     """
-    Calls Qt's 'QGeoRectangle QGeoShapePrivate::boundingGeoRectangle()
-    const'.
+    Qt's 'QGeoRectangle QGeoShapePrivate::boundingGeoRectangle() const', an
+    abstract method: a class built on QGeoShapePrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoshapeprivate.html#boundingGeoRectangle
@@ -234,16 +238,14 @@ class QGeoShapePrivate(QSharedData):
     QGeoRectangle
       A new cute QGeoRectangle around the copy Qt gave back. Python owns it.
     """
-    #  QGeoRectangle QGeoShapePrivate::boundingGeoRectangle() const
-    address = self.uglySide.call(
-        'ritual_ZNK16QGeoShapePrivate20boundingGeoRectangleEv',
-    )
-    from . import QGeoRectangle
-    return QGeoRectangle._cuteOwning(address)
 
+  @abstract
   def clone(self) -> Optional[QGeoShapePrivate]:
     """
-    Calls Qt's 'QGeoShapePrivate *QGeoShapePrivate::clone() const'.
+    Qt's 'QGeoShapePrivate *QGeoShapePrivate::clone() const', an abstract
+    method: a class built on QGeoShapePrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoshapeprivate.html#clone
 
@@ -254,14 +256,15 @@ class QGeoShapePrivate(QSharedData):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QGeoShapePrivate *QGeoShapePrivate::clone() const
-    address = self.uglySide.call('ritual_ZNK16QGeoShapePrivate5cloneEv')
-    return QGeoShapePrivate._cuteAt(address)
 
   @overload(int)
+  @abstract
   def hash(self, seed: int) -> int:
     """
-    Calls Qt's 'size_t QGeoShapePrivate::hash(size_t seed) const'.
+    Qt's 'size_t QGeoShapePrivate::hash(size_t seed) const', an abstract
+    method: a class built on QGeoShapePrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoshapeprivate.html#hash
 
@@ -271,8 +274,6 @@ class QGeoShapePrivate(QSharedData):
     seed : int
       Passed on as it is.
     """
-    #  size_t QGeoShapePrivate::hash(size_t seed) const
-    return self.uglySide.call('ritual_ZNK16QGeoShapePrivate4hashEm', seed)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

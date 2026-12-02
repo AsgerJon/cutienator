@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -1352,14 +1352,16 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
+  @abstract
   def updateNormalizedTextureSubRect(
       self,
       supportsAtlasTextures: bool,
   ) -> QRectF:
     """
-    Calls Qt's 'QRectF
-    QSGShaderEffectNode::updateNormalizedTextureSubRect(bool
-    supportsAtlasTextures)'.
+    Qt's 'QRectF QSGShaderEffectNode::updateNormalizedTextureSubRect(bool
+    supportsAtlasTextures)', an abstract method: a class built on
+    QSGShaderEffectNode writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgshadereffectnode.html
@@ -1376,20 +1378,16 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
-    #  QRectF QSGShaderEffectNode::updateNormalizedTextureSubRect(bool
-    #      supportsAtlasTextures)
-    address = self.uglySide.call(
-        'ritual_ZN19QSGShaderEffectNode30updateNormalizedTextureSubRectEb',
-        supportsAtlasTextures,
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
 
   @overload(SyncData)
   @overload(NoneType)
+  @abstract
   def syncMaterial(self, syncData: Optional[SyncData]) -> None:
     """
-    Calls Qt's 'void QSGShaderEffectNode::syncMaterial(SyncData *syncData)'.
+    Qt's 'void QSGShaderEffectNode::syncMaterial(SyncData *syncData)', an
+    abstract method: a class built on QSGShaderEffectNode writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgshadereffectnode.html#syncMaterial
@@ -1401,11 +1399,6 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGShaderEffectNode::syncMaterial(SyncData *syncData)
-    self.uglySide.call(
-        'ritual_ZN19QSGShaderEffectNode12syncMaterialEPNS_8SyncDataE',
-        self._addressOf(syncData),
-    )
 
   @overload(QSGNodeVisitorEx)
   @overload(NoneType)

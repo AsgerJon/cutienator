@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -93,17 +93,17 @@ class QMediaInputEncoderInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def canPushFrame(self) -> bool:
     """
-    Calls Qt's 'bool QMediaInputEncoderInterface::canPushFrame() const'.
+    Qt's 'bool QMediaInputEncoderInterface::canPushFrame() const', an
+    abstract method: a class built on QMediaInputEncoderInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmediainputencoderinterface.html#canPushFrame
     """
-    #  bool QMediaInputEncoderInterface::canPushFrame() const
-    return self.uglySide.call(
-        'ritual_ZNK27QMediaInputEncoderInterface12canPushFrameEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

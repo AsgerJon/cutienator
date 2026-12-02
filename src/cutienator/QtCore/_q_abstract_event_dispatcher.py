@@ -11,7 +11,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -1029,11 +1029,14 @@ class QAbstractEventDispatcher(QObject):
     return QAbstractEventDispatcherPrivate._cuteAt(address)
 
   @overload(QEventLoop.ProcessEventsFlags)
+  @abstract
   def processEvents(self, flags: QEventLoop.ProcessEventsFlags) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     QAbstractEventDispatcher::processEvents(QEventLoop::ProcessEventsFlags
-    flags)'.
+    flags)', an abstract method: a class built on QAbstractEventDispatcher
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#processEvents
@@ -1044,24 +1047,20 @@ class QAbstractEventDispatcher(QObject):
     flags : QEventLoop.ProcessEventsFlags
       Passed on as its number.
     """
-    #  bool QAbstractEventDispatcher::processEvents(QEventLoop::
-    #      ProcessEventsFlags flags)
-    return self.uglySide.call(
-        'ritual_ZN24QAbstractEventDispatcher13processEventsE6QFlagsIN10QEve'
-        'ntLoop17ProcessEventsFlagEE',
-        flags.value,
-    )
 
   @overload(QSocketNotifier)
   @overload(NoneType)
+  @abstract
   def registerSocketNotifier(
       self,
       notifier: Optional[QSocketNotifier],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QAbstractEventDispatcher::registerSocketNotifier(QSocketNotifier
-    *notifier)'.
+    *notifier)', an abstract method: a class built on
+    QAbstractEventDispatcher writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html
@@ -1073,24 +1072,20 @@ class QAbstractEventDispatcher(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstractEventDispatcher::registerSocketNotifier(QSocketNotifier
-    #      *notifier)
-    self.uglySide.call(
-        'ritual_ZN24QAbstractEventDispatcher22registerSocketNotifierEP15QSo'
-        'cketNotifier',
-        self._addressOf(notifier),
-    )
 
   @overload(QSocketNotifier)
   @overload(NoneType)
+  @abstract
   def unregisterSocketNotifier(
       self,
       notifier: Optional[QSocketNotifier],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QAbstractEventDispatcher::unregisterSocketNotifier(QSocketNotifier
-    *notifier)'.
+    *notifier)', an abstract method: a class built on
+    QAbstractEventDispatcher writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html
@@ -1102,14 +1097,6 @@ class QAbstractEventDispatcher(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void
-    #      QAbstractEventDispatcher::unregisterSocketNotifier(QSocketNotifier
-    #      *notifier)
-    self.uglySide.call(
-        'ritual_ZN24QAbstractEventDispatcher24unregisterSocketNotifierEP15Q'
-        'SocketNotifier',
-        self._addressOf(notifier),
-    )
 
   @overload(int, Qt.TimerType, QObject)
   @overload(int, Qt.TimerType, NoneType)
@@ -1158,6 +1145,7 @@ class QAbstractEventDispatcher(QObject):
 
   @overload(int, int, Qt.TimerType, QObject)
   @overload(int, int, Qt.TimerType, NoneType)
+  @abstract
   def registerTimer(
       self,
       timerId: int,
@@ -1166,8 +1154,11 @@ class QAbstractEventDispatcher(QObject):
       object: Optional[QObject],
   ) -> None:
     """
-    Calls Qt's 'void QAbstractEventDispatcher::registerTimer(int timerId,
-    qint64 interval, Qt::TimerType timerType, QObject *object)'.
+    Qt's 'void QAbstractEventDispatcher::registerTimer(int timerId, qint64
+    interval, Qt::TimerType timerType, QObject *object)', an abstract method:
+    a class built on QAbstractEventDispatcher writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#registerTimer
@@ -1188,14 +1179,6 @@ class QAbstractEventDispatcher(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstractEventDispatcher::registerTimer(int timerId, qint64
-    #      interval, Qt::TimerType timerType, QObject *object)
-    self.uglySide.call(
-        'ritual_ZN24QAbstractEventDispatcher13registerTimerEixN2Qt9TimerTyp'
-        'eEP7QObject',
-        timerId, interval, timerType.value, self._addressOf(object,
-        'QObject'),
-    )
 
   @overload(Qt.TimerId, int, Qt.TimerType, QObject)
   @overload(Qt.TimerId, int, Qt.TimerType, NoneType)
@@ -1241,9 +1224,13 @@ class QAbstractEventDispatcher(QObject):
     )
 
   @overload(int)
+  @abstract
   def unregisterTimer(self, timerId: int) -> bool:
     """
-    Calls Qt's 'bool QAbstractEventDispatcher::unregisterTimer(int timerId)'.
+    Qt's 'bool QAbstractEventDispatcher::unregisterTimer(int timerId)', an
+    abstract method: a class built on QAbstractEventDispatcher writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#unregisterTimer
@@ -1254,10 +1241,6 @@ class QAbstractEventDispatcher(QObject):
     timerId : int
       Passed on as it is.
     """
-    #  bool QAbstractEventDispatcher::unregisterTimer(int timerId)
-    return self.uglySide.call(
-        'ritual_ZN24QAbstractEventDispatcher15unregisterTimerEi', timerId,
-    )
 
   @overload(Qt.TimerId)
   def unregisterTimer(self, timerId: Qt.TimerId) -> bool:
@@ -1282,10 +1265,13 @@ class QAbstractEventDispatcher(QObject):
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def unregisterTimers(self, object: Optional[QObject]) -> bool:
     """
-    Calls Qt's 'bool QAbstractEventDispatcher::unregisterTimers(QObject
-    *object)'.
+    Qt's 'bool QAbstractEventDispatcher::unregisterTimers(QObject *object)',
+    an abstract method: a class built on QAbstractEventDispatcher writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#unregisterTimers
@@ -1297,16 +1283,15 @@ class QAbstractEventDispatcher(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QAbstractEventDispatcher::unregisterTimers(QObject *object)
-    return self.uglySide.call(
-        'ritual_ZN24QAbstractEventDispatcher16unregisterTimersEP7QObject',
-        self._addressOf(object, 'QObject'),
-    )
 
   @overload(int)
+  @abstract
   def remainingTime(self, timerId: int) -> int:
     """
-    Calls Qt's 'int QAbstractEventDispatcher::remainingTime(int timerId)'.
+    Qt's 'int QAbstractEventDispatcher::remainingTime(int timerId)', an
+    abstract method: a class built on QAbstractEventDispatcher writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#remainingTime
@@ -1317,10 +1302,6 @@ class QAbstractEventDispatcher(QObject):
     timerId : int
       Passed on as it is.
     """
-    #  int QAbstractEventDispatcher::remainingTime(int timerId)
-    return self.uglySide.call(
-        'ritual_ZN24QAbstractEventDispatcher13remainingTimeEi', timerId,
-    )
 
   @overload(Qt.TimerId)
   def remainingTime(self, timerId: Qt.TimerId) -> int:
@@ -1351,25 +1332,29 @@ class QAbstractEventDispatcher(QObject):
         timerId.value,
     )
 
+  @abstract
   def wakeUp(self) -> None:
     """
-    Calls Qt's 'void QAbstractEventDispatcher::wakeUp()'.
+    Qt's 'void QAbstractEventDispatcher::wakeUp()', an abstract method: a
+    class built on QAbstractEventDispatcher writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#wakeUp
     """
-    #  void QAbstractEventDispatcher::wakeUp()
-    self.uglySide.call('ritual_ZN24QAbstractEventDispatcher6wakeUpEv')
 
+  @abstract
   def interrupt(self) -> None:
     """
-    Calls Qt's 'void QAbstractEventDispatcher::interrupt()'.
+    Qt's 'void QAbstractEventDispatcher::interrupt()', an abstract method: a
+    class built on QAbstractEventDispatcher writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#interrupt
     """
-    #  void QAbstractEventDispatcher::interrupt()
-    self.uglySide.call('ritual_ZN24QAbstractEventDispatcher9interruptEv')
 
   def startingUp(self) -> None:
     """

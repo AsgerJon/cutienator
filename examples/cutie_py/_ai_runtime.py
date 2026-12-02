@@ -205,6 +205,9 @@ class AiRuntime:
 
   #  Private Variables
   __runtime_install__ = None
+  #  The name of the log of the server: the completion's, or another
+  #  for a second server, as the chat's.
+  __runtime_log__ = 'llama-server.log'
   __runtime_at_exit__ = False
   __runtime_guard__ = None
   __runtime_build__ = ''
@@ -238,6 +241,10 @@ class AiRuntime:
     if self.__runtime_install__ is None:
       self.__runtime_install__ = ManagedInstall()
     return self.__runtime_install__
+
+  def _getLogPath(self) -> str:
+    """Gives the file the server writes what it does to."""
+    return self.getInstall().getLogPath(self.__runtime_log__)
 
   def getModel(self) -> str:
     """Gives the name of the model chosen, as 'qwen2.5-coder-1.5b'."""
@@ -348,7 +355,7 @@ class AiRuntime:
   def _readTail(self) -> str:
     """Gives the end of the log of the server, on one line."""
     try:
-      with open(self.getInstall().getLogPath(), 'rb') as log:
+      with open(self._getLogPath(), 'rb') as log:
         text = log.read().decode('utf-8', 'replace')
     except OSError:
       return '(no log yet)'
@@ -376,6 +383,15 @@ class AiRuntime:
     self.stop()
     self.__runtime_model__, self.__runtime_gpu__ = model, bool(gpu)
     self.__runtime_failure__ = None
+
+  def setInstall(self, install: ManagedInstall) -> None:
+    """Sets what keeps the downloads, shared by a second server with
+    the first, so they share one lock."""
+    self.__runtime_install__ = install
+
+  def setLogName(self, name: str) -> None:
+    """Sets the name of the log of the server, for a second server."""
+    self.__runtime_log__ = name
 
   def setBuild(self, name: str) -> None:
     """Sets the build of the server, by its name in 'ManagedPins.BUILDS',
@@ -415,9 +431,9 @@ class AiRuntime:
       why = 'llama-server stopped with code %d' % process.returncode
       if served:
         return 'failed', '%s; it starts again. Log %s: %s' % (
-            why, install.getLogPath(), self._readTail())
+            why, self._getLogPath(), self._readTail())
       self.__runtime_failure__ = (key, '%s while it loaded. Log %s: %s' % (
-          why, install.getLogPath(), self._readTail()))
+          why, self._getLogPath(), self._readTail()))
       return 'failed', self.__runtime_failure__[1]
     if process is None:
       if self.__runtime_gpu__:
@@ -457,7 +473,7 @@ class AiRuntime:
       raise RuntimeError('A download of the language model runs already.')
     build, program = self._findBuild()
     pin = self._findPin(model)
-    models = [self._findPin(name) for name in ManagedPins.MODELS]
+    models = [self._findPin(name) for name in ManagedPins.findAllModels()]
     self.__runtime_failure__ = None
     self.__download_done__ = 0
     self.__download_total__ = self.getInstall().countPending(
@@ -544,7 +560,7 @@ class AiRuntime:
     load."""
     server, gguf = found
     port, apiKey = self.findPort(), secrets.token_hex(32)
-    log = self.getInstall().getLogPath()
+    log = self._getLogPath()
     os.makedirs(os.path.dirname(log), exist_ok=True)
     command = self.writeCommand(server, gguf, self.__runtime_model__, port,
                                 self.isLight())
@@ -610,7 +626,7 @@ class AiRuntime:
             return
           self.__runtime_failure__ = (key, 'llama-server did not load '
                                       'in %d seconds. Log %s: %s' % (
-              self.STARTUP, self.getInstall().getLogPath(),
+              self.STARTUP, self._getLogPath(),
               self._readTail()))
         self.stop()
         return

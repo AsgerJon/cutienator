@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -512,9 +512,13 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
     )
 
   @overload(bool)
+  @abstract
   def setActiveInternal(self, active: bool) -> bool:
     """
-    Calls Qt's 'bool QPlatformSurfaceCapture::setActiveInternal(bool a0)'.
+    Qt's 'bool QPlatformSurfaceCapture::setActiveInternal(bool a0)', an
+    abstract method: a class built on QPlatformSurfaceCapture writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsurfacecapture.html#setActiveInternal
@@ -525,10 +529,6 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
     active : bool
       Passed on as it is.
     """
-    #  bool QPlatformSurfaceCapture::setActiveInternal(bool a0)
-    return self.uglySide.call(
-        'ritual_ZN23QPlatformSurfaceCapture17setActiveInternalEb', active,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

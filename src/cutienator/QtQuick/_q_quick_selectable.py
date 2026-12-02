@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -195,10 +195,13 @@ class QQuickSelectable(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def selectionPointerHandlerTarget(self) -> Optional[QQuickItem]:
     """
-    Calls Qt's 'QQuickItem *QQuickSelectable::selectionPointerHandlerTarget()
-    const'.
+    Qt's 'QQuickItem *QQuickSelectable::selectionPointerHandlerTarget()
+    const', an abstract method: a class built on QQuickSelectable writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickselectable.html
@@ -210,28 +213,25 @@ class QQuickSelectable(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQuickItem *QQuickSelectable::selectionPointerHandlerTarget() const
-    address = self._callAs(
-        'QQuickSelectable',
-        'ritual_ZNK16QQuickSelectable29selectionPointerHandlerTargetEv',
-    )
-    from . import QQuickItem
-    return QQuickItem._cuteAt(address)
 
+  @abstract
   def hasSelection(self) -> bool:
     """
-    Calls Qt's 'bool QQuickSelectable::hasSelection() const'.
+    Qt's 'bool QQuickSelectable::hasSelection() const', an abstract method: a
+    class built on QQuickSelectable writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickselectable.html#hasSelection
     """
-    #  bool QQuickSelectable::hasSelection() const
-    return self._callAs(
-        'QQuickSelectable', 'ritual_ZNK16QQuickSelectable12hasSelectionEv',
-    )
 
+  @abstract
   def selectionRectangle(self) -> QRectF:
     """
-    Calls Qt's 'QRectF QQuickSelectable::selectionRectangle() const'.
+    Qt's 'QRectF QQuickSelectable::selectionRectangle() const', an abstract
+    method: a class built on QQuickSelectable writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickselectable.html#selectionRectangle
@@ -242,23 +242,19 @@ class QQuickSelectable(CuteMixin, metaclass=MetaCute):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
-    #  QRectF QQuickSelectable::selectionRectangle() const
-    address = self._callAs(
-        'QQuickSelectable',
-        'ritual_ZNK16QQuickSelectable18selectionRectangleEv',
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPointF)
+  @abstract
   def setSelectionStartPos(self, pos: QPointF) -> None:
     """
-    Calls Qt's 'void QQuickSelectable::setSelectionStartPos(const QPointF
-    &pos)'.
+    Qt's 'void QQuickSelectable::setSelectionStartPos(const QPointF &pos)',
+    an abstract method: a class built on QQuickSelectable writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickselectable.html#setSelectionStartPos
@@ -270,18 +266,15 @@ class QQuickSelectable(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
     """
-    #  void QQuickSelectable::setSelectionStartPos(const QPointF &pos)
-    self._callAs(
-        'QQuickSelectable',
-        'ritual_ZN16QQuickSelectable20setSelectionStartPosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
-    )
 
   @overload(QPointF)
+  @abstract
   def setSelectionEndPos(self, pos: QPointF) -> None:
     """
-    Calls Qt's 'void QQuickSelectable::setSelectionEndPos(const QPointF
-    &pos)'.
+    Qt's 'void QQuickSelectable::setSelectionEndPos(const QPointF &pos)', an
+    abstract method: a class built on QQuickSelectable writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickselectable.html#setSelectionEndPos
@@ -293,12 +286,6 @@ class QQuickSelectable(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
     """
-    #  void QQuickSelectable::setSelectionEndPos(const QPointF &pos)
-    self._callAs(
-        'QQuickSelectable',
-        'ritual_ZN16QQuickSelectable18setSelectionEndPosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,14 +333,17 @@ class QQuickSelectable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPointF, Qt.KeyboardModifiers)
+  @abstract
   def startSelection(
       self,
       pos: QPointF,
       modifiers: Qt.KeyboardModifiers,
   ) -> bool:
     """
-    Calls Qt's 'bool QQuickSelectable::startSelection(const QPointF &pos,
-    Qt::KeyboardModifiers modifiers)'.
+    Qt's 'bool QQuickSelectable::startSelection(const QPointF &pos,
+    Qt::KeyboardModifiers modifiers)', an abstract method: a class built on
+    QQuickSelectable writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickselectable.html#startSelection
@@ -368,45 +358,39 @@ class QQuickSelectable(CuteMixin, metaclass=MetaCute):
     modifiers : Qt.KeyboardModifiers
       Passed on as its number.
     """
-    #  bool QQuickSelectable::startSelection(const QPointF &pos,
-    #      Qt::KeyboardModifiers modifiers)
-    return self._callAs(
-        'QQuickSelectable',
-        'ritual_ZN16QQuickSelectable14startSelectionERK7QPointF6QFlagsIN2Qt'
-        '16KeyboardModifierEE',
-        self._valueOf(pos, 'QPointF'), modifiers.value,
-    )
 
+  @abstract
   def clearSelection(self) -> None:
     """
-    Calls Qt's 'void QQuickSelectable::clearSelection()'.
+    Qt's 'void QQuickSelectable::clearSelection()', an abstract method: a
+    class built on QQuickSelectable writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickselectable.html#clearSelection
     """
-    #  void QQuickSelectable::clearSelection()
-    self._callAs(
-        'QQuickSelectable', 'ritual_ZN16QQuickSelectable14clearSelectionEv',
-    )
 
+  @abstract
   def normalizeSelection(self) -> None:
     """
-    Calls Qt's 'void QQuickSelectable::normalizeSelection()'.
+    Qt's 'void QQuickSelectable::normalizeSelection()', an abstract method: a
+    class built on QQuickSelectable writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickselectable.html#normalizeSelection
     """
-    #  void QQuickSelectable::normalizeSelection()
-    self._callAs(
-        'QQuickSelectable',
-        'ritual_ZN16QQuickSelectable18normalizeSelectionEv',
-    )
 
   @overload(QPointF, QSizeF)
+  @abstract
   def scrollTowardsPoint(self, pos: QPointF, step: QSizeF) -> QSizeF:
     """
-    Calls Qt's 'QSizeF QQuickSelectable::scrollTowardsPoint(const QPointF
-    &pos, const QSizeF &step)'.
+    Qt's 'QSizeF QQuickSelectable::scrollTowardsPoint(const QPointF &pos,
+    const QSizeF &step)', an abstract method: a class built on
+    QQuickSelectable writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickselectable.html#scrollTowardsPoint
@@ -428,16 +412,6 @@ class QQuickSelectable(CuteMixin, metaclass=MetaCute):
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
-    #  QSizeF QQuickSelectable::scrollTowardsPoint(const QPointF &pos, const
-    #      QSizeF &step)
-    address = self._callAs(
-        'QQuickSelectable',
-        'ritual_ZN16QQuickSelectable18scrollTowardsPointERK7QPointFRK6QSize'
-        'F',
-        self._valueOf(pos, 'QPointF'), self._valueOf(step),
-    )
-    from ..QtCore import QSizeF
-    return QSizeF._cuteOwning(address)
 
   @staticmethod
   def setCallback(*__, **_) -> Never:

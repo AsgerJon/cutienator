@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -258,21 +258,25 @@ class QDesignerPropertyEditorInterface(QWidget):
     from . import QDesignerFormEditorInterface
     return QDesignerFormEditorInterface._cuteAt(address)
 
+  @abstract
   def isReadOnly(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerPropertyEditorInterface::isReadOnly() const'.
+    Qt's 'bool QDesignerPropertyEditorInterface::isReadOnly() const', an
+    abstract method: a class built on QDesignerPropertyEditorInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html#isReadOnly
     """
-    #  bool QDesignerPropertyEditorInterface::isReadOnly() const
-    return self.uglySide.call(
-        'ritual_ZNK32QDesignerPropertyEditorInterface10isReadOnlyEv',
-    )
 
+  @abstract
   def object(self) -> Optional[QObject]:
     """
-    Calls Qt's 'QObject *QDesignerPropertyEditorInterface::object() const'.
+    Qt's 'QObject *QDesignerPropertyEditorInterface::object() const', an
+    abstract method: a class built on QDesignerPropertyEditorInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html#object
@@ -284,16 +288,15 @@ class QDesignerPropertyEditorInterface(QWidget):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QObject *QDesignerPropertyEditorInterface::object() const
-    address = self.uglySide.call(
-        'ritual_ZNK32QDesignerPropertyEditorInterface6objectEv',
-    )
-    return QObject._cuteAt(address)
 
+  @abstract
   def currentPropertyName(self) -> str:
     """
-    Calls Qt's 'QString
-    QDesignerPropertyEditorInterface::currentPropertyName() const'.
+    Qt's 'QString QDesignerPropertyEditorInterface::currentPropertyName()
+    const', an abstract method: a class built on
+    QDesignerPropertyEditorInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html
@@ -304,11 +307,6 @@ class QDesignerPropertyEditorInterface(QWidget):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerPropertyEditorInterface::currentPropertyName() const
-    return self.uglySide.call(
-        'ritual_ZNK32QDesignerPropertyEditorInterface19currentPropertyNameE'
-        'v',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,10 +314,13 @@ class QDesignerPropertyEditorInterface(QWidget):
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def setObject(self, object: Optional[QObject]) -> None:
     """
-    Calls Qt's 'void QDesignerPropertyEditorInterface::setObject(QObject
-    *object)'.
+    Qt's 'void QDesignerPropertyEditorInterface::setObject(QObject *object)',
+    an abstract method: a class built on QDesignerPropertyEditorInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html#setObject
@@ -331,23 +332,21 @@ class QDesignerPropertyEditorInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerPropertyEditorInterface::setObject(QObject *object)
-    self.uglySide.call(
-        'ritual_ZN32QDesignerPropertyEditorInterface9setObjectEP7QObject',
-        self._addressOf(object, 'QObject'),
-    )
 
-  @overload(str, QVariant)
   @overload(str, QVariant, bool)
+  @abstract
   def setPropertyValue(
       self,
       name: str,
       value: QVariant,
-      changed: bool = True,
+      changed: bool,
   ) -> None:
     """
-    Calls Qt's 'void QDesignerPropertyEditorInterface::setPropertyValue(const
-    QString &name, const QVariant &value, bool changed)'.
+    Qt's 'void QDesignerPropertyEditorInterface::setPropertyValue(const
+    QString &name, const QVariant &value, bool changed)', an abstract method:
+    a class built on QDesignerPropertyEditorInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html
@@ -363,21 +362,17 @@ class QDesignerPropertyEditorInterface(QWidget):
       own.
 
     changed : bool
-      Passed on as it is. May be left out, as in Qt: it is then True.
+      Passed on as it is.
     """
-    #  void QDesignerPropertyEditorInterface::setPropertyValue(const QString
-    #      &name, const QVariant &value, bool changed)
-    self.uglySide.call(
-        'ritual_ZN32QDesignerPropertyEditorInterface16setPropertyValueERK7Q'
-        'StringRK8QVariantb',
-        name, self._valueOf(value), changed,
-    )
 
   @overload(bool)
+  @abstract
   def setReadOnly(self, readOnly: bool) -> None:
     """
-    Calls Qt's 'void QDesignerPropertyEditorInterface::setReadOnly(bool
-    readOnly)'.
+    Qt's 'void QDesignerPropertyEditorInterface::setReadOnly(bool readOnly)',
+    an abstract method: a class built on QDesignerPropertyEditorInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html#setReadOnly
@@ -388,11 +383,6 @@ class QDesignerPropertyEditorInterface(QWidget):
     readOnly : bool
       Passed on as it is.
     """
-    #  void QDesignerPropertyEditorInterface::setReadOnly(bool readOnly)
-    self.uglySide.call(
-        'ritual_ZN32QDesignerPropertyEditorInterface11setReadOnlyEb',
-        readOnly,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -1064,17 +1064,17 @@ class QDeclarativeSearchModelBase(QAbstractListModel, QQmlParserStatus):
           'QDeclarativeGeoServiceProvider')
     self.uglySide.call(ritual, self._addressOf(plugin))
 
+  @abstract
   def queryFinished(self) -> None:
     """
-    Calls Qt's 'void QDeclarativeSearchModelBase::queryFinished()'.
+    Qt's 'void QDeclarativeSearchModelBase::queryFinished()', an abstract
+    method: a class built on QDeclarativeSearchModelBase writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativesearchmodelbase.html#queryFinished
     """
-    #  void QDeclarativeSearchModelBase::queryFinished()
-    self.uglySide.call(
-        'ritual_ZN27QDeclarativeSearchModelBase13queryFinishedEv',
-    )
 
   def onContentUpdated(self) -> None:
     """
@@ -1104,15 +1104,18 @@ class QDeclarativeSearchModelBase(QAbstractListModel, QQmlParserStatus):
 
   @overload(QPlaceManager, QPlaceSearchRequest)
   @overload(NoneType, QPlaceSearchRequest)
+  @abstract
   def sendQuery(
       self,
       manager: Optional[QPlaceManager],
       request: QPlaceSearchRequest,
   ) -> Optional[QPlaceReply]:
     """
-    Calls Qt's 'QPlaceReply
-    *QDeclarativeSearchModelBase::sendQuery(QPlaceManager *manager, const
-    QPlaceSearchRequest &request)'.
+    Qt's 'QPlaceReply *QDeclarativeSearchModelBase::sendQuery(QPlaceManager
+    *manager, const QPlaceSearchRequest &request)', an abstract method: a
+    class built on QDeclarativeSearchModelBase writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativesearchmodelbase.html#sendQuery
@@ -1135,12 +1138,3 @@ class QDeclarativeSearchModelBase(QAbstractListModel, QQmlParserStatus):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlaceReply *QDeclarativeSearchModelBase::sendQuery(QPlaceManager
-    #      *manager, const QPlaceSearchRequest &request)
-    address = self.uglySide.call(
-        'ritual_ZN27QDeclarativeSearchModelBase9sendQueryEP13QPlaceManagerR'
-        'K19QPlaceSearchRequest',
-        self._addressOf(manager), self._valueOf(request),
-    )
-    from . import QPlaceReply
-    return QPlaceReply._cuteAt(address)

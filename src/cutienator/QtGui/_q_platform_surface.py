@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -132,9 +132,13 @@ class QPlatformSurface(CuteMixin, metaclass=MetaCute):
     from . import QSurface
     return QSurface._cuteAt(address)
 
+  @abstract
   def format(self) -> QSurfaceFormat:
     """
-    Calls Qt's 'QSurfaceFormat QPlatformSurface::format() const'.
+    Qt's 'QSurfaceFormat QPlatformSurface::format() const', an abstract
+    method: a class built on QPlatformSurface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformsurface.html#format
 
@@ -144,10 +148,6 @@ class QPlatformSurface(CuteMixin, metaclass=MetaCute):
     QSurfaceFormat
       A new cute QSurfaceFormat around the copy Qt gave back. Python owns it.
     """
-    #  QSurfaceFormat QPlatformSurface::format() const
-    address = self.uglySide.call('ritual_ZNK16QPlatformSurface6formatEv')
-    from . import QSurfaceFormat
-    return QSurfaceFormat._cuteOwning(address)
 
   def surface(self) -> Optional[QSurface]:
     """
@@ -167,9 +167,13 @@ class QPlatformSurface(CuteMixin, metaclass=MetaCute):
     from . import QSurface
     return QSurface._cuteAt(address)
 
+  @abstract
   def screen(self) -> Optional[QPlatformScreen]:
     """
-    Calls Qt's 'QPlatformScreen *QPlatformSurface::screen() const'.
+    Qt's 'QPlatformScreen *QPlatformSurface::screen() const', an abstract
+    method: a class built on QPlatformSurface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformsurface.html#screen
 
@@ -180,10 +184,6 @@ class QPlatformSurface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlatformScreen *QPlatformSurface::screen() const
-    address = self.uglySide.call('ritual_ZNK16QPlatformSurface6screenEv')
-    from . import QPlatformScreen
-    return QPlatformScreen._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

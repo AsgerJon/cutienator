@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -486,17 +486,20 @@ class QPlatformDialogHelper(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def exec(self) -> None:
     """
-    Calls Qt's 'void QPlatformDialogHelper::exec()'.
+    Qt's 'void QPlatformDialogHelper::exec()', an abstract method: a class
+    built on QPlatformDialogHelper writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformdialoghelper.html#exec
     """
-    #  void QPlatformDialogHelper::exec()
-    self.uglySide.call('ritual_ZN21QPlatformDialogHelper4execEv')
 
   @overload(Qt.WindowFlags, Qt.WindowModality, QWindow)
   @overload(Qt.WindowFlags, Qt.WindowModality, NoneType)
+  @abstract
   def show(
       self,
       windowFlags: Qt.WindowFlags,
@@ -504,8 +507,11 @@ class QPlatformDialogHelper(QObject):
       parent: Optional[QWindow],
   ) -> bool:
     """
-    Calls Qt's 'bool QPlatformDialogHelper::show(Qt::WindowFlags windowFlags,
-    Qt::WindowModality windowModality, QWindow *parent)'.
+    Qt's 'bool QPlatformDialogHelper::show(Qt::WindowFlags windowFlags,
+    Qt::WindowModality windowModality, QWindow *parent)', an abstract method:
+    a class built on QPlatformDialogHelper writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformdialoghelper.html#show
 
@@ -522,22 +528,17 @@ class QPlatformDialogHelper(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QPlatformDialogHelper::show(Qt::WindowFlags windowFlags,
-    #      Qt::WindowModality windowModality, QWindow *parent)
-    return self.uglySide.call(
-        'ritual_ZN21QPlatformDialogHelper4showE6QFlagsIN2Qt10WindowTypeEENS'
-        '1_14WindowModalityEP7QWindow',
-        windowFlags.value, windowModality.value, self._addressOf(parent),
-    )
 
+  @abstract
   def hide(self) -> None:
     """
-    Calls Qt's 'void QPlatformDialogHelper::hide()'.
+    Qt's 'void QPlatformDialogHelper::hide()', an abstract method: a class
+    built on QPlatformDialogHelper writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformdialoghelper.html#hide
     """
-    #  void QPlatformDialogHelper::hide()
-    self.uglySide.call('ritual_ZN21QPlatformDialogHelper4hideEv')
 
   def accept(self) -> None:
     """

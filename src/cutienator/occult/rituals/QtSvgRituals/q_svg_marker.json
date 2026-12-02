@@ -39,6 +39,9 @@
     "ritual_get_10QSvgMarker13m_markerUnits": ["unsigned char", "address"],
     "ritual_set_10QSvgMarker13m_markerUnits": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_own_ZN10QSvgMarker11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

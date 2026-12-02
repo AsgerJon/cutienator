@@ -267,8 +267,11 @@ class QQuickPathCatmullRomCurve(QQuickCurve):
     """
     #  void QQuickPathCatmullRomCurve::addToPath(QPainterPath &path, const
     #      QQuickPathData &a1)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN25QQuickPathCatmullRomCurve9addToPathER12QPainterPathRK14'
-        'QQuickPathData',
-        self._addressOf(path), self._valueOf(data),
-    )
+        'QQuickPathData')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QQuickPathCatmullRomCurve9addToPathER12QPainterPa'
+          'thRK14QQuickPathData')
+    self.uglySide.call(ritual, self._addressOf(path), self._valueOf(data))

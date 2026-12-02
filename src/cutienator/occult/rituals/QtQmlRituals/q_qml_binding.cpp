@@ -23,6 +23,12 @@
 #include <QtCore/qlist.h>
 #include <cstring>
 
+//  Only a class built on QQmlBinding may call these functions of it.
+//  This one is, and makes them free for the rituals to call.
+struct OwnQQmlBinding : QQmlBinding {
+  using QQmlBinding::doUpdate;
+};
+
 //  A QQmlBinding that Python can take functions over in. Every QQmlBinding
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
@@ -33,13 +39,14 @@ typedef void (*CuteQQmlBindingCall3)(const void *, const QQmlProperty *, int *);
 typedef void (*CuteQQmlBindingCall4)(const void *, int *);
 typedef const QQmlSourceLocation * (*CuteQQmlBindingCall5)(const void *, int *);
 typedef bool (*CuteQQmlBindingCall6)(const void *, int *);
-typedef bool (*CuteQQmlBindingCall7)(const void *, const QV4::Value *, bool, int, int *);
-typedef bool (*CuteQQmlBindingCall8)(const void *, void *, const QMetaType *, bool, int, int *);
-typedef QString * (*CuteQQmlBindingCall9)(const void *, int *);
+typedef void (*CuteQQmlBindingCall7)(const void *, const QQmlJavaScriptExpression::DeleteWatcher *, int, QV4::Scope *, int *);
+typedef bool (*CuteQQmlBindingCall8)(const void *, const QV4::Value *, bool, int, int *);
+typedef bool (*CuteQQmlBindingCall9)(const void *, void *, const QMetaType *, bool, int, int *);
+typedef QString * (*CuteQQmlBindingCall10)(const void *, int *);
 class CuteQQmlBinding : public QQmlBinding {
 public:
   using QQmlBinding::QQmlBinding;
-  void *taken[10] = {};
+  void *taken[11] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN24QQmlJavaScriptExpression7refreshEv")) {
@@ -70,16 +77,20 @@ public:
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QQmlBinding5writeERKN3QV45ValueEb6QFlagsIN16QQmlPropertyData9WriteFlagEE")) {
+    if (!std::strcmp(key, "_ZN11QQmlBinding8doUpdateERKN24QQmlJavaScriptExpression13DeleteWatcherE6QFlagsIN16QQmlPropertyData9WriteFlagEERN3QV45ScopeE")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QQmlBinding5writeEPv9QMetaTypeb6QFlagsIN16QQmlPropertyData9WriteFlagEE")) {
+    if (!std::strcmp(key, "_ZN11QQmlBinding5writeERKN3QV45ValueEb6QFlagsIN16QQmlPropertyData9WriteFlagEE")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK24QQmlJavaScriptExpression20expressionIdentifierEv")) {
+    if (!std::strcmp(key, "_ZN11QQmlBinding5writeEPv9QMetaTypeb6QFlagsIN16QQmlPropertyData9WriteFlagEE")) {
       taken[9] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK24QQmlJavaScriptExpression20expressionIdentifierEv")) {
+      taken[10] = call;
       return true;
     }
     return false;
@@ -167,19 +178,34 @@ public:
     return QQmlBinding::hasDependencies();
   }
 
+  //  void QQmlBinding::doUpdate(const DeleteWatcher &watcher,
+  //      QQmlPropertyData::WriteFlags flags, QV4::Scope &scope)
+  void doUpdate(
+      const QQmlJavaScriptExpression::DeleteWatcher &watcher,
+      QQmlPropertyData::WriteFlags flags,
+      QV4::Scope &scope) override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQQmlBindingCall7 call = reinterpret_cast<CuteQQmlBindingCall7>(taken[7]);
+      call(this, &watcher, static_cast<int>(flags.toInt()), &scope, &handled);
+      if (handled) return;
+    }
+    QQmlBinding::doUpdate(watcher, flags, scope);
+  }
+
   //  bool QQmlBinding::write(const QV4::Value &result, bool isUndefined,
   //      QQmlPropertyData::WriteFlags flags)
   bool write(
       const QV4::Value &result,
       bool isUndefined,
       QQmlPropertyData::WriteFlags flags) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQQmlBindingCall7 call = reinterpret_cast<CuteQQmlBindingCall7>(taken[7]);
+      CuteQQmlBindingCall8 call = reinterpret_cast<CuteQQmlBindingCall8>(taken[8]);
       bool given = call(this, &result, isUndefined, static_cast<int>(flags.toInt()), &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QQmlBinding::write(void *result, QMetaType type, bool
@@ -189,20 +215,20 @@ public:
       QMetaType type,
       bool isUndefined,
       QQmlPropertyData::WriteFlags flags) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQQmlBindingCall8 call = reinterpret_cast<CuteQQmlBindingCall8>(taken[8]);
+      CuteQQmlBindingCall9 call = reinterpret_cast<CuteQQmlBindingCall9>(taken[9]);
       bool given = call(this, result, &type, isUndefined, static_cast<int>(flags.toInt()), &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  QString QQmlJavaScriptExpression::expressionIdentifier() const
   QString expressionIdentifier() const override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQQmlBindingCall9 call = reinterpret_cast<CuteQQmlBindingCall9>(taken[9]);
+      CuteQQmlBindingCall10 call = reinterpret_cast<CuteQQmlBindingCall10>(taken[10]);
       QString * given = call(this, &handled);
       if (handled && given) {
         QString back(*given);
@@ -645,4 +671,22 @@ void ritual_set_11QQmlBinding15m_boundFunction(
     QQmlBinding *self,
     const QV4::PersistentValue *value) {
   self->m_boundFunction = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQmlBinding::doUpdate(const DeleteWatcher &watcher,
+//      QQmlPropertyData::WriteFlags flags, QV4::Scope &scope)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN11QQmlBinding8doUpdateERKN24QQmlJavaScriptExpression13DeleteWatcherE6QFlagsIN16QQmlPropertyData9WriteFlagEERN3QV45ScopeE(
+    QQmlBinding *self,
+    const QQmlJavaScriptExpression::DeleteWatcher *watcher,
+    int flags,
+    QV4::Scope *scope) {
+  static_cast<OwnQQmlBinding *>(self)->OwnQQmlBinding::doUpdate(
+      *watcher,
+      QFlags<QQmlPropertyData::WriteFlag>::fromInt(flags),
+      *scope);
 }

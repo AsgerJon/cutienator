@@ -117,6 +117,50 @@ QCoapResourceDiscoveryReplyPrivate::resourcesFromCoreLinkList(const QHostAddress
 
     return resourceList;
 }
+
+//  from ../qtcoap/src/coap/qcoapreply.cpp, line 137, as _ZN17QCoapReplyPrivate11_q_setErrorEN6QtCoap12ResponseCodeE
+inline void QCoapReplyPrivate::_q_setError(QtCoap::ResponseCode code)
+{
+    _q_setError(QtCoap::errorForResponseCode(code));
+}
+
+//  from ../qtcoap/src/coap/qcoapnamespace.cpp, line 252, as _ZN6QtCoap7isErrorENS_12ResponseCodeE
+inline bool QtCoap::isError(QtCoap::ResponseCode code)
+{
+    return static_cast<int>(code) >= 0x80;
+}
+
+//  from ../qtcoap/src/coap/qcoapreply.cpp, line 122, as _ZN17QCoapReplyPrivate11_q_setErrorEN6QtCoap5ErrorE
+inline void QCoapReplyPrivate::_q_setError(QtCoap::Error newError)
+{
+    Q_Q(QCoapReply);
+    if (error == newError)
+        return;
+
+    error = newError;
+    emit q->error(q, error);
+}
+
+//  from ../qtcoap/src/coap/qcoapnamespace.cpp, line 263, as _ZN6QtCoap20errorForResponseCodeENS_12ResponseCodeE
+inline QtCoap::Error QtCoap::errorForResponseCode(QtCoap::ResponseCode code)
+{
+    if (!isError(code))
+        return QtCoap::Error::Ok;
+
+    switch (code) {
+#define SINGLE_CASE(name, ignored) case ResponseCode::name: return Error::name;
+        FOR_EACH_COAP_ERROR(SINGLE_CASE)
+#undef SINGLE_CASE
+    default:
+        return Error::Unknown;
+    }
+}
+
+//  from ../qtcoap/src/coap/qcoapresourcediscoveryreply.cpp, line 12, as _ZN34QCoapResourceDiscoveryReplyPrivateC1ERK12QCoapRequest
+inline QCoapResourceDiscoveryReplyPrivate::QCoapResourceDiscoveryReplyPrivate(const QCoapRequest &request) :
+    QCoapReplyPrivate(request)
+{
+}
 //  -----------------------------------------------------------------------
 
 //  A QCoapResourceDiscoveryReplyPrivate that Python can take functions over in. Every QCoapResourceDiscoveryReplyPrivate
@@ -126,10 +170,13 @@ typedef void (*CuteQCoapResourceDiscoveryReplyPrivateCall0)(const void *, const 
 typedef bool (*CuteQCoapResourceDiscoveryReplyPrivateCall1)(const void *, char, int *);
 typedef qint64 (*CuteQCoapResourceDiscoveryReplyPrivateCall2)(const void *, char *, qint64, int *);
 typedef const QByteArray * (*CuteQCoapResourceDiscoveryReplyPrivateCall3)(const void *, qint64, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQCoapResourceDiscoveryReplyPrivateCall4)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQCoapResourceDiscoveryReplyPrivate : public QCoapResourceDiscoveryReplyPrivate {
 public:
   using QCoapResourceDiscoveryReplyPrivate::QCoapResourceDiscoveryReplyPrivate;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN17QCoapReplyPrivate13_q_setContentERK12QHostAddressRK12QCoapMessageN6QtCoap12ResponseCodeE")) {
@@ -148,6 +195,12 @@ public:
       taken[3] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[4] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -199,6 +252,19 @@ public:
     }
     return QIODevicePrivate::peek(maxSize);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQCoapResourceDiscoveryReplyPrivateCall4 call = reinterpret_cast<CuteQCoapResourceDiscoveryReplyPrivateCall4>(taken[4]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  void QCoapResourceDiscoveryReplyPrivate::_q_setContent(const QHostAddress
@@ -269,4 +335,27 @@ void ritual_set_34QCoapResourceDiscoveryReplyPrivate9resources(
     QCoapResourceDiscoveryReplyPrivate *self,
     const QList<QCoapResource> *value) {
   self->resources = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QCoapResourceDiscoveryReplyPrivate::QCoapResourceDiscoveryReplyPrivate(co
+//      nst QCoapRequest &request)
+extern "C" Q_DECL_EXPORT
+QCoapResourceDiscoveryReplyPrivate *ritual_ZN34QCoapResourceDiscoveryReplyPrivateC1ERK12QCoapRequest(
+    const QCoapRequest *request) {
+  return new CuteQCoapResourceDiscoveryReplyPrivate(*request);
+}
+
+//  void QCoapResourceDiscoveryReplyPrivate::_q_setContent(const QHostAddress
+//      &sender, const QCoapMessage &a1, QtCoap::ResponseCode a2)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN34QCoapResourceDiscoveryReplyPrivate13_q_setContentERK12QHostAddressRK12QCoapMessageN6QtCoap12ResponseCodeE(
+    QCoapResourceDiscoveryReplyPrivate *self,
+    const QHostAddress *sender,
+    const QCoapMessage *a1,
+    QtCoap::ResponseCode a2) {
+  self->QCoapResourceDiscoveryReplyPrivate::_q_setContent(*sender, *a1, a2);
 }

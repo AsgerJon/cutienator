@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -214,10 +214,13 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QByteArray)
+  @abstract
   def provideResponse(self, response: QByteArray) -> Action:
     """
-    Calls Qt's 'Action QNdefAccessFsm::provideResponse(const QByteArray
-    &response)'.
+    Qt's 'Action QNdefAccessFsm::provideResponse(const QByteArray
+    &response)', an abstract method: a class built on QNdefAccessFsm writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qndefaccessfsm.html#provideResponse
@@ -236,15 +239,14 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Action(number)' gives.
     """
-    #  Action QNdefAccessFsm::provideResponse(const QByteArray &response)
-    return QNdefAccessFsm.Action(self.uglySide.call(
-        'ritual_ZN14QNdefAccessFsm15provideResponseERK10QByteArray',
-        self._valueOf(response),
-    ))
 
+  @abstract
   def detectNdefSupport(self) -> Action:
     """
-    Calls Qt's 'Action QNdefAccessFsm::detectNdefSupport()'.
+    Qt's 'Action QNdefAccessFsm::detectNdefSupport()', an abstract method: a
+    class built on QNdefAccessFsm writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qndefaccessfsm.html#detectNdefSupport
@@ -256,14 +258,13 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Action(number)' gives.
     """
-    #  Action QNdefAccessFsm::detectNdefSupport()
-    return QNdefAccessFsm.Action(self.uglySide.call(
-        'ritual_ZN14QNdefAccessFsm17detectNdefSupportEv',
-    ))
 
+  @abstract
   def readMessages(self) -> Action:
     """
-    Calls Qt's 'Action QNdefAccessFsm::readMessages()'.
+    Qt's 'Action QNdefAccessFsm::readMessages()', an abstract method: a class
+    built on QNdefAccessFsm writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qndefaccessfsm.html#readMessages
 
@@ -274,10 +275,6 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Action(number)' gives.
     """
-    #  Action QNdefAccessFsm::readMessages()
-    return QNdefAccessFsm.Action(self.uglySide.call(
-        'ritual_ZN14QNdefAccessFsm12readMessagesEv',
-    ))
 
   @overload(QList[QNdefMessage])
   def writeMessages(self, messages: QList[QNdefMessage]) -> Action:

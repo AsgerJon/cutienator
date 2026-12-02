@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteFlags, WAIT
 from ..occult import Rituals
@@ -382,14 +382,17 @@ class QPlatformCursor(QObject):
   @overload(QCursor, NoneType)
   @overload(NoneType, QWindow)
   @overload(NoneType, NoneType)
+  @abstract
   def changeCursor(
       self,
       windowCursor: Optional[QCursor],
       window: Optional[QWindow],
   ) -> None:
     """
-    Calls Qt's 'void QPlatformCursor::changeCursor(QCursor *windowCursor,
-    QWindow *window)'.
+    Qt's 'void QPlatformCursor::changeCursor(QCursor *windowCursor, QWindow
+    *window)', an abstract method: a class built on QPlatformCursor writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformcursor.html#changeCursor
 
@@ -404,12 +407,6 @@ class QPlatformCursor(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformCursor::changeCursor(QCursor *windowCursor, QWindow
-    #      *window)
-    self.uglySide.call(
-        'ritual_ZN15QPlatformCursor12changeCursorEP7QCursorP7QWindow',
-        self._addressOf(windowCursor), self._addressOf(window),
-    )
 
   def clearOverrideCursor(self) -> None:
     """

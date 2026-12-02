@@ -32,6 +32,9 @@
     "ritual_get_9QSvgTspan6m_mode": ["int", "address"],
     "ritual_set_9QSvgTspan6m_mode": ["nothing", "address", "int"],
     "ritual_get_9QSvgTspan9m_isTspan": ["bool", "address"],
-    "ritual_set_9QSvgTspan9m_isTspan": ["nothing", "address", "bool"]
+    "ritual_set_9QSvgTspan9m_isTspan": ["nothing", "address", "bool"],
+    "ritual_own_ZN9QSvgTspan11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

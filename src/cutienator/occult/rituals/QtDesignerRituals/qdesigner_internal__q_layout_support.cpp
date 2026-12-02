@@ -57,15 +57,16 @@ typedef void (*Cuteqdesigner_internal_QLayoutSupportCall16)(const void *, const 
 #if !defined(QT_NO_QOBJECT)
 typedef void (*Cuteqdesigner_internal_QLayoutSupportCall17)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall18)(const void *, QWidget *, int *);
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall19)(const void *, int, int *);
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall18)(const void *, QWidget *, const QPair<int, int> *, int *);
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall19)(const void *, QWidget *, int *);
 typedef void (*Cuteqdesigner_internal_QLayoutSupportCall20)(const void *, int, int *);
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall21)(const void *, int *);
-typedef int (*Cuteqdesigner_internal_QLayoutSupportCall22)(const void *, int, int, int *);
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall21)(const void *, int, int *);
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall22)(const void *, int *);
+typedef int (*Cuteqdesigner_internal_QLayoutSupportCall23)(const void *, int, int, int *);
 class Cuteqdesigner_internal_QLayoutSupport : public qdesigner_internal::QLayoutSupport {
 public:
   using qdesigner_internal::QLayoutSupport::QLayoutSupport;
-  void *taken[23] = {};
+  void *taken[24] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension12currentIndexEv")) {
@@ -154,24 +155,28 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12removeWidgetEP7QWidget")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12insertWidgetEP7QWidgetRKSt4pairIiiE")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension9insertRowEi")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12removeWidgetEP7QWidget")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12insertColumnEi")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension9insertRowEi")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension8simplifyEv")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12insertColumnEi")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension10findItemAtEii")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension8simplifyEv")) {
       taken[22] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension10findItemAtEii")) {
+      taken[23] = call;
       return true;
     }
     return false;
@@ -282,7 +287,7 @@ public:
       const QRect * given = call(this, index, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QRect();
   }
 
   //  bool qdesigner_internal::QLayoutSupport::supportsIndicatorOrientation
@@ -295,7 +300,7 @@ public:
       bool given = call(this, static_cast<int>(indicatorOrientation), &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  QRect qdesigner_internal::QLayoutSupport::itemInfo(int index) const
@@ -400,12 +405,23 @@ public:
   }
 #endif  // !defined(QT_NO_QOBJECT)
 
-  //  void QDesignerLayoutDecorationExtension::removeWidget(QWidget
-  //      *widget)
-  void removeWidget(QWidget *widget) override {
+  //  void QDesignerLayoutDecorationExtension::insertWidget(QWidget
+  //      *widget, const QPair<int, int> &cell)
+  void insertWidget(QWidget *widget, const QPair<int, int> &cell) override {
     if (taken[18]) {
       int handled = 0;
       Cuteqdesigner_internal_QLayoutSupportCall18 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall18>(taken[18]);
+      call(this, widget, &cell, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void QDesignerLayoutDecorationExtension::removeWidget(QWidget
+  //      *widget)
+  void removeWidget(QWidget *widget) override {
+    if (taken[19]) {
+      int handled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall19 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall19>(taken[19]);
       call(this, widget, &handled);
       if (handled) return;
     }
@@ -413,9 +429,9 @@ public:
 
   //  void QDesignerLayoutDecorationExtension::insertRow(int row)
   void insertRow(int row) override {
-    if (taken[19]) {
+    if (taken[20]) {
       int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall19 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall19>(taken[19]);
+      Cuteqdesigner_internal_QLayoutSupportCall20 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall20>(taken[20]);
       call(this, row, &handled);
       if (handled) return;
     }
@@ -423,9 +439,9 @@ public:
 
   //  void QDesignerLayoutDecorationExtension::insertColumn(int column)
   void insertColumn(int column) override {
-    if (taken[20]) {
+    if (taken[21]) {
       int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall20 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall20>(taken[20]);
+      Cuteqdesigner_internal_QLayoutSupportCall21 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall21>(taken[21]);
       call(this, column, &handled);
       if (handled) return;
     }
@@ -433,9 +449,9 @@ public:
 
   //  void QDesignerLayoutDecorationExtension::simplify()
   void simplify() override {
-    if (taken[21]) {
+    if (taken[22]) {
       int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall21 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall21>(taken[21]);
+      Cuteqdesigner_internal_QLayoutSupportCall22 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall22>(taken[22]);
       call(this, &handled);
       if (handled) return;
     }
@@ -444,13 +460,13 @@ public:
   //  int QDesignerLayoutDecorationExtension::findItemAt(int row, int
   //      column) const
   int findItemAt(int row, int column) const override {
-    if (taken[22]) {
+    if (taken[23]) {
       int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall22 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall22>(taken[22]);
+      Cuteqdesigner_internal_QLayoutSupportCall23 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall23>(taken[23]);
       int given = call(this, row, column, &handled);
       if (handled) return given;
     }
-    return {};
+    return int();
   }
 };
 
@@ -913,4 +929,24 @@ void ritual_set_18qdesigner_internal14QLayoutSupport19m_currentInsertMode(
     qdesigner_internal::QLayoutSupport *self,
     QDesignerLayoutDecorationExtension::InsertMode value) {
   self->m_currentInsertMode = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  qdesigner_internal::QLayoutSupport::QLayoutSupport(QDesignerFormWindowInt
+//      erface *formWindow, QWidget *widget, LayoutHelper *helper, QObject
+//      *parent)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::QLayoutSupport *ritual_ZN18qdesigner_internal14QLayoutSupportC1EP28QDesignerFormWindowInterfaceP7QWidgetPNS_12LayoutHelperEP7QObject(
+    QDesignerFormWindowInterface *formWindow,
+    QWidget *widget,
+    qdesigner_internal::LayoutHelper *helper,
+    QObject *parent) {
+  return new Cuteqdesigner_internal_QLayoutSupport(
+      formWindow,
+      widget,
+      helper,
+      parent);
 }

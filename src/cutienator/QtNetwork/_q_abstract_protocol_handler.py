@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -365,44 +365,41 @@ class QAbstractProtocolHandler(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def _q_receiveReply(self) -> None:
     """
-    Calls Qt's 'void QAbstractProtocolHandler::_q_receiveReply()'.
+    Qt's 'void QAbstractProtocolHandler::_q_receiveReply()', an abstract
+    method: a class built on QAbstractProtocolHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractprotocolhandler.html#_q_receiveReply
     """
-    #  void QAbstractProtocolHandler::_q_receiveReply()
-    self._callAs(
-        'QAbstractProtocolHandler',
-        'ritual_ZN24QAbstractProtocolHandler15_q_receiveReplyEv',
-    )
 
+  @abstract
   def _q_readyRead(self) -> None:
     """
-    Calls Qt's 'void QAbstractProtocolHandler::_q_readyRead()'.
+    Qt's 'void QAbstractProtocolHandler::_q_readyRead()', an abstract method:
+    a class built on QAbstractProtocolHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractprotocolhandler.html#_q_readyRead
     """
-    #  void QAbstractProtocolHandler::_q_readyRead()
-    self._callAs(
-        'QAbstractProtocolHandler',
-        'ritual_ZN24QAbstractProtocolHandler12_q_readyReadEv',
-    )
 
+  @abstract
   def sendRequest(self) -> bool:
     """
-    Calls Qt's 'bool QAbstractProtocolHandler::sendRequest()'.
+    Qt's 'bool QAbstractProtocolHandler::sendRequest()', an abstract method:
+    a class built on QAbstractProtocolHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractprotocolhandler.html#sendRequest
     """
-    #  bool QAbstractProtocolHandler::sendRequest()
-    return self._callAs(
-        'QAbstractProtocolHandler',
-        'ritual_ZN24QAbstractProtocolHandler11sendRequestEv',
-    )
 
   @overload(QHttpNetworkReply)
   @overload(NoneType)

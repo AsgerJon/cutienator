@@ -34,6 +34,9 @@
     ],
     "ritual_own_ZNK25QQuickSequentialAnimation14threadingModelEv": [
       "int", "address"
+    ],
+    "ritual_own_ZN25QQuickSequentialAnimation10transitionER5QListI17QQuickStateActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19TransitionDirectionEP7QObject": [
+      "address", "address", "address", "address", "int", "address"
     ]
   }
 }

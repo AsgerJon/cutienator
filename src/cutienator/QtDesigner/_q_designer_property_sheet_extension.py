@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -216,24 +216,27 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def count(self) -> int:
     """
-    Calls Qt's 'int QDesignerPropertySheetExtension::count() const'.
+    Qt's 'int QDesignerPropertySheetExtension::count() const', an abstract
+    method: a class built on QDesignerPropertySheetExtension writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#count
     """
-    #  int QDesignerPropertySheetExtension::count() const
-    return self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZNK31QDesignerPropertySheetExtension5countEv',
-    )
 
   @overload(str)
+  @abstract
   def indexOf(self, name: str) -> int:
     """
-    Calls Qt's 'int QDesignerPropertySheetExtension::indexOf(const QString
-    &name) const'.
+    Qt's 'int QDesignerPropertySheetExtension::indexOf(const QString &name)
+    const', an abstract method: a class built on
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#indexOf
@@ -244,19 +247,16 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  int QDesignerPropertySheetExtension::indexOf(const QString &name)
-    #      const
-    return self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZNK31QDesignerPropertySheetExtension7indexOfERK7QString',
-        name,
-    )
 
   @overload(int)
+  @abstract
   def propertyName(self, index: int) -> str:
     """
-    Calls Qt's 'QString QDesignerPropertySheetExtension::propertyName(int
-    index) const'.
+    Qt's 'QString QDesignerPropertySheetExtension::propertyName(int index)
+    const', an abstract method: a class built on
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#propertyName
@@ -273,18 +273,16 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerPropertySheetExtension::propertyName(int index) const
-    return self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZNK31QDesignerPropertySheetExtension12propertyNameEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def propertyGroup(self, index: int) -> str:
     """
-    Calls Qt's 'QString QDesignerPropertySheetExtension::propertyGroup(int
-    index) const'.
+    Qt's 'QString QDesignerPropertySheetExtension::propertyGroup(int index)
+    const', an abstract method: a class built on
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#propertyGroup
@@ -301,19 +299,15 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerPropertySheetExtension::propertyGroup(int index)
-    #      const
-    return self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZNK31QDesignerPropertySheetExtension13propertyGroupEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def hasReset(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QDesignerPropertySheetExtension::hasReset(int index)
-    const'.
+    Qt's 'bool QDesignerPropertySheetExtension::hasReset(int index) const',
+    an abstract method: a class built on QDesignerPropertySheetExtension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#hasReset
@@ -324,18 +318,15 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerPropertySheetExtension::hasReset(int index) const
-    return self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZNK31QDesignerPropertySheetExtension8hasResetEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def isVisible(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QDesignerPropertySheetExtension::isVisible(int index)
-    const'.
+    Qt's 'bool QDesignerPropertySheetExtension::isVisible(int index) const',
+    an abstract method: a class built on QDesignerPropertySheetExtension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#isVisible
@@ -346,18 +337,16 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerPropertySheetExtension::isVisible(int index) const
-    return self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZNK31QDesignerPropertySheetExtension9isVisibleEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def isAttribute(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QDesignerPropertySheetExtension::isAttribute(int index)
-    const'.
+    Qt's 'bool QDesignerPropertySheetExtension::isAttribute(int index)
+    const', an abstract method: a class built on
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#isAttribute
@@ -368,18 +357,16 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerPropertySheetExtension::isAttribute(int index) const
-    return self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZNK31QDesignerPropertySheetExtension11isAttributeEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def property(self, index: int) -> QVariant:
     """
-    Calls Qt's 'QVariant QDesignerPropertySheetExtension::property(int index)
-    const'.
+    Qt's 'QVariant QDesignerPropertySheetExtension::property(int index)
+    const', an abstract method: a class built on
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#property
@@ -396,20 +383,15 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QDesignerPropertySheetExtension::property(int index) const
-    address = self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZNK31QDesignerPropertySheetExtension8propertyEi',
-        index,
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def isChanged(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QDesignerPropertySheetExtension::isChanged(int index)
-    const'.
+    Qt's 'bool QDesignerPropertySheetExtension::isChanged(int index) const',
+    an abstract method: a class built on QDesignerPropertySheetExtension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#isChanged
@@ -420,18 +402,15 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerPropertySheetExtension::isChanged(int index) const
-    return self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZNK31QDesignerPropertySheetExtension9isChangedEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def isEnabled(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QDesignerPropertySheetExtension::isEnabled(int index)
-    const'.
+    Qt's 'bool QDesignerPropertySheetExtension::isEnabled(int index) const',
+    an abstract method: a class built on QDesignerPropertySheetExtension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#isEnabled
@@ -442,22 +421,20 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerPropertySheetExtension::isEnabled(int index) const
-    return self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZNK31QDesignerPropertySheetExtension9isEnabledEi',
-        index,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, str)
+  @abstract
   def setPropertyGroup(self, index: int, group: str) -> None:
     """
-    Calls Qt's 'void QDesignerPropertySheetExtension::setPropertyGroup(int
-    index, const QString &group)'.
+    Qt's 'void QDesignerPropertySheetExtension::setPropertyGroup(int index,
+    const QString &group)', an abstract method: a class built on
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html
@@ -471,20 +448,15 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     group : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerPropertySheetExtension::setPropertyGroup(int index,
-    #      const QString &group)
-    self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZN31QDesignerPropertySheetExtension16setPropertyGroupEiRK7Q'
-        'String',
-        index, group,
-    )
 
   @overload(int, bool)
+  @abstract
   def setVisible(self, index: int, b: bool) -> None:
     """
-    Calls Qt's 'void QDesignerPropertySheetExtension::setVisible(int index,
-    bool b)'.
+    Qt's 'void QDesignerPropertySheetExtension::setVisible(int index, bool
+    b)', an abstract method: a class built on QDesignerPropertySheetExtension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#setVisible
@@ -498,18 +470,15 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     b : bool
       Passed on as it is.
     """
-    #  void QDesignerPropertySheetExtension::setVisible(int index, bool b)
-    self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZN31QDesignerPropertySheetExtension10setVisibleEib',
-        index, b,
-    )
 
   @overload(int, bool)
+  @abstract
   def setAttribute(self, index: int, b: bool) -> None:
     """
-    Calls Qt's 'void QDesignerPropertySheetExtension::setAttribute(int index,
-    bool b)'.
+    Qt's 'void QDesignerPropertySheetExtension::setAttribute(int index, bool
+    b)', an abstract method: a class built on QDesignerPropertySheetExtension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#setAttribute
@@ -523,18 +492,16 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     b : bool
       Passed on as it is.
     """
-    #  void QDesignerPropertySheetExtension::setAttribute(int index, bool b)
-    self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZN31QDesignerPropertySheetExtension12setAttributeEib',
-        index, b,
-    )
 
   @overload(int, QVariant)
+  @abstract
   def setProperty(self, index: int, value: QVariant) -> None:
     """
-    Calls Qt's 'void QDesignerPropertySheetExtension::setProperty(int index,
-    const QVariant &value)'.
+    Qt's 'void QDesignerPropertySheetExtension::setProperty(int index, const
+    QVariant &value)', an abstract method: a class built on
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#setProperty
@@ -549,20 +516,16 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QDesignerPropertySheetExtension::setProperty(int index, const
-    #      QVariant &value)
-    self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZN31QDesignerPropertySheetExtension11setPropertyEiRK8QVaria'
-        'nt',
-        index, self._valueOf(value),
-    )
 
   @overload(int, bool)
+  @abstract
   def setChanged(self, index: int, changed: bool) -> None:
     """
-    Calls Qt's 'void QDesignerPropertySheetExtension::setChanged(int index,
-    bool changed)'.
+    Qt's 'void QDesignerPropertySheetExtension::setChanged(int index, bool
+    changed)', an abstract method: a class built on
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#setChanged
@@ -576,13 +539,6 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     changed : bool
       Passed on as it is.
     """
-    #  void QDesignerPropertySheetExtension::setChanged(int index, bool
-    #      changed)
-    self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZN31QDesignerPropertySheetExtension10setChangedEib',
-        index, changed,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -632,9 +588,13 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def reset(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QDesignerPropertySheetExtension::reset(int index)'.
+    Qt's 'bool QDesignerPropertySheetExtension::reset(int index)', an
+    abstract method: a class built on QDesignerPropertySheetExtension writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#reset
@@ -645,9 +605,3 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerPropertySheetExtension::reset(int index)
-    return self._callAs(
-        'QDesignerPropertySheetExtension',
-        'ritual_ZN31QDesignerPropertySheetExtension5resetEi',
-        index,
-    )

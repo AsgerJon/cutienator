@@ -126,6 +126,12 @@
     "ritual_ZN28QBasicPlatformVulkanInstanceC1Ev": ["address"],
     "ritual_own_ZN28QBasicPlatformVulkanInstance15supportsPresentEP18VkPhysicalDevice_TjP7QWindow": [
       "bool", "address", "address", "unsigned int", "address"
+    ],
+    "ritual_own_ZN28QBasicPlatformVulkanInstance15setDebugFiltersERK5QListIPFbj26VkDebugReportObjectTypeEXTmmiPKcS3_EE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN28QBasicPlatformVulkanInstance20setDebugUtilsFiltersERK5QListISt8functionIFb6QFlagsIN15QVulkanInstance24DebugMessageSeverityFlagEES2_INS3_20DebugMessageTypeFlagEEPKvEEE": [
+      "nothing", "address", "address"
     ]
   }
 }

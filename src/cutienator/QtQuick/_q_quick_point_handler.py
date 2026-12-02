@@ -336,8 +336,13 @@ class QQuickPointHandler(QQuickSinglePointHandler):
     """
     #  void QQuickPointHandler::handleEventPoint(QPointerEvent *event,
     #      QEventPoint &point)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18QQuickPointHandler16handleEventPointEP13QPointerEventR1'
-        '1QEventPoint',
-        self._addressOf(event), self._addressOf(point),
+        '1QEventPoint')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QQuickPointHandler16handleEventPointEP13QPointerE'
+          'ventR11QEventPoint')
+    self.uglySide.call(
+        ritual, self._addressOf(event), self._addressOf(point),
     )

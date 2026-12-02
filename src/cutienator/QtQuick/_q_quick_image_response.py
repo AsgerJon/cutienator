@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -194,10 +194,13 @@ class QQuickImageResponse(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def textureFactory(self) -> Optional[QQuickTextureFactory]:
     """
-    Calls Qt's 'QQuickTextureFactory *QQuickImageResponse::textureFactory()
-    const'.
+    Qt's 'QQuickTextureFactory *QQuickImageResponse::textureFactory() const',
+    an abstract method: a class built on QQuickImageResponse writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickimageresponse.html#textureFactory
@@ -209,12 +212,6 @@ class QQuickImageResponse(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQuickTextureFactory *QQuickImageResponse::textureFactory() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QQuickImageResponse14textureFactoryEv',
-    )
-    from . import QQuickTextureFactory
-    return QQuickTextureFactory._cuteAt(address)
 
   def errorString(self) -> str:
     """

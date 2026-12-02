@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -423,24 +423,26 @@ class QRhiShaderResourceBindings(QRhiResource):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def create(self) -> bool:
     """
-    Calls Qt's 'bool QRhiShaderResourceBindings::create()'.
+    Qt's 'bool QRhiShaderResourceBindings::create()', an abstract method: a
+    class built on QRhiShaderResourceBindings writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhishaderresourcebindings.html#create
     """
-    #  bool QRhiShaderResourceBindings::create()
-    return self.uglySide.call(
-        'ritual_ZN26QRhiShaderResourceBindings6createEv',
-    )
 
-  @overload()
   @overload(UpdateFlags)
-  def updateResources(self, flags: UpdateFlags = UpdateFlags()) -> None:
+  @abstract
+  def updateResources(self, flags: UpdateFlags) -> None:
     """
-    Calls Qt's 'void QRhiShaderResourceBindings::updateResources(UpdateFlags
-    flags)'.
+    Qt's 'void QRhiShaderResourceBindings::updateResources(UpdateFlags
+    flags)', an abstract method: a class built on QRhiShaderResourceBindings
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhishaderresourcebindings.html#updateResources
@@ -449,15 +451,8 @@ class QRhiShaderResourceBindings(QRhiResource):
     ----------
 
     flags : UpdateFlags
-      Passed on as its number. May be left out, as in Qt: it is then
-      UpdateFlags().
+      Passed on as its number.
     """
-    #  void QRhiShaderResourceBindings::updateResources(UpdateFlags flags)
-    self.uglySide.call(
-        'ritual_ZN26QRhiShaderResourceBindings15updateResourcesE6QFlagsINS_'
-        '10UpdateFlagEE',
-        flags.value,
-    )
 
   @staticmethod
   def serializedLayoutDescription(*__, **_) -> Never:

@@ -556,8 +556,11 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
     """
     #  void QLogValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter
     #      &copy)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN24QLogValue3DAxisFormatter12populateCopyER21QValue3DAxisF'
-        'ormatter',
-        self._addressOf(copy),
-    )
+        'ormatter')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QLogValue3DAxisFormatter12populateCopyER21QValue3'
+          'DAxisFormatter')
+    self.uglySide.call(ritual, self._addressOf(copy))

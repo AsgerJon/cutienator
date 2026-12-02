@@ -38,6 +38,12 @@
     "ritual_get_13QIntValidator1b": ["int", "address"],
     "ritual_set_13QIntValidator1b": ["nothing", "address", "int"],
     "ritual_get_13QIntValidator1t": ["int", "address"],
-    "ritual_set_13QIntValidator1t": ["nothing", "address", "int"]
+    "ritual_set_13QIntValidator1t": ["nothing", "address", "int"],
+    "ritual_own_ZNK13QIntValidator8validateER7QStringRi": [
+      "int", "address", "address", "address"
+    ],
+    "ritual_own_ZNK13QIntValidator5fixupER7QString": [
+      "nothing", "address", "address"
+    ]
   }
 }

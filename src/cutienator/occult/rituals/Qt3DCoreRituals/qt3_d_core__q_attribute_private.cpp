@@ -13,10 +13,13 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQt3DCore_QAttributePrivateCall0)(const void *, int *);
 typedef void (*CuteQt3DCore_QAttributePrivateCall1)(const void *, Qt3DCore::QScene *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQt3DCore_QAttributePrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQt3DCore_QAttributePrivate : public Qt3DCore::QAttributePrivate {
 public:
   using Qt3DCore::QAttributePrivate::QAttributePrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN8Qt3DCore12QNodePrivate6updateEv")) {
@@ -27,6 +30,12 @@ public:
       taken[1] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -51,6 +60,19 @@ public:
     }
     Qt3DCore::QNodePrivate::setScene(scene);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQt3DCore_QAttributePrivateCall2 call = reinterpret_cast<CuteQt3DCore_QAttributePrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QAttribute *Qt3DCore::QAttributePrivate::q_func()

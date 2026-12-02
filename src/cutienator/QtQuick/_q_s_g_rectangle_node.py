@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -120,9 +120,13 @@ class QSGRectangleNode(QSGGeometryNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def rect(self) -> QRectF:
     """
-    Calls Qt's 'QRectF QSGRectangleNode::rect() const'.
+    Qt's 'QRectF QSGRectangleNode::rect() const', an abstract method: a class
+    built on QSGRectangleNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrectanglenode.html#rect
 
@@ -132,14 +136,14 @@ class QSGRectangleNode(QSGGeometryNode):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
-    #  QRectF QSGRectangleNode::rect() const
-    address = self.uglySide.call('ritual_ZNK16QSGRectangleNode4rectEv')
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
 
+  @abstract
   def color(self) -> QColor:
     """
-    Calls Qt's 'QColor QSGRectangleNode::color() const'.
+    Qt's 'QColor QSGRectangleNode::color() const', an abstract method: a
+    class built on QSGRectangleNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrectanglenode.html#color
 
@@ -149,19 +153,19 @@ class QSGRectangleNode(QSGGeometryNode):
     QColor
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
-    #  QColor QSGRectangleNode::color() const
-    address = self.uglySide.call('ritual_ZNK16QSGRectangleNode5colorEv')
-    from ..QtGui import QColor
-    return QColor._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRectF)
+  @abstract
   def setRect(self, rect: QRectF) -> None:
     """
-    Calls Qt's 'void QSGRectangleNode::setRect(const QRectF &rect)'.
+    Qt's 'void QSGRectangleNode::setRect(const QRectF &rect)', an abstract
+    method: a class built on QSGRectangleNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrectanglenode.html#setRect
 
@@ -172,10 +176,6 @@ class QSGRectangleNode(QSGGeometryNode):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QSGRectangleNode::setRect(const QRectF &rect)
-    self.uglySide.call(
-        'ritual_ZN16QSGRectangleNode7setRectERK6QRectF', self._valueOf(rect),
-    )
 
   @overload(float, float, float, float)
   def setRect(self, x: float, y: float, w: float, h: float) -> None:
@@ -206,9 +206,13 @@ class QSGRectangleNode(QSGGeometryNode):
     )
 
   @overload(QColor)
+  @abstract
   def setColor(self, color: QColor) -> None:
     """
-    Calls Qt's 'void QSGRectangleNode::setColor(const QColor &color)'.
+    Qt's 'void QSGRectangleNode::setColor(const QColor &color)', an abstract
+    method: a class built on QSGRectangleNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrectanglenode.html#setColor
 
@@ -219,11 +223,6 @@ class QSGRectangleNode(QSGGeometryNode):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QSGRectangleNode::setColor(const QColor &color)
-    self.uglySide.call(
-        'ritual_ZN16QSGRectangleNode8setColorERK6QColor',
-        self._valueOf(color),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

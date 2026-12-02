@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -698,17 +698,14 @@ class QAbstractItemModel(QObject):
         row, column, self._valueOf(parent),
     )
 
-  @overload(int, int)
   @overload(int, int, QModelIndex)
-  def index(
-      self,
-      row: int,
-      column: int,
-      parent: Optional[QModelIndex] = None,
-  ) -> QModelIndex:
+  @abstract
+  def index(self, row: int, column: int, parent: QModelIndex) -> QModelIndex:
     """
-    Calls Qt's 'QModelIndex QAbstractItemModel::index(int row, int column,
-    const QModelIndex &parent) const'.
+    Qt's 'QModelIndex QAbstractItemModel::index(int row, int column, const
+    QModelIndex &parent) const', an abstract method: a class built on
+    QAbstractItemModel writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#index
 
@@ -721,10 +718,9 @@ class QAbstractItemModel(QObject):
     column : int
       Passed on as it is.
 
-    parent : Optional[QModelIndex]
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
-      Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
-      passed on.
+      Python's own.
 
     Returns
     -------
@@ -732,23 +728,15 @@ class QAbstractItemModel(QObject):
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
     """
-    #  QModelIndex QAbstractItemModel::index(int row, int column, const
-    #      QModelIndex &parent) const
-    if parent is None:
-      from . import QModelIndex
-      parent = QModelIndex()
-    address = self.uglySide.call(
-        'ritual_ZNK18QAbstractItemModel5indexEiiRK11QModelIndex',
-        row, column, self._valueOf(parent),
-    )
-    from . import QModelIndex
-    return QModelIndex._cuteOwning(address)
 
   @overload(QModelIndex)
+  @abstract
   def parent(self, child: QModelIndex) -> QModelIndex:
     """
-    Calls Qt's 'QModelIndex QAbstractItemModel::parent(const QModelIndex
-    &child) const'.
+    Qt's 'QModelIndex QAbstractItemModel::parent(const QModelIndex &child)
+    const', an abstract method: a class built on QAbstractItemModel writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#parent
 
@@ -765,13 +753,6 @@ class QAbstractItemModel(QObject):
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
     """
-    #  QModelIndex QAbstractItemModel::parent(const QModelIndex &child) const
-    address = self.uglySide.call(
-        'ritual_ZNK18QAbstractItemModel6parentERK11QModelIndex',
-        self._valueOf(child),
-    )
-    from . import QModelIndex
-    return QModelIndex._cuteOwning(address)
 
   @overload(int, int, QModelIndex)
   def sibling(self, row: int, column: int, idx: QModelIndex) -> QModelIndex:
@@ -809,38 +790,33 @@ class QAbstractItemModel(QObject):
     from . import QModelIndex
     return QModelIndex._cuteOwning(address)
 
-  @overload()
   @overload(QModelIndex)
-  def rowCount(self, parent: Optional[QModelIndex] = None) -> int:
+  @abstract
+  def rowCount(self, parent: QModelIndex) -> int:
     """
-    Calls Qt's 'int QAbstractItemModel::rowCount(const QModelIndex &parent)
-    const'.
+    Qt's 'int QAbstractItemModel::rowCount(const QModelIndex &parent) const',
+    an abstract method: a class built on QAbstractItemModel writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#rowCount
 
     Parameters
     ----------
 
-    parent : Optional[QModelIndex]
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
-      Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
-      passed on.
+      Python's own.
     """
-    #  int QAbstractItemModel::rowCount(const QModelIndex &parent) const
-    if parent is None:
-      from . import QModelIndex
-      parent = QModelIndex()
-    return self.uglySide.call(
-        'ritual_ZNK18QAbstractItemModel8rowCountERK11QModelIndex',
-        self._valueOf(parent),
-    )
 
-  @overload()
   @overload(QModelIndex)
-  def columnCount(self, parent: Optional[QModelIndex] = None) -> int:
+  @abstract
+  def columnCount(self, parent: QModelIndex) -> int:
     """
-    Calls Qt's 'int QAbstractItemModel::columnCount(const QModelIndex
-    &parent) const'.
+    Qt's 'int QAbstractItemModel::columnCount(const QModelIndex &parent)
+    const', an abstract method: a class built on QAbstractItemModel writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemmodel.html#columnCount
@@ -848,19 +824,10 @@ class QAbstractItemModel(QObject):
     Parameters
     ----------
 
-    parent : Optional[QModelIndex]
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
-      Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
-      passed on.
+      Python's own.
     """
-    #  int QAbstractItemModel::columnCount(const QModelIndex &parent) const
-    if parent is None:
-      from . import QModelIndex
-      parent = QModelIndex()
-    return self.uglySide.call(
-        'ritual_ZNK18QAbstractItemModel11columnCountERK11QModelIndex',
-        self._valueOf(parent),
-    )
 
   @overload()
   @overload(QModelIndex)
@@ -890,12 +857,14 @@ class QAbstractItemModel(QObject):
           'ritual_own_ZNK18QAbstractItemModel11hasChildrenERK11QModelIndex')
     return self.uglySide.call(ritual, self._valueOf(parent))
 
-  @overload(QModelIndex)
   @overload(QModelIndex, int)
-  def data(self, index: QModelIndex, role: int = 0) -> QVariant:
+  @abstract
+  def data(self, index: QModelIndex, role: int) -> QVariant:
     """
-    Calls Qt's 'QVariant QAbstractItemModel::data(const QModelIndex &index,
-    int role) const'.
+    Qt's 'QVariant QAbstractItemModel::data(const QModelIndex &index, int
+    role) const', an abstract method: a class built on QAbstractItemModel
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#data
 
@@ -907,7 +876,7 @@ class QAbstractItemModel(QObject):
       Python's own.
 
     role : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is.
 
     Returns
     -------
@@ -915,14 +884,6 @@ class QAbstractItemModel(QObject):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QAbstractItemModel::data(const QModelIndex &index, int role)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK18QAbstractItemModel4dataERK11QModelIndexi',
-        self._valueOf(index), role,
-    )
-    from . import QVariant
-    return QVariant._cuteOwning(address)
 
   @overload(int, Qt.Orientation)
   @overload(int, Qt.Orientation, int)

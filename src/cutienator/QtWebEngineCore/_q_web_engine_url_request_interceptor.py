@@ -10,14 +10,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QWebEngineUrlRequestInfo
@@ -45,8 +45,7 @@ class QWebEngineUrlRequestInterceptor(QObject):
 
   Every function of Qt's QWebEngineUrlRequestInterceptor that has a ritual
   and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'interceptRequest'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'interceptRequest'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +62,7 @@ class QWebEngineUrlRequestInterceptor(QObject):
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 9 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -81,9 +78,6 @@ class QWebEngineUrlRequestInterceptor(QObject):
   - Qt tells when it has removed the C++ QWebEngineUrlRequestInterceptor.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWebEngineUrlRequestInterceptor that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,15 +143,18 @@ class QWebEngineUrlRequestInterceptor(QObject):
   __take_ritual__ = 'ritual_take_QWebEngineUrlRequestInterceptor'
 
   #  The functions Qt calls itself that QWebEngineUrlRequestInterceptor is
-  #  the first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  the first to declare. A class of a program built on it can write one
+  #  anew, and Qt then calls that. For each name: the key C++ knows the
+  #  function by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'interceptRequest': (
-          'void '
-          'QWebEngineUrlRequestInterceptor::interceptRequest(QWebEngineUrlR'
-          'equestInfo &)',
+          ('_ZN31QWebEngineUrlRequestInterceptor16interceptRequestER24QWebE'
+           'ngineUrlRequestInfo',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address',
+                'QtWebEngineCore:QWebEngineUrlRequestInfo'),
+           )),
       ),
   }
 
@@ -211,21 +208,31 @@ class QWebEngineUrlRequestInterceptor(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, p: Optional[QObject] = None) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QWebEngineUrlRequestInterceptor::QWebEngineUrlRequestInterceptor(QObject
-    *p)': the class is abstract, so C++ cannot make one, and the C++ class of
-    ours does not fill in every function it leaves open.
+    *p)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineurlrequestinterceptor.html
+
+    Parameters
+    ----------
+
+    p : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QWebEngineUrlRequestInterceptor.__init__' has no cute function "
-        "yet. Qt's "
-        "'QWebEngineUrlRequestInterceptor::QWebEngineUrlRequestInterceptor(Q"
-        "Object *p)': the class is abstract, so C++ cannot make one, and "
-        "the C++ class of ours does not fill in every function it leaves "
-        "open.")
+    #  QWebEngineUrlRequestInterceptor::QWebEngineUrlRequestInterceptor(
+    #      QObject *p)
+    self._noteCreation(QWebEngineUrlRequestInterceptor, lambda: Rituals.call(
+        'ritual_ZN31QWebEngineUrlRequestInterceptorC1EP7QObject',
+        self._addressOf(p, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,10 +255,14 @@ class QWebEngineUrlRequestInterceptor(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWebEngineUrlRequestInfo)
+  @abstract
   def interceptRequest(self, info: QWebEngineUrlRequestInfo) -> None:
     """
-    Calls Qt's 'void QWebEngineUrlRequestInterceptor::interceptRequest(
-    QWebEngineUrlRequestInfo &info)'.
+    Qt's 'void QWebEngineUrlRequestInterceptor::interceptRequest(
+    QWebEngineUrlRequestInfo &info)', an abstract method: a class built on
+    QWebEngineUrlRequestInterceptor writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebengineurlrequestinterceptor.html
@@ -263,10 +274,3 @@ class QWebEngineUrlRequestInterceptor(QObject):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QWebEngineUrlRequestInterceptor::interceptRequest(
-    #      QWebEngineUrlRequestInfo &info)
-    self.uglySide.call(
-        'ritual_ZN31QWebEngineUrlRequestInterceptor16interceptRequestER24QW'
-        'ebEngineUrlRequestInfo',
-        self._addressOf(info),
-    )

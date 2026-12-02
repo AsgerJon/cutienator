@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -157,11 +157,14 @@ class QModbusTcpConnectionObserver(CuteMixin, metaclass=MetaCute):
 
   @overload(QTcpSocket)
   @overload(NoneType)
+  @abstract
   def acceptNewConnection(self, newClient: Optional[QTcpSocket]) -> bool:
     """
-    Calls Qt's 'bool
-    QModbusTcpConnectionObserver::acceptNewConnection(QTcpSocket
-    *newClient)'.
+    Qt's 'bool QModbusTcpConnectionObserver::acceptNewConnection(QTcpSocket
+    *newClient)', an abstract method: a class built on
+    QModbusTcpConnectionObserver writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodbustcpconnectionobserver.html
@@ -173,10 +176,3 @@ class QModbusTcpConnectionObserver(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QModbusTcpConnectionObserver::acceptNewConnection(QTcpSocket
-    #      *newClient)
-    return self.uglySide.call(
-        'ritual_ZN28QModbusTcpConnectionObserver19acceptNewConnectionEP10QT'
-        'cpSocket',
-        self._addressOf(newClient),
-    )

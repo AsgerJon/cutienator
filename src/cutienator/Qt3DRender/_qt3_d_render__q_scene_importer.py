@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -394,10 +394,13 @@ class QSceneImporter(QObject):
     )
 
   @overload(QUrl)
+  @abstract
   def setSource(self, source: QUrl) -> None:
     """
-    Calls Qt's 'void Qt3DRender::QSceneImporter::setSource(const QUrl
-    &source)'.
+    Qt's 'void Qt3DRender::QSceneImporter::setSource(const QUrl &source)', an
+    abstract method: a class built on QSceneImporter writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qsceneimporter.html#setSource
@@ -408,17 +411,15 @@ class QSceneImporter(QObject):
     source : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
-    #  void Qt3DRender::QSceneImporter::setSource(const QUrl &source)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender14QSceneImporter9setSourceERK4QUrl',
-        self._valueOf(source),
-    )
 
   @overload(QByteArray, str)
+  @abstract
   def setData(self, data: QByteArray, basePath: str) -> None:
     """
-    Calls Qt's 'void Qt3DRender::QSceneImporter::setData(const QByteArray
-    &data, const QString &basePath)'.
+    Qt's 'void Qt3DRender::QSceneImporter::setData(const QByteArray &data,
+    const QString &basePath)', an abstract method: a class built on
+    QSceneImporter writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qsceneimporter.html#setData
@@ -433,13 +434,6 @@ class QSceneImporter(QObject):
     basePath : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void Qt3DRender::QSceneImporter::setData(const QByteArray &data, const
-    #      QString &basePath)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender14QSceneImporter7setDataERK10QByteArrayRK7QSt'
-        'ring',
-        self._valueOf(data), basePath,
-    )
 
   @overload(ParserStatus)
   def setStatus(self, status: ParserStatus) -> None:
@@ -508,12 +502,14 @@ class QSceneImporter(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
   @overload(str)
-  def scene(self, id: str = '') -> Optional[Qt3DCore.QEntity]:
+  @abstract
+  def scene(self, id: str) -> Optional[Qt3DCore.QEntity]:
     """
-    Calls Qt's 'Qt3DCore::QEntity *Qt3DRender::QSceneImporter::scene(const
-    QString &id)'.
+    Qt's 'Qt3DCore::QEntity *Qt3DRender::QSceneImporter::scene(const QString
+    &id)', an abstract method: a class built on QSceneImporter writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qsceneimporter.html#scene
@@ -522,8 +518,7 @@ class QSceneImporter(QObject):
     ----------
 
     id : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     Returns
     -------
@@ -532,18 +527,15 @@ class QSceneImporter(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  Qt3DCore::QEntity *Qt3DRender::QSceneImporter::scene(const QString
-    #      &id)
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender14QSceneImporter5sceneERK7QString', id,
-    )
-    return Qt3DCore.QEntity._cuteAt(address)
 
   @overload(str)
+  @abstract
   def node(self, id: str) -> Optional[Qt3DCore.QEntity]:
     """
-    Calls Qt's 'Qt3DCore::QEntity *Qt3DRender::QSceneImporter::node(const
-    QString &id)'.
+    Qt's 'Qt3DCore::QEntity *Qt3DRender::QSceneImporter::node(const QString
+    &id)', an abstract method: a class built on QSceneImporter writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qsceneimporter.html#node
@@ -561,11 +553,6 @@ class QSceneImporter(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  Qt3DCore::QEntity *Qt3DRender::QSceneImporter::node(const QString &id)
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender14QSceneImporter4nodeERK7QString', id,
-    )
-    return Qt3DCore.QEntity._cuteAt(address)
 
   @overload(ParserStatus)
   def statusChanged(self, status: ParserStatus) -> None:

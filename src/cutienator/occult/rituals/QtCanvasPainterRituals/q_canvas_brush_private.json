@@ -24,6 +24,9 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_get_19QCanvasBrushPrivate4type": ["int", "address"],
-    "ritual_set_19QCanvasBrushPrivate4type": ["nothing", "address", "int"]
+    "ritual_set_19QCanvasBrushPrivate4type": ["nothing", "address", "int"],
+    "ritual_ZN19QCanvasBrushPrivateC1EN12QCanvasBrush9BrushTypeE": [
+      "address", "int"
+    ]
   }
 }

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -341,10 +341,13 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
 
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
+  @abstract
   def initialize(self, cb: Optional[QRhiCommandBuffer]) -> None:
     """
-    Calls Qt's 'void QQuickRhiItemRenderer::initialize(QRhiCommandBuffer
-    *cb)'.
+    Qt's 'void QQuickRhiItemRenderer::initialize(QRhiCommandBuffer *cb)', an
+    abstract method: a class built on QQuickRhiItemRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#initialize
@@ -356,18 +359,16 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickRhiItemRenderer::initialize(QRhiCommandBuffer *cb)
-    self.uglySide.call(
-        'ritual_ZN21QQuickRhiItemRenderer10initializeEP17QRhiCommandBuffer',
-        self._addressOf(cb),
-    )
 
   @overload(QQuickRhiItem)
   @overload(NoneType)
+  @abstract
   def synchronize(self, item: Optional[QQuickRhiItem]) -> None:
     """
-    Calls Qt's 'void QQuickRhiItemRenderer::synchronize(QQuickRhiItem
-    *item)'.
+    Qt's 'void QQuickRhiItemRenderer::synchronize(QQuickRhiItem *item)', an
+    abstract method: a class built on QQuickRhiItemRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#synchronize
@@ -379,17 +380,16 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickRhiItemRenderer::synchronize(QQuickRhiItem *item)
-    self.uglySide.call(
-        'ritual_ZN21QQuickRhiItemRenderer11synchronizeEP13QQuickRhiItem',
-        self._addressOf(item),
-    )
 
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
+  @abstract
   def render(self, cb: Optional[QRhiCommandBuffer]) -> None:
     """
-    Calls Qt's 'void QQuickRhiItemRenderer::render(QRhiCommandBuffer *cb)'.
+    Qt's 'void QQuickRhiItemRenderer::render(QRhiCommandBuffer *cb)', an
+    abstract method: a class built on QQuickRhiItemRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#render
 
@@ -400,11 +400,6 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickRhiItemRenderer::render(QRhiCommandBuffer *cb)
-    self.uglySide.call(
-        'ritual_ZN21QQuickRhiItemRenderer6renderEP17QRhiCommandBuffer',
-        self._addressOf(cb),
-    )
 
   def update(self) -> None:
     """

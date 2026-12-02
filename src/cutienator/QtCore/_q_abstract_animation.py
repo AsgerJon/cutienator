@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -375,14 +375,16 @@ class QAbstractAnimation(QObject):
         'ritual_ZNK18QAbstractAnimation11currentLoopEv',
     )
 
+  @abstract
   def duration(self) -> int:
     """
-    Calls Qt's 'int QAbstractAnimation::duration() const'.
+    Qt's 'int QAbstractAnimation::duration() const', an abstract method: a
+    class built on QAbstractAnimation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractanimation.html#duration
     """
-    #  int QAbstractAnimation::duration() const
-    return self.uglySide.call('ritual_ZNK18QAbstractAnimation8durationEv')
 
   def totalDuration(self) -> int:
     """
@@ -719,9 +721,13 @@ class QAbstractAnimation(QObject):
     return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(int)
+  @abstract
   def updateCurrentTime(self, currentTime: int) -> None:
     """
-    Calls Qt's 'void QAbstractAnimation::updateCurrentTime(int currentTime)'.
+    Qt's 'void QAbstractAnimation::updateCurrentTime(int currentTime)', an
+    abstract method: a class built on QAbstractAnimation writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractanimation.html#updateCurrentTime
@@ -732,10 +738,6 @@ class QAbstractAnimation(QObject):
     currentTime : int
       Passed on as it is.
     """
-    #  void QAbstractAnimation::updateCurrentTime(int currentTime)
-    self.uglySide.call(
-        'ritual_ZN18QAbstractAnimation17updateCurrentTimeEi', currentTime,
-    )
 
   @overload(State, State)
   def updateState(self, newState: State, oldState: State) -> None:

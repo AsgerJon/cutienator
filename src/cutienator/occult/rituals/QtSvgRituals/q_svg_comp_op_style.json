@@ -23,6 +23,12 @@
     "ritual_get_15QSvgCompOpStyle6m_mode": ["int", "address"],
     "ritual_set_15QSvgCompOpStyle6m_mode": ["nothing", "address", "int"],
     "ritual_get_15QSvgCompOpStyle9m_oldMode": ["int", "address"],
-    "ritual_set_15QSvgCompOpStyle9m_oldMode": ["nothing", "address", "int"]
+    "ritual_set_15QSvgCompOpStyle9m_oldMode": ["nothing", "address", "int"],
+    "ritual_own_ZN15QSvgCompOpStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN15QSvgCompOpStyle6revertEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

@@ -12,6 +12,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, Optional, Tuple
 
   Record = Dict[str, Any]
+  Handed = Tuple[str, str, Tuple[str, str, str]]
   Taken = Tuple[str, str, Tuple[str, ...]]
 
 
@@ -26,6 +27,14 @@ class NumberAddressExpert(TypeExpert):
   'NumberExpert.findNumberWord'. A 'char *' is no number to change but
   an address of text, and is left to the others.
   """
+
+  #  The words of the numbers a Python function called by Qt gives back
+  #  for a number Qt hands it to change, as 'CuteMixin.
+  #  __reference_numbers__' writes them; see 'handOver'.
+  __written_back__ = (
+      'int', 'unsigned int', 'long long', 'unsigned long long', 'double',
+      'float', 'bool',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -72,6 +81,30 @@ class NumberAddressExpert(TypeExpert):
     """Qt is handed the number at the address, which it may change."""
     taken = '%s *' % written[:-2].strip()
     return taken, name if passing['pointed'] else '*%s' % name, ()
+
+  def handOver(
+      self,
+      name: str,
+      written: str,
+      passing: Record,
+  ) -> Optional[Handed]:
+    """
+    Says how a function Python takes over in a cute class hands Python a
+    number Qt gives it to change, as the 'int &pos' of
+    'QValidator::validate': Python is given the number, and gives back
+    what it is to hold, which is written into Qt's number, the type of
+    C going with it, as 'int'; see 'CuteMixin._writeReferences'. The
+    address itself, as 'int *', which may be no address, and a number
+    of a type Python does not write back yet, are not handed over.
+    """
+    if passing['pointed'] or not passing['word']:
+      return None
+    target = written[:-2].strip()
+    word = NumberExpert.findNumberWord(target, passing['className'])
+    if word not in self.__written_back__:
+      return None
+    return '%s *' % target, '&%s' % name, (
+        'address', 'number reference', word)
 
   def canGiveBack(self) -> bool:
     """The number itself, to be changed where it is, is not given back:

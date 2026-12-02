@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -262,20 +262,17 @@ class QXcbScreen(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def virtualDesktopNumber(self) -> int:
     """
-    Calls Qt's 'int
-    QNativeInterface::Private::QXcbScreen::virtualDesktopNumber() const'.
+    Qt's 'int QNativeInterface::Private::QXcbScreen::virtualDesktopNumber()
+    const', an abstract method: a class built on QXcbScreen writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qxcbscreen.html
     """
-    #  int QNativeInterface::Private::QXcbScreen::virtualDesktopNumber()
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface7Private10QXcbScreen20virtualDesktopNu'
-        'mberEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

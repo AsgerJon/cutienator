@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -243,13 +243,17 @@ class QDesignerActionEditorInterface(QWidget):
 
   @overload(QDesignerFormWindowInterface)
   @overload(NoneType)
+  @abstract
   def setFormWindow(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
   ) -> None:
     """
-    Calls Qt's 'void QDesignerActionEditorInterface::setFormWindow(
-    QDesignerFormWindowInterface *formWindow)'.
+    Qt's 'void QDesignerActionEditorInterface::setFormWindow(
+    QDesignerFormWindowInterface *formWindow)', an abstract method: a class
+    built on QDesignerActionEditorInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneractioneditorinterface.html#setFormWindow
@@ -261,13 +265,6 @@ class QDesignerActionEditorInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerActionEditorInterface::setFormWindow(
-    #      QDesignerFormWindowInterface *formWindow)
-    self.uglySide.call(
-        'ritual_ZN30QDesignerActionEditorInterface13setFormWindowEP28QDesig'
-        'nerFormWindowInterface',
-        self._addressOf(formWindow),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,10 +336,14 @@ class QDesignerActionEditorInterface(QWidget):
 
   @overload(QAction)
   @overload(NoneType)
+  @abstract
   def manageAction(self, action: Optional[QAction]) -> None:
     """
-    Calls Qt's 'void QDesignerActionEditorInterface::manageAction(QAction
-    *action)'.
+    Qt's 'void QDesignerActionEditorInterface::manageAction(QAction
+    *action)', an abstract method: a class built on
+    QDesignerActionEditorInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneractioneditorinterface.html#manageAction
@@ -354,18 +355,17 @@ class QDesignerActionEditorInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerActionEditorInterface::manageAction(QAction *action)
-    self.uglySide.call(
-        'ritual_ZN30QDesignerActionEditorInterface12manageActionEP7QAction',
-        self._addressOf(action),
-    )
 
   @overload(QAction)
   @overload(NoneType)
+  @abstract
   def unmanageAction(self, action: Optional[QAction]) -> None:
     """
-    Calls Qt's 'void QDesignerActionEditorInterface::unmanageAction(QAction
-    *action)'.
+    Qt's 'void QDesignerActionEditorInterface::unmanageAction(QAction
+    *action)', an abstract method: a class built on
+    QDesignerActionEditorInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneractioneditorinterface.html#unmanageAction
@@ -377,9 +377,3 @@ class QDesignerActionEditorInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerActionEditorInterface::unmanageAction(QAction *action)
-    self.uglySide.call(
-        'ritual_ZN30QDesignerActionEditorInterface14unmanageActionEP7QActio'
-        'n',
-        self._addressOf(action),
-    )

@@ -492,10 +492,10 @@ class QLottiePolyStar(QLottieShape):
       change: the change is seen in the object.
     """
     #  void QLottiePolyStar::render(QLottieRenderer &renderer) const
-    self.uglySide.call(
-        'ritual_ZNK15QLottiePolyStar6renderER15QLottieRenderer',
-        self._addressOf(renderer),
-    )
+    ritual = 'ritual_ZNK15QLottiePolyStar6renderER15QLottieRenderer'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QLottiePolyStar6renderER15QLottieRenderer'
+    self.uglySide.call(ritual, self._addressOf(renderer))
 
   def buildPath(self) -> None:
     """

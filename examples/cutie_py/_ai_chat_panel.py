@@ -17,12 +17,12 @@ from ._ai_chat import AiChat
 from ._code_style import CodeStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Callable, Dict, List, Optional, Tuple
+  from typing import Any, Callable, Dict, List, Optional, Tuple
 
   from cutienator.QtCore import QTimerEvent
 
   Message = Dict[str, str]
-  Server = Optional[Tuple[str, str, str]]
+  Server = Tuple[str, Any]
   Context = Tuple[str, str, str]
 
 
@@ -41,9 +41,13 @@ class AiChatPanel(QWidget):
   the answer being written.
 
   The panel asks the window for the server, by the function of
-  servers, (address, model, key), or None while no model is ready, and
-  then says how to have one. A question the model fails to answer goes
-  back into the field, out of the conversation.
+  servers: ('ready', (address, model, key)); ('waiting', what it waits
+  for), as while a model of the chat downloads or loads, when the
+  question waits in the conversation and is asked again on a timer
+  until the model is ready; or ('failed', why), when the question goes
+  back into the field. A question the model fails to answer goes back
+  into the field too, out of the conversation; 'Stop' takes back one
+  that waits.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -80,6 +84,9 @@ class AiChatPanel(QWidget):
 
   #  Class Variables
   TICK = 60
+  #  Milliseconds between two asks of a question that waits for the
+  #  model.
+  WAIT_TICK = 500
   #  The most letters of a file the model is shown.
   FILE_LETTERS = 12000
   SYSTEM = ('You help a programmer inside CutiePy, an IDE of Python. '
@@ -100,6 +107,8 @@ class AiChatPanel(QWidget):
   __context_action__ = None
   __insert_action__ = None
   __timer_id__ = None
+  #  Whether the last question waits for the model to be ready.
+  __chat_waiting__ = False
   #  Python holds the buttons, whose overrides die with the cute objects.
   __panel_buttons__ = None
 
@@ -132,8 +141,9 @@ class AiChatPanel(QWidget):
     return self.__chat_status__.text()
 
   def isAnswering(self) -> bool:
-    """Tells whether an answer is being written."""
-    return self.__chat_client__.isWaiting()
+    """Tells whether an answer is being written, or the question waits
+    for the model."""
+    return self.__chat_waiting__ or self.__chat_client__.isWaiting()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,14 +250,22 @@ class AiChatPanel(QWidget):
   def _ask(self) -> bool:
     """Asks the model to answer the conversation; tells whether it was
     asked, which it is not while no model is ready."""
-    server = None if self.__server_action__ is None else (
+    state, found = ('failed', 'No model is ready: turn AI completion on '
+                    'in the settings, Ctrl+Alt+S, or name a server of your '
+                    'own there.') if self.__server_action__ is None else (
         self.__server_action__())
-    if server is None:
-      self.__chat_status__.setText(
-          'No model is ready: turn AI completion on in the settings, '
-          'Ctrl+Alt+S, or name a server of your own there.')
+    if state == 'waiting':
+      self.__chat_waiting__ = True
+      self.__chat_status__.setText('%s; the question is asked once the '
+                                   'model is ready.' % found)
+      if self.__timer_id__ is None:
+        self.__timer_id__ = self.startTimer(self.WAIT_TICK)
+      return True
+    self.__chat_waiting__ = False
+    if state != 'ready':
+      self.__chat_status__.setText(found)
       return False
-    address, model, key = server
+    address, model, key = found
     messages = [{'role': 'system', 'content': self.SYSTEM}] + [
         {'role': one['role'], 'content': one['content']}
         for one in self.__chat_messages__]
@@ -264,8 +282,26 @@ class AiChatPanel(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def timerEvent(self, event: QTimerEvent) -> None:
-    """Reads what came of the answer."""
-    self.poll()
+    """Asks again the question that waits for the model; else reads
+    what came of the answer."""
+    if not self.__chat_waiting__:
+      self.poll()
+      return
+    if self.__timer_id__ is not None:
+      self.killTimer(self.__timer_id__)
+      self.__timer_id__ = None
+    if not self._ask():
+      self._takeBack()
+    self._show()
+
+  def _takeBack(self) -> None:
+    """Puts the last question back into the field, out of the
+    conversation."""
+    if self.__chat_messages__ and (
+        self.__chat_messages__[-1]['role'] == 'user'):
+      question = self.__chat_messages__.pop()
+      self.__chat_input__.setText(question['shown'])
+      self.__chat_input__.syncText()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,11 +338,7 @@ class AiChatPanel(QWidget):
     answer = self.__chat_messages__[-1]
     if kind == 'failed':
       self.__chat_messages__.pop()
-      if self.__chat_messages__ and (
-          self.__chat_messages__[-1]['role'] == 'user'):
-        question = self.__chat_messages__.pop()
-        self.__chat_input__.setText(question['shown'])
-        self.__chat_input__.syncText()
+      self._takeBack()
       self.__chat_status__.setText('The model did not answer: %s; the '
                                    'question is back in the field.' % text)
     else:
@@ -320,7 +352,17 @@ class AiChatPanel(QWidget):
     self._show()
 
   def stop(self) -> None:
-    """Stops the answer being written; what came of it stays."""
+    """Stops the answer being written; what came of it stays. A
+    question that waits for the model goes back into the field."""
+    if self.__chat_waiting__:
+      self.__chat_waiting__ = False
+      if self.__timer_id__ is not None:
+        self.killTimer(self.__timer_id__)
+        self.__timer_id__ = None
+      self._takeBack()
+      self.__chat_status__.setText('Stopped.')
+      self._show()
+      return
     if not self.isAnswering():
       return
     self.__chat_client__.stop()

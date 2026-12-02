@@ -19,10 +19,13 @@
 #if QT_CONFIG(action)
 typedef void (*CuteQActionGroupPrivateCall0)(const void *, int, QAction *, int *);
 #endif  // QT_CONFIG(action)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQActionGroupPrivateCall1)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQActionGroupPrivate : public QActionGroupPrivate {
 public:
   using QActionGroupPrivate::QActionGroupPrivate;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(action)
@@ -31,6 +34,12 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(action)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[1] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -46,6 +55,19 @@ public:
     QActionGroupPrivate::emitSignal(a0, a1);
   }
 #endif  // QT_CONFIG(action)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQActionGroupPrivateCall1 call = reinterpret_cast<CuteQActionGroupPrivateCall1>(taken[1]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QActionGroup *QActionGroupPrivate::q_func()

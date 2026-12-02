@@ -428,10 +428,11 @@ class QSvgFont(QSvgNode):
       change: the change is seen in the object.
     """
     #  void QSvgFont::drawCommand(QPainter *a0, QSvgExtraStates &a1)
-    self.uglySide.call(
-        'ritual_ZN8QSvgFont11drawCommandEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = 'ritual_ZN8QSvgFont11drawCommandEP8QPainterR15QSvgExtraStates'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN8QSvgFont11drawCommandEP8QPainterR15QSvgExtraStates')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))
 
   @staticmethod
   def boundingRect(*__, **_) -> Never:

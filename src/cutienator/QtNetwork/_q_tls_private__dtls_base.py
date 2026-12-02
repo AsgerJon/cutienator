@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -160,9 +160,13 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def errorString(self) -> str:
     """
-    Calls Qt's 'QString QTlsPrivate::DtlsBase::errorString() const'.
+    Qt's 'QString QTlsPrivate::DtlsBase::errorString() const', an abstract
+    method: a class built on DtlsBase writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlsbase.html#errorString
@@ -173,15 +177,14 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QTlsPrivate::DtlsBase::errorString() const
-    return self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate8DtlsBase11errorStringEv',
-    )
 
+  @abstract
   def configuration(self) -> QSslConfiguration:
     """
-    Calls Qt's 'QSslConfiguration QTlsPrivate::DtlsBase::configuration()
-    const'.
+    Qt's 'QSslConfiguration QTlsPrivate::DtlsBase::configuration() const', an
+    abstract method: a class built on DtlsBase writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlsbase.html#configuration
@@ -193,19 +196,16 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
       A new cute QSslConfiguration around the copy Qt gave back. Python owns
       it.
     """
-    #  QSslConfiguration QTlsPrivate::DtlsBase::configuration() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate8DtlsBase13configurationEv',
-    )
-    from . import QSslConfiguration
-    return QSslConfiguration._cuteOwning(address)
 
+  @abstract
   def cookieGeneratorParameters(
       self,
   ) -> QDtlsClientVerifier.GeneratorParameters:
     """
-    Calls Qt's 'GenParams QTlsPrivate::DtlsBase::cookieGeneratorParameters()
-    const'.
+    Qt's 'GenParams QTlsPrivate::DtlsBase::cookieGeneratorParameters()
+    const', an abstract method: a class built on DtlsBase writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlsbase.html
@@ -217,21 +217,19 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
       A new cute QDtlsClientVerifier::GeneratorParameters around the copy Qt
       gave back. Python owns it.
     """
-    #  GenParams QTlsPrivate::DtlsBase::cookieGeneratorParameters() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate8DtlsBase25cookieGeneratorParametersEv',
-    )
-    return QDtlsClientVerifier.GeneratorParameters._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QSslConfiguration)
+  @abstract
   def setConfiguration(self, configuration: QSslConfiguration) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::DtlsBase::setConfiguration(const
-    QSslConfiguration &configuration)'.
+    Qt's 'void QTlsPrivate::DtlsBase::setConfiguration(const
+    QSslConfiguration &configuration)', an abstract method: a class built on
+    DtlsBase writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlsbase.html#setConfiguration
@@ -243,23 +241,18 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QSslConfiguration, which stays
       Python's own.
     """
-    #  void QTlsPrivate::DtlsBase::setConfiguration(const QSslConfiguration
-    #      &configuration)
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate8DtlsBase16setConfigurationERK17QSslConfigur'
-        'ation',
-        self._valueOf(configuration),
-    )
 
   @overload(QDtlsClientVerifier.GeneratorParameters)
+  @abstract
   def setCookieGeneratorParameters(
       self,
       params: QDtlsClientVerifier.GeneratorParameters,
   ) -> bool:
     """
-    Calls Qt's 'bool
-    QTlsPrivate::DtlsBase::setCookieGeneratorParameters(const GenParams
-    &params)'.
+    Qt's 'bool QTlsPrivate::DtlsBase::setCookieGeneratorParameters(const
+    GenParams &params)', an abstract method: a class built on DtlsBase writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlsbase.html
@@ -271,13 +264,6 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++
       QDtlsClientVerifier::GeneratorParameters, which stays Python's own.
     """
-    #  bool QTlsPrivate::DtlsBase::setCookieGeneratorParameters(const
-    #      GenParams &params)
-    return self.uglySide.call(
-        'ritual_ZN11QTlsPrivate8DtlsBase28setCookieGeneratorParametersERKN1'
-        '9QDtlsClientVerifier19GeneratorParametersE',
-        self._valueOf(params),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,15 +310,17 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def clearDtlsError(self) -> None:
     """
-    Calls Qt's 'void QTlsPrivate::DtlsBase::clearDtlsError()'.
+    Qt's 'void QTlsPrivate::DtlsBase::clearDtlsError()', an abstract method:
+    a class built on DtlsBase writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlsbase.html#clearDtlsError
     """
-    #  void QTlsPrivate::DtlsBase::clearDtlsError()
-    self.uglySide.call('ritual_ZN11QTlsPrivate8DtlsBase14clearDtlsErrorEv')
 
   @staticmethod
   def error(*__, **_) -> Never:

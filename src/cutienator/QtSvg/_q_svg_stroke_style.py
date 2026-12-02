@@ -943,9 +943,15 @@ class QSvgStrokeStyle(QSvgStyleProperty):
     """
     #  void QSvgStrokeStyle::apply(QPainter *p, const QSvgNode *node,
     #      QSvgExtraStates &states)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN15QSvgStrokeStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtra'
-        'States',
+        'States')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QSvgStrokeStyle5applyEP8QPainterPK8QSvgNodeR15QSv'
+          'gExtraStates')
+    self.uglySide.call(
+        ritual,
         self._addressOf(p), self._addressOf(node), self._addressOf(states),
     )
 
@@ -970,10 +976,12 @@ class QSvgStrokeStyle(QSvgStyleProperty):
       change: the change is seen in the object.
     """
     #  void QSvgStrokeStyle::revert(QPainter *p, QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN15QSvgStrokeStyle6revertEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = 'ritual_ZN15QSvgStrokeStyle6revertEP8QPainterR15QSvgExtraStates'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QSvgStrokeStyle6revertEP8QPainterR15QSvgExtraStat'
+          'es')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))
 
   def width(self) -> float:
     """

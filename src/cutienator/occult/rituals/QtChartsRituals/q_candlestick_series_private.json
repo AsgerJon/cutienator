@@ -182,6 +182,9 @@
     ],
     "ritual_set_25QCandlestickSeriesPrivate11m_animation": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN25QCandlestickSeriesPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve": [
+      "nothing", "address", "int", "int", "address"
     ]
   }
 }

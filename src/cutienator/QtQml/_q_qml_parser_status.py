@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -175,26 +175,25 @@ class QQmlParserStatus(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def classBegin(self) -> None:
     """
-    Calls Qt's 'void QQmlParserStatus::classBegin()'.
+    Qt's 'void QQmlParserStatus::classBegin()', an abstract method: a class
+    built on QQmlParserStatus writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlparserstatus.html#classBegin
     """
-    #  void QQmlParserStatus::classBegin()
-    self._callAs(
-        'QQmlParserStatus', 'ritual_ZN16QQmlParserStatus10classBeginEv',
-    )
 
+  @abstract
   def componentComplete(self) -> None:
     """
-    Calls Qt's 'void QQmlParserStatus::componentComplete()'.
+    Qt's 'void QQmlParserStatus::componentComplete()', an abstract method: a
+    class built on QQmlParserStatus writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlparserstatus.html#componentComplete
     """
-    #  void QQmlParserStatus::componentComplete()
-    self._callAs(
-        'QQmlParserStatus',
-        'ritual_ZN16QQmlParserStatus17componentCompleteEv',
-    )

@@ -353,10 +353,12 @@ class QSvgTspan(QSvgNode):
       change: the change is seen in the object.
     """
     #  void QSvgTspan::drawCommand(QPainter *a0, QSvgExtraStates &a1)
-    self.uglySide.call(
-        'ritual_ZN9QSvgTspan11drawCommandEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = 'ritual_ZN9QSvgTspan11drawCommandEP8QPainterR15QSvgExtraStates'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9QSvgTspan11drawCommandEP8QPainterR15QSvgExtraState'
+          's')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))
 
   @overload(str)
   def addText(self, text: str) -> None:

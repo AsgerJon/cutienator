@@ -413,6 +413,7 @@
     ],
     "ritual_set_18QHeaderViewPrivate30layoutChangePersistentSections": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN18QHeaderViewPrivateC1Ev": ["address"]
   }
 }

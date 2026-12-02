@@ -33,6 +33,12 @@
     ],
     "ritual_set_16QSvgQualityStyle19m_imageRenderingSet": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_own_ZN16QSvgQualityStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN16QSvgQualityStyle6revertEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

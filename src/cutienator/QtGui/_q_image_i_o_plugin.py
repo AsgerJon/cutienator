@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
@@ -209,14 +209,17 @@ class QImageIOPlugin(QObject):
 
   @overload(QIODevice, QByteArray)
   @overload(NoneType, QByteArray)
+  @abstract
   def capabilities(
       self,
       device: Optional[QIODevice],
       format: QByteArray,
   ) -> Capabilities:
     """
-    Calls Qt's 'Capabilities QImageIOPlugin::capabilities(QIODevice *device,
-    const QByteArray &format) const'.
+    Qt's 'Capabilities QImageIOPlugin::capabilities(QIODevice *device, const
+    QByteArray &format) const', an abstract method: a class built on
+    QImageIOPlugin writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qimageioplugin.html#capabilities
 
@@ -237,25 +240,20 @@ class QImageIOPlugin(QObject):
     Capabilities
       The value standing for the combination Qt gave back.
     """
-    #  Capabilities QImageIOPlugin::capabilities(QIODevice *device, const
-    #      QByteArray &format) const
-    return QImageIOPlugin.Capabilities(self.uglySide.call(
-        'ritual_ZNK14QImageIOPlugin12capabilitiesEP9QIODeviceRK10QByteArray',
-        self._addressOf(device), self._valueOf(format),
-    ))
 
-  @overload(QIODevice)
-  @overload(NoneType)
   @overload(QIODevice, QByteArray)
   @overload(NoneType, QByteArray)
+  @abstract
   def create(
       self,
       device: Optional[QIODevice],
-      format: Optional[QByteArray] = None,
+      format: QByteArray,
   ) -> Optional[QImageIOHandler]:
     """
-    Calls Qt's 'QImageIOHandler *QImageIOPlugin::create(QIODevice *device,
-    const QByteArray &format) const'.
+    Qt's 'QImageIOHandler *QImageIOPlugin::create(QIODevice *device, const
+    QByteArray &format) const', an abstract method: a class built on
+    QImageIOPlugin writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qimageioplugin.html#create
 
@@ -266,9 +264,9 @@ class QImageIOPlugin(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    format : Optional[QByteArray]
+    format : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own. May be left out, as in Qt: a new 'QByteArray()' is then passed on.
+      own.
 
     Returns
     -------
@@ -277,17 +275,6 @@ class QImageIOPlugin(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QImageIOHandler *QImageIOPlugin::create(QIODevice *device, const
-    #      QByteArray &format) const
-    if format is None:
-      from ..QtCore import QByteArray
-      format = QByteArray()
-    address = self.uglySide.call(
-        'ritual_ZNK14QImageIOPlugin6createEP9QIODeviceRK10QByteArray',
-        self._addressOf(device), self._valueOf(format),
-    )
-    from . import QImageIOHandler
-    return QImageIOHandler._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

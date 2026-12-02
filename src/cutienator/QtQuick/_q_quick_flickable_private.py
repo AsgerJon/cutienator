@@ -1759,9 +1759,6 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
           'bool QQuickFlickablePrivate::flick(AxisData &, qreal, qreal, '
           'qreal, QQuickTimeLineCallback::Callback, QEvent::Type, qreal)',
       ),
-      'fixup': (
-          'void QQuickFlickablePrivate::fixup(AxisData &, qreal, qreal)',
-      ),
   }
 
   #  The functions Qt calls itself that QQuickFlickablePrivate is the first
@@ -1769,6 +1766,16 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'fixup': (
+          ('_ZN22QQuickFlickablePrivate5fixupERNS_8AxisDataEdd',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address',
+                'QtQuick:QQuickFlickablePrivate.AxisData'),
+               ('double', 'number', ''),
+               ('double', 'number', ''),
+           )),
+      ),
       'itemGeometryChanged': (
           ('_ZN22QQuickFlickablePrivate19itemGeometryChangedEP10QQuickItem2'
            '0QQuickGeometryChangeRK6QRectF',
@@ -3089,10 +3096,10 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     """
     #  void QQuickFlickablePrivate::fixup(AxisData &data, qreal minExtent,
     #      qreal maxExtent)
-    self.uglySide.call(
-        'ritual_ZN22QQuickFlickablePrivate5fixupERNS_8AxisDataEdd',
-        self._addressOf(data), minExtent, maxExtent,
-    )
+    ritual = 'ritual_ZN22QQuickFlickablePrivate5fixupERNS_8AxisDataEdd'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN22QQuickFlickablePrivate5fixupERNS_8AxisDataEdd'
+    self.uglySide.call(ritual, self._addressOf(data), minExtent, maxExtent)
 
   @overload(AxisData, float)
   def adjustContentPos(self, data: AxisData, toPos: float) -> None:

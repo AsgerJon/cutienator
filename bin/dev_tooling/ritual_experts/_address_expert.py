@@ -58,5 +58,5 @@ class AddressExpert(TypeExpert):
   def handBack(self, written: str, giving: Record) -> Optional[HandedBack]:
     """The address Python gives is what goes back."""
     pointed = written.replace('const ', '').replace('*', '').strip()
-    given = 'static_cast<%s>(given)' % written
+    given = 'static_cast<%s>(cuteGiven)' % written
     return 'void *', ('address', 'address', pointed), given

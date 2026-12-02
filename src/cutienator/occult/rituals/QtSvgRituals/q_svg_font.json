@@ -48,6 +48,9 @@
     ],
     "ritual_set_8QSvgFont24m_firstUnscannedGlyphIdx": [
       "nothing", "address", "long long"
+    ],
+    "ritual_own_ZN8QSvgFont11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

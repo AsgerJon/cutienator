@@ -17,26 +17,27 @@ typedef void (*CuteQSGInternalRectangleNodeCall0)(const void *, const QRectF *, 
 typedef void (*CuteQSGInternalRectangleNodeCall1)(const void *, const QColor *, int *);
 typedef void (*CuteQSGInternalRectangleNodeCall2)(const void *, const QColor *, int *);
 typedef void (*CuteQSGInternalRectangleNodeCall3)(const void *, qreal, int *);
-typedef void (*CuteQSGInternalRectangleNodeCall4)(const void *, bool, int *);
-typedef void (*CuteQSGInternalRectangleNodeCall5)(const void *, qreal, int *);
+typedef void (*CuteQSGInternalRectangleNodeCall4)(const void *, const QGradientStops *, int *);
+typedef void (*CuteQSGInternalRectangleNodeCall5)(const void *, bool, int *);
 typedef void (*CuteQSGInternalRectangleNodeCall6)(const void *, qreal, int *);
 typedef void (*CuteQSGInternalRectangleNodeCall7)(const void *, qreal, int *);
 typedef void (*CuteQSGInternalRectangleNodeCall8)(const void *, qreal, int *);
 typedef void (*CuteQSGInternalRectangleNodeCall9)(const void *, qreal, int *);
-typedef void (*CuteQSGInternalRectangleNodeCall10)(const void *, int *);
+typedef void (*CuteQSGInternalRectangleNodeCall10)(const void *, qreal, int *);
 typedef void (*CuteQSGInternalRectangleNodeCall11)(const void *, int *);
 typedef void (*CuteQSGInternalRectangleNodeCall12)(const void *, int *);
 typedef void (*CuteQSGInternalRectangleNodeCall13)(const void *, int *);
-typedef void (*CuteQSGInternalRectangleNodeCall14)(const void *, bool, int *);
+typedef void (*CuteQSGInternalRectangleNodeCall14)(const void *, int *);
 typedef void (*CuteQSGInternalRectangleNodeCall15)(const void *, bool, int *);
-typedef void (*CuteQSGInternalRectangleNodeCall16)(const void *, int *);
-typedef void (*CuteQSGInternalRectangleNodeCall17)(const void *, QSGNodeVisitorEx *, int *);
-typedef bool (*CuteQSGInternalRectangleNodeCall18)(const void *, int *);
-typedef void (*CuteQSGInternalRectangleNodeCall19)(const void *, int *);
+typedef void (*CuteQSGInternalRectangleNodeCall16)(const void *, bool, int *);
+typedef void (*CuteQSGInternalRectangleNodeCall17)(const void *, int *);
+typedef void (*CuteQSGInternalRectangleNodeCall18)(const void *, QSGNodeVisitorEx *, int *);
+typedef bool (*CuteQSGInternalRectangleNodeCall19)(const void *, int *);
+typedef void (*CuteQSGInternalRectangleNodeCall20)(const void *, int *);
 class CuteQSGInternalRectangleNode : public QSGInternalRectangleNode {
 public:
   using QSGInternalRectangleNode::QSGInternalRectangleNode;
-  void *taken[20] = {};
+  void *taken[21] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode7setRectERK6QRectF")) {
@@ -55,68 +56,72 @@ public:
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode19setGradientVerticalEb")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode16setGradientStopsERK5QListISt4pairId6QColorEE")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode9setRadiusEd")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode19setGradientVerticalEb")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode16setTopLeftRadiusEd")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode9setRadiusEd")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode17setTopRightRadiusEd")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode16setTopLeftRadiusEd")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode19setBottomLeftRadiusEd")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode17setTopRightRadiusEd")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode20setBottomRightRadiusEd")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode19setBottomLeftRadiusEd")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode18resetTopLeftRadiusEv")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode20setBottomRightRadiusEd")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode19resetTopRightRadiusEv")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode18resetTopLeftRadiusEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode21resetBottomLeftRadiusEv")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode19resetTopRightRadiusEv")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode22resetBottomRightRadiusEv")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode21resetBottomLeftRadiusEv")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode15setAntialiasingEb")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode22resetBottomRightRadiusEv")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode10setAlignedEb")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode15setAntialiasingEb")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode6updateEv")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode10setAlignedEb")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSGVisitableNode6acceptEP16QSGNodeVisitorEx")) {
+    if (!std::strcmp(key, "_ZN24QSGInternalRectangleNode6updateEv")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
+    if (!std::strcmp(key, "_ZN16QSGVisitableNode6acceptEP16QSGNodeVisitorEx")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QSGNode10preprocessEv")) {
+    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
       taken[19] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QSGNode10preprocessEv")) {
+      taken[20] = call;
       return true;
     }
     return false;
@@ -162,11 +167,22 @@ public:
     }
   }
 
-  //  void QSGInternalRectangleNode::setGradientVertical(bool vertical)
-  void setGradientVertical(bool vertical) override {
+  //  void QSGInternalRectangleNode::setGradientStops(const QGradientStops
+  //      &stops)
+  void setGradientStops(const QGradientStops &stops) override {
     if (taken[4]) {
       int handled = 0;
       CuteQSGInternalRectangleNodeCall4 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall4>(taken[4]);
+      call(this, &stops, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void QSGInternalRectangleNode::setGradientVertical(bool vertical)
+  void setGradientVertical(bool vertical) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQSGInternalRectangleNodeCall5 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall5>(taken[5]);
       call(this, vertical, &handled);
       if (handled) return;
     }
@@ -174,16 +190,6 @@ public:
 
   //  void QSGInternalRectangleNode::setRadius(qreal radius)
   void setRadius(qreal radius) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQSGInternalRectangleNodeCall5 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall5>(taken[5]);
-      call(this, radius, &handled);
-      if (handled) return;
-    }
-  }
-
-  //  void QSGInternalRectangleNode::setTopLeftRadius(qreal radius)
-  void setTopLeftRadius(qreal radius) override {
     if (taken[6]) {
       int handled = 0;
       CuteQSGInternalRectangleNodeCall6 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall6>(taken[6]);
@@ -192,8 +198,8 @@ public:
     }
   }
 
-  //  void QSGInternalRectangleNode::setTopRightRadius(qreal radius)
-  void setTopRightRadius(qreal radius) override {
+  //  void QSGInternalRectangleNode::setTopLeftRadius(qreal radius)
+  void setTopLeftRadius(qreal radius) override {
     if (taken[7]) {
       int handled = 0;
       CuteQSGInternalRectangleNodeCall7 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall7>(taken[7]);
@@ -202,8 +208,8 @@ public:
     }
   }
 
-  //  void QSGInternalRectangleNode::setBottomLeftRadius(qreal radius)
-  void setBottomLeftRadius(qreal radius) override {
+  //  void QSGInternalRectangleNode::setTopRightRadius(qreal radius)
+  void setTopRightRadius(qreal radius) override {
     if (taken[8]) {
       int handled = 0;
       CuteQSGInternalRectangleNodeCall8 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall8>(taken[8]);
@@ -212,8 +218,8 @@ public:
     }
   }
 
-  //  void QSGInternalRectangleNode::setBottomRightRadius(qreal radius)
-  void setBottomRightRadius(qreal radius) override {
+  //  void QSGInternalRectangleNode::setBottomLeftRadius(qreal radius)
+  void setBottomLeftRadius(qreal radius) override {
     if (taken[9]) {
       int handled = 0;
       CuteQSGInternalRectangleNodeCall9 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall9>(taken[9]);
@@ -222,18 +228,18 @@ public:
     }
   }
 
-  //  void QSGInternalRectangleNode::resetTopLeftRadius()
-  void resetTopLeftRadius() override {
+  //  void QSGInternalRectangleNode::setBottomRightRadius(qreal radius)
+  void setBottomRightRadius(qreal radius) override {
     if (taken[10]) {
       int handled = 0;
       CuteQSGInternalRectangleNodeCall10 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall10>(taken[10]);
-      call(this, &handled);
+      call(this, radius, &handled);
       if (handled) return;
     }
   }
 
-  //  void QSGInternalRectangleNode::resetTopRightRadius()
-  void resetTopRightRadius() override {
+  //  void QSGInternalRectangleNode::resetTopLeftRadius()
+  void resetTopLeftRadius() override {
     if (taken[11]) {
       int handled = 0;
       CuteQSGInternalRectangleNodeCall11 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall11>(taken[11]);
@@ -242,8 +248,8 @@ public:
     }
   }
 
-  //  void QSGInternalRectangleNode::resetBottomLeftRadius()
-  void resetBottomLeftRadius() override {
+  //  void QSGInternalRectangleNode::resetTopRightRadius()
+  void resetTopRightRadius() override {
     if (taken[12]) {
       int handled = 0;
       CuteQSGInternalRectangleNodeCall12 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall12>(taken[12]);
@@ -252,8 +258,8 @@ public:
     }
   }
 
-  //  void QSGInternalRectangleNode::resetBottomRightRadius()
-  void resetBottomRightRadius() override {
+  //  void QSGInternalRectangleNode::resetBottomLeftRadius()
+  void resetBottomLeftRadius() override {
     if (taken[13]) {
       int handled = 0;
       CuteQSGInternalRectangleNodeCall13 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall13>(taken[13]);
@@ -262,11 +268,21 @@ public:
     }
   }
 
-  //  void QSGInternalRectangleNode::setAntialiasing(bool antialiasing)
-  void setAntialiasing(bool antialiasing) override {
+  //  void QSGInternalRectangleNode::resetBottomRightRadius()
+  void resetBottomRightRadius() override {
     if (taken[14]) {
       int handled = 0;
       CuteQSGInternalRectangleNodeCall14 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall14>(taken[14]);
+      call(this, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void QSGInternalRectangleNode::setAntialiasing(bool antialiasing)
+  void setAntialiasing(bool antialiasing) override {
+    if (taken[15]) {
+      int handled = 0;
+      CuteQSGInternalRectangleNodeCall15 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall15>(taken[15]);
       call(this, antialiasing, &handled);
       if (handled) return;
     }
@@ -275,9 +291,9 @@ public:
 
   //  void QSGInternalRectangleNode::setAligned(bool aligned)
   void setAligned(bool aligned) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQSGInternalRectangleNodeCall15 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall15>(taken[15]);
+      CuteQSGInternalRectangleNodeCall16 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall16>(taken[16]);
       call(this, aligned, &handled);
       if (handled) return;
     }
@@ -285,9 +301,9 @@ public:
 
   //  void QSGInternalRectangleNode::update()
   void update() override {
-    if (taken[16]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQSGInternalRectangleNodeCall16 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall16>(taken[16]);
+      CuteQSGInternalRectangleNodeCall17 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall17>(taken[17]);
       call(this, &handled);
       if (handled) return;
     }
@@ -295,9 +311,9 @@ public:
 
   //  void QSGInternalRectangleNode::accept(QSGNodeVisitorEx *visitor)
   void accept(QSGNodeVisitorEx *visitor) override {
-    if (taken[17]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQSGInternalRectangleNodeCall17 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall17>(taken[17]);
+      CuteQSGInternalRectangleNodeCall18 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall18>(taken[18]);
       call(this, visitor, &handled);
       if (handled) return;
     }
@@ -306,9 +322,9 @@ public:
 
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
-    if (taken[18]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQSGInternalRectangleNodeCall18 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall18>(taken[18]);
+      CuteQSGInternalRectangleNodeCall19 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall19>(taken[19]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -317,9 +333,9 @@ public:
 
   //  void QSGNode::preprocess()
   void preprocess() override {
-    if (taken[19]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQSGInternalRectangleNodeCall19 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall19>(taken[19]);
+      CuteQSGInternalRectangleNodeCall20 call = reinterpret_cast<CuteQSGInternalRectangleNodeCall20>(taken[20]);
       call(this, &handled);
       if (handled) return;
     }
@@ -506,4 +522,14 @@ void ritual_own_ZN24QSGInternalRectangleNode6acceptEP16QSGNodeVisitorEx(
     QSGInternalRectangleNode *self,
     QSGNodeVisitorEx *visitor) {
   self->QSGInternalRectangleNode::accept(visitor);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSGInternalRectangleNode::QSGInternalRectangleNode()
+extern "C" Q_DECL_EXPORT
+QSGInternalRectangleNode *ritual_ZN24QSGInternalRectangleNodeC1Ev() {
+  return new CuteQSGInternalRectangleNode();
 }

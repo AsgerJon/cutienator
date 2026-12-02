@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum
@@ -235,9 +235,13 @@ class QmlSensorReading(QObject):
     #  quint64 QmlSensorReading::timestamp() const
     return self.uglySide.call('ritual_ZNK16QmlSensorReading9timestampEv')
 
+  @abstract
   def reading(self) -> Optional[QSensorReading]:
     """
-    Calls Qt's 'QSensorReading *QmlSensorReading::reading() const'.
+    Qt's 'QSensorReading *QmlSensorReading::reading() const', an abstract
+    method: a class built on QmlSensorReading writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmlsensorreading.html#reading
 
@@ -248,10 +252,6 @@ class QmlSensorReading(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSensorReading *QmlSensorReading::reading() const
-    address = self.uglySide.call('ritual_ZNK16QmlSensorReading7readingEv')
-    from ..QtSensors import QSensorReading
-    return QSensorReading._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,15 +322,17 @@ class QmlSensorReading(QObject):
     #  void QmlSensorReading::timestampChanged()
     self.uglySide.call('ritual_ZN16QmlSensorReading16timestampChangedEv')
 
+  @abstract
   def readingUpdate(self) -> None:
     """
-    Calls Qt's 'void QmlSensorReading::readingUpdate()'.
+    Qt's 'void QmlSensorReading::readingUpdate()', an abstract method: a
+    class built on QmlSensorReading writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmlsensorreading.html#readingUpdate
     """
-    #  void QmlSensorReading::readingUpdate()
-    self.uglySide.call('ritual_ZN16QmlSensorReading13readingUpdateEv')
 
   @staticmethod
   def bindableTimestamp(*__, **_) -> Never:

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -102,10 +102,13 @@ class QQmlPropertyValueSource(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlProperty)
+  @abstract
   def setTarget(self, prop: QQmlProperty) -> None:
     """
-    Calls Qt's 'void QQmlPropertyValueSource::setTarget(const QQmlProperty
-    &a0)'.
+    Qt's 'void QQmlPropertyValueSource::setTarget(const QQmlProperty &a0)',
+    an abstract method: a class built on QQmlPropertyValueSource writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlpropertyvaluesource.html#setTarget
@@ -117,12 +120,6 @@ class QQmlPropertyValueSource(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
     """
-    #  void QQmlPropertyValueSource::setTarget(const QQmlProperty &a0)
-    self._callAs(
-        'QQmlPropertyValueSource',
-        'ritual_ZN23QQmlPropertyValueSource9setTargetERK12QQmlProperty',
-        self._valueOf(prop),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

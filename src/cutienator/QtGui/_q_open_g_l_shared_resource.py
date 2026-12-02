@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -254,24 +254,27 @@ class QOpenGLSharedResource(CuteMixin, metaclass=MetaCute):
     #  void QOpenGLSharedResource::free()
     self.uglySide.call('ritual_ZN21QOpenGLSharedResource4freeEv')
 
+  @abstract
   def invalidateResource(self) -> None:
     """
-    Calls Qt's 'void QOpenGLSharedResource::invalidateResource()'.
+    Qt's 'void QOpenGLSharedResource::invalidateResource()', an abstract
+    method: a class built on QOpenGLSharedResource writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglsharedresource.html#invalidateResource
     """
-    #  void QOpenGLSharedResource::invalidateResource()
-    self.uglySide.call(
-        'ritual_ZN21QOpenGLSharedResource18invalidateResourceEv',
-    )
 
   @overload(QOpenGLContext)
   @overload(NoneType)
+  @abstract
   def freeResource(self, context: Optional[QOpenGLContext]) -> None:
     """
-    Calls Qt's 'void QOpenGLSharedResource::freeResource(QOpenGLContext
-    *context)'.
+    Qt's 'void QOpenGLSharedResource::freeResource(QOpenGLContext *context)',
+    an abstract method: a class built on QOpenGLSharedResource writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglsharedresource.html#freeResource
@@ -283,11 +286,6 @@ class QOpenGLSharedResource(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QOpenGLSharedResource::freeResource(QOpenGLContext *context)
-    self.uglySide.call(
-        'ritual_ZN21QOpenGLSharedResource12freeResourceEP14QOpenGLContext',
-        self._addressOf(context),
-    )
 
 
 #  Qt's 'QList<QOpenGLSharedResource *>': the list of QOpenGLSharedResource,

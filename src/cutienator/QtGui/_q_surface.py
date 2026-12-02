@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -188,9 +188,12 @@ class QSurface(CuteMixin, metaclass=MetaCute):
         'QSurface', 'ritual_ZNK8QSurface12surfaceClassEv',
     ))
 
+  @abstract
   def format(self) -> QSurfaceFormat:
     """
-    Calls Qt's 'QSurfaceFormat QSurface::format() const'.
+    Qt's 'QSurfaceFormat QSurface::format() const', an abstract method: a
+    class built on QSurface writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsurface.html#format
 
@@ -200,14 +203,14 @@ class QSurface(CuteMixin, metaclass=MetaCute):
     QSurfaceFormat
       A new cute QSurfaceFormat around the copy Qt gave back. Python owns it.
     """
-    #  QSurfaceFormat QSurface::format() const
-    address = self._callAs('QSurface', 'ritual_ZNK8QSurface6formatEv')
-    from . import QSurfaceFormat
-    return QSurfaceFormat._cuteOwning(address)
 
+  @abstract
   def surfaceHandle(self) -> Optional[QPlatformSurface]:
     """
-    Calls Qt's 'QPlatformSurface *QSurface::surfaceHandle() const'.
+    Qt's 'QPlatformSurface *QSurface::surfaceHandle() const', an abstract
+    method: a class built on QSurface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsurface.html#surfaceHandle
 
@@ -218,16 +221,13 @@ class QSurface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlatformSurface *QSurface::surfaceHandle() const
-    address = self._callAs(
-        'QSurface', 'ritual_ZNK8QSurface13surfaceHandleEv',
-    )
-    from . import QPlatformSurface
-    return QPlatformSurface._cuteAt(address)
 
+  @abstract
   def surfaceType(self) -> SurfaceType:
     """
-    Calls Qt's 'SurfaceType QSurface::surfaceType() const'.
+    Qt's 'SurfaceType QSurface::surfaceType() const', an abstract method: a
+    class built on QSurface writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsurface.html#surfaceType
 
@@ -239,10 +239,6 @@ class QSurface(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'SurfaceType(number)'
       gives.
     """
-    #  SurfaceType QSurface::surfaceType() const
-    return QSurface.SurfaceType(self._callAs(
-        'QSurface', 'ritual_ZNK8QSurface11surfaceTypeEv',
-    ))
 
   def supportsOpenGL(self) -> bool:
     """
@@ -253,9 +249,12 @@ class QSurface(CuteMixin, metaclass=MetaCute):
     #  bool QSurface::supportsOpenGL() const
     return self._callAs('QSurface', 'ritual_ZNK8QSurface14supportsOpenGLEv')
 
+  @abstract
   def size(self) -> QSize:
     """
-    Calls Qt's 'QSize QSurface::size() const'.
+    Qt's 'QSize QSurface::size() const', an abstract method: a class built on
+    QSurface writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsurface.html#size
 
@@ -265,10 +264,6 @@ class QSurface(CuteMixin, metaclass=MetaCute):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize QSurface::size() const
-    address = self._callAs('QSurface', 'ritual_ZNK8QSurface4sizeEv')
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

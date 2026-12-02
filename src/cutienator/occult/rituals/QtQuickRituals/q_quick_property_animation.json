@@ -88,6 +88,9 @@
     ],
     "ritual_drop_QQuickPropertyAnimation__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN23QQuickPropertyAnimation10transitionER5QListI17QQuickStateActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19TransitionDirectionEP7QObject": [
+      "address", "address", "address", "address", "int", "address"
     ]
   }
 }

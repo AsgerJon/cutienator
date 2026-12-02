@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -422,10 +422,13 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
     from ..QtCore import QRectF
     return QRectF._cuteInside(address, self)
 
+  @abstract
   def materialTexture(self) -> Optional[QSGTexture]:
     """
-    Calls Qt's 'QSGTexture *QSGBasicInternalImageNode::materialTexture()
-    const'.
+    Qt's 'QSGTexture *QSGBasicInternalImageNode::materialTexture() const', an
+    abstract method: a class built on QSGBasicInternalImageNode writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgbasicinternalimagenode.html#materialTexture
@@ -437,18 +440,15 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGTexture *QSGBasicInternalImageNode::materialTexture() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QSGBasicInternalImageNode15materialTextureEv',
-    )
-    from . import QSGTexture
-    return QSGTexture._cuteAt(address)
 
   @overload(QSize)
+  @abstract
   def supportsWrap(self, size: QSize) -> bool:
     """
-    Calls Qt's 'bool QSGBasicInternalImageNode::supportsWrap(const QSize
-    &size) const'.
+    Qt's 'bool QSGBasicInternalImageNode::supportsWrap(const QSize &size)
+    const', an abstract method: a class built on QSGBasicInternalImageNode
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgbasicinternalimagenode.html#supportsWrap
@@ -459,11 +459,6 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
     size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
-    #  bool QSGBasicInternalImageNode::supportsWrap(const QSize &size) const
-    return self.uglySide.call(
-        'ritual_ZNK25QSGBasicInternalImageNode12supportsWrapERK5QSize',
-        self._valueOf(size),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -821,10 +816,14 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
 
   @overload(QSGTexture)
   @overload(NoneType)
+  @abstract
   def setMaterialTexture(self, texture: Optional[QSGTexture]) -> None:
     """
-    Calls Qt's 'void QSGBasicInternalImageNode::setMaterialTexture(QSGTexture
-    *texture)'.
+    Qt's 'void QSGBasicInternalImageNode::setMaterialTexture(QSGTexture
+    *texture)', an abstract method: a class built on
+    QSGBasicInternalImageNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgbasicinternalimagenode.html#setMaterialTexture
@@ -836,13 +835,6 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGBasicInternalImageNode::setMaterialTexture(QSGTexture
-    #      *texture)
-    self.uglySide.call(
-        'ritual_ZN25QSGBasicInternalImageNode18setMaterialTextureEP10QSGTex'
-        'ture',
-        self._addressOf(texture),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -917,27 +909,26 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
       ritual = 'ritual_own_ZN25QSGBasicInternalImageNode10preprocessEv'
     self.uglySide.call(ritual)
 
+  @abstract
   def updateMaterialAntialiasing(self) -> None:
     """
-    Calls Qt's 'void
-    QSGBasicInternalImageNode::updateMaterialAntialiasing()'.
+    Qt's 'void QSGBasicInternalImageNode::updateMaterialAntialiasing()', an
+    abstract method: a class built on QSGBasicInternalImageNode writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgbasicinternalimagenode.html
     """
-    #  void QSGBasicInternalImageNode::updateMaterialAntialiasing()
-    self.uglySide.call(
-        'ritual_ZN25QSGBasicInternalImageNode26updateMaterialAntialiasingEv',
-    )
 
+  @abstract
   def updateMaterialBlending(self) -> bool:
     """
-    Calls Qt's 'bool QSGBasicInternalImageNode::updateMaterialBlending()'.
+    Qt's 'bool QSGBasicInternalImageNode::updateMaterialBlending()', an
+    abstract method: a class built on QSGBasicInternalImageNode writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgbasicinternalimagenode.html
     """
-    #  bool QSGBasicInternalImageNode::updateMaterialBlending()
-    return self.uglySide.call(
-        'ritual_ZN25QSGBasicInternalImageNode22updateMaterialBlendingEv',
-    )

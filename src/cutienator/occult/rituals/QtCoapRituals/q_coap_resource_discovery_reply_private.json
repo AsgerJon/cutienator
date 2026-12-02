@@ -25,6 +25,12 @@
     ],
     "ritual_set_34QCoapResourceDiscoveryReplyPrivate9resources": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN34QCoapResourceDiscoveryReplyPrivateC1ERK12QCoapRequest": [
+      "address", "address"
+    ],
+    "ritual_own_ZN34QCoapResourceDiscoveryReplyPrivate13_q_setContentERK12QHostAddressRK12QCoapMessageN6QtCoap12ResponseCodeE": [
+      "nothing", "address", "address", "address", "unsigned char"
     ]
   }
 }

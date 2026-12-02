@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -207,18 +207,17 @@ class Debugger(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def pauseAtNextOpportunity(self) -> bool:
     """
-    Calls Qt's 'bool QV4::Debugging::Debugger::pauseAtNextOpportunity()
-    const'.
+    Qt's 'bool QV4::Debugging::Debugger::pauseAtNextOpportunity() const', an
+    abstract method: a class built on Debugger writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-debugging-debugger.html#pauseAtNextOpportunity
     """
-    #  bool QV4::Debugging::Debugger::pauseAtNextOpportunity() const
-    return self.uglySide.call(
-        'ritual_ZNK3QV49Debugging8Debugger22pauseAtNextOpportunityEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,35 +269,38 @@ class Debugger(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def maybeBreakAtInstruction(self) -> None:
     """
-    Calls Qt's 'void QV4::Debugging::Debugger::maybeBreakAtInstruction()'.
+    Qt's 'void QV4::Debugging::Debugger::maybeBreakAtInstruction()', an
+    abstract method: a class built on Debugger writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-debugging-debugger.html
     """
-    #  void QV4::Debugging::Debugger::maybeBreakAtInstruction()
-    self.uglySide.call(
-        'ritual_ZN3QV49Debugging8Debugger23maybeBreakAtInstructionEv',
-    )
 
+  @abstract
   def enteringFunction(self) -> None:
     """
-    Calls Qt's 'void QV4::Debugging::Debugger::enteringFunction()'.
+    Qt's 'void QV4::Debugging::Debugger::enteringFunction()', an abstract
+    method: a class built on Debugger writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-debugging-debugger.html#enteringFunction
     """
-    #  void QV4::Debugging::Debugger::enteringFunction()
-    self.uglySide.call(
-        'ritual_ZN3QV49Debugging8Debugger16enteringFunctionEv',
-    )
 
   @overload(int)
+  @abstract
   def leavingFunction(self, retVal: int) -> None:
     """
-    Calls Qt's 'void QV4::Debugging::Debugger::leavingFunction(const
-    ReturnedValue &retVal)'.
+    Qt's 'void QV4::Debugging::Debugger::leavingFunction(const ReturnedValue
+    &retVal)', an abstract method: a class built on Debugger writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-debugging-debugger.html#leavingFunction
@@ -309,18 +311,15 @@ class Debugger(QObject):
     retVal : int
       Passed on as it is.
     """
-    #  void QV4::Debugging::Debugger::leavingFunction(const ReturnedValue
-    #      &retVal)
-    self.uglySide.call(
-        'ritual_ZN3QV49Debugging8Debugger15leavingFunctionERKy', retVal,
-    )
 
+  @abstract
   def aboutToThrow(self) -> None:
     """
-    Calls Qt's 'void QV4::Debugging::Debugger::aboutToThrow()'.
+    Qt's 'void QV4::Debugging::Debugger::aboutToThrow()', an abstract method:
+    a class built on Debugger writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-debugging-debugger.html#aboutToThrow
     """
-    #  void QV4::Debugging::Debugger::aboutToThrow()
-    self.uglySide.call('ritual_ZN3QV49Debugging8Debugger12aboutToThrowEv')

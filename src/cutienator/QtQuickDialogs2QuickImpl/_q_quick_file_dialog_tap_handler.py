@@ -462,10 +462,15 @@ class QQuickFileDialogTapHandler(QQuickTapHandler):
     """
     #  void QQuickFileDialogTapHandler::handleEventPoint(QPointerEvent
     #      *event, QEventPoint &point)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN26QQuickFileDialogTapHandler16handleEventPointEP13QPointe'
-        'rEventR11QEventPoint',
-        self._addressOf(event), self._addressOf(point),
+        'rEventR11QEventPoint')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN26QQuickFileDialogTapHandler16handleEventPointEP13Q'
+          'PointerEventR11QEventPoint')
+    self.uglySide.call(
+        ritual, self._addressOf(event), self._addressOf(point),
     )
 
   @overload(QPointerEvent, QEventPoint)

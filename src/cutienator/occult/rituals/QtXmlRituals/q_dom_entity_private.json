@@ -22,6 +22,17 @@
     "ritual_get_17QDomEntityPrivate14m_notationName": ["text", "address"],
     "ritual_set_17QDomEntityPrivate14m_notationName": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN17QDomEntityPrivateC1EP19QDomDocumentPrivateP15QDomNodePrivateRK7QStringS6_S6_S6_": [
+      "address", "address", "address", "text", "text", "text", "text"
+    ],
+    "ritual_ZN17QDomEntityPrivateC1EPS_b": ["address", "address", "bool"],
+    "ritual_ZN17QDomEntityPrivateC1ERKS_": ["address", "address"],
+    "ritual_own_ZN17QDomEntityPrivate9cloneNodeEb": [
+      "address", "address", "bool"
+    ],
+    "ritual_own_ZNK17QDomEntityPrivate4saveER11QTextStreamii": [
+      "nothing", "address", "address", "int", "int"
     ]
   }
 }

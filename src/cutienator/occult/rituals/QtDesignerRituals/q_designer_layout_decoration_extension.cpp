@@ -16,17 +16,18 @@ typedef int (*CuteQDesignerLayoutDecorationExtensionCall1)(const void *, QWidget
 typedef int (*CuteQDesignerLayoutDecorationExtensionCall2)(const void *, QLayoutItem *, int *);
 typedef int (*CuteQDesignerLayoutDecorationExtensionCall3)(const void *, int *);
 typedef int (*CuteQDesignerLayoutDecorationExtensionCall4)(const void *, int *);
-typedef void (*CuteQDesignerLayoutDecorationExtensionCall5)(const void *, QWidget *, int *);
-typedef void (*CuteQDesignerLayoutDecorationExtensionCall6)(const void *, int, int *);
+typedef void (*CuteQDesignerLayoutDecorationExtensionCall5)(const void *, QWidget *, const QPair<int, int> *, int *);
+typedef void (*CuteQDesignerLayoutDecorationExtensionCall6)(const void *, QWidget *, int *);
 typedef void (*CuteQDesignerLayoutDecorationExtensionCall7)(const void *, int, int *);
-typedef void (*CuteQDesignerLayoutDecorationExtensionCall8)(const void *, int *);
-typedef int (*CuteQDesignerLayoutDecorationExtensionCall9)(const void *, const QPoint *, int *);
-typedef int (*CuteQDesignerLayoutDecorationExtensionCall10)(const void *, int, int, int *);
-typedef void (*CuteQDesignerLayoutDecorationExtensionCall11)(const void *, const QPoint *, int, int *);
+typedef void (*CuteQDesignerLayoutDecorationExtensionCall8)(const void *, int, int *);
+typedef void (*CuteQDesignerLayoutDecorationExtensionCall9)(const void *, int *);
+typedef int (*CuteQDesignerLayoutDecorationExtensionCall10)(const void *, const QPoint *, int *);
+typedef int (*CuteQDesignerLayoutDecorationExtensionCall11)(const void *, int, int, int *);
+typedef void (*CuteQDesignerLayoutDecorationExtensionCall12)(const void *, const QPoint *, int, int *);
 class CuteQDesignerLayoutDecorationExtension : public QDesignerLayoutDecorationExtension {
 public:
   using QDesignerLayoutDecorationExtension::QDesignerLayoutDecorationExtension;
-  void *taken[12] = {};
+  void *taken[13] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension8itemInfoEi")) {
@@ -49,32 +50,36 @@ public:
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12removeWidgetEP7QWidget")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12insertWidgetEP7QWidgetRKSt4pairIiiE")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension9insertRowEi")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12removeWidgetEP7QWidget")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12insertColumnEi")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension9insertRowEi")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension8simplifyEv")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12insertColumnEi")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension10findItemAtERK6QPoint")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension8simplifyEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension10findItemAtEii")) {
+    if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension10findItemAtERK6QPoint")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension15adjustIndicatorERK6QPointi")) {
+    if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension10findItemAtEii")) {
       taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension15adjustIndicatorERK6QPointi")) {
+      taken[12] = call;
       return true;
     }
     return false;
@@ -88,7 +93,7 @@ public:
       const QRect * given = call(this, index, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QRect();
   }
 
   //  int QDesignerLayoutDecorationExtension::indexOf(QWidget *widget)
@@ -100,7 +105,7 @@ public:
       int given = call(this, widget, &handled);
       if (handled) return given;
     }
-    return {};
+    return int();
   }
 
   //  int QDesignerLayoutDecorationExtension::indexOf(QLayoutItem *item)
@@ -112,7 +117,7 @@ public:
       int given = call(this, item, &handled);
       if (handled) return given;
     }
-    return {};
+    return int();
   }
 
   //  InsertMode QDesignerLayoutDecorationExtension::currentInsertMode()
@@ -124,7 +129,7 @@ public:
       int given = call(this, &handled);
       if (handled) return static_cast<QDesignerLayoutDecorationExtension::InsertMode>(given);
     }
-    return {};
+    return QDesignerLayoutDecorationExtension::InsertMode();
   }
 
   //  int QDesignerLayoutDecorationExtension::currentIndex() const
@@ -135,15 +140,26 @@ public:
       int given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return int();
+  }
+
+  //  void QDesignerLayoutDecorationExtension::insertWidget(QWidget
+  //      *widget, const QPair<int, int> &cell)
+  void insertWidget(QWidget *widget, const QPair<int, int> &cell) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQDesignerLayoutDecorationExtensionCall5 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall5>(taken[5]);
+      call(this, widget, &cell, &handled);
+      if (handled) return;
+    }
   }
 
   //  void QDesignerLayoutDecorationExtension::removeWidget(QWidget
   //      *widget)
   void removeWidget(QWidget *widget) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQDesignerLayoutDecorationExtensionCall5 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall5>(taken[5]);
+      CuteQDesignerLayoutDecorationExtensionCall6 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall6>(taken[6]);
       call(this, widget, &handled);
       if (handled) return;
     }
@@ -151,9 +167,9 @@ public:
 
   //  void QDesignerLayoutDecorationExtension::insertRow(int row)
   void insertRow(int row) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQDesignerLayoutDecorationExtensionCall6 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall6>(taken[6]);
+      CuteQDesignerLayoutDecorationExtensionCall7 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall7>(taken[7]);
       call(this, row, &handled);
       if (handled) return;
     }
@@ -161,9 +177,9 @@ public:
 
   //  void QDesignerLayoutDecorationExtension::insertColumn(int column)
   void insertColumn(int column) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQDesignerLayoutDecorationExtensionCall7 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall7>(taken[7]);
+      CuteQDesignerLayoutDecorationExtensionCall8 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall8>(taken[8]);
       call(this, column, &handled);
       if (handled) return;
     }
@@ -171,9 +187,9 @@ public:
 
   //  void QDesignerLayoutDecorationExtension::simplify()
   void simplify() override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQDesignerLayoutDecorationExtensionCall8 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall8>(taken[8]);
+      CuteQDesignerLayoutDecorationExtensionCall9 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall9>(taken[9]);
       call(this, &handled);
       if (handled) return;
     }
@@ -182,33 +198,33 @@ public:
   //  int QDesignerLayoutDecorationExtension::findItemAt(const QPoint &pos)
   //      const
   int findItemAt(const QPoint &pos) const override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQDesignerLayoutDecorationExtensionCall9 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall9>(taken[9]);
+      CuteQDesignerLayoutDecorationExtensionCall10 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall10>(taken[10]);
       int given = call(this, &pos, &handled);
       if (handled) return given;
     }
-    return {};
+    return int();
   }
 
   //  int QDesignerLayoutDecorationExtension::findItemAt(int row, int
   //      column) const
   int findItemAt(int row, int column) const override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQDesignerLayoutDecorationExtensionCall10 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall10>(taken[10]);
+      CuteQDesignerLayoutDecorationExtensionCall11 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall11>(taken[11]);
       int given = call(this, row, column, &handled);
       if (handled) return given;
     }
-    return {};
+    return int();
   }
 
   //  void QDesignerLayoutDecorationExtension::adjustIndicator(const QPoint
   //      &pos, int index)
   void adjustIndicator(const QPoint &pos, int index) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQDesignerLayoutDecorationExtensionCall11 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall11>(taken[11]);
+      CuteQDesignerLayoutDecorationExtensionCall12 call = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall12>(taken[12]);
       call(this, &pos, index, &handled);
       if (handled) return;
     }

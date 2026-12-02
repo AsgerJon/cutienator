@@ -20,16 +20,17 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQLottiePrecompositionCall0)(const void *, int *);
 typedef int (*CuteQLottiePrecompositionCall1)(const void *, const QJsonObject *, int *);
-typedef bool (*CuteQLottiePrecompositionCall2)(const void *, int, const QVariant *, int *);
-typedef bool (*CuteQLottiePrecompositionCall3)(const void *, int, int *);
-typedef void * (*CuteQLottiePrecompositionCall4)(const void *, const QString *, int *);
-typedef void (*CuteQLottiePrecompositionCall5)(const void *, int, int *);
-typedef const QSize * (*CuteQLottiePrecompositionCall6)(const void *, int *);
+typedef void (*CuteQLottiePrecompositionCall2)(const void *, QLottieRenderer *, int *);
+typedef bool (*CuteQLottiePrecompositionCall3)(const void *, int, const QVariant *, int *);
+typedef bool (*CuteQLottiePrecompositionCall4)(const void *, int, int *);
+typedef void * (*CuteQLottiePrecompositionCall5)(const void *, const QString *, int *);
+typedef void (*CuteQLottiePrecompositionCall6)(const void *, int, int *);
+typedef const QSize * (*CuteQLottiePrecompositionCall7)(const void *, int *);
 class CuteQLottiePrecomposition : public QLottiePrecomposition {
 public:
   using QLottiePrecomposition::QLottiePrecomposition;
   CuteQLottiePrecomposition(const QLottiePrecomposition & other) : QLottiePrecomposition(other) {}
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QLottieBase5cloneEv")) {
@@ -40,24 +41,28 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase11setPropertyEN14QLottieLiteral12PropertyTypeE8QVariant")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6renderER15QLottieRenderer")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase6activeEi")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase11setPropertyEN14QLottieLiteral12PropertyTypeE8QVariant")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6activeEi")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase16updatePropertiesEi")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase16updatePropertiesEi")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+      taken[7] = call;
       return true;
     }
     return false;
@@ -85,14 +90,25 @@ public:
     return QLottiePrecomposition::parse(definition);
   }
 
+  //  void QLottiePrecomposition::render(QLottieRenderer &renderer) const
+  void render(QLottieRenderer &renderer) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQLottiePrecompositionCall2 call = reinterpret_cast<CuteQLottiePrecompositionCall2>(taken[2]);
+      call(this, &renderer, &handled);
+      if (handled) return;
+    }
+    QLottiePrecomposition::render(renderer);
+  }
+
   //  bool QLottieBase::setProperty(QLottieLiteral::PropertyType
   //      propertyType, QVariant value)
   bool setProperty(
       QLottieLiteral::PropertyType propertyType,
       QVariant value) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQLottiePrecompositionCall2 call = reinterpret_cast<CuteQLottiePrecompositionCall2>(taken[2]);
+      CuteQLottiePrecompositionCall3 call = reinterpret_cast<CuteQLottiePrecompositionCall3>(taken[3]);
       bool given = call(this, static_cast<int>(propertyType), &value, &handled);
       if (handled) return given;
     }
@@ -101,9 +117,9 @@ public:
 
   //  bool QLottieBase::active(int frame) const
   bool active(int frame) const override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQLottiePrecompositionCall3 call = reinterpret_cast<CuteQLottiePrecompositionCall3>(taken[3]);
+      CuteQLottiePrecompositionCall4 call = reinterpret_cast<CuteQLottiePrecompositionCall4>(taken[4]);
       bool given = call(this, frame, &handled);
       if (handled) return given;
     }
@@ -112,9 +128,9 @@ public:
 
   //  QLottieBase *QLottieBase::findChild(const QString &childName)
   QLottieBase *findChild(const QString &childName) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQLottiePrecompositionCall4 call = reinterpret_cast<CuteQLottiePrecompositionCall4>(taken[4]);
+      CuteQLottiePrecompositionCall5 call = reinterpret_cast<CuteQLottiePrecompositionCall5>(taken[5]);
       void * given = call(this, &childName, &handled);
       if (handled) return static_cast<QLottieBase *>(given);
     }
@@ -123,9 +139,9 @@ public:
 
   //  void QLottieBase::updateProperties(int frame)
   void updateProperties(int frame) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQLottiePrecompositionCall5 call = reinterpret_cast<CuteQLottiePrecompositionCall5>(taken[5]);
+      CuteQLottiePrecompositionCall6 call = reinterpret_cast<CuteQLottiePrecompositionCall6>(taken[6]);
       call(this, frame, &handled);
       if (handled) return;
     }
@@ -134,9 +150,9 @@ public:
 
   //  QSize QLottieBase::layerSize() const
   QSize layerSize() const override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQLottiePrecompositionCall6 call = reinterpret_cast<CuteQLottiePrecompositionCall6>(taken[6]);
+      CuteQLottiePrecompositionCall7 call = reinterpret_cast<CuteQLottiePrecompositionCall7>(taken[7]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -308,4 +324,16 @@ void ritual_set_21QLottiePrecomposition7m_refId(
     QLottiePrecomposition *self,
     const QString *value) {
   self->m_refId = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QLottiePrecomposition::render(QLottieRenderer &renderer) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK21QLottiePrecomposition6renderER15QLottieRenderer(
+    const QLottiePrecomposition *self,
+    QLottieRenderer *renderer) {
+  self->QLottiePrecomposition::render(*renderer);
 }

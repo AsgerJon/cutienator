@@ -30,6 +30,8 @@ struct OwnQQmlJSImportVisitor : QQmlJSImportVisitor {
   using QQmlJSImportVisitor::visit;
   using QQmlJSImportVisitor::endVisit;
   using QQmlJSImportVisitor::throwRecursionDepthError;
+  using QQmlJSImportVisitor::checkCustomParser;
+  using QQmlJSImportVisitor::safeInsertJSIdentifier;
   using QQmlJSImportVisitor::leaveEnvironment;
   using QQmlJSImportVisitor::parseBindingExpression;
 };
@@ -90,193 +92,195 @@ typedef bool (*CuteQQmlJSImportVisitorCall49)(const void *, QQmlJS::AST::Identif
 typedef bool (*CuteQQmlJSImportVisitorCall50)(const void *, QQmlJS::AST::PatternElement *, int *);
 typedef bool (*CuteQQmlJSImportVisitorCall51)(const void *, QQmlJS::AST::IfStatement *, int *);
 typedef void (*CuteQQmlJSImportVisitorCall52)(const void *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall53)(const void *, int *);
-typedef int (*CuteQQmlJSImportVisitorCall54)(const void *, const QString *, const QQmlJS::AST::Statement *, const QQmlJS::AST::UiPublicMember *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall55)(const void *, const QQmlJSMetaPropertyBinding *, const QQmlJS::AST::UiPublicMember *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall56)(const void *, QQmlJS::AST::Node *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall57)(const void *, QQmlJS::AST::Node *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall58)(const void *, QQmlJS::AST::UiHeaderItemList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall59)(const void *, QQmlJS::AST::UiHeaderItemList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall60)(const void *, QQmlJS::AST::UiPragmaValueList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall61)(const void *, QQmlJS::AST::UiPragmaValueList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall62)(const void *, QQmlJS::AST::UiPragma *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall63)(const void *, QQmlJS::AST::UiImport *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall64)(const void *, QQmlJS::AST::UiSourceElement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall65)(const void *, QQmlJS::AST::UiObjectInitializer *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall66)(const void *, QQmlJS::AST::UiObjectInitializer *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall67)(const void *, QQmlJS::AST::UiParameterList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall68)(const void *, QQmlJS::AST::UiParameterList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall69)(const void *, QQmlJS::AST::UiObjectMemberList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall70)(const void *, QQmlJS::AST::UiObjectMemberList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall71)(const void *, QQmlJS::AST::UiArrayMemberList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall72)(const void *, QQmlJS::AST::UiArrayMemberList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall73)(const void *, QQmlJS::AST::UiQualifiedId *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall74)(const void *, QQmlJS::AST::UiQualifiedId *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall75)(const void *, QQmlJS::AST::UiEnumDeclaration *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall76)(const void *, QQmlJS::AST::UiEnumMemberList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall77)(const void *, QQmlJS::AST::UiEnumMemberList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall78)(const void *, QQmlJS::AST::UiVersionSpecifier *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall79)(const void *, QQmlJS::AST::UiVersionSpecifier *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall80)(const void *, QQmlJS::AST::UiAnnotation *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall81)(const void *, QQmlJS::AST::UiAnnotation *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall82)(const void *, QQmlJS::AST::UiAnnotationList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall83)(const void *, QQmlJS::AST::UiAnnotationList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall84)(const void *, QQmlJS::AST::UiRequired *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall85)(const void *, QQmlJS::AST::TypeExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall86)(const void *, QQmlJS::AST::TypeExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall87)(const void *, QQmlJS::AST::ThisExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall88)(const void *, QQmlJS::AST::ThisExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall89)(const void *, QQmlJS::AST::IdentifierExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall90)(const void *, QQmlJS::AST::NullExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall91)(const void *, QQmlJS::AST::NullExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall92)(const void *, QQmlJS::AST::TrueLiteral *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall93)(const void *, QQmlJS::AST::TrueLiteral *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall94)(const void *, QQmlJS::AST::FalseLiteral *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall95)(const void *, QQmlJS::AST::FalseLiteral *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall96)(const void *, QQmlJS::AST::SuperLiteral *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall97)(const void *, QQmlJS::AST::SuperLiteral *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall98)(const void *, QQmlJS::AST::StringLiteral *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall99)(const void *, QQmlJS::AST::StringLiteral *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall100)(const void *, QQmlJS::AST::TemplateLiteral *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall101)(const void *, QQmlJS::AST::TemplateLiteral *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall102)(const void *, QQmlJS::AST::NumericLiteral *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall103)(const void *, QQmlJS::AST::NumericLiteral *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall104)(const void *, QQmlJS::AST::RegExpLiteral *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall105)(const void *, QQmlJS::AST::RegExpLiteral *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall106)(const void *, QQmlJS::AST::ArrayPattern *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall107)(const void *, QQmlJS::AST::ArrayPattern *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall108)(const void *, QQmlJS::AST::ObjectPattern *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall109)(const void *, QQmlJS::AST::ObjectPattern *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall110)(const void *, QQmlJS::AST::PatternElementList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall111)(const void *, QQmlJS::AST::PatternElementList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall112)(const void *, QQmlJS::AST::PatternPropertyList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall113)(const void *, QQmlJS::AST::PatternPropertyList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall114)(const void *, QQmlJS::AST::PatternElement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall115)(const void *, QQmlJS::AST::PatternProperty *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall116)(const void *, QQmlJS::AST::PatternProperty *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall117)(const void *, QQmlJS::AST::Elision *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall118)(const void *, QQmlJS::AST::Elision *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall119)(const void *, QQmlJS::AST::NestedExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall120)(const void *, QQmlJS::AST::NestedExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall121)(const void *, QQmlJS::AST::IdentifierPropertyName *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall122)(const void *, QQmlJS::AST::IdentifierPropertyName *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall123)(const void *, QQmlJS::AST::StringLiteralPropertyName *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall124)(const void *, QQmlJS::AST::StringLiteralPropertyName *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall125)(const void *, QQmlJS::AST::NumericLiteralPropertyName *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall126)(const void *, QQmlJS::AST::NumericLiteralPropertyName *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall127)(const void *, QQmlJS::AST::ComputedPropertyName *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall128)(const void *, QQmlJS::AST::ComputedPropertyName *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall129)(const void *, QQmlJS::AST::ArrayMemberExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall130)(const void *, QQmlJS::AST::ArrayMemberExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall131)(const void *, QQmlJS::AST::FieldMemberExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall132)(const void *, QQmlJS::AST::TaggedTemplate *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall133)(const void *, QQmlJS::AST::TaggedTemplate *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall134)(const void *, QQmlJS::AST::NewMemberExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall135)(const void *, QQmlJS::AST::NewMemberExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall136)(const void *, QQmlJS::AST::NewExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall137)(const void *, QQmlJS::AST::NewExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall138)(const void *, QQmlJS::AST::CallExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall139)(const void *, QQmlJS::AST::CallExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall140)(const void *, QQmlJS::AST::ArgumentList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall141)(const void *, QQmlJS::AST::ArgumentList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall142)(const void *, QQmlJS::AST::PostIncrementExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall143)(const void *, QQmlJS::AST::PostIncrementExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall144)(const void *, QQmlJS::AST::PostDecrementExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall145)(const void *, QQmlJS::AST::PostDecrementExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall146)(const void *, QQmlJS::AST::DeleteExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall147)(const void *, QQmlJS::AST::DeleteExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall148)(const void *, QQmlJS::AST::VoidExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall149)(const void *, QQmlJS::AST::VoidExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall150)(const void *, QQmlJS::AST::TypeOfExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall151)(const void *, QQmlJS::AST::TypeOfExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall152)(const void *, QQmlJS::AST::PreIncrementExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall153)(const void *, QQmlJS::AST::PreIncrementExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall154)(const void *, QQmlJS::AST::PreDecrementExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall155)(const void *, QQmlJS::AST::PreDecrementExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall156)(const void *, QQmlJS::AST::UnaryPlusExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall157)(const void *, QQmlJS::AST::UnaryPlusExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall158)(const void *, QQmlJS::AST::UnaryMinusExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall159)(const void *, QQmlJS::AST::UnaryMinusExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall160)(const void *, QQmlJS::AST::TildeExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall161)(const void *, QQmlJS::AST::TildeExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall162)(const void *, QQmlJS::AST::NotExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall163)(const void *, QQmlJS::AST::NotExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall164)(const void *, QQmlJS::AST::BinaryExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall165)(const void *, QQmlJS::AST::BinaryExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall166)(const void *, QQmlJS::AST::ConditionalExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall167)(const void *, QQmlJS::AST::ConditionalExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall168)(const void *, QQmlJS::AST::CommaExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall169)(const void *, QQmlJS::AST::CommaExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall170)(const void *, QQmlJS::AST::StatementList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall171)(const void *, QQmlJS::AST::StatementList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall172)(const void *, QQmlJS::AST::VariableStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall173)(const void *, QQmlJS::AST::VariableStatement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall174)(const void *, QQmlJS::AST::VariableDeclarationList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall175)(const void *, QQmlJS::AST::VariableDeclarationList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall176)(const void *, QQmlJS::AST::EmptyStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall177)(const void *, QQmlJS::AST::EmptyStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall178)(const void *, QQmlJS::AST::IfStatement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall179)(const void *, QQmlJS::AST::DoWhileStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall180)(const void *, QQmlJS::AST::DoWhileStatement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall181)(const void *, QQmlJS::AST::WhileStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall182)(const void *, QQmlJS::AST::WhileStatement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall183)(const void *, QQmlJS::AST::ContinueStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall184)(const void *, QQmlJS::AST::ContinueStatement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall185)(const void *, QQmlJS::AST::BreakStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall186)(const void *, QQmlJS::AST::BreakStatement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall187)(const void *, QQmlJS::AST::ReturnStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall188)(const void *, QQmlJS::AST::ReturnStatement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall189)(const void *, QQmlJS::AST::YieldExpression *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall190)(const void *, QQmlJS::AST::YieldExpression *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall191)(const void *, QQmlJS::AST::SwitchStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall192)(const void *, QQmlJS::AST::SwitchStatement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall193)(const void *, QQmlJS::AST::CaseClauses *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall194)(const void *, QQmlJS::AST::CaseClauses *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall195)(const void *, QQmlJS::AST::CaseClause *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall196)(const void *, QQmlJS::AST::CaseClause *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall197)(const void *, QQmlJS::AST::DefaultClause *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall198)(const void *, QQmlJS::AST::DefaultClause *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall199)(const void *, QQmlJS::AST::LabelledStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall200)(const void *, QQmlJS::AST::LabelledStatement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall201)(const void *, QQmlJS::AST::ThrowStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall202)(const void *, QQmlJS::AST::ThrowStatement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall203)(const void *, QQmlJS::AST::TryStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall204)(const void *, QQmlJS::AST::TryStatement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall205)(const void *, QQmlJS::AST::Finally *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall206)(const void *, QQmlJS::AST::Finally *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall207)(const void *, QQmlJS::AST::FormalParameterList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall208)(const void *, QQmlJS::AST::ClassElementList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall209)(const void *, QQmlJS::AST::ClassElementList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall210)(const void *, QQmlJS::AST::NameSpaceImport *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall211)(const void *, QQmlJS::AST::NameSpaceImport *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall212)(const void *, QQmlJS::AST::ImportSpecifier *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall213)(const void *, QQmlJS::AST::ImportSpecifier *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall214)(const void *, QQmlJS::AST::ImportsList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall215)(const void *, QQmlJS::AST::ImportsList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall216)(const void *, QQmlJS::AST::NamedImports *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall217)(const void *, QQmlJS::AST::NamedImports *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall218)(const void *, QQmlJS::AST::FromClause *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall219)(const void *, QQmlJS::AST::FromClause *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall220)(const void *, QQmlJS::AST::ImportClause *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall221)(const void *, QQmlJS::AST::ImportClause *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall222)(const void *, QQmlJS::AST::ImportDeclaration *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall223)(const void *, QQmlJS::AST::ImportDeclaration *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall224)(const void *, QQmlJS::AST::ExportSpecifier *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall225)(const void *, QQmlJS::AST::ExportSpecifier *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall226)(const void *, QQmlJS::AST::ExportsList *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall227)(const void *, QQmlJS::AST::ExportsList *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall228)(const void *, QQmlJS::AST::ExportClause *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall229)(const void *, QQmlJS::AST::ExportClause *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall230)(const void *, QQmlJS::AST::DebuggerStatement *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall231)(const void *, QQmlJS::AST::DebuggerStatement *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall232)(const void *, QQmlJS::AST::Type *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall233)(const void *, QQmlJS::AST::Type *, int *);
-typedef bool (*CuteQQmlJSImportVisitorCall234)(const void *, QQmlJS::AST::TypeAnnotation *, int *);
-typedef void (*CuteQQmlJSImportVisitorCall235)(const void *, QQmlJS::AST::TypeAnnotation *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall53)(const void *, const QQmlJSScope::ConstPtr *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall54)(const void *, QQmlJSScope::Ptr *, const QString *, const QQmlJSScope::JavaScriptIdentifier *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall55)(const void *, int *);
+typedef int (*CuteQQmlJSImportVisitorCall56)(const void *, const QString *, const QQmlJS::AST::Statement *, const QQmlJS::AST::UiPublicMember *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall57)(const void *, const QQmlJSMetaPropertyBinding *, const QQmlJS::AST::UiPublicMember *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall58)(const void *, QQmlJS::AST::Node *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall59)(const void *, QQmlJS::AST::Node *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall60)(const void *, QQmlJS::AST::UiHeaderItemList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall61)(const void *, QQmlJS::AST::UiHeaderItemList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall62)(const void *, QQmlJS::AST::UiPragmaValueList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall63)(const void *, QQmlJS::AST::UiPragmaValueList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall64)(const void *, QQmlJS::AST::UiPragma *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall65)(const void *, QQmlJS::AST::UiImport *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall66)(const void *, QQmlJS::AST::UiSourceElement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall67)(const void *, QQmlJS::AST::UiObjectInitializer *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall68)(const void *, QQmlJS::AST::UiObjectInitializer *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall69)(const void *, QQmlJS::AST::UiParameterList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall70)(const void *, QQmlJS::AST::UiParameterList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall71)(const void *, QQmlJS::AST::UiObjectMemberList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall72)(const void *, QQmlJS::AST::UiObjectMemberList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall73)(const void *, QQmlJS::AST::UiArrayMemberList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall74)(const void *, QQmlJS::AST::UiArrayMemberList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall75)(const void *, QQmlJS::AST::UiQualifiedId *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall76)(const void *, QQmlJS::AST::UiQualifiedId *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall77)(const void *, QQmlJS::AST::UiEnumDeclaration *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall78)(const void *, QQmlJS::AST::UiEnumMemberList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall79)(const void *, QQmlJS::AST::UiEnumMemberList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall80)(const void *, QQmlJS::AST::UiVersionSpecifier *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall81)(const void *, QQmlJS::AST::UiVersionSpecifier *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall82)(const void *, QQmlJS::AST::UiAnnotation *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall83)(const void *, QQmlJS::AST::UiAnnotation *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall84)(const void *, QQmlJS::AST::UiAnnotationList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall85)(const void *, QQmlJS::AST::UiAnnotationList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall86)(const void *, QQmlJS::AST::UiRequired *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall87)(const void *, QQmlJS::AST::TypeExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall88)(const void *, QQmlJS::AST::TypeExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall89)(const void *, QQmlJS::AST::ThisExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall90)(const void *, QQmlJS::AST::ThisExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall91)(const void *, QQmlJS::AST::IdentifierExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall92)(const void *, QQmlJS::AST::NullExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall93)(const void *, QQmlJS::AST::NullExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall94)(const void *, QQmlJS::AST::TrueLiteral *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall95)(const void *, QQmlJS::AST::TrueLiteral *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall96)(const void *, QQmlJS::AST::FalseLiteral *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall97)(const void *, QQmlJS::AST::FalseLiteral *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall98)(const void *, QQmlJS::AST::SuperLiteral *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall99)(const void *, QQmlJS::AST::SuperLiteral *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall100)(const void *, QQmlJS::AST::StringLiteral *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall101)(const void *, QQmlJS::AST::StringLiteral *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall102)(const void *, QQmlJS::AST::TemplateLiteral *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall103)(const void *, QQmlJS::AST::TemplateLiteral *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall104)(const void *, QQmlJS::AST::NumericLiteral *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall105)(const void *, QQmlJS::AST::NumericLiteral *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall106)(const void *, QQmlJS::AST::RegExpLiteral *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall107)(const void *, QQmlJS::AST::RegExpLiteral *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall108)(const void *, QQmlJS::AST::ArrayPattern *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall109)(const void *, QQmlJS::AST::ArrayPattern *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall110)(const void *, QQmlJS::AST::ObjectPattern *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall111)(const void *, QQmlJS::AST::ObjectPattern *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall112)(const void *, QQmlJS::AST::PatternElementList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall113)(const void *, QQmlJS::AST::PatternElementList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall114)(const void *, QQmlJS::AST::PatternPropertyList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall115)(const void *, QQmlJS::AST::PatternPropertyList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall116)(const void *, QQmlJS::AST::PatternElement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall117)(const void *, QQmlJS::AST::PatternProperty *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall118)(const void *, QQmlJS::AST::PatternProperty *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall119)(const void *, QQmlJS::AST::Elision *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall120)(const void *, QQmlJS::AST::Elision *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall121)(const void *, QQmlJS::AST::NestedExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall122)(const void *, QQmlJS::AST::NestedExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall123)(const void *, QQmlJS::AST::IdentifierPropertyName *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall124)(const void *, QQmlJS::AST::IdentifierPropertyName *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall125)(const void *, QQmlJS::AST::StringLiteralPropertyName *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall126)(const void *, QQmlJS::AST::StringLiteralPropertyName *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall127)(const void *, QQmlJS::AST::NumericLiteralPropertyName *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall128)(const void *, QQmlJS::AST::NumericLiteralPropertyName *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall129)(const void *, QQmlJS::AST::ComputedPropertyName *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall130)(const void *, QQmlJS::AST::ComputedPropertyName *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall131)(const void *, QQmlJS::AST::ArrayMemberExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall132)(const void *, QQmlJS::AST::ArrayMemberExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall133)(const void *, QQmlJS::AST::FieldMemberExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall134)(const void *, QQmlJS::AST::TaggedTemplate *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall135)(const void *, QQmlJS::AST::TaggedTemplate *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall136)(const void *, QQmlJS::AST::NewMemberExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall137)(const void *, QQmlJS::AST::NewMemberExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall138)(const void *, QQmlJS::AST::NewExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall139)(const void *, QQmlJS::AST::NewExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall140)(const void *, QQmlJS::AST::CallExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall141)(const void *, QQmlJS::AST::CallExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall142)(const void *, QQmlJS::AST::ArgumentList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall143)(const void *, QQmlJS::AST::ArgumentList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall144)(const void *, QQmlJS::AST::PostIncrementExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall145)(const void *, QQmlJS::AST::PostIncrementExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall146)(const void *, QQmlJS::AST::PostDecrementExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall147)(const void *, QQmlJS::AST::PostDecrementExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall148)(const void *, QQmlJS::AST::DeleteExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall149)(const void *, QQmlJS::AST::DeleteExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall150)(const void *, QQmlJS::AST::VoidExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall151)(const void *, QQmlJS::AST::VoidExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall152)(const void *, QQmlJS::AST::TypeOfExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall153)(const void *, QQmlJS::AST::TypeOfExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall154)(const void *, QQmlJS::AST::PreIncrementExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall155)(const void *, QQmlJS::AST::PreIncrementExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall156)(const void *, QQmlJS::AST::PreDecrementExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall157)(const void *, QQmlJS::AST::PreDecrementExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall158)(const void *, QQmlJS::AST::UnaryPlusExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall159)(const void *, QQmlJS::AST::UnaryPlusExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall160)(const void *, QQmlJS::AST::UnaryMinusExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall161)(const void *, QQmlJS::AST::UnaryMinusExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall162)(const void *, QQmlJS::AST::TildeExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall163)(const void *, QQmlJS::AST::TildeExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall164)(const void *, QQmlJS::AST::NotExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall165)(const void *, QQmlJS::AST::NotExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall166)(const void *, QQmlJS::AST::BinaryExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall167)(const void *, QQmlJS::AST::BinaryExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall168)(const void *, QQmlJS::AST::ConditionalExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall169)(const void *, QQmlJS::AST::ConditionalExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall170)(const void *, QQmlJS::AST::CommaExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall171)(const void *, QQmlJS::AST::CommaExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall172)(const void *, QQmlJS::AST::StatementList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall173)(const void *, QQmlJS::AST::StatementList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall174)(const void *, QQmlJS::AST::VariableStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall175)(const void *, QQmlJS::AST::VariableStatement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall176)(const void *, QQmlJS::AST::VariableDeclarationList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall177)(const void *, QQmlJS::AST::VariableDeclarationList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall178)(const void *, QQmlJS::AST::EmptyStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall179)(const void *, QQmlJS::AST::EmptyStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall180)(const void *, QQmlJS::AST::IfStatement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall181)(const void *, QQmlJS::AST::DoWhileStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall182)(const void *, QQmlJS::AST::DoWhileStatement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall183)(const void *, QQmlJS::AST::WhileStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall184)(const void *, QQmlJS::AST::WhileStatement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall185)(const void *, QQmlJS::AST::ContinueStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall186)(const void *, QQmlJS::AST::ContinueStatement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall187)(const void *, QQmlJS::AST::BreakStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall188)(const void *, QQmlJS::AST::BreakStatement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall189)(const void *, QQmlJS::AST::ReturnStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall190)(const void *, QQmlJS::AST::ReturnStatement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall191)(const void *, QQmlJS::AST::YieldExpression *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall192)(const void *, QQmlJS::AST::YieldExpression *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall193)(const void *, QQmlJS::AST::SwitchStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall194)(const void *, QQmlJS::AST::SwitchStatement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall195)(const void *, QQmlJS::AST::CaseClauses *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall196)(const void *, QQmlJS::AST::CaseClauses *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall197)(const void *, QQmlJS::AST::CaseClause *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall198)(const void *, QQmlJS::AST::CaseClause *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall199)(const void *, QQmlJS::AST::DefaultClause *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall200)(const void *, QQmlJS::AST::DefaultClause *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall201)(const void *, QQmlJS::AST::LabelledStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall202)(const void *, QQmlJS::AST::LabelledStatement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall203)(const void *, QQmlJS::AST::ThrowStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall204)(const void *, QQmlJS::AST::ThrowStatement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall205)(const void *, QQmlJS::AST::TryStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall206)(const void *, QQmlJS::AST::TryStatement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall207)(const void *, QQmlJS::AST::Finally *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall208)(const void *, QQmlJS::AST::Finally *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall209)(const void *, QQmlJS::AST::FormalParameterList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall210)(const void *, QQmlJS::AST::ClassElementList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall211)(const void *, QQmlJS::AST::ClassElementList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall212)(const void *, QQmlJS::AST::NameSpaceImport *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall213)(const void *, QQmlJS::AST::NameSpaceImport *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall214)(const void *, QQmlJS::AST::ImportSpecifier *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall215)(const void *, QQmlJS::AST::ImportSpecifier *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall216)(const void *, QQmlJS::AST::ImportsList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall217)(const void *, QQmlJS::AST::ImportsList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall218)(const void *, QQmlJS::AST::NamedImports *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall219)(const void *, QQmlJS::AST::NamedImports *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall220)(const void *, QQmlJS::AST::FromClause *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall221)(const void *, QQmlJS::AST::FromClause *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall222)(const void *, QQmlJS::AST::ImportClause *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall223)(const void *, QQmlJS::AST::ImportClause *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall224)(const void *, QQmlJS::AST::ImportDeclaration *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall225)(const void *, QQmlJS::AST::ImportDeclaration *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall226)(const void *, QQmlJS::AST::ExportSpecifier *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall227)(const void *, QQmlJS::AST::ExportSpecifier *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall228)(const void *, QQmlJS::AST::ExportsList *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall229)(const void *, QQmlJS::AST::ExportsList *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall230)(const void *, QQmlJS::AST::ExportClause *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall231)(const void *, QQmlJS::AST::ExportClause *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall232)(const void *, QQmlJS::AST::DebuggerStatement *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall233)(const void *, QQmlJS::AST::DebuggerStatement *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall234)(const void *, QQmlJS::AST::Type *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall235)(const void *, QQmlJS::AST::Type *, int *);
+typedef bool (*CuteQQmlJSImportVisitorCall236)(const void *, QQmlJS::AST::TypeAnnotation *, int *);
+typedef void (*CuteQQmlJSImportVisitorCall237)(const void *, QQmlJS::AST::TypeAnnotation *, int *);
 class CuteQQmlJSImportVisitor : public QQmlJSImportVisitor {
 public:
   using QQmlJSImportVisitor::QQmlJSImportVisitor;
-  void *taken[236] = {};
+  void *taken[238] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19ExpressionStatementE")) {
@@ -491,736 +495,744 @@ public:
       taken[52] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QQmlJSImportVisitor16leaveEnvironmentEv")) {
+    if (!std::strcmp(key, "_ZN19QQmlJSImportVisitor17checkCustomParserERK22QDeferredSharedPointerIK11QQmlJSScopeE")) {
       taken[53] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QQmlJSImportVisitor22parseBindingExpressionERK7QStringPKN6QQmlJS3AST9StatementEPKNS4_14UiPublicMemberE")) {
+    if (!std::strcmp(key, "_ZN19QQmlJSImportVisitor22safeInsertJSIdentifierER22QDeferredSharedPointerI11QQmlJSScopeERK7QStringRKNS1_20JavaScriptIdentifierE")) {
       taken[54] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QQmlJSImportVisitor20handleLiteralBindingERK25QQmlJSMetaPropertyBindingPKN6QQmlJS3AST14UiPublicMemberE")) {
+    if (!std::strcmp(key, "_ZN19QQmlJSImportVisitor16leaveEnvironmentEv")) {
       taken[55] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8preVisitEPNS0_4NodeE")) {
+    if (!std::strcmp(key, "_ZN19QQmlJSImportVisitor22parseBindingExpressionERK7QStringPKN6QQmlJS3AST9StatementEPKNS4_14UiPublicMemberE")) {
       taken[56] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor9postVisitEPNS0_4NodeE")) {
+    if (!std::strcmp(key, "_ZN19QQmlJSImportVisitor20handleLiteralBindingERK25QQmlJSMetaPropertyBindingPKN6QQmlJS3AST14UiPublicMemberE")) {
       taken[57] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16UiHeaderItemListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8preVisitEPNS0_4NodeE")) {
       taken[58] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16UiHeaderItemListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor9postVisitEPNS0_4NodeE")) {
       taken[59] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17UiPragmaValueListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16UiHeaderItemListE")) {
       taken[60] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17UiPragmaValueListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16UiHeaderItemListE")) {
       taken[61] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_8UiPragmaE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17UiPragmaValueListE")) {
       taken[62] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_8UiImportE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17UiPragmaValueListE")) {
       taken[63] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15UiSourceElementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_8UiPragmaE")) {
       taken[64] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19UiObjectInitializerE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_8UiImportE")) {
       taken[65] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19UiObjectInitializerE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15UiSourceElementE")) {
       taken[66] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15UiParameterListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19UiObjectInitializerE")) {
       taken[67] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15UiParameterListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19UiObjectInitializerE")) {
       taken[68] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_18UiObjectMemberListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15UiParameterListE")) {
       taken[69] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_18UiObjectMemberListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15UiParameterListE")) {
       taken[70] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17UiArrayMemberListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_18UiObjectMemberListE")) {
       taken[71] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17UiArrayMemberListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_18UiObjectMemberListE")) {
       taken[72] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13UiQualifiedIdE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17UiArrayMemberListE")) {
       taken[73] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13UiQualifiedIdE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17UiArrayMemberListE")) {
       taken[74] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17UiEnumDeclarationE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13UiQualifiedIdE")) {
       taken[75] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16UiEnumMemberListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13UiQualifiedIdE")) {
       taken[76] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16UiEnumMemberListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17UiEnumDeclarationE")) {
       taken[77] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_18UiVersionSpecifierE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16UiEnumMemberListE")) {
       taken[78] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_18UiVersionSpecifierE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16UiEnumMemberListE")) {
       taken[79] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12UiAnnotationE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_18UiVersionSpecifierE")) {
       taken[80] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12UiAnnotationE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_18UiVersionSpecifierE")) {
       taken[81] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16UiAnnotationListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12UiAnnotationE")) {
       taken[82] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16UiAnnotationListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12UiAnnotationE")) {
       taken[83] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_10UiRequiredE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16UiAnnotationListE")) {
       taken[84] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14TypeExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16UiAnnotationListE")) {
       taken[85] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14TypeExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_10UiRequiredE")) {
       taken[86] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14ThisExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14TypeExpressionE")) {
       taken[87] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14ThisExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14TypeExpressionE")) {
       taken[88] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_20IdentifierExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14ThisExpressionE")) {
       taken[89] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14NullExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14ThisExpressionE")) {
       taken[90] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14NullExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_20IdentifierExpressionE")) {
       taken[91] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11TrueLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14NullExpressionE")) {
       taken[92] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11TrueLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14NullExpressionE")) {
       taken[93] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12FalseLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11TrueLiteralE")) {
       taken[94] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12FalseLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11TrueLiteralE")) {
       taken[95] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12SuperLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12FalseLiteralE")) {
       taken[96] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12SuperLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12FalseLiteralE")) {
       taken[97] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13StringLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12SuperLiteralE")) {
       taken[98] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13StringLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12SuperLiteralE")) {
       taken[99] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15TemplateLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13StringLiteralE")) {
       taken[100] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15TemplateLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13StringLiteralE")) {
       taken[101] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14NumericLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15TemplateLiteralE")) {
       taken[102] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14NumericLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15TemplateLiteralE")) {
       taken[103] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13RegExpLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14NumericLiteralE")) {
       taken[104] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13RegExpLiteralE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14NumericLiteralE")) {
       taken[105] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ArrayPatternE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13RegExpLiteralE")) {
       taken[106] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ArrayPatternE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13RegExpLiteralE")) {
       taken[107] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13ObjectPatternE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ArrayPatternE")) {
       taken[108] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13ObjectPatternE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ArrayPatternE")) {
       taken[109] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_18PatternElementListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13ObjectPatternE")) {
       taken[110] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_18PatternElementListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13ObjectPatternE")) {
       taken[111] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19PatternPropertyListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_18PatternElementListE")) {
       taken[112] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19PatternPropertyListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_18PatternElementListE")) {
       taken[113] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14PatternElementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19PatternPropertyListE")) {
       taken[114] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15PatternPropertyE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19PatternPropertyListE")) {
       taken[115] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15PatternPropertyE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14PatternElementE")) {
       taken[116] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_7ElisionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15PatternPropertyE")) {
       taken[117] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_7ElisionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15PatternPropertyE")) {
       taken[118] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16NestedExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_7ElisionE")) {
       taken[119] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16NestedExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_7ElisionE")) {
       taken[120] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_22IdentifierPropertyNameE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16NestedExpressionE")) {
       taken[121] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_22IdentifierPropertyNameE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16NestedExpressionE")) {
       taken[122] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_25StringLiteralPropertyNameE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_22IdentifierPropertyNameE")) {
       taken[123] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_25StringLiteralPropertyNameE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_22IdentifierPropertyNameE")) {
       taken[124] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_26NumericLiteralPropertyNameE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_25StringLiteralPropertyNameE")) {
       taken[125] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_26NumericLiteralPropertyNameE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_25StringLiteralPropertyNameE")) {
       taken[126] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_20ComputedPropertyNameE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_26NumericLiteralPropertyNameE")) {
       taken[127] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_20ComputedPropertyNameE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_26NumericLiteralPropertyNameE")) {
       taken[128] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_21ArrayMemberExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_20ComputedPropertyNameE")) {
       taken[129] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_21ArrayMemberExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_20ComputedPropertyNameE")) {
       taken[130] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_21FieldMemberExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_21ArrayMemberExpressionE")) {
       taken[131] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14TaggedTemplateE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_21ArrayMemberExpressionE")) {
       taken[132] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14TaggedTemplateE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_21FieldMemberExpressionE")) {
       taken[133] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19NewMemberExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14TaggedTemplateE")) {
       taken[134] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19NewMemberExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14TaggedTemplateE")) {
       taken[135] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13NewExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19NewMemberExpressionE")) {
       taken[136] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13NewExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19NewMemberExpressionE")) {
       taken[137] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14CallExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13NewExpressionE")) {
       taken[138] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14CallExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13NewExpressionE")) {
       taken[139] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ArgumentListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14CallExpressionE")) {
       taken[140] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ArgumentListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14CallExpressionE")) {
       taken[141] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_23PostIncrementExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ArgumentListE")) {
       taken[142] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_23PostIncrementExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ArgumentListE")) {
       taken[143] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_23PostDecrementExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_23PostIncrementExpressionE")) {
       taken[144] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_23PostDecrementExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_23PostIncrementExpressionE")) {
       taken[145] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16DeleteExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_23PostDecrementExpressionE")) {
       taken[146] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16DeleteExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_23PostDecrementExpressionE")) {
       taken[147] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14VoidExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16DeleteExpressionE")) {
       taken[148] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14VoidExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16DeleteExpressionE")) {
       taken[149] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16TypeOfExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14VoidExpressionE")) {
       taken[150] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16TypeOfExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14VoidExpressionE")) {
       taken[151] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_22PreIncrementExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16TypeOfExpressionE")) {
       taken[152] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_22PreIncrementExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16TypeOfExpressionE")) {
       taken[153] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_22PreDecrementExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_22PreIncrementExpressionE")) {
       taken[154] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_22PreDecrementExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_22PreIncrementExpressionE")) {
       taken[155] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19UnaryPlusExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_22PreDecrementExpressionE")) {
       taken[156] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19UnaryPlusExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_22PreDecrementExpressionE")) {
       taken[157] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_20UnaryMinusExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_19UnaryPlusExpressionE")) {
       taken[158] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_20UnaryMinusExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19UnaryPlusExpressionE")) {
       taken[159] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15TildeExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_20UnaryMinusExpressionE")) {
       taken[160] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15TildeExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_20UnaryMinusExpressionE")) {
       taken[161] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13NotExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15TildeExpressionE")) {
       taken[162] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13NotExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15TildeExpressionE")) {
       taken[163] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16BinaryExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13NotExpressionE")) {
       taken[164] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16BinaryExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13NotExpressionE")) {
       taken[165] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_21ConditionalExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16BinaryExpressionE")) {
       taken[166] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_21ConditionalExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16BinaryExpressionE")) {
       taken[167] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15CommaExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_21ConditionalExpressionE")) {
       taken[168] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15CommaExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_21ConditionalExpressionE")) {
       taken[169] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13StatementListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15CommaExpressionE")) {
       taken[170] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13StatementListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15CommaExpressionE")) {
       taken[171] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17VariableStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13StatementListE")) {
       taken[172] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17VariableStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13StatementListE")) {
       taken[173] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_23VariableDeclarationListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17VariableStatementE")) {
       taken[174] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_23VariableDeclarationListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17VariableStatementE")) {
       taken[175] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14EmptyStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_23VariableDeclarationListE")) {
       taken[176] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14EmptyStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_23VariableDeclarationListE")) {
       taken[177] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11IfStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14EmptyStatementE")) {
       taken[178] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16DoWhileStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14EmptyStatementE")) {
       taken[179] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16DoWhileStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11IfStatementE")) {
       taken[180] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14WhileStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16DoWhileStatementE")) {
       taken[181] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14WhileStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16DoWhileStatementE")) {
       taken[182] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17ContinueStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14WhileStatementE")) {
       taken[183] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17ContinueStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14WhileStatementE")) {
       taken[184] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14BreakStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17ContinueStatementE")) {
       taken[185] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14BreakStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17ContinueStatementE")) {
       taken[186] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15ReturnStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14BreakStatementE")) {
       taken[187] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15ReturnStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14BreakStatementE")) {
       taken[188] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15YieldExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15ReturnStatementE")) {
       taken[189] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15YieldExpressionE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15ReturnStatementE")) {
       taken[190] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15SwitchStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15YieldExpressionE")) {
       taken[191] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15SwitchStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15YieldExpressionE")) {
       taken[192] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11CaseClausesE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15SwitchStatementE")) {
       taken[193] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11CaseClausesE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15SwitchStatementE")) {
       taken[194] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_10CaseClauseE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11CaseClausesE")) {
       taken[195] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_10CaseClauseE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11CaseClausesE")) {
       taken[196] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13DefaultClauseE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_10CaseClauseE")) {
       taken[197] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13DefaultClauseE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_10CaseClauseE")) {
       taken[198] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17LabelledStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_13DefaultClauseE")) {
       taken[199] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17LabelledStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_13DefaultClauseE")) {
       taken[200] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14ThrowStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17LabelledStatementE")) {
       taken[201] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14ThrowStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17LabelledStatementE")) {
       taken[202] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12TryStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14ThrowStatementE")) {
       taken[203] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12TryStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14ThrowStatementE")) {
       taken[204] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_7FinallyE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12TryStatementE")) {
       taken[205] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_7FinallyE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12TryStatementE")) {
       taken[206] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19FormalParameterListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_7FinallyE")) {
       taken[207] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16ClassElementListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_7FinallyE")) {
       taken[208] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16ClassElementListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_19FormalParameterListE")) {
       taken[209] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15NameSpaceImportE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_16ClassElementListE")) {
       taken[210] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15NameSpaceImportE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_16ClassElementListE")) {
       taken[211] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15ImportSpecifierE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15NameSpaceImportE")) {
       taken[212] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15ImportSpecifierE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15NameSpaceImportE")) {
       taken[213] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11ImportsListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15ImportSpecifierE")) {
       taken[214] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11ImportsListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15ImportSpecifierE")) {
       taken[215] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12NamedImportsE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11ImportsListE")) {
       taken[216] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12NamedImportsE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11ImportsListE")) {
       taken[217] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_10FromClauseE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12NamedImportsE")) {
       taken[218] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_10FromClauseE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12NamedImportsE")) {
       taken[219] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ImportClauseE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_10FromClauseE")) {
       taken[220] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ImportClauseE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_10FromClauseE")) {
       taken[221] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17ImportDeclarationE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ImportClauseE")) {
       taken[222] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17ImportDeclarationE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ImportClauseE")) {
       taken[223] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15ExportSpecifierE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17ImportDeclarationE")) {
       taken[224] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15ExportSpecifierE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17ImportDeclarationE")) {
       taken[225] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11ExportsListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_15ExportSpecifierE")) {
       taken[226] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11ExportsListE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_15ExportSpecifierE")) {
       taken[227] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ExportClauseE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_11ExportsListE")) {
       taken[228] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ExportClauseE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_11ExportsListE")) {
       taken[229] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17DebuggerStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_12ExportClauseE")) {
       taken[230] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17DebuggerStatementE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_12ExportClauseE")) {
       taken[231] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_4TypeE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_17DebuggerStatementE")) {
       taken[232] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_4TypeE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_17DebuggerStatementE")) {
       taken[233] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14TypeAnnotationE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_4TypeE")) {
       taken[234] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14TypeAnnotationE")) {
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_4TypeE")) {
       taken[235] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor5visitEPNS0_14TypeAnnotationE")) {
+      taken[236] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN6QQmlJS3AST11BaseVisitor8endVisitEPNS0_14TypeAnnotationE")) {
+      taken[237] = call;
       return true;
     }
     return false;
@@ -1825,11 +1837,39 @@ public:
     QQmlJSImportVisitor::throwRecursionDepthError();
   }
 
-  //  void QQmlJSImportVisitor::leaveEnvironment()
-  void leaveEnvironment() override {
+  //  bool QQmlJSImportVisitor::checkCustomParser(const
+  //      QQmlJSScope::ConstPtr &scope)
+  bool checkCustomParser(const QQmlJSScope::ConstPtr &scope) override {
     if (taken[53]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall53 call = reinterpret_cast<CuteQQmlJSImportVisitorCall53>(taken[53]);
+      bool given = call(this, &scope, &handled);
+      if (handled) return given;
+    }
+    return QQmlJSImportVisitor::checkCustomParser(scope);
+  }
+
+  //  bool QQmlJSImportVisitor::safeInsertJSIdentifier(QQmlJSScope::Ptr
+  //      &scope, const QString &name, const
+  //      QQmlJSScope::JavaScriptIdentifier &identifier)
+  bool safeInsertJSIdentifier(
+      QQmlJSScope::Ptr &scope,
+      const QString &name,
+      const QQmlJSScope::JavaScriptIdentifier &identifier) override {
+    if (taken[54]) {
+      int handled = 0;
+      CuteQQmlJSImportVisitorCall54 call = reinterpret_cast<CuteQQmlJSImportVisitorCall54>(taken[54]);
+      bool given = call(this, &scope, &name, &identifier, &handled);
+      if (handled) return given;
+    }
+    return QQmlJSImportVisitor::safeInsertJSIdentifier(scope, name, identifier);
+  }
+
+  //  void QQmlJSImportVisitor::leaveEnvironment()
+  void leaveEnvironment() override {
+    if (taken[55]) {
+      int handled = 0;
+      CuteQQmlJSImportVisitorCall55 call = reinterpret_cast<CuteQQmlJSImportVisitorCall55>(taken[55]);
       call(this, &handled);
       if (handled) return;
     }
@@ -1844,9 +1884,9 @@ public:
       const QString &name,
       const QQmlJS::AST::Statement *statement,
       const QQmlJS::AST::UiPublicMember *associatedPropertyDefinition) override {
-    if (taken[54]) {
+    if (taken[56]) {
       int handled = 0;
-      CuteQQmlJSImportVisitorCall54 call = reinterpret_cast<CuteQQmlJSImportVisitorCall54>(taken[54]);
+      CuteQQmlJSImportVisitorCall56 call = reinterpret_cast<CuteQQmlJSImportVisitorCall56>(taken[56]);
       int given = call(this, &name, statement, associatedPropertyDefinition, &handled);
       if (handled) return static_cast<QQmlJSImportVisitor::BindingExpressionParseResult>(given);
     }
@@ -1859,9 +1899,9 @@ public:
   void handleLiteralBinding(
       const QQmlJSMetaPropertyBinding &a0,
       const QQmlJS::AST::UiPublicMember *a1) override {
-    if (taken[55]) {
+    if (taken[57]) {
       int handled = 0;
-      CuteQQmlJSImportVisitorCall55 call = reinterpret_cast<CuteQQmlJSImportVisitorCall55>(taken[55]);
+      CuteQQmlJSImportVisitorCall57 call = reinterpret_cast<CuteQQmlJSImportVisitorCall57>(taken[57]);
       call(this, &a0, a1, &handled);
       if (handled) return;
     }
@@ -1870,9 +1910,9 @@ public:
 
   //  bool QQmlJS::AST::Visitor::preVisit(Node *a0)
   bool preVisit(QQmlJS::AST::Node *a0) override {
-    if (taken[56]) {
+    if (taken[58]) {
       int handled = 0;
-      CuteQQmlJSImportVisitorCall56 call = reinterpret_cast<CuteQQmlJSImportVisitorCall56>(taken[56]);
+      CuteQQmlJSImportVisitorCall58 call = reinterpret_cast<CuteQQmlJSImportVisitorCall58>(taken[58]);
       bool given = call(this, a0, &handled);
       if (handled) return given;
     }
@@ -1881,9 +1921,9 @@ public:
 
   //  void QQmlJS::AST::Visitor::postVisit(Node *a0)
   void postVisit(QQmlJS::AST::Node *a0) override {
-    if (taken[57]) {
+    if (taken[59]) {
       int handled = 0;
-      CuteQQmlJSImportVisitorCall57 call = reinterpret_cast<CuteQQmlJSImportVisitorCall57>(taken[57]);
+      CuteQQmlJSImportVisitorCall59 call = reinterpret_cast<CuteQQmlJSImportVisitorCall59>(taken[59]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -1892,28 +1932,6 @@ public:
 
   //  bool QQmlJS::AST::Visitor::visit(UiHeaderItemList *a0)
   bool visit(QQmlJS::AST::UiHeaderItemList *a0) override {
-    if (taken[58]) {
-      int handled = 0;
-      CuteQQmlJSImportVisitorCall58 call = reinterpret_cast<CuteQQmlJSImportVisitorCall58>(taken[58]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
-    }
-    return QQmlJS::AST::Visitor::visit(a0);
-  }
-
-  //  void QQmlJS::AST::Visitor::endVisit(UiHeaderItemList *a0)
-  void endVisit(QQmlJS::AST::UiHeaderItemList *a0) override {
-    if (taken[59]) {
-      int handled = 0;
-      CuteQQmlJSImportVisitorCall59 call = reinterpret_cast<CuteQQmlJSImportVisitorCall59>(taken[59]);
-      call(this, a0, &handled);
-      if (handled) return;
-    }
-    QQmlJS::AST::Visitor::endVisit(a0);
-  }
-
-  //  bool QQmlJS::AST::Visitor::visit(UiPragmaValueList *a0)
-  bool visit(QQmlJS::AST::UiPragmaValueList *a0) override {
     if (taken[60]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall60 call = reinterpret_cast<CuteQQmlJSImportVisitorCall60>(taken[60]);
@@ -1923,8 +1941,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiPragmaValueList *a0)
-  void endVisit(QQmlJS::AST::UiPragmaValueList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiHeaderItemList *a0)
+  void endVisit(QQmlJS::AST::UiHeaderItemList *a0) override {
     if (taken[61]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall61 call = reinterpret_cast<CuteQQmlJSImportVisitorCall61>(taken[61]);
@@ -1934,19 +1952,19 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiPragma *a0)
-  void endVisit(QQmlJS::AST::UiPragma *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(UiPragmaValueList *a0)
+  bool visit(QQmlJS::AST::UiPragmaValueList *a0) override {
     if (taken[62]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall62 call = reinterpret_cast<CuteQQmlJSImportVisitorCall62>(taken[62]);
-      call(this, a0, &handled);
-      if (handled) return;
+      bool given = call(this, a0, &handled);
+      if (handled) return given;
     }
-    QQmlJS::AST::Visitor::endVisit(a0);
+    return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiImport *a0)
-  void endVisit(QQmlJS::AST::UiImport *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiPragmaValueList *a0)
+  void endVisit(QQmlJS::AST::UiPragmaValueList *a0) override {
     if (taken[63]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall63 call = reinterpret_cast<CuteQQmlJSImportVisitorCall63>(taken[63]);
@@ -1956,8 +1974,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiSourceElement *a0)
-  void endVisit(QQmlJS::AST::UiSourceElement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiPragma *a0)
+  void endVisit(QQmlJS::AST::UiPragma *a0) override {
     if (taken[64]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall64 call = reinterpret_cast<CuteQQmlJSImportVisitorCall64>(taken[64]);
@@ -1967,19 +1985,19 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(UiObjectInitializer *a0)
-  bool visit(QQmlJS::AST::UiObjectInitializer *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiImport *a0)
+  void endVisit(QQmlJS::AST::UiImport *a0) override {
     if (taken[65]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall65 call = reinterpret_cast<CuteQQmlJSImportVisitorCall65>(taken[65]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+      call(this, a0, &handled);
+      if (handled) return;
     }
-    return QQmlJS::AST::Visitor::visit(a0);
+    QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiObjectInitializer *a0)
-  void endVisit(QQmlJS::AST::UiObjectInitializer *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiSourceElement *a0)
+  void endVisit(QQmlJS::AST::UiSourceElement *a0) override {
     if (taken[66]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall66 call = reinterpret_cast<CuteQQmlJSImportVisitorCall66>(taken[66]);
@@ -1989,8 +2007,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(UiParameterList *a0)
-  bool visit(QQmlJS::AST::UiParameterList *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(UiObjectInitializer *a0)
+  bool visit(QQmlJS::AST::UiObjectInitializer *a0) override {
     if (taken[67]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall67 call = reinterpret_cast<CuteQQmlJSImportVisitorCall67>(taken[67]);
@@ -2000,8 +2018,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiParameterList *a0)
-  void endVisit(QQmlJS::AST::UiParameterList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiObjectInitializer *a0)
+  void endVisit(QQmlJS::AST::UiObjectInitializer *a0) override {
     if (taken[68]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall68 call = reinterpret_cast<CuteQQmlJSImportVisitorCall68>(taken[68]);
@@ -2011,8 +2029,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(UiObjectMemberList *a0)
-  bool visit(QQmlJS::AST::UiObjectMemberList *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(UiParameterList *a0)
+  bool visit(QQmlJS::AST::UiParameterList *a0) override {
     if (taken[69]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall69 call = reinterpret_cast<CuteQQmlJSImportVisitorCall69>(taken[69]);
@@ -2022,8 +2040,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiObjectMemberList *a0)
-  void endVisit(QQmlJS::AST::UiObjectMemberList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiParameterList *a0)
+  void endVisit(QQmlJS::AST::UiParameterList *a0) override {
     if (taken[70]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall70 call = reinterpret_cast<CuteQQmlJSImportVisitorCall70>(taken[70]);
@@ -2033,8 +2051,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(UiArrayMemberList *a0)
-  bool visit(QQmlJS::AST::UiArrayMemberList *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(UiObjectMemberList *a0)
+  bool visit(QQmlJS::AST::UiObjectMemberList *a0) override {
     if (taken[71]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall71 call = reinterpret_cast<CuteQQmlJSImportVisitorCall71>(taken[71]);
@@ -2044,8 +2062,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiArrayMemberList *a0)
-  void endVisit(QQmlJS::AST::UiArrayMemberList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiObjectMemberList *a0)
+  void endVisit(QQmlJS::AST::UiObjectMemberList *a0) override {
     if (taken[72]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall72 call = reinterpret_cast<CuteQQmlJSImportVisitorCall72>(taken[72]);
@@ -2055,8 +2073,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(UiQualifiedId *a0)
-  bool visit(QQmlJS::AST::UiQualifiedId *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(UiArrayMemberList *a0)
+  bool visit(QQmlJS::AST::UiArrayMemberList *a0) override {
     if (taken[73]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall73 call = reinterpret_cast<CuteQQmlJSImportVisitorCall73>(taken[73]);
@@ -2066,8 +2084,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiQualifiedId *a0)
-  void endVisit(QQmlJS::AST::UiQualifiedId *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiArrayMemberList *a0)
+  void endVisit(QQmlJS::AST::UiArrayMemberList *a0) override {
     if (taken[74]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall74 call = reinterpret_cast<CuteQQmlJSImportVisitorCall74>(taken[74]);
@@ -2077,30 +2095,30 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiEnumDeclaration *a0)
-  void endVisit(QQmlJS::AST::UiEnumDeclaration *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(UiQualifiedId *a0)
+  bool visit(QQmlJS::AST::UiQualifiedId *a0) override {
     if (taken[75]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall75 call = reinterpret_cast<CuteQQmlJSImportVisitorCall75>(taken[75]);
-      call(this, a0, &handled);
-      if (handled) return;
-    }
-    QQmlJS::AST::Visitor::endVisit(a0);
-  }
-
-  //  bool QQmlJS::AST::Visitor::visit(UiEnumMemberList *a0)
-  bool visit(QQmlJS::AST::UiEnumMemberList *a0) override {
-    if (taken[76]) {
-      int handled = 0;
-      CuteQQmlJSImportVisitorCall76 call = reinterpret_cast<CuteQQmlJSImportVisitorCall76>(taken[76]);
       bool given = call(this, a0, &handled);
       if (handled) return given;
     }
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiEnumMemberList *a0)
-  void endVisit(QQmlJS::AST::UiEnumMemberList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiQualifiedId *a0)
+  void endVisit(QQmlJS::AST::UiQualifiedId *a0) override {
+    if (taken[76]) {
+      int handled = 0;
+      CuteQQmlJSImportVisitorCall76 call = reinterpret_cast<CuteQQmlJSImportVisitorCall76>(taken[76]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQmlJS::AST::Visitor::endVisit(a0);
+  }
+
+  //  void QQmlJS::AST::Visitor::endVisit(UiEnumDeclaration *a0)
+  void endVisit(QQmlJS::AST::UiEnumDeclaration *a0) override {
     if (taken[77]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall77 call = reinterpret_cast<CuteQQmlJSImportVisitorCall77>(taken[77]);
@@ -2110,8 +2128,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(UiVersionSpecifier *a0)
-  bool visit(QQmlJS::AST::UiVersionSpecifier *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(UiEnumMemberList *a0)
+  bool visit(QQmlJS::AST::UiEnumMemberList *a0) override {
     if (taken[78]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall78 call = reinterpret_cast<CuteQQmlJSImportVisitorCall78>(taken[78]);
@@ -2121,8 +2139,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiVersionSpecifier *a0)
-  void endVisit(QQmlJS::AST::UiVersionSpecifier *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiEnumMemberList *a0)
+  void endVisit(QQmlJS::AST::UiEnumMemberList *a0) override {
     if (taken[79]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall79 call = reinterpret_cast<CuteQQmlJSImportVisitorCall79>(taken[79]);
@@ -2132,8 +2150,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(UiAnnotation *a0)
-  bool visit(QQmlJS::AST::UiAnnotation *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(UiVersionSpecifier *a0)
+  bool visit(QQmlJS::AST::UiVersionSpecifier *a0) override {
     if (taken[80]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall80 call = reinterpret_cast<CuteQQmlJSImportVisitorCall80>(taken[80]);
@@ -2143,8 +2161,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiAnnotation *a0)
-  void endVisit(QQmlJS::AST::UiAnnotation *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiVersionSpecifier *a0)
+  void endVisit(QQmlJS::AST::UiVersionSpecifier *a0) override {
     if (taken[81]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall81 call = reinterpret_cast<CuteQQmlJSImportVisitorCall81>(taken[81]);
@@ -2154,8 +2172,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(UiAnnotationList *a0)
-  bool visit(QQmlJS::AST::UiAnnotationList *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(UiAnnotation *a0)
+  bool visit(QQmlJS::AST::UiAnnotation *a0) override {
     if (taken[82]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall82 call = reinterpret_cast<CuteQQmlJSImportVisitorCall82>(taken[82]);
@@ -2165,8 +2183,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiAnnotationList *a0)
-  void endVisit(QQmlJS::AST::UiAnnotationList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiAnnotation *a0)
+  void endVisit(QQmlJS::AST::UiAnnotation *a0) override {
     if (taken[83]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall83 call = reinterpret_cast<CuteQQmlJSImportVisitorCall83>(taken[83]);
@@ -2176,30 +2194,30 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UiRequired *a0)
-  void endVisit(QQmlJS::AST::UiRequired *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(UiAnnotationList *a0)
+  bool visit(QQmlJS::AST::UiAnnotationList *a0) override {
     if (taken[84]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall84 call = reinterpret_cast<CuteQQmlJSImportVisitorCall84>(taken[84]);
-      call(this, a0, &handled);
-      if (handled) return;
-    }
-    QQmlJS::AST::Visitor::endVisit(a0);
-  }
-
-  //  bool QQmlJS::AST::Visitor::visit(TypeExpression *a0)
-  bool visit(QQmlJS::AST::TypeExpression *a0) override {
-    if (taken[85]) {
-      int handled = 0;
-      CuteQQmlJSImportVisitorCall85 call = reinterpret_cast<CuteQQmlJSImportVisitorCall85>(taken[85]);
       bool given = call(this, a0, &handled);
       if (handled) return given;
     }
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(TypeExpression *a0)
-  void endVisit(QQmlJS::AST::TypeExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UiAnnotationList *a0)
+  void endVisit(QQmlJS::AST::UiAnnotationList *a0) override {
+    if (taken[85]) {
+      int handled = 0;
+      CuteQQmlJSImportVisitorCall85 call = reinterpret_cast<CuteQQmlJSImportVisitorCall85>(taken[85]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQmlJS::AST::Visitor::endVisit(a0);
+  }
+
+  //  void QQmlJS::AST::Visitor::endVisit(UiRequired *a0)
+  void endVisit(QQmlJS::AST::UiRequired *a0) override {
     if (taken[86]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall86 call = reinterpret_cast<CuteQQmlJSImportVisitorCall86>(taken[86]);
@@ -2209,8 +2227,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ThisExpression *a0)
-  bool visit(QQmlJS::AST::ThisExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(TypeExpression *a0)
+  bool visit(QQmlJS::AST::TypeExpression *a0) override {
     if (taken[87]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall87 call = reinterpret_cast<CuteQQmlJSImportVisitorCall87>(taken[87]);
@@ -2220,8 +2238,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ThisExpression *a0)
-  void endVisit(QQmlJS::AST::ThisExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(TypeExpression *a0)
+  void endVisit(QQmlJS::AST::TypeExpression *a0) override {
     if (taken[88]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall88 call = reinterpret_cast<CuteQQmlJSImportVisitorCall88>(taken[88]);
@@ -2231,30 +2249,30 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(IdentifierExpression *a0)
-  void endVisit(QQmlJS::AST::IdentifierExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ThisExpression *a0)
+  bool visit(QQmlJS::AST::ThisExpression *a0) override {
     if (taken[89]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall89 call = reinterpret_cast<CuteQQmlJSImportVisitorCall89>(taken[89]);
-      call(this, a0, &handled);
-      if (handled) return;
-    }
-    QQmlJS::AST::Visitor::endVisit(a0);
-  }
-
-  //  bool QQmlJS::AST::Visitor::visit(NullExpression *a0)
-  bool visit(QQmlJS::AST::NullExpression *a0) override {
-    if (taken[90]) {
-      int handled = 0;
-      CuteQQmlJSImportVisitorCall90 call = reinterpret_cast<CuteQQmlJSImportVisitorCall90>(taken[90]);
       bool given = call(this, a0, &handled);
       if (handled) return given;
     }
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(NullExpression *a0)
-  void endVisit(QQmlJS::AST::NullExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ThisExpression *a0)
+  void endVisit(QQmlJS::AST::ThisExpression *a0) override {
+    if (taken[90]) {
+      int handled = 0;
+      CuteQQmlJSImportVisitorCall90 call = reinterpret_cast<CuteQQmlJSImportVisitorCall90>(taken[90]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQmlJS::AST::Visitor::endVisit(a0);
+  }
+
+  //  void QQmlJS::AST::Visitor::endVisit(IdentifierExpression *a0)
+  void endVisit(QQmlJS::AST::IdentifierExpression *a0) override {
     if (taken[91]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall91 call = reinterpret_cast<CuteQQmlJSImportVisitorCall91>(taken[91]);
@@ -2264,8 +2282,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(TrueLiteral *a0)
-  bool visit(QQmlJS::AST::TrueLiteral *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(NullExpression *a0)
+  bool visit(QQmlJS::AST::NullExpression *a0) override {
     if (taken[92]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall92 call = reinterpret_cast<CuteQQmlJSImportVisitorCall92>(taken[92]);
@@ -2275,8 +2293,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(TrueLiteral *a0)
-  void endVisit(QQmlJS::AST::TrueLiteral *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(NullExpression *a0)
+  void endVisit(QQmlJS::AST::NullExpression *a0) override {
     if (taken[93]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall93 call = reinterpret_cast<CuteQQmlJSImportVisitorCall93>(taken[93]);
@@ -2286,8 +2304,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(FalseLiteral *a0)
-  bool visit(QQmlJS::AST::FalseLiteral *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(TrueLiteral *a0)
+  bool visit(QQmlJS::AST::TrueLiteral *a0) override {
     if (taken[94]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall94 call = reinterpret_cast<CuteQQmlJSImportVisitorCall94>(taken[94]);
@@ -2297,8 +2315,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(FalseLiteral *a0)
-  void endVisit(QQmlJS::AST::FalseLiteral *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(TrueLiteral *a0)
+  void endVisit(QQmlJS::AST::TrueLiteral *a0) override {
     if (taken[95]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall95 call = reinterpret_cast<CuteQQmlJSImportVisitorCall95>(taken[95]);
@@ -2308,8 +2326,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(SuperLiteral *a0)
-  bool visit(QQmlJS::AST::SuperLiteral *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(FalseLiteral *a0)
+  bool visit(QQmlJS::AST::FalseLiteral *a0) override {
     if (taken[96]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall96 call = reinterpret_cast<CuteQQmlJSImportVisitorCall96>(taken[96]);
@@ -2319,8 +2337,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(SuperLiteral *a0)
-  void endVisit(QQmlJS::AST::SuperLiteral *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(FalseLiteral *a0)
+  void endVisit(QQmlJS::AST::FalseLiteral *a0) override {
     if (taken[97]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall97 call = reinterpret_cast<CuteQQmlJSImportVisitorCall97>(taken[97]);
@@ -2330,8 +2348,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(StringLiteral *a0)
-  bool visit(QQmlJS::AST::StringLiteral *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(SuperLiteral *a0)
+  bool visit(QQmlJS::AST::SuperLiteral *a0) override {
     if (taken[98]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall98 call = reinterpret_cast<CuteQQmlJSImportVisitorCall98>(taken[98]);
@@ -2341,8 +2359,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(StringLiteral *a0)
-  void endVisit(QQmlJS::AST::StringLiteral *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(SuperLiteral *a0)
+  void endVisit(QQmlJS::AST::SuperLiteral *a0) override {
     if (taken[99]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall99 call = reinterpret_cast<CuteQQmlJSImportVisitorCall99>(taken[99]);
@@ -2352,8 +2370,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(TemplateLiteral *a0)
-  bool visit(QQmlJS::AST::TemplateLiteral *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(StringLiteral *a0)
+  bool visit(QQmlJS::AST::StringLiteral *a0) override {
     if (taken[100]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall100 call = reinterpret_cast<CuteQQmlJSImportVisitorCall100>(taken[100]);
@@ -2363,8 +2381,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(TemplateLiteral *a0)
-  void endVisit(QQmlJS::AST::TemplateLiteral *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(StringLiteral *a0)
+  void endVisit(QQmlJS::AST::StringLiteral *a0) override {
     if (taken[101]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall101 call = reinterpret_cast<CuteQQmlJSImportVisitorCall101>(taken[101]);
@@ -2374,8 +2392,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(NumericLiteral *a0)
-  bool visit(QQmlJS::AST::NumericLiteral *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(TemplateLiteral *a0)
+  bool visit(QQmlJS::AST::TemplateLiteral *a0) override {
     if (taken[102]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall102 call = reinterpret_cast<CuteQQmlJSImportVisitorCall102>(taken[102]);
@@ -2385,8 +2403,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(NumericLiteral *a0)
-  void endVisit(QQmlJS::AST::NumericLiteral *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(TemplateLiteral *a0)
+  void endVisit(QQmlJS::AST::TemplateLiteral *a0) override {
     if (taken[103]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall103 call = reinterpret_cast<CuteQQmlJSImportVisitorCall103>(taken[103]);
@@ -2396,8 +2414,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(RegExpLiteral *a0)
-  bool visit(QQmlJS::AST::RegExpLiteral *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(NumericLiteral *a0)
+  bool visit(QQmlJS::AST::NumericLiteral *a0) override {
     if (taken[104]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall104 call = reinterpret_cast<CuteQQmlJSImportVisitorCall104>(taken[104]);
@@ -2407,8 +2425,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(RegExpLiteral *a0)
-  void endVisit(QQmlJS::AST::RegExpLiteral *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(NumericLiteral *a0)
+  void endVisit(QQmlJS::AST::NumericLiteral *a0) override {
     if (taken[105]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall105 call = reinterpret_cast<CuteQQmlJSImportVisitorCall105>(taken[105]);
@@ -2418,8 +2436,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ArrayPattern *a0)
-  bool visit(QQmlJS::AST::ArrayPattern *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(RegExpLiteral *a0)
+  bool visit(QQmlJS::AST::RegExpLiteral *a0) override {
     if (taken[106]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall106 call = reinterpret_cast<CuteQQmlJSImportVisitorCall106>(taken[106]);
@@ -2429,8 +2447,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ArrayPattern *a0)
-  void endVisit(QQmlJS::AST::ArrayPattern *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(RegExpLiteral *a0)
+  void endVisit(QQmlJS::AST::RegExpLiteral *a0) override {
     if (taken[107]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall107 call = reinterpret_cast<CuteQQmlJSImportVisitorCall107>(taken[107]);
@@ -2440,8 +2458,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ObjectPattern *a0)
-  bool visit(QQmlJS::AST::ObjectPattern *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ArrayPattern *a0)
+  bool visit(QQmlJS::AST::ArrayPattern *a0) override {
     if (taken[108]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall108 call = reinterpret_cast<CuteQQmlJSImportVisitorCall108>(taken[108]);
@@ -2451,8 +2469,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ObjectPattern *a0)
-  void endVisit(QQmlJS::AST::ObjectPattern *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ArrayPattern *a0)
+  void endVisit(QQmlJS::AST::ArrayPattern *a0) override {
     if (taken[109]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall109 call = reinterpret_cast<CuteQQmlJSImportVisitorCall109>(taken[109]);
@@ -2462,8 +2480,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(PatternElementList *a0)
-  bool visit(QQmlJS::AST::PatternElementList *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ObjectPattern *a0)
+  bool visit(QQmlJS::AST::ObjectPattern *a0) override {
     if (taken[110]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall110 call = reinterpret_cast<CuteQQmlJSImportVisitorCall110>(taken[110]);
@@ -2473,8 +2491,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(PatternElementList *a0)
-  void endVisit(QQmlJS::AST::PatternElementList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ObjectPattern *a0)
+  void endVisit(QQmlJS::AST::ObjectPattern *a0) override {
     if (taken[111]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall111 call = reinterpret_cast<CuteQQmlJSImportVisitorCall111>(taken[111]);
@@ -2484,8 +2502,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(PatternPropertyList *a0)
-  bool visit(QQmlJS::AST::PatternPropertyList *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(PatternElementList *a0)
+  bool visit(QQmlJS::AST::PatternElementList *a0) override {
     if (taken[112]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall112 call = reinterpret_cast<CuteQQmlJSImportVisitorCall112>(taken[112]);
@@ -2495,8 +2513,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(PatternPropertyList *a0)
-  void endVisit(QQmlJS::AST::PatternPropertyList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(PatternElementList *a0)
+  void endVisit(QQmlJS::AST::PatternElementList *a0) override {
     if (taken[113]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall113 call = reinterpret_cast<CuteQQmlJSImportVisitorCall113>(taken[113]);
@@ -2506,30 +2524,30 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(PatternElement *a0)
-  void endVisit(QQmlJS::AST::PatternElement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(PatternPropertyList *a0)
+  bool visit(QQmlJS::AST::PatternPropertyList *a0) override {
     if (taken[114]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall114 call = reinterpret_cast<CuteQQmlJSImportVisitorCall114>(taken[114]);
-      call(this, a0, &handled);
-      if (handled) return;
-    }
-    QQmlJS::AST::Visitor::endVisit(a0);
-  }
-
-  //  bool QQmlJS::AST::Visitor::visit(PatternProperty *a0)
-  bool visit(QQmlJS::AST::PatternProperty *a0) override {
-    if (taken[115]) {
-      int handled = 0;
-      CuteQQmlJSImportVisitorCall115 call = reinterpret_cast<CuteQQmlJSImportVisitorCall115>(taken[115]);
       bool given = call(this, a0, &handled);
       if (handled) return given;
     }
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(PatternProperty *a0)
-  void endVisit(QQmlJS::AST::PatternProperty *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(PatternPropertyList *a0)
+  void endVisit(QQmlJS::AST::PatternPropertyList *a0) override {
+    if (taken[115]) {
+      int handled = 0;
+      CuteQQmlJSImportVisitorCall115 call = reinterpret_cast<CuteQQmlJSImportVisitorCall115>(taken[115]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQmlJS::AST::Visitor::endVisit(a0);
+  }
+
+  //  void QQmlJS::AST::Visitor::endVisit(PatternElement *a0)
+  void endVisit(QQmlJS::AST::PatternElement *a0) override {
     if (taken[116]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall116 call = reinterpret_cast<CuteQQmlJSImportVisitorCall116>(taken[116]);
@@ -2539,8 +2557,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(Elision *a0)
-  bool visit(QQmlJS::AST::Elision *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(PatternProperty *a0)
+  bool visit(QQmlJS::AST::PatternProperty *a0) override {
     if (taken[117]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall117 call = reinterpret_cast<CuteQQmlJSImportVisitorCall117>(taken[117]);
@@ -2550,8 +2568,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(Elision *a0)
-  void endVisit(QQmlJS::AST::Elision *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(PatternProperty *a0)
+  void endVisit(QQmlJS::AST::PatternProperty *a0) override {
     if (taken[118]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall118 call = reinterpret_cast<CuteQQmlJSImportVisitorCall118>(taken[118]);
@@ -2561,8 +2579,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(NestedExpression *a0)
-  bool visit(QQmlJS::AST::NestedExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(Elision *a0)
+  bool visit(QQmlJS::AST::Elision *a0) override {
     if (taken[119]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall119 call = reinterpret_cast<CuteQQmlJSImportVisitorCall119>(taken[119]);
@@ -2572,8 +2590,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(NestedExpression *a0)
-  void endVisit(QQmlJS::AST::NestedExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(Elision *a0)
+  void endVisit(QQmlJS::AST::Elision *a0) override {
     if (taken[120]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall120 call = reinterpret_cast<CuteQQmlJSImportVisitorCall120>(taken[120]);
@@ -2583,8 +2601,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(IdentifierPropertyName *a0)
-  bool visit(QQmlJS::AST::IdentifierPropertyName *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(NestedExpression *a0)
+  bool visit(QQmlJS::AST::NestedExpression *a0) override {
     if (taken[121]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall121 call = reinterpret_cast<CuteQQmlJSImportVisitorCall121>(taken[121]);
@@ -2594,8 +2612,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(IdentifierPropertyName *a0)
-  void endVisit(QQmlJS::AST::IdentifierPropertyName *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(NestedExpression *a0)
+  void endVisit(QQmlJS::AST::NestedExpression *a0) override {
     if (taken[122]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall122 call = reinterpret_cast<CuteQQmlJSImportVisitorCall122>(taken[122]);
@@ -2605,8 +2623,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(StringLiteralPropertyName *a0)
-  bool visit(QQmlJS::AST::StringLiteralPropertyName *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(IdentifierPropertyName *a0)
+  bool visit(QQmlJS::AST::IdentifierPropertyName *a0) override {
     if (taken[123]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall123 call = reinterpret_cast<CuteQQmlJSImportVisitorCall123>(taken[123]);
@@ -2616,8 +2634,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(StringLiteralPropertyName *a0)
-  void endVisit(QQmlJS::AST::StringLiteralPropertyName *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(IdentifierPropertyName *a0)
+  void endVisit(QQmlJS::AST::IdentifierPropertyName *a0) override {
     if (taken[124]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall124 call = reinterpret_cast<CuteQQmlJSImportVisitorCall124>(taken[124]);
@@ -2627,8 +2645,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(NumericLiteralPropertyName *a0)
-  bool visit(QQmlJS::AST::NumericLiteralPropertyName *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(StringLiteralPropertyName *a0)
+  bool visit(QQmlJS::AST::StringLiteralPropertyName *a0) override {
     if (taken[125]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall125 call = reinterpret_cast<CuteQQmlJSImportVisitorCall125>(taken[125]);
@@ -2638,8 +2656,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(NumericLiteralPropertyName *a0)
-  void endVisit(QQmlJS::AST::NumericLiteralPropertyName *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(StringLiteralPropertyName *a0)
+  void endVisit(QQmlJS::AST::StringLiteralPropertyName *a0) override {
     if (taken[126]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall126 call = reinterpret_cast<CuteQQmlJSImportVisitorCall126>(taken[126]);
@@ -2649,8 +2667,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ComputedPropertyName *a0)
-  bool visit(QQmlJS::AST::ComputedPropertyName *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(NumericLiteralPropertyName *a0)
+  bool visit(QQmlJS::AST::NumericLiteralPropertyName *a0) override {
     if (taken[127]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall127 call = reinterpret_cast<CuteQQmlJSImportVisitorCall127>(taken[127]);
@@ -2660,8 +2678,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ComputedPropertyName *a0)
-  void endVisit(QQmlJS::AST::ComputedPropertyName *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(NumericLiteralPropertyName *a0)
+  void endVisit(QQmlJS::AST::NumericLiteralPropertyName *a0) override {
     if (taken[128]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall128 call = reinterpret_cast<CuteQQmlJSImportVisitorCall128>(taken[128]);
@@ -2671,8 +2689,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ArrayMemberExpression *a0)
-  bool visit(QQmlJS::AST::ArrayMemberExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ComputedPropertyName *a0)
+  bool visit(QQmlJS::AST::ComputedPropertyName *a0) override {
     if (taken[129]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall129 call = reinterpret_cast<CuteQQmlJSImportVisitorCall129>(taken[129]);
@@ -2682,8 +2700,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ArrayMemberExpression *a0)
-  void endVisit(QQmlJS::AST::ArrayMemberExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ComputedPropertyName *a0)
+  void endVisit(QQmlJS::AST::ComputedPropertyName *a0) override {
     if (taken[130]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall130 call = reinterpret_cast<CuteQQmlJSImportVisitorCall130>(taken[130]);
@@ -2693,8 +2711,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(FieldMemberExpression *a0)
-  bool visit(QQmlJS::AST::FieldMemberExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ArrayMemberExpression *a0)
+  bool visit(QQmlJS::AST::ArrayMemberExpression *a0) override {
     if (taken[131]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall131 call = reinterpret_cast<CuteQQmlJSImportVisitorCall131>(taken[131]);
@@ -2704,30 +2722,30 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(TaggedTemplate *a0)
-  bool visit(QQmlJS::AST::TaggedTemplate *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ArrayMemberExpression *a0)
+  void endVisit(QQmlJS::AST::ArrayMemberExpression *a0) override {
     if (taken[132]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall132 call = reinterpret_cast<CuteQQmlJSImportVisitorCall132>(taken[132]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
-    }
-    return QQmlJS::AST::Visitor::visit(a0);
-  }
-
-  //  void QQmlJS::AST::Visitor::endVisit(TaggedTemplate *a0)
-  void endVisit(QQmlJS::AST::TaggedTemplate *a0) override {
-    if (taken[133]) {
-      int handled = 0;
-      CuteQQmlJSImportVisitorCall133 call = reinterpret_cast<CuteQQmlJSImportVisitorCall133>(taken[133]);
       call(this, a0, &handled);
       if (handled) return;
     }
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(NewMemberExpression *a0)
-  bool visit(QQmlJS::AST::NewMemberExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(FieldMemberExpression *a0)
+  bool visit(QQmlJS::AST::FieldMemberExpression *a0) override {
+    if (taken[133]) {
+      int handled = 0;
+      CuteQQmlJSImportVisitorCall133 call = reinterpret_cast<CuteQQmlJSImportVisitorCall133>(taken[133]);
+      bool given = call(this, a0, &handled);
+      if (handled) return given;
+    }
+    return QQmlJS::AST::Visitor::visit(a0);
+  }
+
+  //  bool QQmlJS::AST::Visitor::visit(TaggedTemplate *a0)
+  bool visit(QQmlJS::AST::TaggedTemplate *a0) override {
     if (taken[134]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall134 call = reinterpret_cast<CuteQQmlJSImportVisitorCall134>(taken[134]);
@@ -2737,8 +2755,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(NewMemberExpression *a0)
-  void endVisit(QQmlJS::AST::NewMemberExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(TaggedTemplate *a0)
+  void endVisit(QQmlJS::AST::TaggedTemplate *a0) override {
     if (taken[135]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall135 call = reinterpret_cast<CuteQQmlJSImportVisitorCall135>(taken[135]);
@@ -2748,8 +2766,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(NewExpression *a0)
-  bool visit(QQmlJS::AST::NewExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(NewMemberExpression *a0)
+  bool visit(QQmlJS::AST::NewMemberExpression *a0) override {
     if (taken[136]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall136 call = reinterpret_cast<CuteQQmlJSImportVisitorCall136>(taken[136]);
@@ -2759,8 +2777,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(NewExpression *a0)
-  void endVisit(QQmlJS::AST::NewExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(NewMemberExpression *a0)
+  void endVisit(QQmlJS::AST::NewMemberExpression *a0) override {
     if (taken[137]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall137 call = reinterpret_cast<CuteQQmlJSImportVisitorCall137>(taken[137]);
@@ -2770,8 +2788,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(CallExpression *a0)
-  bool visit(QQmlJS::AST::CallExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(NewExpression *a0)
+  bool visit(QQmlJS::AST::NewExpression *a0) override {
     if (taken[138]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall138 call = reinterpret_cast<CuteQQmlJSImportVisitorCall138>(taken[138]);
@@ -2781,8 +2799,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(CallExpression *a0)
-  void endVisit(QQmlJS::AST::CallExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(NewExpression *a0)
+  void endVisit(QQmlJS::AST::NewExpression *a0) override {
     if (taken[139]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall139 call = reinterpret_cast<CuteQQmlJSImportVisitorCall139>(taken[139]);
@@ -2792,8 +2810,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ArgumentList *a0)
-  bool visit(QQmlJS::AST::ArgumentList *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(CallExpression *a0)
+  bool visit(QQmlJS::AST::CallExpression *a0) override {
     if (taken[140]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall140 call = reinterpret_cast<CuteQQmlJSImportVisitorCall140>(taken[140]);
@@ -2803,8 +2821,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ArgumentList *a0)
-  void endVisit(QQmlJS::AST::ArgumentList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(CallExpression *a0)
+  void endVisit(QQmlJS::AST::CallExpression *a0) override {
     if (taken[141]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall141 call = reinterpret_cast<CuteQQmlJSImportVisitorCall141>(taken[141]);
@@ -2814,8 +2832,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(PostIncrementExpression *a0)
-  bool visit(QQmlJS::AST::PostIncrementExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ArgumentList *a0)
+  bool visit(QQmlJS::AST::ArgumentList *a0) override {
     if (taken[142]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall142 call = reinterpret_cast<CuteQQmlJSImportVisitorCall142>(taken[142]);
@@ -2825,8 +2843,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(PostIncrementExpression *a0)
-  void endVisit(QQmlJS::AST::PostIncrementExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ArgumentList *a0)
+  void endVisit(QQmlJS::AST::ArgumentList *a0) override {
     if (taken[143]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall143 call = reinterpret_cast<CuteQQmlJSImportVisitorCall143>(taken[143]);
@@ -2836,8 +2854,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(PostDecrementExpression *a0)
-  bool visit(QQmlJS::AST::PostDecrementExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(PostIncrementExpression *a0)
+  bool visit(QQmlJS::AST::PostIncrementExpression *a0) override {
     if (taken[144]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall144 call = reinterpret_cast<CuteQQmlJSImportVisitorCall144>(taken[144]);
@@ -2847,8 +2865,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(PostDecrementExpression *a0)
-  void endVisit(QQmlJS::AST::PostDecrementExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(PostIncrementExpression *a0)
+  void endVisit(QQmlJS::AST::PostIncrementExpression *a0) override {
     if (taken[145]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall145 call = reinterpret_cast<CuteQQmlJSImportVisitorCall145>(taken[145]);
@@ -2858,8 +2876,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(DeleteExpression *a0)
-  bool visit(QQmlJS::AST::DeleteExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(PostDecrementExpression *a0)
+  bool visit(QQmlJS::AST::PostDecrementExpression *a0) override {
     if (taken[146]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall146 call = reinterpret_cast<CuteQQmlJSImportVisitorCall146>(taken[146]);
@@ -2869,8 +2887,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(DeleteExpression *a0)
-  void endVisit(QQmlJS::AST::DeleteExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(PostDecrementExpression *a0)
+  void endVisit(QQmlJS::AST::PostDecrementExpression *a0) override {
     if (taken[147]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall147 call = reinterpret_cast<CuteQQmlJSImportVisitorCall147>(taken[147]);
@@ -2880,8 +2898,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(VoidExpression *a0)
-  bool visit(QQmlJS::AST::VoidExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(DeleteExpression *a0)
+  bool visit(QQmlJS::AST::DeleteExpression *a0) override {
     if (taken[148]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall148 call = reinterpret_cast<CuteQQmlJSImportVisitorCall148>(taken[148]);
@@ -2891,8 +2909,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(VoidExpression *a0)
-  void endVisit(QQmlJS::AST::VoidExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(DeleteExpression *a0)
+  void endVisit(QQmlJS::AST::DeleteExpression *a0) override {
     if (taken[149]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall149 call = reinterpret_cast<CuteQQmlJSImportVisitorCall149>(taken[149]);
@@ -2902,8 +2920,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(TypeOfExpression *a0)
-  bool visit(QQmlJS::AST::TypeOfExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(VoidExpression *a0)
+  bool visit(QQmlJS::AST::VoidExpression *a0) override {
     if (taken[150]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall150 call = reinterpret_cast<CuteQQmlJSImportVisitorCall150>(taken[150]);
@@ -2913,8 +2931,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(TypeOfExpression *a0)
-  void endVisit(QQmlJS::AST::TypeOfExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(VoidExpression *a0)
+  void endVisit(QQmlJS::AST::VoidExpression *a0) override {
     if (taken[151]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall151 call = reinterpret_cast<CuteQQmlJSImportVisitorCall151>(taken[151]);
@@ -2924,8 +2942,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(PreIncrementExpression *a0)
-  bool visit(QQmlJS::AST::PreIncrementExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(TypeOfExpression *a0)
+  bool visit(QQmlJS::AST::TypeOfExpression *a0) override {
     if (taken[152]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall152 call = reinterpret_cast<CuteQQmlJSImportVisitorCall152>(taken[152]);
@@ -2935,8 +2953,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(PreIncrementExpression *a0)
-  void endVisit(QQmlJS::AST::PreIncrementExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(TypeOfExpression *a0)
+  void endVisit(QQmlJS::AST::TypeOfExpression *a0) override {
     if (taken[153]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall153 call = reinterpret_cast<CuteQQmlJSImportVisitorCall153>(taken[153]);
@@ -2946,8 +2964,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(PreDecrementExpression *a0)
-  bool visit(QQmlJS::AST::PreDecrementExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(PreIncrementExpression *a0)
+  bool visit(QQmlJS::AST::PreIncrementExpression *a0) override {
     if (taken[154]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall154 call = reinterpret_cast<CuteQQmlJSImportVisitorCall154>(taken[154]);
@@ -2957,8 +2975,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(PreDecrementExpression *a0)
-  void endVisit(QQmlJS::AST::PreDecrementExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(PreIncrementExpression *a0)
+  void endVisit(QQmlJS::AST::PreIncrementExpression *a0) override {
     if (taken[155]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall155 call = reinterpret_cast<CuteQQmlJSImportVisitorCall155>(taken[155]);
@@ -2968,8 +2986,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(UnaryPlusExpression *a0)
-  bool visit(QQmlJS::AST::UnaryPlusExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(PreDecrementExpression *a0)
+  bool visit(QQmlJS::AST::PreDecrementExpression *a0) override {
     if (taken[156]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall156 call = reinterpret_cast<CuteQQmlJSImportVisitorCall156>(taken[156]);
@@ -2979,8 +2997,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UnaryPlusExpression *a0)
-  void endVisit(QQmlJS::AST::UnaryPlusExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(PreDecrementExpression *a0)
+  void endVisit(QQmlJS::AST::PreDecrementExpression *a0) override {
     if (taken[157]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall157 call = reinterpret_cast<CuteQQmlJSImportVisitorCall157>(taken[157]);
@@ -2990,8 +3008,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(UnaryMinusExpression *a0)
-  bool visit(QQmlJS::AST::UnaryMinusExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(UnaryPlusExpression *a0)
+  bool visit(QQmlJS::AST::UnaryPlusExpression *a0) override {
     if (taken[158]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall158 call = reinterpret_cast<CuteQQmlJSImportVisitorCall158>(taken[158]);
@@ -3001,8 +3019,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(UnaryMinusExpression *a0)
-  void endVisit(QQmlJS::AST::UnaryMinusExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UnaryPlusExpression *a0)
+  void endVisit(QQmlJS::AST::UnaryPlusExpression *a0) override {
     if (taken[159]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall159 call = reinterpret_cast<CuteQQmlJSImportVisitorCall159>(taken[159]);
@@ -3012,8 +3030,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(TildeExpression *a0)
-  bool visit(QQmlJS::AST::TildeExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(UnaryMinusExpression *a0)
+  bool visit(QQmlJS::AST::UnaryMinusExpression *a0) override {
     if (taken[160]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall160 call = reinterpret_cast<CuteQQmlJSImportVisitorCall160>(taken[160]);
@@ -3023,8 +3041,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(TildeExpression *a0)
-  void endVisit(QQmlJS::AST::TildeExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(UnaryMinusExpression *a0)
+  void endVisit(QQmlJS::AST::UnaryMinusExpression *a0) override {
     if (taken[161]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall161 call = reinterpret_cast<CuteQQmlJSImportVisitorCall161>(taken[161]);
@@ -3034,8 +3052,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(NotExpression *a0)
-  bool visit(QQmlJS::AST::NotExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(TildeExpression *a0)
+  bool visit(QQmlJS::AST::TildeExpression *a0) override {
     if (taken[162]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall162 call = reinterpret_cast<CuteQQmlJSImportVisitorCall162>(taken[162]);
@@ -3045,8 +3063,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(NotExpression *a0)
-  void endVisit(QQmlJS::AST::NotExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(TildeExpression *a0)
+  void endVisit(QQmlJS::AST::TildeExpression *a0) override {
     if (taken[163]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall163 call = reinterpret_cast<CuteQQmlJSImportVisitorCall163>(taken[163]);
@@ -3056,8 +3074,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(BinaryExpression *a0)
-  bool visit(QQmlJS::AST::BinaryExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(NotExpression *a0)
+  bool visit(QQmlJS::AST::NotExpression *a0) override {
     if (taken[164]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall164 call = reinterpret_cast<CuteQQmlJSImportVisitorCall164>(taken[164]);
@@ -3067,8 +3085,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(BinaryExpression *a0)
-  void endVisit(QQmlJS::AST::BinaryExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(NotExpression *a0)
+  void endVisit(QQmlJS::AST::NotExpression *a0) override {
     if (taken[165]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall165 call = reinterpret_cast<CuteQQmlJSImportVisitorCall165>(taken[165]);
@@ -3078,8 +3096,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ConditionalExpression *a0)
-  bool visit(QQmlJS::AST::ConditionalExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(BinaryExpression *a0)
+  bool visit(QQmlJS::AST::BinaryExpression *a0) override {
     if (taken[166]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall166 call = reinterpret_cast<CuteQQmlJSImportVisitorCall166>(taken[166]);
@@ -3089,8 +3107,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ConditionalExpression *a0)
-  void endVisit(QQmlJS::AST::ConditionalExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(BinaryExpression *a0)
+  void endVisit(QQmlJS::AST::BinaryExpression *a0) override {
     if (taken[167]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall167 call = reinterpret_cast<CuteQQmlJSImportVisitorCall167>(taken[167]);
@@ -3100,8 +3118,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(CommaExpression *a0)
-  bool visit(QQmlJS::AST::CommaExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ConditionalExpression *a0)
+  bool visit(QQmlJS::AST::ConditionalExpression *a0) override {
     if (taken[168]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall168 call = reinterpret_cast<CuteQQmlJSImportVisitorCall168>(taken[168]);
@@ -3111,8 +3129,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(CommaExpression *a0)
-  void endVisit(QQmlJS::AST::CommaExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ConditionalExpression *a0)
+  void endVisit(QQmlJS::AST::ConditionalExpression *a0) override {
     if (taken[169]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall169 call = reinterpret_cast<CuteQQmlJSImportVisitorCall169>(taken[169]);
@@ -3122,8 +3140,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(StatementList *a0)
-  bool visit(QQmlJS::AST::StatementList *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(CommaExpression *a0)
+  bool visit(QQmlJS::AST::CommaExpression *a0) override {
     if (taken[170]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall170 call = reinterpret_cast<CuteQQmlJSImportVisitorCall170>(taken[170]);
@@ -3133,8 +3151,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(StatementList *a0)
-  void endVisit(QQmlJS::AST::StatementList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(CommaExpression *a0)
+  void endVisit(QQmlJS::AST::CommaExpression *a0) override {
     if (taken[171]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall171 call = reinterpret_cast<CuteQQmlJSImportVisitorCall171>(taken[171]);
@@ -3144,8 +3162,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(VariableStatement *a0)
-  bool visit(QQmlJS::AST::VariableStatement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(StatementList *a0)
+  bool visit(QQmlJS::AST::StatementList *a0) override {
     if (taken[172]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall172 call = reinterpret_cast<CuteQQmlJSImportVisitorCall172>(taken[172]);
@@ -3155,8 +3173,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(VariableStatement *a0)
-  void endVisit(QQmlJS::AST::VariableStatement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(StatementList *a0)
+  void endVisit(QQmlJS::AST::StatementList *a0) override {
     if (taken[173]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall173 call = reinterpret_cast<CuteQQmlJSImportVisitorCall173>(taken[173]);
@@ -3166,8 +3184,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(VariableDeclarationList *a0)
-  bool visit(QQmlJS::AST::VariableDeclarationList *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(VariableStatement *a0)
+  bool visit(QQmlJS::AST::VariableStatement *a0) override {
     if (taken[174]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall174 call = reinterpret_cast<CuteQQmlJSImportVisitorCall174>(taken[174]);
@@ -3177,8 +3195,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(VariableDeclarationList *a0)
-  void endVisit(QQmlJS::AST::VariableDeclarationList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(VariableStatement *a0)
+  void endVisit(QQmlJS::AST::VariableStatement *a0) override {
     if (taken[175]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall175 call = reinterpret_cast<CuteQQmlJSImportVisitorCall175>(taken[175]);
@@ -3188,8 +3206,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(EmptyStatement *a0)
-  bool visit(QQmlJS::AST::EmptyStatement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(VariableDeclarationList *a0)
+  bool visit(QQmlJS::AST::VariableDeclarationList *a0) override {
     if (taken[176]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall176 call = reinterpret_cast<CuteQQmlJSImportVisitorCall176>(taken[176]);
@@ -3199,8 +3217,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(EmptyStatement *a0)
-  void endVisit(QQmlJS::AST::EmptyStatement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(VariableDeclarationList *a0)
+  void endVisit(QQmlJS::AST::VariableDeclarationList *a0) override {
     if (taken[177]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall177 call = reinterpret_cast<CuteQQmlJSImportVisitorCall177>(taken[177]);
@@ -3210,30 +3228,30 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(IfStatement *a0)
-  void endVisit(QQmlJS::AST::IfStatement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(EmptyStatement *a0)
+  bool visit(QQmlJS::AST::EmptyStatement *a0) override {
     if (taken[178]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall178 call = reinterpret_cast<CuteQQmlJSImportVisitorCall178>(taken[178]);
-      call(this, a0, &handled);
-      if (handled) return;
-    }
-    QQmlJS::AST::Visitor::endVisit(a0);
-  }
-
-  //  bool QQmlJS::AST::Visitor::visit(DoWhileStatement *a0)
-  bool visit(QQmlJS::AST::DoWhileStatement *a0) override {
-    if (taken[179]) {
-      int handled = 0;
-      CuteQQmlJSImportVisitorCall179 call = reinterpret_cast<CuteQQmlJSImportVisitorCall179>(taken[179]);
       bool given = call(this, a0, &handled);
       if (handled) return given;
     }
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(DoWhileStatement *a0)
-  void endVisit(QQmlJS::AST::DoWhileStatement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(EmptyStatement *a0)
+  void endVisit(QQmlJS::AST::EmptyStatement *a0) override {
+    if (taken[179]) {
+      int handled = 0;
+      CuteQQmlJSImportVisitorCall179 call = reinterpret_cast<CuteQQmlJSImportVisitorCall179>(taken[179]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQmlJS::AST::Visitor::endVisit(a0);
+  }
+
+  //  void QQmlJS::AST::Visitor::endVisit(IfStatement *a0)
+  void endVisit(QQmlJS::AST::IfStatement *a0) override {
     if (taken[180]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall180 call = reinterpret_cast<CuteQQmlJSImportVisitorCall180>(taken[180]);
@@ -3243,8 +3261,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(WhileStatement *a0)
-  bool visit(QQmlJS::AST::WhileStatement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(DoWhileStatement *a0)
+  bool visit(QQmlJS::AST::DoWhileStatement *a0) override {
     if (taken[181]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall181 call = reinterpret_cast<CuteQQmlJSImportVisitorCall181>(taken[181]);
@@ -3254,8 +3272,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(WhileStatement *a0)
-  void endVisit(QQmlJS::AST::WhileStatement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(DoWhileStatement *a0)
+  void endVisit(QQmlJS::AST::DoWhileStatement *a0) override {
     if (taken[182]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall182 call = reinterpret_cast<CuteQQmlJSImportVisitorCall182>(taken[182]);
@@ -3265,8 +3283,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ContinueStatement *a0)
-  bool visit(QQmlJS::AST::ContinueStatement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(WhileStatement *a0)
+  bool visit(QQmlJS::AST::WhileStatement *a0) override {
     if (taken[183]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall183 call = reinterpret_cast<CuteQQmlJSImportVisitorCall183>(taken[183]);
@@ -3276,8 +3294,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ContinueStatement *a0)
-  void endVisit(QQmlJS::AST::ContinueStatement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(WhileStatement *a0)
+  void endVisit(QQmlJS::AST::WhileStatement *a0) override {
     if (taken[184]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall184 call = reinterpret_cast<CuteQQmlJSImportVisitorCall184>(taken[184]);
@@ -3287,8 +3305,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(BreakStatement *a0)
-  bool visit(QQmlJS::AST::BreakStatement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ContinueStatement *a0)
+  bool visit(QQmlJS::AST::ContinueStatement *a0) override {
     if (taken[185]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall185 call = reinterpret_cast<CuteQQmlJSImportVisitorCall185>(taken[185]);
@@ -3298,8 +3316,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(BreakStatement *a0)
-  void endVisit(QQmlJS::AST::BreakStatement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ContinueStatement *a0)
+  void endVisit(QQmlJS::AST::ContinueStatement *a0) override {
     if (taken[186]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall186 call = reinterpret_cast<CuteQQmlJSImportVisitorCall186>(taken[186]);
@@ -3309,8 +3327,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ReturnStatement *a0)
-  bool visit(QQmlJS::AST::ReturnStatement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(BreakStatement *a0)
+  bool visit(QQmlJS::AST::BreakStatement *a0) override {
     if (taken[187]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall187 call = reinterpret_cast<CuteQQmlJSImportVisitorCall187>(taken[187]);
@@ -3320,8 +3338,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ReturnStatement *a0)
-  void endVisit(QQmlJS::AST::ReturnStatement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(BreakStatement *a0)
+  void endVisit(QQmlJS::AST::BreakStatement *a0) override {
     if (taken[188]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall188 call = reinterpret_cast<CuteQQmlJSImportVisitorCall188>(taken[188]);
@@ -3331,8 +3349,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(YieldExpression *a0)
-  bool visit(QQmlJS::AST::YieldExpression *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ReturnStatement *a0)
+  bool visit(QQmlJS::AST::ReturnStatement *a0) override {
     if (taken[189]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall189 call = reinterpret_cast<CuteQQmlJSImportVisitorCall189>(taken[189]);
@@ -3342,8 +3360,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(YieldExpression *a0)
-  void endVisit(QQmlJS::AST::YieldExpression *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ReturnStatement *a0)
+  void endVisit(QQmlJS::AST::ReturnStatement *a0) override {
     if (taken[190]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall190 call = reinterpret_cast<CuteQQmlJSImportVisitorCall190>(taken[190]);
@@ -3353,8 +3371,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(SwitchStatement *a0)
-  bool visit(QQmlJS::AST::SwitchStatement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(YieldExpression *a0)
+  bool visit(QQmlJS::AST::YieldExpression *a0) override {
     if (taken[191]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall191 call = reinterpret_cast<CuteQQmlJSImportVisitorCall191>(taken[191]);
@@ -3364,8 +3382,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(SwitchStatement *a0)
-  void endVisit(QQmlJS::AST::SwitchStatement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(YieldExpression *a0)
+  void endVisit(QQmlJS::AST::YieldExpression *a0) override {
     if (taken[192]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall192 call = reinterpret_cast<CuteQQmlJSImportVisitorCall192>(taken[192]);
@@ -3375,8 +3393,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(CaseClauses *a0)
-  bool visit(QQmlJS::AST::CaseClauses *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(SwitchStatement *a0)
+  bool visit(QQmlJS::AST::SwitchStatement *a0) override {
     if (taken[193]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall193 call = reinterpret_cast<CuteQQmlJSImportVisitorCall193>(taken[193]);
@@ -3386,8 +3404,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(CaseClauses *a0)
-  void endVisit(QQmlJS::AST::CaseClauses *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(SwitchStatement *a0)
+  void endVisit(QQmlJS::AST::SwitchStatement *a0) override {
     if (taken[194]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall194 call = reinterpret_cast<CuteQQmlJSImportVisitorCall194>(taken[194]);
@@ -3397,8 +3415,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(CaseClause *a0)
-  bool visit(QQmlJS::AST::CaseClause *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(CaseClauses *a0)
+  bool visit(QQmlJS::AST::CaseClauses *a0) override {
     if (taken[195]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall195 call = reinterpret_cast<CuteQQmlJSImportVisitorCall195>(taken[195]);
@@ -3408,8 +3426,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(CaseClause *a0)
-  void endVisit(QQmlJS::AST::CaseClause *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(CaseClauses *a0)
+  void endVisit(QQmlJS::AST::CaseClauses *a0) override {
     if (taken[196]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall196 call = reinterpret_cast<CuteQQmlJSImportVisitorCall196>(taken[196]);
@@ -3419,8 +3437,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(DefaultClause *a0)
-  bool visit(QQmlJS::AST::DefaultClause *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(CaseClause *a0)
+  bool visit(QQmlJS::AST::CaseClause *a0) override {
     if (taken[197]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall197 call = reinterpret_cast<CuteQQmlJSImportVisitorCall197>(taken[197]);
@@ -3430,8 +3448,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(DefaultClause *a0)
-  void endVisit(QQmlJS::AST::DefaultClause *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(CaseClause *a0)
+  void endVisit(QQmlJS::AST::CaseClause *a0) override {
     if (taken[198]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall198 call = reinterpret_cast<CuteQQmlJSImportVisitorCall198>(taken[198]);
@@ -3441,8 +3459,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(LabelledStatement *a0)
-  bool visit(QQmlJS::AST::LabelledStatement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(DefaultClause *a0)
+  bool visit(QQmlJS::AST::DefaultClause *a0) override {
     if (taken[199]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall199 call = reinterpret_cast<CuteQQmlJSImportVisitorCall199>(taken[199]);
@@ -3452,8 +3470,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(LabelledStatement *a0)
-  void endVisit(QQmlJS::AST::LabelledStatement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(DefaultClause *a0)
+  void endVisit(QQmlJS::AST::DefaultClause *a0) override {
     if (taken[200]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall200 call = reinterpret_cast<CuteQQmlJSImportVisitorCall200>(taken[200]);
@@ -3463,8 +3481,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ThrowStatement *a0)
-  bool visit(QQmlJS::AST::ThrowStatement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(LabelledStatement *a0)
+  bool visit(QQmlJS::AST::LabelledStatement *a0) override {
     if (taken[201]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall201 call = reinterpret_cast<CuteQQmlJSImportVisitorCall201>(taken[201]);
@@ -3474,8 +3492,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ThrowStatement *a0)
-  void endVisit(QQmlJS::AST::ThrowStatement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(LabelledStatement *a0)
+  void endVisit(QQmlJS::AST::LabelledStatement *a0) override {
     if (taken[202]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall202 call = reinterpret_cast<CuteQQmlJSImportVisitorCall202>(taken[202]);
@@ -3485,8 +3503,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(TryStatement *a0)
-  bool visit(QQmlJS::AST::TryStatement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ThrowStatement *a0)
+  bool visit(QQmlJS::AST::ThrowStatement *a0) override {
     if (taken[203]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall203 call = reinterpret_cast<CuteQQmlJSImportVisitorCall203>(taken[203]);
@@ -3496,8 +3514,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(TryStatement *a0)
-  void endVisit(QQmlJS::AST::TryStatement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ThrowStatement *a0)
+  void endVisit(QQmlJS::AST::ThrowStatement *a0) override {
     if (taken[204]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall204 call = reinterpret_cast<CuteQQmlJSImportVisitorCall204>(taken[204]);
@@ -3507,8 +3525,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(Finally *a0)
-  bool visit(QQmlJS::AST::Finally *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(TryStatement *a0)
+  bool visit(QQmlJS::AST::TryStatement *a0) override {
     if (taken[205]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall205 call = reinterpret_cast<CuteQQmlJSImportVisitorCall205>(taken[205]);
@@ -3518,8 +3536,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(Finally *a0)
-  void endVisit(QQmlJS::AST::Finally *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(TryStatement *a0)
+  void endVisit(QQmlJS::AST::TryStatement *a0) override {
     if (taken[206]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall206 call = reinterpret_cast<CuteQQmlJSImportVisitorCall206>(taken[206]);
@@ -3529,30 +3547,30 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(FormalParameterList *a0)
-  void endVisit(QQmlJS::AST::FormalParameterList *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(Finally *a0)
+  bool visit(QQmlJS::AST::Finally *a0) override {
     if (taken[207]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall207 call = reinterpret_cast<CuteQQmlJSImportVisitorCall207>(taken[207]);
-      call(this, a0, &handled);
-      if (handled) return;
-    }
-    QQmlJS::AST::Visitor::endVisit(a0);
-  }
-
-  //  bool QQmlJS::AST::Visitor::visit(ClassElementList *a0)
-  bool visit(QQmlJS::AST::ClassElementList *a0) override {
-    if (taken[208]) {
-      int handled = 0;
-      CuteQQmlJSImportVisitorCall208 call = reinterpret_cast<CuteQQmlJSImportVisitorCall208>(taken[208]);
       bool given = call(this, a0, &handled);
       if (handled) return given;
     }
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ClassElementList *a0)
-  void endVisit(QQmlJS::AST::ClassElementList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(Finally *a0)
+  void endVisit(QQmlJS::AST::Finally *a0) override {
+    if (taken[208]) {
+      int handled = 0;
+      CuteQQmlJSImportVisitorCall208 call = reinterpret_cast<CuteQQmlJSImportVisitorCall208>(taken[208]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQmlJS::AST::Visitor::endVisit(a0);
+  }
+
+  //  void QQmlJS::AST::Visitor::endVisit(FormalParameterList *a0)
+  void endVisit(QQmlJS::AST::FormalParameterList *a0) override {
     if (taken[209]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall209 call = reinterpret_cast<CuteQQmlJSImportVisitorCall209>(taken[209]);
@@ -3562,8 +3580,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(NameSpaceImport *a0)
-  bool visit(QQmlJS::AST::NameSpaceImport *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ClassElementList *a0)
+  bool visit(QQmlJS::AST::ClassElementList *a0) override {
     if (taken[210]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall210 call = reinterpret_cast<CuteQQmlJSImportVisitorCall210>(taken[210]);
@@ -3573,8 +3591,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(NameSpaceImport *a0)
-  void endVisit(QQmlJS::AST::NameSpaceImport *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ClassElementList *a0)
+  void endVisit(QQmlJS::AST::ClassElementList *a0) override {
     if (taken[211]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall211 call = reinterpret_cast<CuteQQmlJSImportVisitorCall211>(taken[211]);
@@ -3584,8 +3602,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ImportSpecifier *a0)
-  bool visit(QQmlJS::AST::ImportSpecifier *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(NameSpaceImport *a0)
+  bool visit(QQmlJS::AST::NameSpaceImport *a0) override {
     if (taken[212]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall212 call = reinterpret_cast<CuteQQmlJSImportVisitorCall212>(taken[212]);
@@ -3595,8 +3613,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ImportSpecifier *a0)
-  void endVisit(QQmlJS::AST::ImportSpecifier *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(NameSpaceImport *a0)
+  void endVisit(QQmlJS::AST::NameSpaceImport *a0) override {
     if (taken[213]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall213 call = reinterpret_cast<CuteQQmlJSImportVisitorCall213>(taken[213]);
@@ -3606,8 +3624,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ImportsList *a0)
-  bool visit(QQmlJS::AST::ImportsList *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ImportSpecifier *a0)
+  bool visit(QQmlJS::AST::ImportSpecifier *a0) override {
     if (taken[214]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall214 call = reinterpret_cast<CuteQQmlJSImportVisitorCall214>(taken[214]);
@@ -3617,8 +3635,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ImportsList *a0)
-  void endVisit(QQmlJS::AST::ImportsList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ImportSpecifier *a0)
+  void endVisit(QQmlJS::AST::ImportSpecifier *a0) override {
     if (taken[215]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall215 call = reinterpret_cast<CuteQQmlJSImportVisitorCall215>(taken[215]);
@@ -3628,8 +3646,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(NamedImports *a0)
-  bool visit(QQmlJS::AST::NamedImports *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ImportsList *a0)
+  bool visit(QQmlJS::AST::ImportsList *a0) override {
     if (taken[216]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall216 call = reinterpret_cast<CuteQQmlJSImportVisitorCall216>(taken[216]);
@@ -3639,8 +3657,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(NamedImports *a0)
-  void endVisit(QQmlJS::AST::NamedImports *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ImportsList *a0)
+  void endVisit(QQmlJS::AST::ImportsList *a0) override {
     if (taken[217]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall217 call = reinterpret_cast<CuteQQmlJSImportVisitorCall217>(taken[217]);
@@ -3650,8 +3668,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(FromClause *a0)
-  bool visit(QQmlJS::AST::FromClause *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(NamedImports *a0)
+  bool visit(QQmlJS::AST::NamedImports *a0) override {
     if (taken[218]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall218 call = reinterpret_cast<CuteQQmlJSImportVisitorCall218>(taken[218]);
@@ -3661,8 +3679,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(FromClause *a0)
-  void endVisit(QQmlJS::AST::FromClause *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(NamedImports *a0)
+  void endVisit(QQmlJS::AST::NamedImports *a0) override {
     if (taken[219]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall219 call = reinterpret_cast<CuteQQmlJSImportVisitorCall219>(taken[219]);
@@ -3672,8 +3690,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ImportClause *a0)
-  bool visit(QQmlJS::AST::ImportClause *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(FromClause *a0)
+  bool visit(QQmlJS::AST::FromClause *a0) override {
     if (taken[220]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall220 call = reinterpret_cast<CuteQQmlJSImportVisitorCall220>(taken[220]);
@@ -3683,8 +3701,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ImportClause *a0)
-  void endVisit(QQmlJS::AST::ImportClause *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(FromClause *a0)
+  void endVisit(QQmlJS::AST::FromClause *a0) override {
     if (taken[221]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall221 call = reinterpret_cast<CuteQQmlJSImportVisitorCall221>(taken[221]);
@@ -3694,8 +3712,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ImportDeclaration *a0)
-  bool visit(QQmlJS::AST::ImportDeclaration *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ImportClause *a0)
+  bool visit(QQmlJS::AST::ImportClause *a0) override {
     if (taken[222]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall222 call = reinterpret_cast<CuteQQmlJSImportVisitorCall222>(taken[222]);
@@ -3705,8 +3723,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ImportDeclaration *a0)
-  void endVisit(QQmlJS::AST::ImportDeclaration *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ImportClause *a0)
+  void endVisit(QQmlJS::AST::ImportClause *a0) override {
     if (taken[223]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall223 call = reinterpret_cast<CuteQQmlJSImportVisitorCall223>(taken[223]);
@@ -3716,8 +3734,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ExportSpecifier *a0)
-  bool visit(QQmlJS::AST::ExportSpecifier *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ImportDeclaration *a0)
+  bool visit(QQmlJS::AST::ImportDeclaration *a0) override {
     if (taken[224]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall224 call = reinterpret_cast<CuteQQmlJSImportVisitorCall224>(taken[224]);
@@ -3727,8 +3745,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ExportSpecifier *a0)
-  void endVisit(QQmlJS::AST::ExportSpecifier *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ImportDeclaration *a0)
+  void endVisit(QQmlJS::AST::ImportDeclaration *a0) override {
     if (taken[225]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall225 call = reinterpret_cast<CuteQQmlJSImportVisitorCall225>(taken[225]);
@@ -3738,8 +3756,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ExportsList *a0)
-  bool visit(QQmlJS::AST::ExportsList *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ExportSpecifier *a0)
+  bool visit(QQmlJS::AST::ExportSpecifier *a0) override {
     if (taken[226]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall226 call = reinterpret_cast<CuteQQmlJSImportVisitorCall226>(taken[226]);
@@ -3749,8 +3767,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ExportsList *a0)
-  void endVisit(QQmlJS::AST::ExportsList *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ExportSpecifier *a0)
+  void endVisit(QQmlJS::AST::ExportSpecifier *a0) override {
     if (taken[227]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall227 call = reinterpret_cast<CuteQQmlJSImportVisitorCall227>(taken[227]);
@@ -3760,8 +3778,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(ExportClause *a0)
-  bool visit(QQmlJS::AST::ExportClause *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ExportsList *a0)
+  bool visit(QQmlJS::AST::ExportsList *a0) override {
     if (taken[228]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall228 call = reinterpret_cast<CuteQQmlJSImportVisitorCall228>(taken[228]);
@@ -3771,8 +3789,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(ExportClause *a0)
-  void endVisit(QQmlJS::AST::ExportClause *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ExportsList *a0)
+  void endVisit(QQmlJS::AST::ExportsList *a0) override {
     if (taken[229]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall229 call = reinterpret_cast<CuteQQmlJSImportVisitorCall229>(taken[229]);
@@ -3782,8 +3800,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(DebuggerStatement *a0)
-  bool visit(QQmlJS::AST::DebuggerStatement *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(ExportClause *a0)
+  bool visit(QQmlJS::AST::ExportClause *a0) override {
     if (taken[230]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall230 call = reinterpret_cast<CuteQQmlJSImportVisitorCall230>(taken[230]);
@@ -3793,8 +3811,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(DebuggerStatement *a0)
-  void endVisit(QQmlJS::AST::DebuggerStatement *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(ExportClause *a0)
+  void endVisit(QQmlJS::AST::ExportClause *a0) override {
     if (taken[231]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall231 call = reinterpret_cast<CuteQQmlJSImportVisitorCall231>(taken[231]);
@@ -3804,8 +3822,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(Type *a0)
-  bool visit(QQmlJS::AST::Type *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(DebuggerStatement *a0)
+  bool visit(QQmlJS::AST::DebuggerStatement *a0) override {
     if (taken[232]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall232 call = reinterpret_cast<CuteQQmlJSImportVisitorCall232>(taken[232]);
@@ -3815,8 +3833,8 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(Type *a0)
-  void endVisit(QQmlJS::AST::Type *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(DebuggerStatement *a0)
+  void endVisit(QQmlJS::AST::DebuggerStatement *a0) override {
     if (taken[233]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall233 call = reinterpret_cast<CuteQQmlJSImportVisitorCall233>(taken[233]);
@@ -3826,8 +3844,8 @@ public:
     QQmlJS::AST::Visitor::endVisit(a0);
   }
 
-  //  bool QQmlJS::AST::Visitor::visit(TypeAnnotation *a0)
-  bool visit(QQmlJS::AST::TypeAnnotation *a0) override {
+  //  bool QQmlJS::AST::Visitor::visit(Type *a0)
+  bool visit(QQmlJS::AST::Type *a0) override {
     if (taken[234]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall234 call = reinterpret_cast<CuteQQmlJSImportVisitorCall234>(taken[234]);
@@ -3837,11 +3855,33 @@ public:
     return QQmlJS::AST::Visitor::visit(a0);
   }
 
-  //  void QQmlJS::AST::Visitor::endVisit(TypeAnnotation *a0)
-  void endVisit(QQmlJS::AST::TypeAnnotation *a0) override {
+  //  void QQmlJS::AST::Visitor::endVisit(Type *a0)
+  void endVisit(QQmlJS::AST::Type *a0) override {
     if (taken[235]) {
       int handled = 0;
       CuteQQmlJSImportVisitorCall235 call = reinterpret_cast<CuteQQmlJSImportVisitorCall235>(taken[235]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQmlJS::AST::Visitor::endVisit(a0);
+  }
+
+  //  bool QQmlJS::AST::Visitor::visit(TypeAnnotation *a0)
+  bool visit(QQmlJS::AST::TypeAnnotation *a0) override {
+    if (taken[236]) {
+      int handled = 0;
+      CuteQQmlJSImportVisitorCall236 call = reinterpret_cast<CuteQQmlJSImportVisitorCall236>(taken[236]);
+      bool given = call(this, a0, &handled);
+      if (handled) return given;
+    }
+    return QQmlJS::AST::Visitor::visit(a0);
+  }
+
+  //  void QQmlJS::AST::Visitor::endVisit(TypeAnnotation *a0)
+  void endVisit(QQmlJS::AST::TypeAnnotation *a0) override {
+    if (taken[237]) {
+      int handled = 0;
+      CuteQQmlJSImportVisitorCall237 call = reinterpret_cast<CuteQQmlJSImportVisitorCall237>(taken[237]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -5612,4 +5652,33 @@ QQmlJSImportVisitor::BindingExpressionParseResult ritual_own_ZN19QQmlJSImportVis
       *name,
       statement,
       associatedPropertyDefinition);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QQmlJSImportVisitor::checkCustomParser(const QQmlJSScope::ConstPtr
+//      &scope)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN19QQmlJSImportVisitor17checkCustomParserERK22QDeferredSharedPointerIK11QQmlJSScopeE(
+    QQmlJSImportVisitor *self,
+    const QQmlJSScope::ConstPtr *scope) {
+  return static_cast<OwnQQmlJSImportVisitor *>(self)->OwnQQmlJSImportVisitor::checkCustomParser(
+      *scope);
+}
+
+//  bool QQmlJSImportVisitor::safeInsertJSIdentifier(QQmlJSScope::Ptr &scope,
+//      const QString &name, const QQmlJSScope::JavaScriptIdentifier
+//      &identifier)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN19QQmlJSImportVisitor22safeInsertJSIdentifierER22QDeferredSharedPointerI11QQmlJSScopeERK7QStringRKNS1_20JavaScriptIdentifierE(
+    QQmlJSImportVisitor *self,
+    QQmlJSScope::Ptr *scope,
+    const QString *name,
+    const QQmlJSScope::JavaScriptIdentifier *identifier) {
+  return static_cast<OwnQQmlJSImportVisitor *>(self)->OwnQQmlJSImportVisitor::safeInsertJSIdentifier(
+      *scope,
+      *name,
+      *identifier);
 }

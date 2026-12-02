@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -534,16 +534,18 @@ class QGeoPositionInfoSource(QObject):
         'ritual_ZNK22QGeoPositionInfoSource27preferredPositioningMethodsEv',
     ))
 
-  @overload()
   @overload(bool)
+  @abstract
   def lastKnownPosition(
       self,
-      fromSatellitePositioningMethodsOnly: bool = False,
+      fromSatellitePositioningMethodsOnly: bool,
   ) -> QGeoPositionInfo:
     """
-    Calls Qt's 'QGeoPositionInfo
-    QGeoPositionInfoSource::lastKnownPosition(bool
-    fromSatellitePositioningMethodsOnly) const'.
+    Qt's 'QGeoPositionInfo QGeoPositionInfoSource::lastKnownPosition(bool
+    fromSatellitePositioningMethodsOnly) const', an abstract method: a class
+    built on QGeoPositionInfoSource writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html#lastKnownPosition
@@ -552,7 +554,7 @@ class QGeoPositionInfoSource(QObject):
     ----------
 
     fromSatellitePositioningMethodsOnly : bool
-      Passed on as it is. May be left out, as in Qt: it is then False.
+      Passed on as it is.
 
     Returns
     -------
@@ -561,19 +563,15 @@ class QGeoPositionInfoSource(QObject):
       A new cute QGeoPositionInfo around the copy Qt gave back. Python owns
       it.
     """
-    #  QGeoPositionInfo QGeoPositionInfoSource::lastKnownPosition(bool
-    #      fromSatellitePositioningMethodsOnly) const
-    address = self.uglySide.call(
-        'ritual_ZNK22QGeoPositionInfoSource17lastKnownPositionEb',
-        fromSatellitePositioningMethodsOnly,
-    )
-    from . import QGeoPositionInfo
-    return QGeoPositionInfo._cuteOwning(address)
 
+  @abstract
   def supportedPositioningMethods(self) -> PositioningMethods:
     """
-    Calls Qt's 'PositioningMethods
-    QGeoPositionInfoSource::supportedPositioningMethods() const'.
+    Qt's 'PositioningMethods
+    QGeoPositionInfoSource::supportedPositioningMethods() const', an abstract
+    method: a class built on QGeoPositionInfoSource writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html
@@ -584,23 +582,18 @@ class QGeoPositionInfoSource(QObject):
     PositioningMethods
       The value standing for the combination Qt gave back.
     """
-    #  PositioningMethods
-    #      QGeoPositionInfoSource::supportedPositioningMethods() const
-    return QGeoPositionInfoSource.PositioningMethods(self.uglySide.call(
-        'ritual_ZNK22QGeoPositionInfoSource27supportedPositioningMethodsEv',
-    ))
 
+  @abstract
   def minimumUpdateInterval(self) -> int:
     """
-    Calls Qt's 'int QGeoPositionInfoSource::minimumUpdateInterval() const'.
+    Qt's 'int QGeoPositionInfoSource::minimumUpdateInterval() const', an
+    abstract method: a class built on QGeoPositionInfoSource writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html#minimumUpdateInterval
     """
-    #  int QGeoPositionInfoSource::minimumUpdateInterval() const
-    return self.uglySide.call(
-        'ritual_ZNK22QGeoPositionInfoSource21minimumUpdateIntervalEv',
-    )
 
   def sourceName(self) -> str:
     """
@@ -652,9 +645,13 @@ class QGeoPositionInfoSource(QObject):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @abstract
   def error(self) -> Error:
     """
-    Calls Qt's 'Error QGeoPositionInfoSource::error() const'.
+    Qt's 'Error QGeoPositionInfoSource::error() const', an abstract method: a
+    class built on QGeoPositionInfoSource writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeopositioninfosource.html#error
 
@@ -665,10 +662,6 @@ class QGeoPositionInfoSource(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Error(number)' gives.
     """
-    #  Error QGeoPositionInfoSource::error() const
-    return QGeoPositionInfoSource.Error(self.uglySide.call(
-        'ritual_ZNK22QGeoPositionInfoSource5errorEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -845,31 +838,38 @@ class QGeoPositionInfoSource(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def startUpdates(self) -> None:
     """
-    Calls Qt's 'void QGeoPositionInfoSource::startUpdates()'.
+    Qt's 'void QGeoPositionInfoSource::startUpdates()', an abstract method: a
+    class built on QGeoPositionInfoSource writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html#startUpdates
     """
-    #  void QGeoPositionInfoSource::startUpdates()
-    self.uglySide.call('ritual_ZN22QGeoPositionInfoSource12startUpdatesEv')
 
+  @abstract
   def stopUpdates(self) -> None:
     """
-    Calls Qt's 'void QGeoPositionInfoSource::stopUpdates()'.
+    Qt's 'void QGeoPositionInfoSource::stopUpdates()', an abstract method: a
+    class built on QGeoPositionInfoSource writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html#stopUpdates
     """
-    #  void QGeoPositionInfoSource::stopUpdates()
-    self.uglySide.call('ritual_ZN22QGeoPositionInfoSource11stopUpdatesEv')
 
-  @overload()
   @overload(int)
-  def requestUpdate(self, timeout: int = 0) -> None:
+  @abstract
+  def requestUpdate(self, timeout: int) -> None:
     """
-    Calls Qt's 'void QGeoPositionInfoSource::requestUpdate(int timeout)'.
+    Qt's 'void QGeoPositionInfoSource::requestUpdate(int timeout)', an
+    abstract method: a class built on QGeoPositionInfoSource writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html#requestUpdate
@@ -878,12 +878,8 @@ class QGeoPositionInfoSource(QObject):
     ----------
 
     timeout : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is.
     """
-    #  void QGeoPositionInfoSource::requestUpdate(int timeout)
-    self.uglySide.call(
-        'ritual_ZN22QGeoPositionInfoSource13requestUpdateEi', timeout,
-    )
 
   @overload(QGeoPositionInfo)
   def positionUpdated(self, update: QGeoPositionInfo) -> None:

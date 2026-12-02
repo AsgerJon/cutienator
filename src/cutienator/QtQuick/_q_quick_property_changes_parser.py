@@ -97,6 +97,11 @@ class QQuickPropertyChangesParser(QQmlCustomParser):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPropertyChangesParser'
 
+  #  A C++ QQuickPropertyChangesParser Python makes is of a C++ class of
+  #  ours, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QQuickPropertyChangesParser'
+
   #  Qt's '~QQuickPropertyChangesParser()'. Naming it makes this a value
   #  class: Python owns every C++ QQuickPropertyChangesParser behind a cute
   #  one, and removes it by this ritual.

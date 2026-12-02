@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -245,10 +245,13 @@ class QPlatformMenuBar(QObject):
     return QWindow._cuteAt(address)
 
   @overload(int)
+  @abstract
   def menuForTag(self, tag: int) -> Optional[QPlatformMenu]:
     """
-    Calls Qt's 'QPlatformMenu *QPlatformMenuBar::menuForTag(quintptr tag)
-    const'.
+    Qt's 'QPlatformMenu *QPlatformMenuBar::menuForTag(quintptr tag) const',
+    an abstract method: a class built on QPlatformMenuBar writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenubar.html#menuForTag
 
@@ -265,12 +268,6 @@ class QPlatformMenuBar(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlatformMenu *QPlatformMenuBar::menuForTag(quintptr tag) const
-    address = self.uglySide.call(
-        'ritual_ZNK16QPlatformMenuBar10menuForTagEy', tag,
-    )
-    from . import QPlatformMenu
-    return QPlatformMenu._cuteAt(address)
 
   def createMenu(self) -> Optional[QPlatformMenu]:
     """
@@ -347,14 +344,17 @@ class QPlatformMenuBar(QObject):
   @overload(QPlatformMenu, NoneType)
   @overload(NoneType, QPlatformMenu)
   @overload(NoneType, NoneType)
+  @abstract
   def insertMenu(
       self,
       menu: Optional[QPlatformMenu],
       before: Optional[QPlatformMenu],
   ) -> None:
     """
-    Calls Qt's 'void QPlatformMenuBar::insertMenu(QPlatformMenu *menu,
-    QPlatformMenu *before)'.
+    Qt's 'void QPlatformMenuBar::insertMenu(QPlatformMenu *menu,
+    QPlatformMenu *before)', an abstract method: a class built on
+    QPlatformMenuBar writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenubar.html#insertMenu
 
@@ -369,18 +369,16 @@ class QPlatformMenuBar(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformMenuBar::insertMenu(QPlatformMenu *menu, QPlatformMenu
-    #      *before)
-    self.uglySide.call(
-        'ritual_ZN16QPlatformMenuBar10insertMenuEP13QPlatformMenuS1_',
-        self._addressOf(menu), self._addressOf(before),
-    )
 
   @overload(QPlatformMenu)
   @overload(NoneType)
+  @abstract
   def removeMenu(self, menu: Optional[QPlatformMenu]) -> None:
     """
-    Calls Qt's 'void QPlatformMenuBar::removeMenu(QPlatformMenu *menu)'.
+    Qt's 'void QPlatformMenuBar::removeMenu(QPlatformMenu *menu)', an
+    abstract method: a class built on QPlatformMenuBar writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenubar.html#removeMenu
 
@@ -391,17 +389,16 @@ class QPlatformMenuBar(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformMenuBar::removeMenu(QPlatformMenu *menu)
-    self.uglySide.call(
-        'ritual_ZN16QPlatformMenuBar10removeMenuEP13QPlatformMenu',
-        self._addressOf(menu),
-    )
 
   @overload(QPlatformMenu)
   @overload(NoneType)
+  @abstract
   def syncMenu(self, menuItem: Optional[QPlatformMenu]) -> None:
     """
-    Calls Qt's 'void QPlatformMenuBar::syncMenu(QPlatformMenu *menuItem)'.
+    Qt's 'void QPlatformMenuBar::syncMenu(QPlatformMenu *menuItem)', an
+    abstract method: a class built on QPlatformMenuBar writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenubar.html#syncMenu
 
@@ -412,18 +409,16 @@ class QPlatformMenuBar(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformMenuBar::syncMenu(QPlatformMenu *menuItem)
-    self.uglySide.call(
-        'ritual_ZN16QPlatformMenuBar8syncMenuEP13QPlatformMenu',
-        self._addressOf(menuItem),
-    )
 
   @overload(QWindow)
   @overload(NoneType)
+  @abstract
   def handleReparent(self, newParentWindow: Optional[QWindow]) -> None:
     """
-    Calls Qt's 'void QPlatformMenuBar::handleReparent(QWindow
-    *newParentWindow)'.
+    Qt's 'void QPlatformMenuBar::handleReparent(QWindow *newParentWindow)',
+    an abstract method: a class built on QPlatformMenuBar writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmenubar.html#handleReparent
@@ -435,8 +430,3 @@ class QPlatformMenuBar(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformMenuBar::handleReparent(QWindow *newParentWindow)
-    self.uglySide.call(
-        'ritual_ZN16QPlatformMenuBar14handleReparentEP7QWindow',
-        self._addressOf(newParentWindow),
-    )

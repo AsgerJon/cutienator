@@ -141,6 +141,9 @@
     ],
     "ritual_own_ZN14QStyleKitStyle5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_own_ZN14QStyleKitStyle6polishER8QPalette": [
+      "nothing", "address", "address"
     ]
   }
 }

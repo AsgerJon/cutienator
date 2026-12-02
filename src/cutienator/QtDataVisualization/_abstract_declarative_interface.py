@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -93,17 +93,17 @@ class AbstractDeclarativeInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def isReady(self) -> bool:
     """
-    Calls Qt's 'bool AbstractDeclarativeInterface::isReady() const'.
+    Qt's 'bool AbstractDeclarativeInterface::isReady() const', an abstract
+    method: a class built on AbstractDeclarativeInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstractdeclarativeinterface.html#isReady
     """
-    #  bool AbstractDeclarativeInterface::isReady() const
-    return self.uglySide.call(
-        'ritual_ZNK28AbstractDeclarativeInterface7isReadyEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

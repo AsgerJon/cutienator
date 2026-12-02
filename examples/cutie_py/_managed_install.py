@@ -166,9 +166,10 @@ class ManagedInstall:
       self.__install_root__ = self.findFolder()
     return self.__install_root__
 
-  def getLogPath(self) -> str:
-    """Gives the file the server writes what it does to."""
-    return os.path.join(self.getRoot(), 'logs', 'llama-server.log')
+  def getLogPath(self, name: str = 'llama-server.log') -> str:
+    """Gives the file a server writes what it does to, by its name: the
+    completion's by default."""
+    return os.path.join(self.getRoot(), 'logs', name)
 
   def getProgram(self, build: Pin, program: str) -> str:
     """Gives where the server of a build is, when it is unpacked."""

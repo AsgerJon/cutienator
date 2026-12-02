@@ -11,7 +11,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -562,9 +562,12 @@ class QLayout(QObject, QLayoutItem):
     return QSize._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def itemAt(self, index: int) -> Optional[QLayoutItem]:
     """
-    Calls Qt's 'QLayoutItem *QLayout::itemAt(int index) const'.
+    Qt's 'QLayoutItem *QLayout::itemAt(int index) const', an abstract method:
+    a class built on QLayout writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayout.html#itemAt
 
@@ -581,9 +584,6 @@ class QLayout(QObject, QLayoutItem):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QLayoutItem *QLayout::itemAt(int index) const
-    address = self.uglySide.call('ritual_ZNK7QLayout6itemAtEi', index)
-    return QLayoutItem._cuteAt(address)
 
   @overload(QWidget)
   @overload(NoneType)
@@ -626,14 +626,15 @@ class QLayout(QObject, QLayoutItem):
       ritual = 'ritual_own_ZNK7QLayout7indexOfEPK11QLayoutItem'
     return self.uglySide.call(ritual, self._addressOf(a0, 'QLayoutItem'))
 
+  @abstract
   def count(self) -> int:
     """
-    Calls Qt's 'int QLayout::count() const'.
+    Qt's 'int QLayout::count() const', an abstract method: a class built on
+    QLayout writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayout.html#count
     """
-    #  int QLayout::count() const
-    return self.uglySide.call('ritual_ZNK7QLayout5countEv')
 
   def isEmpty(self) -> bool:
     """
@@ -1264,9 +1265,12 @@ class QLayout(QObject, QLayoutItem):
 
   @overload(QLayoutItem)
   @overload(NoneType)
+  @abstract
   def addItem(self, item: Optional[QLayoutItem]) -> None:
     """
-    Calls Qt's 'void QLayout::addItem(QLayoutItem *a0)'.
+    Qt's 'void QLayout::addItem(QLayoutItem *a0)', an abstract method: a
+    class built on QLayout writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayout.html#addItem
 
@@ -1277,11 +1281,6 @@ class QLayout(QObject, QLayoutItem):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QLayout::addItem(QLayoutItem *a0)
-    self.uglySide.call(
-        'ritual_ZN7QLayout7addItemEP11QLayoutItem',
-        self._addressOf(item, 'QLayoutItem'),
-    )
 
   @overload(QWidget)
   @overload(NoneType)
@@ -1325,9 +1324,12 @@ class QLayout(QObject, QLayoutItem):
     )
 
   @overload(int)
+  @abstract
   def takeAt(self, index: int) -> Optional[QLayoutItem]:
     """
-    Calls Qt's 'QLayoutItem *QLayout::takeAt(int index)'.
+    Qt's 'QLayoutItem *QLayout::takeAt(int index)', an abstract method: a
+    class built on QLayout writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayout.html#takeAt
 
@@ -1344,9 +1346,6 @@ class QLayout(QObject, QLayoutItem):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QLayoutItem *QLayout::takeAt(int index)
-    address = self.uglySide.call('ritual_ZN7QLayout6takeAtEi', index)
-    return QLayoutItem._cuteAt(address)
 
   @overload(QWidget, QWidget)
   @overload(QWidget, NoneType)

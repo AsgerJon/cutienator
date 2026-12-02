@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -850,12 +850,14 @@ class AbstractItemModelHandler(QObject):
         self._addressOf(itemModel),
     )
 
+  @abstract
   def resolveModel(self) -> None:
     """
-    Calls Qt's 'void AbstractItemModelHandler::resolveModel()'.
+    Qt's 'void AbstractItemModelHandler::resolveModel()', an abstract method:
+    a class built on AbstractItemModelHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstractitemmodelhandler.html#resolveModel
     """
-    #  void AbstractItemModelHandler::resolveModel()
-    self.uglySide.call('ritual_ZN24AbstractItemModelHandler12resolveModelEv')

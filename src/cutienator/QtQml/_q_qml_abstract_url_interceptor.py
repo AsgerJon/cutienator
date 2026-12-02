@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -167,10 +167,14 @@ class QQmlAbstractUrlInterceptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl, DataType)
+  @abstract
   def intercept(self, path: QUrl, type: DataType) -> QUrl:
     """
-    Calls Qt's 'QUrl QQmlAbstractUrlInterceptor::intercept(const QUrl &path,
-    DataType type)'.
+    Qt's 'QUrl QQmlAbstractUrlInterceptor::intercept(const QUrl &path,
+    DataType type)', an abstract method: a class built on
+    QQmlAbstractUrlInterceptor writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlabstracturlinterceptor.html#intercept
@@ -190,15 +194,6 @@ class QQmlAbstractUrlInterceptor(CuteMixin, metaclass=MetaCute):
     QUrl
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
-    #  QUrl QQmlAbstractUrlInterceptor::intercept(const QUrl &path, DataType
-    #      type)
-    address = self.uglySide.call(
-        'ritual_ZN26QQmlAbstractUrlInterceptor9interceptERK4QUrlNS_8DataTyp'
-        'eE',
-        self._valueOf(path), type.value,
-    )
-    from ..QtCore import QUrl
-    return QUrl._cuteOwning(address)
 
 
 #  Qt's 'QList<QQmlAbstractUrlInterceptor *>': the list of

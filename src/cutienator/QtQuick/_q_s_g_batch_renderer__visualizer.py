@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -344,36 +344,38 @@ class Visualizer(CuteMixin, metaclass=MetaCute):
         self._addressOf(n), parentChanges,
     )
 
+  @abstract
   def prepareVisualize(self) -> None:
     """
-    Calls Qt's 'void QSGBatchRenderer::Visualizer::prepareVisualize()'.
+    Qt's 'void QSGBatchRenderer::Visualizer::prepareVisualize()', an abstract
+    method: a class built on Visualizer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgbatchrenderer-visualizer.html#prepareVisualize
     """
-    #  void QSGBatchRenderer::Visualizer::prepareVisualize()
-    self.uglySide.call(
-        'ritual_ZN16QSGBatchRenderer10Visualizer16prepareVisualizeEv',
-    )
 
+  @abstract
   def visualize(self) -> None:
     """
-    Calls Qt's 'void QSGBatchRenderer::Visualizer::visualize()'.
+    Qt's 'void QSGBatchRenderer::Visualizer::visualize()', an abstract
+    method: a class built on Visualizer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgbatchrenderer-visualizer.html#visualize
     """
-    #  void QSGBatchRenderer::Visualizer::visualize()
-    self.uglySide.call('ritual_ZN16QSGBatchRenderer10Visualizer9visualizeEv')
 
+  @abstract
   def releaseResources(self) -> None:
     """
-    Calls Qt's 'void QSGBatchRenderer::Visualizer::releaseResources()'.
+    Qt's 'void QSGBatchRenderer::Visualizer::releaseResources()', an abstract
+    method: a class built on Visualizer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgbatchrenderer-visualizer.html#releaseResources
     """
-    #  void QSGBatchRenderer::Visualizer::releaseResources()
-    self.uglySide.call(
-        'ritual_ZN16QSGBatchRenderer10Visualizer16releaseResourcesEv',
-    )

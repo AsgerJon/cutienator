@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -267,10 +267,13 @@ class QAbstractLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(ritual, a0.value, a1.value, a2.value)
 
   @overload(Qt.Orientation)
+  @abstract
   def spacing(self, orientation: Qt.Orientation) -> float:
     """
-    Calls Qt's 'qreal QAbstractLayoutStyleInfo::spacing(Qt::Orientation
-    orientation) const'.
+    Qt's 'qreal QAbstractLayoutStyleInfo::spacing(Qt::Orientation
+    orientation) const', an abstract method: a class built on
+    QAbstractLayoutStyleInfo writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractlayoutstyleinfo.html#spacing
@@ -281,12 +284,6 @@ class QAbstractLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
     orientation : Qt.Orientation
       Passed on as its number.
     """
-    #  qreal QAbstractLayoutStyleInfo::spacing(Qt::Orientation orientation)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK24QAbstractLayoutStyleInfo7spacingEN2Qt11OrientationE',
-        orientation.value,
-    )
 
   def hasChangedCore(self) -> bool:
     """
@@ -302,10 +299,13 @@ class QAbstractLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(ritual)
 
   @overload(Qt.Orientation)
+  @abstract
   def windowMargin(self, orientation: Qt.Orientation) -> float:
     """
-    Calls Qt's 'qreal QAbstractLayoutStyleInfo::windowMargin(Qt::Orientation
-    orientation) const'.
+    Qt's 'qreal QAbstractLayoutStyleInfo::windowMargin(Qt::Orientation
+    orientation) const', an abstract method: a class built on
+    QAbstractLayoutStyleInfo writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractlayoutstyleinfo.html#windowMargin
@@ -316,13 +316,6 @@ class QAbstractLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
     orientation : Qt.Orientation
       Passed on as its number.
     """
-    #  qreal QAbstractLayoutStyleInfo::windowMargin(Qt::Orientation
-    #      orientation) const
-    return self.uglySide.call(
-        'ritual_ZNK24QAbstractLayoutStyleInfo12windowMarginEN2Qt11Orientati'
-        'onE',
-        orientation.value,
-    )
 
   def isWindow(self) -> bool:
     """

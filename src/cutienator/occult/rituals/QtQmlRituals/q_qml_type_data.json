@@ -68,6 +68,18 @@
     "ritual_get_12QQmlTypeData22m_implicitImportLoaded": ["bool", "address"],
     "ritual_set_12QQmlTypeData22m_implicitImportLoaded": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN12QQmlTypeData12dataReceivedERKN12QQmlDataBlob14SourceCodeDataE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN12QQmlTypeData24initializeFromCachedUnitEPKN11QQmlPrivate13CachedQmlUnitE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN12QQmlTypeData19allDependenciesDoneEv": [
+      "nothing", "address"
+    ],
+    "ritual_own_ZN12QQmlTypeData14scriptImportedERK14QQmlRefPointerI14QQmlScriptBlobERKN3QV412CompiledData8LocationERK7QStringSC_": [
+      "nothing", "address", "address", "address", "text", "text"
     ]
   }
 }

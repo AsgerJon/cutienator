@@ -175,8 +175,12 @@ class ClassText:
     worktoy = []
     if 'THIS' in top:
       worktoy.append('from worktoy.core.sentinels import THIS')
-    if 'overload' in top:
+    if 'overload' in top and self._hasAbstract():
+      worktoy.append('from worktoy.dispatch import abstract, overload')
+    elif 'overload' in top:
       worktoy.append('from worktoy.dispatch import overload')
+    elif self._hasAbstract():
+      worktoy.append('from worktoy.dispatch import abstract')
     if 'desc' in top:
       worktoy.append('from worktoy import desc')
     if 'Field' in top:
@@ -799,7 +803,7 @@ class ClassText:
       lines.append('  @staticmethod')
     shadowed = viewer.getShadowedNames()
     if function['overloaded']:
-      for signature in function['signatures']:
+      for signature in self._getSignatures(function):
         #  Python's own class, where the body binds its name.
         signature = [
             'builtins.%s' % entry if entry in shadowed and (
@@ -816,7 +820,7 @@ class ClassText:
         ))
         lines.append('  )')
     shown = [] if static else ['self']
-    stacked = len(function['signatures']) > 1
+    stacked = self._leavesOut(function)
     for parameter in function['parameters']:
       if parameter.get('hidden'):
         continue
@@ -863,6 +867,12 @@ class ClassText:
         infoSpec = """Calls Qt's '%s' at once: nearly every other
         object of Qt can only be made after the application."""
       anchor = viewer.getPythonName()
+    elif self._isAbstract(function):
+      infoSpec = """Qt's '%%s', an abstract method: a class built on
+      %s writes it, and Qt calls what it wrote. worktoy's '@abstract'
+      makes no object of a class that leaves it unwritten.""" % (
+          viewer.getLocalName())
+      anchor = plan['name']
     else:
       infoSpec = """Calls Qt's '%s'."""
       anchor = plan['name']
@@ -880,13 +890,20 @@ class ClassText:
         #  as the page alone, without the place on it.
         link = link.partition('#')[0]
       lines.extend(("    Qt's own words:", '    %s' % link))
-    stacked = len(function['signatures']) > 1
+    stacked = self._leavesOut(function)
     parameters = [p for p in function['parameters'] if not p.get('hidden')]
     if parameters:
       lines.extend(('', '    Parameters', '    ----------'))
+      abstract = self._isAbstract(function)
       for parameter in parameters:
         annotation = parameter['annotation']
         words = parameter['words']
+        if abstract and parameter['kind'] in ('changed', 'held'):
+          #  Written by a class built on this one, which Qt calls: Qt
+          #  hands what it holds, and takes back what it is to hold.
+          words = """What Qt holds when it calls the method. The method
+          gives back what it is to hold, after its result."""
+          words = ' '.join(words.split())
         if parameter['nullable']:
           annotation = 'Optional[%s]' % annotation
           if parameter['kind'] == 'chars':
@@ -924,6 +941,10 @@ class ClassText:
       if gives is not None and gives['kind'] != 'nothing':
         first = gives['words'] or 'What Qt gave back.'
         words = '%s Then what Qt left in %s.' % (first, named)
+      if self._isAbstract(function):
+        words = 'What %s are to hold, in that order.' % named
+        if gives is not None and gives['kind'] != 'nothing':
+          words = 'The result Qt takes, then what %s are to hold.' % named
       lines.extend(('', '    Returns', '    -------', ''))
       lines.append('    %s' % self._findGivenAnnotation(function))
       lines.extend(self._wrapWords(words, '      '))
@@ -942,7 +963,7 @@ class ClassText:
     plan, className = function['plan'], viewer.getLocalName()
     kind, gives = function['kind'], function['gives']
     lines = self._wrapCpp(plan['function'], '    #  ', '    #      ')
-    stacked = len(function['signatures']) > 1
+    stacked = self._leavesOut(function)
     passed = []
     for parameter in function['parameters']:
       default = parameter['default'] if stacked else None
@@ -1384,8 +1405,86 @@ class ClassText:
       lines.append('    )')
     return lines
 
+  def _isAbstract(self, function: Record) -> bool:
+    """
+    Says whether a function is an abstract method of the class: one Qt
+    leaves for every class built on this one to write, and which Python
+    can write, Qt calling what Python wrote; see
+    'CuteClassExpert.getOverridable'. It is declared with worktoy's
+    '@abstract', so no object is made of the cute class, nor of a class
+    of a program built on it that leaves it unwritten, as Qt makes none
+    of its class: 'QValidator.validate'.
+    """
+    if function['kind'] != 'method':
+      return False
+    generator = self.getViewer().getRitualGenerator()
+    className = self.getViewer().getClassName()
+    ritualName = function['plan']['ritualName']
+    for overridable in generator.getOverridable():
+      if not overridable['pure'] or overridable['owner'] != className:
+        continue
+      if ritualName == 'ritual%s' % overridable['key']:
+        return True
+    return False
+
+  def _getSignatures(self, function: Record) -> List[List[str]]:
+    """
+    Gives the signatures written over a function as '@overload'. An
+    abstract method has only those taking every argument: Qt calls it
+    with all of them, and worktoy holds each signature to a function
+    taking exactly as many, a default playing no part, so
+    'QGraphicsItem.paint' declares no form leaving out 'widget'.
+
+    Raises
+    ------
+
+    ValueError
+      An abstract method has no signature taking every argument.
+    """
+    signatures = function['signatures']
+    if not self._isAbstract(function):
+      return signatures
+    count = len([p for p in function['parameters'] if not p.get('hidden')])
+    whole = [s for s in signatures if len(s) == count]
+    if not whole:
+      infoSpec = """The abstract method '%s' has no signature taking all
+      of its %d arguments: %s."""
+      info = infoSpec % (function['pythonName'], count, signatures)
+      raise ValueError(' '.join(info.split()))
+    return whole
+
+  def _leavesOut(self, function: Record) -> bool:
+    """Says whether an argument of a function may be left out, as Qt
+    fills it in: never for an abstract method, see '_getSignatures'."""
+    if self._isAbstract(function):
+      return False
+    return True if len(function['signatures']) > 1 else False
+
+  def _hasAbstract(self) -> bool:
+    """Says whether the class, or a class Qt writes inside it, declares
+    an abstract method, which brings in worktoy's '@abstract': the file
+    of 'QAccessible' imports it for 'QAccessible.ActivationObserver'."""
+    viewer = self.getViewer()
+    if any(self._isAbstract(function)
+           for function in viewer.getFunctions()):
+      return True
+    for generator in viewer.getInnerGenerators():
+      if generator._createClassText()._hasAbstract():
+        return True
+    return False
+
   def _writeFunction(self, function: Record) -> List[str]:
-    """Gives every line of one function of the class body."""
+    """
+    Gives every line of one function of the class body. An abstract
+    method, see '_isAbstract', is declared with worktoy's '@abstract'
+    over a body of its docstring alone.
+    """
+    if self._isAbstract(function):
+      written = self._writeDef(function)
+      at = max(index for index, line in enumerate(written)
+               if line.startswith('  def '))
+      written.insert(at, '  @abstract')
+      return [*written, *self._writeDocstring(function)]
     lines = [
         *self._writeDef(function), *self._writeDocstring(function),
         *self._writeBody(function),
@@ -1700,9 +1799,16 @@ class ClassText:
     heading = self._getHeading()
     imports = self._writeImports()
     body = self._getClassLines()
+    lists = self._writeListKinds()
+    #  The body of an abstract method is its docstring alone, so what its
+    #  plan noted it would need, as 'ctypes' for a number Qt changes, may
+    #  be needed nowhere: such a module is not brought in.
+    if 'import ctypes' in imports and not any(
+        'ctypes.' in line for line in (*body, *lists)):
+      imports = [line for line in imports if line != 'import ctypes']
     return dict(
         opening=opening, heading=heading, imports=imports, body=body,
-        lists=self._writeListKinds())
+        lists=lists)
 
   def getStandInText(self, reason: str) -> str:
     """

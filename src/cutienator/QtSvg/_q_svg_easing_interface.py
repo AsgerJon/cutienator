@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -100,9 +100,13 @@ class QSvgEasingInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
+  @abstract
   def progress(self, t: float) -> float:
     """
-    Calls Qt's 'qreal QSvgEasingInterface::progress(qreal t) const'.
+    Qt's 'qreal QSvgEasingInterface::progress(qreal t) const', an abstract
+    method: a class built on QSvgEasingInterface writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsvgeasinginterface.html#progress
 
@@ -112,10 +116,6 @@ class QSvgEasingInterface(CuteMixin, metaclass=MetaCute):
     t : float
       Passed on as it is.
     """
-    #  qreal QSvgEasingInterface::progress(qreal t) const
-    return self.uglySide.call(
-        'ritual_ZNK19QSvgEasingInterface8progressEd', t,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

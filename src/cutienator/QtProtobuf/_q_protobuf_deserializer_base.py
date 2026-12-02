@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -106,14 +106,6 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
           'QProtobufDeserializerBase::setError(QAbstractProtobufSerializer:'
           ':Error, QAnyStringView)',
       ),
-      'deserializeEnum': (
-          'bool QProtobufDeserializerBase::deserializeEnum(QVariant &, '
-          'const QtProtobufPrivate::QProtobufFieldInfo &)',
-      ),
-      'deserializeScalarField': (
-          'bool QProtobufDeserializerBase::deserializeScalarField(QVariant '
-          '&, const QtProtobufPrivate::QProtobufFieldInfo &)',
-      ),
   }
 
   #  The functions Qt calls itself that QProtobufDeserializerBase is the
@@ -129,12 +121,32 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
                ('address', 'address', 'QtProtobuf:QProtobufMessage'),
            )),
       ),
+      'deserializeEnum': (
+          ('_ZN25QProtobufDeserializerBase15deserializeEnumER8QVariantRKN17'
+           'QtProtobufPrivate18QProtobufFieldInfoE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtCore:QVariant'),
+               ('address', 'value',
+                'QtProtobuf:QtProtobufPrivate.QProtobufFieldInfo'),
+           )),
+      ),
       'nextFieldIndex': (
           ('_ZN25QProtobufDeserializerBase14nextFieldIndexEP16QProtobufMess'
            'age',
            ('int', 'number', ''),
            (
                ('address', 'address', 'QtProtobuf:QProtobufMessage'),
+           )),
+      ),
+      'deserializeScalarField': (
+          ('_ZN25QProtobufDeserializerBase22deserializeScalarFieldER8QVaria'
+           'ntRKN17QtProtobufPrivate18QProtobufFieldInfoE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtCore:QVariant'),
+               ('address', 'value',
+                'QtProtobuf:QtProtobufPrivate.QProtobufFieldInfo'),
            )),
       ),
   }
@@ -336,14 +348,18 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QVariant, WAIT['QtProtobufPrivate.QProtobufFieldInfo'])
+  @abstract
   def deserializeEnum(
       self,
       value: QVariant,
       fieldInfo: QtProtobufPrivate.QProtobufFieldInfo,
   ) -> bool:
     """
-    Calls Qt's 'bool QProtobufDeserializerBase::deserializeEnum(QVariant
-    &value, const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)'.
+    Qt's 'bool QProtobufDeserializerBase::deserializeEnum(QVariant &value,
+    const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)', an abstract
+    method: a class built on QProtobufDeserializerBase writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprotobufdeserializerbase.html#deserializeEnum
@@ -359,20 +375,17 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++
       QtProtobufPrivate::QProtobufFieldInfo, which stays Python's own.
     """
-    #  bool QProtobufDeserializerBase::deserializeEnum(QVariant &value, const
-    #      QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
-    return self.uglySide.call(
-        'ritual_ZN25QProtobufDeserializerBase15deserializeEnumER8QVariantRK'
-        'N17QtProtobufPrivate18QProtobufFieldInfoE',
-        self._addressOf(value), self._valueOf(fieldInfo),
-    )
 
   @overload(QProtobufMessage)
   @overload(NoneType)
+  @abstract
   def nextFieldIndex(self, message: Optional[QProtobufMessage]) -> int:
     """
-    Calls Qt's 'int
-    QProtobufDeserializerBase::nextFieldIndex(QProtobufMessage *message)'.
+    Qt's 'int QProtobufDeserializerBase::nextFieldIndex(QProtobufMessage
+    *message)', an abstract method: a class built on
+    QProtobufDeserializerBase writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprotobufdeserializerbase.html#nextFieldIndex
@@ -384,24 +397,20 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  int QProtobufDeserializerBase::nextFieldIndex(QProtobufMessage
-    #      *message)
-    return self.uglySide.call(
-        'ritual_ZN25QProtobufDeserializerBase14nextFieldIndexEP16QProtobufM'
-        'essage',
-        self._addressOf(message),
-    )
 
   @overload(QVariant, WAIT['QtProtobufPrivate.QProtobufFieldInfo'])
+  @abstract
   def deserializeScalarField(
       self,
       value: QVariant,
       fieldInfo: QtProtobufPrivate.QProtobufFieldInfo,
   ) -> bool:
     """
-    Calls Qt's 'bool
-    QProtobufDeserializerBase::deserializeScalarField(QVariant &value, const
-    QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)'.
+    Qt's 'bool QProtobufDeserializerBase::deserializeScalarField(QVariant
+    &value, const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)', an
+    abstract method: a class built on QProtobufDeserializerBase writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprotobufdeserializerbase.html
@@ -417,13 +426,6 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++
       QtProtobufPrivate::QProtobufFieldInfo, which stays Python's own.
     """
-    #  bool QProtobufDeserializerBase::deserializeScalarField(QVariant
-    #      &value, const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
-    return self.uglySide.call(
-        'ritual_ZN25QProtobufDeserializerBase22deserializeScalarFieldER8QVa'
-        'riantRKN17QtProtobufPrivate18QProtobufFieldInfoE',
-        self._addressOf(value), self._valueOf(fieldInfo),
-    )
 
   @staticmethod
   def deserializeMessage(*__, **_) -> Never:

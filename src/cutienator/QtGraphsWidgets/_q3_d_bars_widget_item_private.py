@@ -78,6 +78,11 @@ class Q3DBarsWidgetItemPrivate(Q3DGraphsWidgetItemPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DBarsWidgetItemPrivate'
 
+  #  A C++ Q3DBarsWidgetItemPrivate Python makes is of a C++ class of ours,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_Q3DBarsWidgetItemPrivate'
+
   #  Fallback Variables
 
   #  Private Variables

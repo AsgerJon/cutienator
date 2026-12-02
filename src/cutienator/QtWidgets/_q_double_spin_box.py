@@ -338,9 +338,11 @@ class QDoubleSpinBox(QAbstractSpinBox):
     #      const
     input = Rituals.holdText(input)
     pos = ctypes.c_int(pos)
+    ritual = 'ritual_ZNK14QDoubleSpinBox8validateER7QStringRi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK14QDoubleSpinBox8validateER7QStringRi'
     given = QValidator.State(self.uglySide.call(
-        'ritual_ZNK14QDoubleSpinBox8validateER7QStringRi',
-        input, ctypes.addressof(pos),
+        ritual, input, ctypes.addressof(pos),
     ))
     return given, Rituals.releaseText(input), pos.value
 
@@ -624,7 +626,10 @@ class QDoubleSpinBox(QAbstractSpinBox):
     """
     #  void QDoubleSpinBox::fixup(QString &str) const
     str = Rituals.holdText(str)
-    self.uglySide.call('ritual_ZNK14QDoubleSpinBox5fixupER7QString', str)
+    ritual = 'ritual_ZNK14QDoubleSpinBox5fixupER7QString'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK14QDoubleSpinBox5fixupER7QString'
+    self.uglySide.call(ritual, str)
     return Rituals.releaseText(str)
 
   @overload(float)

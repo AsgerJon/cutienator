@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -1388,9 +1388,13 @@ class QTlsBackend(QObject):
       ritual = 'ritual_own_ZNK11QTlsBackend28tlsLibraryBuildVersionStringEv'
     return self.uglySide.call(ritual)
 
+  @abstract
   def backendName(self) -> str:
     """
-    Calls Qt's 'QString QTlsBackend::backendName() const'.
+    Qt's 'QString QTlsBackend::backendName() const', an abstract method: a
+    class built on QTlsBackend writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtlsbackend.html#backendName
 
@@ -1400,8 +1404,6 @@ class QTlsBackend(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QTlsBackend::backendName() const
-    return self.uglySide.call('ritual_ZNK11QTlsBackend11backendNameEv')
 
   def createKey(self) -> Optional[QTlsPrivate.TlsKey]:
     """

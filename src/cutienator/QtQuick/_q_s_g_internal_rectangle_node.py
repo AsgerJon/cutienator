@@ -14,9 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QSGVisitableNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,8 +57,8 @@ class QSGInternalRectangleNode(QSGVisitableNode):
   'setTopLeftRadius', 'setTopRightRadius', 'setBottomLeftRadius',
   'setBottomRightRadius', 'resetTopLeftRadius', 'resetTopRightRadius',
   'resetBottomLeftRadius', 'resetBottomRightRadius', 'setAntialiasing',
-  'setAligned', 'update', 'accept'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'setAligned', 'update', 'accept'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,13 +68,6 @@ class QSGInternalRectangleNode(QSGVisitableNode):
   - Qt's 'void QSGInternalRectangleNode::setGradientStops(const
     QGradientStops &stops)': names 'QGradientStops', which has no cute class
     yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 21 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -87,8 +81,8 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     is as in C++.
   - Python never removes the C++ QSGInternalRectangleNode.
   - Each name of Qt's QSGInternalRectangleNode that has no cute function yet,
-    '__init__', 'setGradientStops', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setGradientStops', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,9 +246,13 @@ class QSGInternalRectangleNode(QSGVisitableNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRectF)
+  @abstract
   def setRect(self, rect: QRectF) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::setRect(const QRectF &rect)'.
+    Qt's 'void QSGInternalRectangleNode::setRect(const QRectF &rect)', an
+    abstract method: a class built on QSGInternalRectangleNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#setRect
@@ -266,17 +264,15 @@ class QSGInternalRectangleNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QSGInternalRectangleNode::setRect(const QRectF &rect)
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode7setRectERK6QRectF',
-        self._valueOf(rect),
-    )
 
   @overload(QColor)
+  @abstract
   def setColor(self, color: QColor) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::setColor(const QColor
-    &color)'.
+    Qt's 'void QSGInternalRectangleNode::setColor(const QColor &color)', an
+    abstract method: a class built on QSGInternalRectangleNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#setColor
@@ -288,17 +284,15 @@ class QSGInternalRectangleNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QSGInternalRectangleNode::setColor(const QColor &color)
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode8setColorERK6QColor',
-        self._valueOf(color),
-    )
 
   @overload(QColor)
+  @abstract
   def setPenColor(self, color: QColor) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::setPenColor(const QColor
-    &color)'.
+    Qt's 'void QSGInternalRectangleNode::setPenColor(const QColor &color)',
+    an abstract method: a class built on QSGInternalRectangleNode writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#setPenColor
@@ -310,16 +304,15 @@ class QSGInternalRectangleNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QSGInternalRectangleNode::setPenColor(const QColor &color)
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode11setPenColorERK6QColor',
-        self._valueOf(color),
-    )
 
   @overload(float)
+  @abstract
   def setPenWidth(self, width: float) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::setPenWidth(qreal width)'.
+    Qt's 'void QSGInternalRectangleNode::setPenWidth(qreal width)', an
+    abstract method: a class built on QSGInternalRectangleNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#setPenWidth
@@ -330,16 +323,15 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     width : float
       Passed on as it is.
     """
-    #  void QSGInternalRectangleNode::setPenWidth(qreal width)
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode11setPenWidthEd', width,
-    )
 
   @overload(bool)
+  @abstract
   def setGradientVertical(self, vertical: bool) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::setGradientVertical(bool
-    vertical)'.
+    Qt's 'void QSGInternalRectangleNode::setGradientVertical(bool vertical)',
+    an abstract method: a class built on QSGInternalRectangleNode writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#setGradientVertical
@@ -350,16 +342,15 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     vertical : bool
       Passed on as it is.
     """
-    #  void QSGInternalRectangleNode::setGradientVertical(bool vertical)
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode19setGradientVerticalEb',
-        vertical,
-    )
 
   @overload(float)
+  @abstract
   def setRadius(self, radius: float) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::setRadius(qreal radius)'.
+    Qt's 'void QSGInternalRectangleNode::setRadius(qreal radius)', an
+    abstract method: a class built on QSGInternalRectangleNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#setRadius
@@ -370,16 +361,15 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     radius : float
       Passed on as it is.
     """
-    #  void QSGInternalRectangleNode::setRadius(qreal radius)
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode9setRadiusEd', radius,
-    )
 
   @overload(float)
+  @abstract
   def setTopLeftRadius(self, radius: float) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::setTopLeftRadius(qreal
-    radius)'.
+    Qt's 'void QSGInternalRectangleNode::setTopLeftRadius(qreal radius)', an
+    abstract method: a class built on QSGInternalRectangleNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#setTopLeftRadius
@@ -390,16 +380,15 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     radius : float
       Passed on as it is.
     """
-    #  void QSGInternalRectangleNode::setTopLeftRadius(qreal radius)
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode16setTopLeftRadiusEd', radius,
-    )
 
   @overload(float)
+  @abstract
   def setTopRightRadius(self, radius: float) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::setTopRightRadius(qreal
-    radius)'.
+    Qt's 'void QSGInternalRectangleNode::setTopRightRadius(qreal radius)', an
+    abstract method: a class built on QSGInternalRectangleNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#setTopRightRadius
@@ -410,16 +399,15 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     radius : float
       Passed on as it is.
     """
-    #  void QSGInternalRectangleNode::setTopRightRadius(qreal radius)
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode17setTopRightRadiusEd', radius,
-    )
 
   @overload(float)
+  @abstract
   def setBottomLeftRadius(self, radius: float) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::setBottomLeftRadius(qreal
-    radius)'.
+    Qt's 'void QSGInternalRectangleNode::setBottomLeftRadius(qreal radius)',
+    an abstract method: a class built on QSGInternalRectangleNode writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#setBottomLeftRadius
@@ -430,16 +418,15 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     radius : float
       Passed on as it is.
     """
-    #  void QSGInternalRectangleNode::setBottomLeftRadius(qreal radius)
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode19setBottomLeftRadiusEd', radius,
-    )
 
   @overload(float)
+  @abstract
   def setBottomRightRadius(self, radius: float) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::setBottomRightRadius(qreal
-    radius)'.
+    Qt's 'void QSGInternalRectangleNode::setBottomRightRadius(qreal radius)',
+    an abstract method: a class built on QSGInternalRectangleNode writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#setBottomRightRadius
@@ -450,11 +437,6 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     radius : float
       Passed on as it is.
     """
-    #  void QSGInternalRectangleNode::setBottomRightRadius(qreal radius)
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode20setBottomRightRadiusEd',
-        radius,
-    )
 
   @overload(bool)
   def setAntialiasing(self, antialiasing: bool) -> None:
@@ -478,9 +460,13 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     self.uglySide.call(ritual, antialiasing)
 
   @overload(bool)
+  @abstract
   def setAligned(self, aligned: bool) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::setAligned(bool aligned)'.
+    Qt's 'void QSGInternalRectangleNode::setAligned(bool aligned)', an
+    abstract method: a class built on QSGInternalRectangleNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#setAligned
@@ -491,10 +477,6 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     aligned : bool
       Passed on as it is.
     """
-    #  void QSGInternalRectangleNode::setAligned(bool aligned)
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode10setAlignedEb', aligned,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -508,18 +490,20 @@ class QSGInternalRectangleNode(QSGVisitableNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QSGInternalRectangleNode::QSGInternalRectangleNode()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'QSGInternalRectangleNode::QSGInternalRectangleNode()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsginternalrectanglenode.html
     """
-    raise NotImplementedError(
-        "'QSGInternalRectangleNode.__init__' has no cute function yet. Qt's "
-        "'QSGInternalRectangleNode::QSGInternalRectangleNode()': the class "
-        "is abstract, so C++ cannot make one, and the C++ class of ours "
-        "does not fill in every function it leaves open.")
+    #  QSGInternalRectangleNode::QSGInternalRectangleNode()
+    self._noteCreation(QSGInternalRectangleNode, lambda: Rituals.call(
+        'ritual_ZN24QSGInternalRectangleNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -541,63 +525,65 @@ class QSGInternalRectangleNode(QSGVisitableNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def resetTopLeftRadius(self) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::resetTopLeftRadius()'.
+    Qt's 'void QSGInternalRectangleNode::resetTopLeftRadius()', an abstract
+    method: a class built on QSGInternalRectangleNode writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#resetTopLeftRadius
     """
-    #  void QSGInternalRectangleNode::resetTopLeftRadius()
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode18resetTopLeftRadiusEv',
-    )
 
+  @abstract
   def resetTopRightRadius(self) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::resetTopRightRadius()'.
+    Qt's 'void QSGInternalRectangleNode::resetTopRightRadius()', an abstract
+    method: a class built on QSGInternalRectangleNode writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#resetTopRightRadius
     """
-    #  void QSGInternalRectangleNode::resetTopRightRadius()
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode19resetTopRightRadiusEv',
-    )
 
+  @abstract
   def resetBottomLeftRadius(self) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::resetBottomLeftRadius()'.
+    Qt's 'void QSGInternalRectangleNode::resetBottomLeftRadius()', an
+    abstract method: a class built on QSGInternalRectangleNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html
     """
-    #  void QSGInternalRectangleNode::resetBottomLeftRadius()
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode21resetBottomLeftRadiusEv',
-    )
 
+  @abstract
   def resetBottomRightRadius(self) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::resetBottomRightRadius()'.
+    Qt's 'void QSGInternalRectangleNode::resetBottomRightRadius()', an
+    abstract method: a class built on QSGInternalRectangleNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html
     """
-    #  void QSGInternalRectangleNode::resetBottomRightRadius()
-    self.uglySide.call(
-        'ritual_ZN24QSGInternalRectangleNode22resetBottomRightRadiusEv',
-    )
 
+  @abstract
   def update(self) -> None:
     """
-    Calls Qt's 'void QSGInternalRectangleNode::update()'.
+    Qt's 'void QSGInternalRectangleNode::update()', an abstract method: a
+    class built on QSGInternalRectangleNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalrectanglenode.html#update
     """
-    #  void QSGInternalRectangleNode::update()
-    self.uglySide.call('ritual_ZN24QSGInternalRectangleNode6updateEv')
 
   @overload(QSGNodeVisitorEx)
   @overload(NoneType)

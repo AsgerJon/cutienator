@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -523,9 +523,13 @@ class QLegendMarker(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def type(self) -> LegendMarkerType:
     """
-    Calls Qt's 'LegendMarkerType QLegendMarker::type()'.
+    Qt's 'LegendMarkerType QLegendMarker::type()', an abstract method: a
+    class built on QLegendMarker writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlegendmarker.html#type
 
@@ -537,14 +541,14 @@ class QLegendMarker(QObject):
       no name it is the member without a name that 'LegendMarkerType(number)'
       gives.
     """
-    #  LegendMarkerType QLegendMarker::type()
-    return QLegendMarker.LegendMarkerType(self.uglySide.call(
-        'ritual_ZN13QLegendMarker4typeEv',
-    ))
 
+  @abstract
   def series(self) -> Optional[QAbstractSeries]:
     """
-    Calls Qt's 'QAbstractSeries *QLegendMarker::series()'.
+    Qt's 'QAbstractSeries *QLegendMarker::series()', an abstract method: a
+    class built on QLegendMarker writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlegendmarker.html#series
 
@@ -555,10 +559,6 @@ class QLegendMarker(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAbstractSeries *QLegendMarker::series()
-    address = self.uglySide.call('ritual_ZN13QLegendMarker6seriesEv')
-    from . import QAbstractSeries
-    return QAbstractSeries._cuteAt(address)
 
   def clicked(self) -> None:
     """

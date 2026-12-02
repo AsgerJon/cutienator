@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -326,10 +326,14 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
 
   @overload(int)
   @overload(NoneType)
+  @abstract
   def resourceForClient(self, client: Optional[int]) -> Optional[int]:
     """
-    Calls Qt's 'struct ::wl_resource
-    *QtWayland::ServerBuffer::resourceForClient(struct ::wl_client *a0)'.
+    Qt's 'struct ::wl_resource
+    *QtWayland::ServerBuffer::resourceForClient(struct ::wl_client *a0)', an
+    abstract method: a class built on ServerBuffer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtwayland-serverbuffer.html#resourceForClient
@@ -349,13 +353,6 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'struct ::wl_resource *', as a number; None
       when Qt gave back no address.
     """
-    #  struct ::wl_resource
-    #      *QtWayland::ServerBuffer::resourceForClient(struct ::wl_client
-    #      *a0)
-    return self.uglySide.call(
-        'ritual_ZN9QtWayland12ServerBuffer17resourceForClientEP9wl_client',
-        client,
-    )
 
   def bufferInUse(self) -> bool:
     """
@@ -370,9 +367,13 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN9QtWayland12ServerBuffer11bufferInUseEv'
     return self.uglySide.call(ritual)
 
+  @abstract
   def toOpenGlTexture(self) -> Optional[QOpenGLTexture]:
     """
-    Calls Qt's 'QOpenGLTexture *QtWayland::ServerBuffer::toOpenGlTexture()'.
+    Qt's 'QOpenGLTexture *QtWayland::ServerBuffer::toOpenGlTexture()', an
+    abstract method: a class built on ServerBuffer writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtwayland-serverbuffer.html#toOpenGlTexture
@@ -384,12 +385,6 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QOpenGLTexture *QtWayland::ServerBuffer::toOpenGlTexture()
-    address = self.uglySide.call(
-        'ritual_ZN9QtWayland12ServerBuffer15toOpenGlTextureEv',
-    )
-    from ..QtOpenGL import QOpenGLTexture
-    return QOpenGLTexture._cuteAt(address)
 
   def releaseOpenGlTexture(self) -> None:
     """

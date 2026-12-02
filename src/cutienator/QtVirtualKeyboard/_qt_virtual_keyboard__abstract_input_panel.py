@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -232,18 +232,17 @@ class AbstractInputPanel(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def isVisible(self) -> bool:
     """
-    Calls Qt's 'bool QtVirtualKeyboard::AbstractInputPanel::isVisible()
-    const'.
+    Qt's 'bool QtVirtualKeyboard::AbstractInputPanel::isVisible() const', an
+    abstract method: a class built on AbstractInputPanel writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtvirtualkeyboard-abstractinputpanel.html
     """
-    #  bool QtVirtualKeyboard::AbstractInputPanel::isVisible() const
-    return self.uglySide.call(
-        'ritual_ZNK17QtVirtualKeyboard18AbstractInputPanel9isVisibleEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,29 +369,29 @@ class AbstractInputPanel(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def show(self) -> None:
     """
-    Calls Qt's 'void QtVirtualKeyboard::AbstractInputPanel::show()'.
+    Qt's 'void QtVirtualKeyboard::AbstractInputPanel::show()', an abstract
+    method: a class built on AbstractInputPanel writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtvirtualkeyboard-abstractinputpanel.html#show
     """
-    #  void QtVirtualKeyboard::AbstractInputPanel::show()
-    self.uglySide.call(
-        'ritual_ZN17QtVirtualKeyboard18AbstractInputPanel4showEv',
-    )
 
+  @abstract
   def hide(self) -> None:
     """
-    Calls Qt's 'void QtVirtualKeyboard::AbstractInputPanel::hide()'.
+    Qt's 'void QtVirtualKeyboard::AbstractInputPanel::hide()', an abstract
+    method: a class built on AbstractInputPanel writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtvirtualkeyboard-abstractinputpanel.html#hide
     """
-    #  void QtVirtualKeyboard::AbstractInputPanel::hide()
-    self.uglySide.call(
-        'ritual_ZN17QtVirtualKeyboard18AbstractInputPanel4hideEv',
-    )
 
   def createView(self) -> None:
     """

@@ -288,10 +288,13 @@ typedef void (*CuteQAbstract3DSeriesPrivateCall0)(const void *, QAbstractDataPro
 typedef void (*CuteQAbstract3DSeriesPrivateCall1)(const void *, QQuickGraphsItem *, int *);
 typedef void (*CuteQAbstract3DSeriesPrivateCall2)(const void *, QQuickGraphsItem *, int *);
 typedef void (*CuteQAbstract3DSeriesPrivateCall3)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQAbstract3DSeriesPrivateCall4)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQAbstract3DSeriesPrivate : public QAbstract3DSeriesPrivate {
 public:
   using QAbstract3DSeriesPrivate::QAbstract3DSeriesPrivate;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN24QAbstract3DSeriesPrivate12setDataProxyEP18QAbstractDataProxy")) {
@@ -310,6 +313,12 @@ public:
       taken[3] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[4] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -356,6 +365,19 @@ public:
       if (handled) return;
     }
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQAbstract3DSeriesPrivateCall4 call = reinterpret_cast<CuteQAbstract3DSeriesPrivateCall4>(taken[4]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QAbstract3DSeries *QAbstract3DSeriesPrivate::q_func()

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -274,10 +274,13 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
 
   @overload(QLayout, int)
   @overload(NoneType, int)
+  @abstract
   def itemInfo(self, lt: Optional[QLayout], index: int) -> QRect:
     """
-    Calls Qt's 'QRect qdesigner_internal::LayoutHelper::itemInfo(QLayout *lt,
-    int index) const'.
+    Qt's 'QRect qdesigner_internal::LayoutHelper::itemInfo(QLayout *lt, int
+    index) const', an abstract method: a class built on LayoutHelper writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-layouthelper.html#itemInfo
@@ -298,19 +301,12 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect qdesigner_internal::LayoutHelper::itemInfo(QLayout *lt, int
-    #      index) const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal12LayoutHelper8itemInfoEP7QLayouti',
-        self._addressOf(lt), index,
-    )
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
   @overload(QDesignerFormEditorInterface, QWidget, QRect)
   @overload(QDesignerFormEditorInterface, NoneType, QRect)
   @overload(NoneType, QWidget, QRect)
   @overload(NoneType, NoneType, QRect)
+  @abstract
   def canSimplify(
       self,
       core: Optional[QDesignerFormEditorInterface],
@@ -318,9 +314,12 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
       restrictionArea: QRect,
   ) -> bool:
     """
-    Calls Qt's 'bool qdesigner_internal::LayoutHelper::canSimplify(const
+    Qt's 'bool qdesigner_internal::LayoutHelper::canSimplify(const
     QDesignerFormEditorInterface *core, const QWidget
-    *widgetWithManagedLayout, const QRect &restrictionArea) const'.
+    *widgetWithManagedLayout, const QRect &restrictionArea) const', an
+    abstract method: a class built on LayoutHelper writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-layouthelper.html#canSimplify
@@ -339,15 +338,6 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
     restrictionArea : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
-    #  bool qdesigner_internal::LayoutHelper::canSimplify(const
-    #      QDesignerFormEditorInterface *core, const QWidget
-    #      *widgetWithManagedLayout, const QRect &restrictionArea) const
-    return self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal12LayoutHelper11canSimplifyEPK28QDes'
-        'ignerFormEditorInterfacePK7QWidgetRK5QRect',
-        self._addressOf(core), self._addressOf(widgetWithManagedLayout),
-        self._valueOf(restrictionArea),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,6 +394,7 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
   @overload(QLayout, QRect, NoneType)
   @overload(NoneType, QRect, QWidget)
   @overload(NoneType, QRect, NoneType)
+  @abstract
   def insertWidget(
       self,
       lt: Optional[QLayout],
@@ -411,8 +402,10 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
       w: Optional[QWidget],
   ) -> None:
     """
-    Calls Qt's 'void qdesigner_internal::LayoutHelper::insertWidget(QLayout
-    *lt, const QRect &info, QWidget *w)'.
+    Qt's 'void qdesigner_internal::LayoutHelper::insertWidget(QLayout *lt,
+    const QRect &info, QWidget *w)', an abstract method: a class built on
+    LayoutHelper writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-layouthelper.html#insertWidget
@@ -431,26 +424,22 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void qdesigner_internal::LayoutHelper::insertWidget(QLayout *lt, const
-    #      QRect &info, QWidget *w)
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal12LayoutHelper12insertWidgetEP7QLayou'
-        'tRK5QRectP7QWidget',
-        self._addressOf(lt), self._valueOf(info), self._addressOf(w),
-    )
 
   @overload(QLayout, QWidget)
   @overload(QLayout, NoneType)
   @overload(NoneType, QWidget)
   @overload(NoneType, NoneType)
+  @abstract
   def removeWidget(
       self,
       lt: Optional[QLayout],
       widget: Optional[QWidget],
   ) -> None:
     """
-    Calls Qt's 'void qdesigner_internal::LayoutHelper::removeWidget(QLayout
-    *lt, QWidget *widget)'.
+    Qt's 'void qdesigner_internal::LayoutHelper::removeWidget(QLayout *lt,
+    QWidget *widget)', an abstract method: a class built on LayoutHelper
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-layouthelper.html#removeWidget
@@ -466,13 +455,6 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void qdesigner_internal::LayoutHelper::removeWidget(QLayout *lt,
-    #      QWidget *widget)
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal12LayoutHelper12removeWidgetEP7QLayou'
-        'tP7QWidget',
-        self._addressOf(lt), self._addressOf(widget),
-    )
 
   @overload(QLayout, QWidget, QWidget)
   @overload(QLayout, QWidget, NoneType)
@@ -482,6 +464,7 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QWidget, NoneType)
   @overload(NoneType, NoneType, QWidget)
   @overload(NoneType, NoneType, NoneType)
+  @abstract
   def replaceWidget(
       self,
       lt: Optional[QLayout],
@@ -489,8 +472,10 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
       after: Optional[QWidget],
   ) -> None:
     """
-    Calls Qt's 'void qdesigner_internal::LayoutHelper::replaceWidget(QLayout
-    *lt, QWidget *before, QWidget *after)'.
+    Qt's 'void qdesigner_internal::LayoutHelper::replaceWidget(QLayout *lt,
+    QWidget *before, QWidget *after)', an abstract method: a class built on
+    LayoutHelper writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-layouthelper.html#replaceWidget
@@ -510,18 +495,12 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void qdesigner_internal::LayoutHelper::replaceWidget(QLayout *lt,
-    #      QWidget *before, QWidget *after)
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal12LayoutHelper13replaceWidgetEP7QLayo'
-        'utP7QWidgetS4_',
-        self._addressOf(lt), self._addressOf(before), self._addressOf(after),
-    )
 
   @overload(QDesignerFormEditorInterface, QWidget, QRect)
   @overload(QDesignerFormEditorInterface, NoneType, QRect)
   @overload(NoneType, QWidget, QRect)
   @overload(NoneType, NoneType, QRect)
+  @abstract
   def simplify(
       self,
       core: Optional[QDesignerFormEditorInterface],
@@ -529,9 +508,11 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
       restrictionArea: QRect,
   ) -> None:
     """
-    Calls Qt's 'void qdesigner_internal::LayoutHelper::simplify(const
+    Qt's 'void qdesigner_internal::LayoutHelper::simplify(const
     QDesignerFormEditorInterface *core, QWidget *widgetWithManagedLayout,
-    const QRect &restrictionArea)'.
+    const QRect &restrictionArea)', an abstract method: a class built on
+    LayoutHelper writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-layouthelper.html#simplify
@@ -550,29 +531,23 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
     restrictionArea : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
-    #  void qdesigner_internal::LayoutHelper::simplify(const
-    #      QDesignerFormEditorInterface *core, QWidget
-    #      *widgetWithManagedLayout, const QRect &restrictionArea)
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal12LayoutHelper8simplifyEPK28QDesigner'
-        'FormEditorInterfaceP7QWidgetRK5QRect',
-        self._addressOf(core), self._addressOf(widgetWithManagedLayout),
-        self._valueOf(restrictionArea),
-    )
 
   @overload(QDesignerFormEditorInterface, QWidget)
   @overload(QDesignerFormEditorInterface, NoneType)
   @overload(NoneType, QWidget)
   @overload(NoneType, NoneType)
+  @abstract
   def pushState(
       self,
       core: Optional[QDesignerFormEditorInterface],
       widgetWithManagedLayout: Optional[QWidget],
   ) -> None:
     """
-    Calls Qt's 'void qdesigner_internal::LayoutHelper::pushState(const
+    Qt's 'void qdesigner_internal::LayoutHelper::pushState(const
     QDesignerFormEditorInterface *core, const QWidget
-    *widgetWithManagedLayout)'.
+    *widgetWithManagedLayout)', an abstract method: a class built on
+    LayoutHelper writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-layouthelper.html#pushState
@@ -588,27 +563,23 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void qdesigner_internal::LayoutHelper::pushState(const
-    #      QDesignerFormEditorInterface *core, const QWidget
-    #      *widgetWithManagedLayout)
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal12LayoutHelper9pushStateEPK28QDesigne'
-        'rFormEditorInterfacePK7QWidget',
-        self._addressOf(core), self._addressOf(widgetWithManagedLayout),
-    )
 
   @overload(QDesignerFormEditorInterface, QWidget)
   @overload(QDesignerFormEditorInterface, NoneType)
   @overload(NoneType, QWidget)
   @overload(NoneType, NoneType)
+  @abstract
   def popState(
       self,
       core: Optional[QDesignerFormEditorInterface],
       widgetWithManagedLayout: Optional[QWidget],
   ) -> None:
     """
-    Calls Qt's 'void qdesigner_internal::LayoutHelper::popState(const
-    QDesignerFormEditorInterface *core, QWidget *widgetWithManagedLayout)'.
+    Qt's 'void qdesigner_internal::LayoutHelper::popState(const
+    QDesignerFormEditorInterface *core, QWidget *widgetWithManagedLayout)',
+    an abstract method: a class built on LayoutHelper writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-layouthelper.html#popState
@@ -624,14 +595,6 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void qdesigner_internal::LayoutHelper::popState(const
-    #      QDesignerFormEditorInterface *core, QWidget
-    #      *widgetWithManagedLayout)
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal12LayoutHelper8popStateEPK28QDesigner'
-        'FormEditorInterfaceP7QWidget',
-        self._addressOf(core), self._addressOf(widgetWithManagedLayout),
-    )
 
   @staticmethod
   def createLayoutHelper(*__, **_) -> Never:

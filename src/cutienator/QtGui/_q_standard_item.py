@@ -133,19 +133,6 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QStandardItem'
 
-  #  The functions Qt calls itself that QStandardItem is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'read': (
-          'void QStandardItem::read(QDataStream &)',
-      ),
-      'write': (
-          'void QStandardItem::write(QDataStream &) const',
-      ),
-  }
-
   #  The functions Qt calls itself that QStandardItem is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
@@ -182,6 +169,20 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
           ('_ZNK13QStandardItem4typeEv',
            ('int', 'number', ''),
            ()),
+      ),
+      'read': (
+          ('_ZN13QStandardItem4readER11QDataStream',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QDataStream'),
+           )),
+      ),
+      'write': (
+          ('_ZNK13QStandardItem5writeER11QDataStream',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QDataStream'),
+           )),
       ),
   }
 
@@ -1863,9 +1864,10 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QStandardItem::read(QDataStream &in)
-    self.uglySide.call(
-        'ritual_ZN13QStandardItem4readER11QDataStream', self._addressOf(in_),
-    )
+    ritual = 'ritual_ZN13QStandardItem4readER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN13QStandardItem4readER11QDataStream'
+    self.uglySide.call(ritual, self._addressOf(in_))
 
   @overload(QDataStream)
   def write(self, out: QDataStream) -> None:
@@ -1882,10 +1884,10 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QStandardItem::write(QDataStream &out) const
-    self.uglySide.call(
-        'ritual_ZNK13QStandardItem5writeER11QDataStream',
-        self._addressOf(out),
-    )
+    ritual = 'ritual_ZNK13QStandardItem5writeER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK13QStandardItem5writeER11QDataStream'
+    self.uglySide.call(ritual, self._addressOf(out))
 
   def emitDataChanged(self) -> None:
     """

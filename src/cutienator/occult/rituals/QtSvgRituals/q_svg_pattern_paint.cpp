@@ -13,14 +13,19 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef int (*CuteQSvgPatternPaintCall0)(const void *, int *);
+typedef const QBrush * (*CuteQSvgPatternPaintCall1)(const void *, QPainter *, const QSvgNode *, QSvgExtraStates *, int *);
 class CuteQSvgPatternPaint : public QSvgPatternPaint {
 public:
   using QSvgPatternPaint::QSvgPatternPaint;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK15QSvgPaintServer4typeEv")) {
       taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN15QSvgPaintServer5brushEP8QPainterPK8QSvgNodeR15QSvgExtraStates")) {
+      taken[1] = call;
       return true;
     }
     return false;
@@ -35,6 +40,21 @@ public:
       if (handled) return static_cast<QSvgPaintServer::Type>(given);
     }
     return QSvgPatternPaint::type();
+  }
+
+  //  QBrush QSvgPatternPaint::brush(QPainter *a0, const QSvgNode *a1,
+  //      QSvgExtraStates &a2)
+  QBrush brush(
+      QPainter *a0,
+      const QSvgNode *a1,
+      QSvgExtraStates &a2) override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQSvgPatternPaintCall1 call = reinterpret_cast<CuteQSvgPatternPaintCall1>(taken[1]);
+      const QBrush * given = call(this, a0, a1, &a2, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgPatternPaint::brush(a0, a1, a2);
   }
 };
 
@@ -127,4 +147,19 @@ void ritual_set_16QSvgPatternPaint13m_parentBound(
     QSvgPatternPaint *self,
     const QRectF *value) {
   self->m_parentBound = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QBrush QSvgPatternPaint::brush(QPainter *a0, const QSvgNode *a1,
+//      QSvgExtraStates &a2)
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_own_ZN16QSvgPatternPaint5brushEP8QPainterPK8QSvgNodeR15QSvgExtraStates(
+    QSvgPatternPaint *self,
+    QPainter *a0,
+    const QSvgNode *a1,
+    QSvgExtraStates *a2) {
+  return new QBrush(self->QSvgPatternPaint::brush(a0, a1, *a2));
 }

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -267,10 +267,14 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     return QList[QWidget]._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def itemInfo(self, index: int) -> QRect:
     """
-    Calls Qt's 'QRect QDesignerLayoutDecorationExtension::itemInfo(int index)
-    const'.
+    Qt's 'QRect QDesignerLayoutDecorationExtension::itemInfo(int index)
+    const', an abstract method: a class built on
+    QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#itemInfo
@@ -287,21 +291,17 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect QDesignerLayoutDecorationExtension::itemInfo(int index) const
-    address = self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZNK34QDesignerLayoutDecorationExtension8itemInfoEi',
-        index,
-    )
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def indexOf(self, widget: Optional[QWidget]) -> int:
     """
-    Calls Qt's 'int QDesignerLayoutDecorationExtension::indexOf(QWidget
-    *widget) const'.
+    Qt's 'int QDesignerLayoutDecorationExtension::indexOf(QWidget *widget)
+    const', an abstract method: a class built on
+    QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#indexOf
@@ -313,18 +313,16 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  int QDesignerLayoutDecorationExtension::indexOf(QWidget *widget) const
-    return self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZNK34QDesignerLayoutDecorationExtension7indexOfEP7QWidget',
-        self._addressOf(widget),
-    )
 
   @overload(QLayoutItem)
+  @abstract
   def indexOf(self, item: Optional[QLayoutItem]) -> int:
     """
-    Calls Qt's 'int QDesignerLayoutDecorationExtension::indexOf(QLayoutItem
-    *item) const'.
+    Qt's 'int QDesignerLayoutDecorationExtension::indexOf(QLayoutItem *item)
+    const', an abstract method: a class built on
+    QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#indexOf
@@ -336,19 +334,15 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  int QDesignerLayoutDecorationExtension::indexOf(QLayoutItem *item)
-    #      const
-    return self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZNK34QDesignerLayoutDecorationExtension7indexOfEP11QLayoutI'
-        'tem',
-        self._addressOf(item, 'QLayoutItem'),
-    )
 
+  @abstract
   def currentInsertMode(self) -> InsertMode:
     """
-    Calls Qt's 'InsertMode
-    QDesignerLayoutDecorationExtension::currentInsertMode() const'.
+    Qt's 'InsertMode QDesignerLayoutDecorationExtension::currentInsertMode()
+    const', an abstract method: a class built on
+    QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
@@ -361,33 +355,28 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'InsertMode(number)'
       gives.
     """
-    #  InsertMode QDesignerLayoutDecorationExtension::currentInsertMode()
-    #      const
-    return QDesignerLayoutDecorationExtension.InsertMode(self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZNK34QDesignerLayoutDecorationExtension17currentInsertModeE'
-        'v',
-    ))
 
+  @abstract
   def currentIndex(self) -> int:
     """
-    Calls Qt's 'int QDesignerLayoutDecorationExtension::currentIndex()
-    const'.
+    Qt's 'int QDesignerLayoutDecorationExtension::currentIndex() const', an
+    abstract method: a class built on QDesignerLayoutDecorationExtension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
     """
-    #  int QDesignerLayoutDecorationExtension::currentIndex() const
-    return self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZNK34QDesignerLayoutDecorationExtension12currentIndexEv',
-    )
 
   @overload(QPoint)
+  @abstract
   def findItemAt(self, pos: QPoint) -> int:
     """
-    Calls Qt's 'int QDesignerLayoutDecorationExtension::findItemAt(const
-    QPoint &pos) const'.
+    Qt's 'int QDesignerLayoutDecorationExtension::findItemAt(const QPoint
+    &pos) const', an abstract method: a class built on
+    QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#findItemAt
@@ -399,20 +388,16 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
-    #  int QDesignerLayoutDecorationExtension::findItemAt(const QPoint &pos)
-    #      const
-    return self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZNK34QDesignerLayoutDecorationExtension10findItemAtERK6QPoi'
-        'nt',
-        self._valueOf(pos),
-    )
 
   @overload(int, int)
+  @abstract
   def findItemAt(self, row: int, column: int) -> int:
     """
-    Calls Qt's 'int QDesignerLayoutDecorationExtension::findItemAt(int row,
-    int column) const'.
+    Qt's 'int QDesignerLayoutDecorationExtension::findItemAt(int row, int
+    column) const', an abstract method: a class built on
+    QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#findItemAt
@@ -426,13 +411,6 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     column : int
       Passed on as it is.
     """
-    #  int QDesignerLayoutDecorationExtension::findItemAt(int row, int
-    #      column) const
-    return self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZNK34QDesignerLayoutDecorationExtension10findItemAtEii',
-        row, column,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -487,10 +465,14 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def removeWidget(self, widget: Optional[QWidget]) -> None:
     """
-    Calls Qt's 'void QDesignerLayoutDecorationExtension::removeWidget(QWidget
-    *widget)'.
+    Qt's 'void QDesignerLayoutDecorationExtension::removeWidget(QWidget
+    *widget)', an abstract method: a class built on
+    QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
@@ -502,18 +484,15 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerLayoutDecorationExtension::removeWidget(QWidget *widget)
-    self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZN34QDesignerLayoutDecorationExtension12removeWidgetEP7QWid'
-        'get',
-        self._addressOf(widget),
-    )
 
   @overload(int)
+  @abstract
   def insertRow(self, row: int) -> None:
     """
-    Calls Qt's 'void QDesignerLayoutDecorationExtension::insertRow(int row)'.
+    Qt's 'void QDesignerLayoutDecorationExtension::insertRow(int row)', an
+    abstract method: a class built on QDesignerLayoutDecorationExtension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#insertRow
@@ -524,18 +503,15 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     row : int
       Passed on as it is.
     """
-    #  void QDesignerLayoutDecorationExtension::insertRow(int row)
-    self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZN34QDesignerLayoutDecorationExtension9insertRowEi',
-        row,
-    )
 
   @overload(int)
+  @abstract
   def insertColumn(self, column: int) -> None:
     """
-    Calls Qt's 'void QDesignerLayoutDecorationExtension::insertColumn(int
-    column)'.
+    Qt's 'void QDesignerLayoutDecorationExtension::insertColumn(int column)',
+    an abstract method: a class built on QDesignerLayoutDecorationExtension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
@@ -546,32 +522,28 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     column : int
       Passed on as it is.
     """
-    #  void QDesignerLayoutDecorationExtension::insertColumn(int column)
-    self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZN34QDesignerLayoutDecorationExtension12insertColumnEi',
-        column,
-    )
 
+  @abstract
   def simplify(self) -> None:
     """
-    Calls Qt's 'void QDesignerLayoutDecorationExtension::simplify()'.
+    Qt's 'void QDesignerLayoutDecorationExtension::simplify()', an abstract
+    method: a class built on QDesignerLayoutDecorationExtension writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#simplify
     """
-    #  void QDesignerLayoutDecorationExtension::simplify()
-    self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZN34QDesignerLayoutDecorationExtension8simplifyEv',
-    )
 
   @overload(QPoint, int)
+  @abstract
   def adjustIndicator(self, pos: QPoint, index: int) -> None:
     """
-    Calls Qt's 'void
-    QDesignerLayoutDecorationExtension::adjustIndicator(const QPoint &pos,
-    int index)'.
+    Qt's 'void QDesignerLayoutDecorationExtension::adjustIndicator(const
+    QPoint &pos, int index)', an abstract method: a class built on
+    QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
@@ -586,14 +558,6 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QDesignerLayoutDecorationExtension::adjustIndicator(const QPoint
-    #      &pos, int index)
-    self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZN34QDesignerLayoutDecorationExtension15adjustIndicatorERK6'
-        'QPointi',
-        self._valueOf(pos), index,
-    )
 
   @staticmethod
   def currentCell(*__, **_) -> Never:

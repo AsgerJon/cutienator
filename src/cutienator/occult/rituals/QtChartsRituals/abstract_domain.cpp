@@ -23,34 +23,35 @@ typedef void (*CuteAbstractDomainCall2)(const void *, qreal, qreal, qreal, qreal
 typedef void (*CuteAbstractDomainCall3)(const void *, const QRectF *, int *);
 typedef void (*CuteAbstractDomainCall4)(const void *, const QRectF *, int *);
 typedef void (*CuteAbstractDomainCall5)(const void *, qreal, qreal, int *);
-typedef const QPointF * (*CuteAbstractDomainCall6)(const void *, const QPointF *, int *);
-typedef bool (*CuteAbstractDomainCall7)(const void *, QAbstractAxis *, int *);
+typedef const QPointF * (*CuteAbstractDomainCall6)(const void *, const QPointF *, bool *, int *);
+typedef const QPointF * (*CuteAbstractDomainCall7)(const void *, const QPointF *, int *);
 typedef bool (*CuteAbstractDomainCall8)(const void *, QAbstractAxis *, int *);
+typedef bool (*CuteAbstractDomainCall9)(const void *, QAbstractAxis *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteAbstractDomainCall9)(const void *, QEvent *, int *);
+typedef bool (*CuteAbstractDomainCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteAbstractDomainCall10)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteAbstractDomainCall11)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteAbstractDomainCall11)(const void *, QTimerEvent *, int *);
+typedef void (*CuteAbstractDomainCall12)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteAbstractDomainCall12)(const void *, QChildEvent *, int *);
+typedef void (*CuteAbstractDomainCall13)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteAbstractDomainCall13)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteAbstractDomainCall14)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteAbstractDomainCall14)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteAbstractDomainCall15)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteAbstractDomainCall16)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteAbstractDomain : public AbstractDomain {
 public:
   using AbstractDomain::AbstractDomain;
-  void *taken[16] = {};
+  void *taken[17] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN14AbstractDomain7setSizeERK6QSizeF")) {
@@ -77,57 +78,61 @@ public:
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK14AbstractDomain20calculateDomainPointERK7QPointF")) {
+    if (!std::strcmp(key, "_ZNK14AbstractDomain22calculateGeometryPointERK7QPointFRb")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14AbstractDomain10attachAxisEP13QAbstractAxis")) {
+    if (!std::strcmp(key, "_ZNK14AbstractDomain20calculateDomainPointERK7QPointF")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14AbstractDomain10detachAxisEP13QAbstractAxis")) {
+    if (!std::strcmp(key, "_ZN14AbstractDomain10attachAxisEP13QAbstractAxis")) {
       taken[8] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN14AbstractDomain10detachAxisEP13QAbstractAxis")) {
+      taken[9] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[9] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[15] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -153,7 +158,7 @@ public:
       int given = call(this, &handled);
       if (handled) return static_cast<AbstractDomain::DomainType>(given);
     }
-    return {};
+    return AbstractDomain::DomainType();
   }
 
   //  void AbstractDomain::setRange(qreal minX, qreal maxX, qreal minY,
@@ -197,23 +202,37 @@ public:
     }
   }
 
-  //  QPointF AbstractDomain::calculateDomainPoint(const QPointF &point)
-  //      const
-  QPointF calculateDomainPoint(const QPointF &point) const override {
+  //  QPointF AbstractDomain::calculateGeometryPoint(const QPointF &point,
+  //      bool &ok) const
+  QPointF calculateGeometryPoint(
+      const QPointF &point,
+      bool &ok) const override {
     if (taken[6]) {
       int handled = 0;
       CuteAbstractDomainCall6 call = reinterpret_cast<CuteAbstractDomainCall6>(taken[6]);
+      const QPointF * given = call(this, &point, &ok, &handled);
+      if (handled && given) return *given;
+    }
+    return QPointF();
+  }
+
+  //  QPointF AbstractDomain::calculateDomainPoint(const QPointF &point)
+  //      const
+  QPointF calculateDomainPoint(const QPointF &point) const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteAbstractDomainCall7 call = reinterpret_cast<CuteAbstractDomainCall7>(taken[7]);
       const QPointF * given = call(this, &point, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QPointF();
   }
 
   //  bool AbstractDomain::attachAxis(QAbstractAxis *axis)
   bool attachAxis(QAbstractAxis *axis) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteAbstractDomainCall7 call = reinterpret_cast<CuteAbstractDomainCall7>(taken[7]);
+      CuteAbstractDomainCall8 call = reinterpret_cast<CuteAbstractDomainCall8>(taken[8]);
       bool given = call(this, axis, &handled);
       if (handled) return given;
     }
@@ -222,9 +241,9 @@ public:
 
   //  bool AbstractDomain::detachAxis(QAbstractAxis *axis)
   bool detachAxis(QAbstractAxis *axis) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteAbstractDomainCall8 call = reinterpret_cast<CuteAbstractDomainCall8>(taken[8]);
+      CuteAbstractDomainCall9 call = reinterpret_cast<CuteAbstractDomainCall9>(taken[9]);
       bool given = call(this, axis, &handled);
       if (handled) return given;
     }
@@ -234,9 +253,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteAbstractDomainCall9 call = reinterpret_cast<CuteAbstractDomainCall9>(taken[9]);
+      CuteAbstractDomainCall10 call = reinterpret_cast<CuteAbstractDomainCall10>(taken[10]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -247,9 +266,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteAbstractDomainCall10 call = reinterpret_cast<CuteAbstractDomainCall10>(taken[10]);
+      CuteAbstractDomainCall11 call = reinterpret_cast<CuteAbstractDomainCall11>(taken[11]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -260,9 +279,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteAbstractDomainCall11 call = reinterpret_cast<CuteAbstractDomainCall11>(taken[11]);
+      CuteAbstractDomainCall12 call = reinterpret_cast<CuteAbstractDomainCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -273,9 +292,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteAbstractDomainCall12 call = reinterpret_cast<CuteAbstractDomainCall12>(taken[12]);
+      CuteAbstractDomainCall13 call = reinterpret_cast<CuteAbstractDomainCall13>(taken[13]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -286,9 +305,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteAbstractDomainCall13 call = reinterpret_cast<CuteAbstractDomainCall13>(taken[13]);
+      CuteAbstractDomainCall14 call = reinterpret_cast<CuteAbstractDomainCall14>(taken[14]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -299,9 +318,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteAbstractDomainCall14 call = reinterpret_cast<CuteAbstractDomainCall14>(taken[14]);
+      CuteAbstractDomainCall15 call = reinterpret_cast<CuteAbstractDomainCall15>(taken[15]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -312,9 +331,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteAbstractDomainCall15 call = reinterpret_cast<CuteAbstractDomainCall15>(taken[15]);
+      CuteAbstractDomainCall16 call = reinterpret_cast<CuteAbstractDomainCall16>(taken[16]);
       call(this, &signal, &handled);
       if (handled) return;
     }

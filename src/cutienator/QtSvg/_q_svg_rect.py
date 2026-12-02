@@ -229,10 +229,15 @@ class QSvgRect(QSvgNode):
     """
     #  QRectF QSvgRect::internalFastBounds(QPainter *p, QSvgExtraStates
     #      &states) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK8QSvgRect18internalFastBoundsEP8QPainterR15QSvgExtraStat'
-        'es',
-        self._addressOf(p), self._addressOf(states),
+        'es')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8QSvgRect18internalFastBoundsEP8QPainterR15QSvgExt'
+          'raStates')
+    address = self.uglySide.call(
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -269,9 +274,14 @@ class QSvgRect(QSvgNode):
     """
     #  QRectF QSvgRect::internalBounds(QPainter *p, QSvgExtraStates &states)
     #      const
+    ritual = (
+        'ritual_ZNK8QSvgRect14internalBoundsEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8QSvgRect14internalBoundsEP8QPainterR15QSvgExtraSt'
+          'ates')
     address = self.uglySide.call(
-        'ritual_ZNK8QSvgRect14internalBoundsEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -353,10 +363,15 @@ class QSvgRect(QSvgNode):
     """
     #  QRectF QSvgRect::decoratedInternalBounds(QPainter *p, QSvgExtraStates
     #      &states) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK8QSvgRect23decoratedInternalBoundsEP8QPainterR15QSvgExtr'
-        'aStates',
-        self._addressOf(p), self._addressOf(states),
+        'aStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8QSvgRect23decoratedInternalBoundsEP8QPainterR15QS'
+          'vgExtraStates')
+    address = self.uglySide.call(
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -533,7 +548,8 @@ class QSvgRect(QSvgNode):
       change: the change is seen in the object.
     """
     #  void QSvgRect::drawCommand(QPainter *p, QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN8QSvgRect11drawCommandEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = 'ritual_ZN8QSvgRect11drawCommandEP8QPainterR15QSvgExtraStates'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN8QSvgRect11drawCommandEP8QPainterR15QSvgExtraStates')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))

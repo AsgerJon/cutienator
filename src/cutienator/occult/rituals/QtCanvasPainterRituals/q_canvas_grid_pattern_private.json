@@ -86,6 +86,9 @@
     "ritual_get_25QCanvasGridPatternPrivate7changed": ["bool", "address"],
     "ritual_set_25QCanvasGridPatternPrivate7changed": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZNK25QCanvasGridPatternPrivate6equalsERK19QCanvasBrushPrivate": [
+      "bool", "address", "address"
     ]
   }
 }

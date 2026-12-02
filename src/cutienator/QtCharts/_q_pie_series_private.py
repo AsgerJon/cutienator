@@ -681,10 +681,15 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
     """
     #  void QPieSeriesPrivate::initializeAnimations(QChart::AnimationOptions
     #      options, int duration, QEasingCurve &curve)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN17QPieSeriesPrivate20initializeAnimationsE6QFlagsIN6QChar'
-        't15AnimationOptionEEiR12QEasingCurve',
-        options.value, duration, self._addressOf(curve),
+        't15AnimationOptionEEiR12QEasingCurve')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QPieSeriesPrivate20initializeAnimationsE6QFlagsIN'
+          '6QChart15AnimationOptionEEiR12QEasingCurve')
+    self.uglySide.call(
+        ritual, options.value, duration, self._addressOf(curve),
     )
 
   @overload(int, ChartTheme)

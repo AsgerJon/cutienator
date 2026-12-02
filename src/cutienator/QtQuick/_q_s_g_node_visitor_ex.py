@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -281,9 +281,13 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
 
   @overload(QSGTransformNode)
   @overload(NoneType)
+  @abstract
   def visit(self, node: Optional[QSGTransformNode]) -> bool:
     """
-    Calls Qt's 'bool QSGNodeVisitorEx::visit(QSGTransformNode *a0)'.
+    Qt's 'bool QSGNodeVisitorEx::visit(QSGTransformNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#visit
 
@@ -294,16 +298,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QSGNodeVisitorEx::visit(QSGTransformNode *a0)
-    return self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx5visitEP16QSGTransformNode',
-        self._addressOf(node, 'QSGTransformNode'),
-    )
 
   @overload(QSGClipNode)
+  @abstract
   def visit(self, node: Optional[QSGClipNode]) -> bool:
     """
-    Calls Qt's 'bool QSGNodeVisitorEx::visit(QSGClipNode *a0)'.
+    Qt's 'bool QSGNodeVisitorEx::visit(QSGClipNode *a0)', an abstract method:
+    a class built on QSGNodeVisitorEx writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#visit
 
@@ -314,16 +317,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QSGNodeVisitorEx::visit(QSGClipNode *a0)
-    return self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx5visitEP11QSGClipNode',
-        self._addressOf(node),
-    )
 
   @overload(QSGInternalImageNode)
+  @abstract
   def visit(self, node: Optional[QSGInternalImageNode]) -> bool:
     """
-    Calls Qt's 'bool QSGNodeVisitorEx::visit(QSGInternalImageNode *a0)'.
+    Qt's 'bool QSGNodeVisitorEx::visit(QSGInternalImageNode *a0)', an
+    abstract method: a class built on QSGNodeVisitorEx writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#visit
 
@@ -334,16 +336,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QSGNodeVisitorEx::visit(QSGInternalImageNode *a0)
-    return self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx5visitEP20QSGInternalImageNode',
-        self._addressOf(node),
-    )
 
   @overload(QSGPainterNode)
+  @abstract
   def visit(self, node: Optional[QSGPainterNode]) -> bool:
     """
-    Calls Qt's 'bool QSGNodeVisitorEx::visit(QSGPainterNode *a0)'.
+    Qt's 'bool QSGNodeVisitorEx::visit(QSGPainterNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#visit
 
@@ -354,16 +355,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QSGNodeVisitorEx::visit(QSGPainterNode *a0)
-    return self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx5visitEP14QSGPainterNode',
-        self._addressOf(node),
-    )
 
   @overload(QSGInternalRectangleNode)
+  @abstract
   def visit(self, node: Optional[QSGInternalRectangleNode]) -> bool:
     """
-    Calls Qt's 'bool QSGNodeVisitorEx::visit(QSGInternalRectangleNode *a0)'.
+    Qt's 'bool QSGNodeVisitorEx::visit(QSGInternalRectangleNode *a0)', an
+    abstract method: a class built on QSGNodeVisitorEx writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#visit
 
@@ -374,16 +374,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QSGNodeVisitorEx::visit(QSGInternalRectangleNode *a0)
-    return self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx5visitEP24QSGInternalRectangleNode',
-        self._addressOf(node),
-    )
 
   @overload(QSGGlyphNode)
+  @abstract
   def visit(self, node: Optional[QSGGlyphNode]) -> bool:
     """
-    Calls Qt's 'bool QSGNodeVisitorEx::visit(QSGGlyphNode *a0)'.
+    Qt's 'bool QSGNodeVisitorEx::visit(QSGGlyphNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#visit
 
@@ -394,16 +393,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QSGNodeVisitorEx::visit(QSGGlyphNode *a0)
-    return self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx5visitEP12QSGGlyphNode',
-        self._addressOf(node),
-    )
 
   @overload(QSGSpriteNode)
+  @abstract
   def visit(self, node: Optional[QSGSpriteNode]) -> bool:
     """
-    Calls Qt's 'bool QSGNodeVisitorEx::visit(QSGSpriteNode *a0)'.
+    Qt's 'bool QSGNodeVisitorEx::visit(QSGSpriteNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#visit
 
@@ -414,16 +412,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QSGNodeVisitorEx::visit(QSGSpriteNode *a0)
-    return self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx5visitEP13QSGSpriteNode',
-        self._addressOf(node),
-    )
 
   @overload(QSGGeometryNode)
+  @abstract
   def visit(self, node: Optional[QSGGeometryNode]) -> bool:
     """
-    Calls Qt's 'bool QSGNodeVisitorEx::visit(QSGGeometryNode *a0)'.
+    Qt's 'bool QSGNodeVisitorEx::visit(QSGGeometryNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#visit
 
@@ -434,16 +431,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QSGNodeVisitorEx::visit(QSGGeometryNode *a0)
-    return self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx5visitEP15QSGGeometryNode',
-        self._addressOf(node, 'QSGGeometryNode'),
-    )
 
   @overload(QSGOpacityNode)
+  @abstract
   def visit(self, node: Optional[QSGOpacityNode]) -> bool:
     """
-    Calls Qt's 'bool QSGNodeVisitorEx::visit(QSGOpacityNode *a0)'.
+    Qt's 'bool QSGNodeVisitorEx::visit(QSGOpacityNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#visit
 
@@ -454,16 +450,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QSGNodeVisitorEx::visit(QSGOpacityNode *a0)
-    return self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx5visitEP14QSGOpacityNode',
-        self._addressOf(node),
-    )
 
   @overload(QSGRootNode)
+  @abstract
   def visit(self, node: Optional[QSGRootNode]) -> bool:
     """
-    Calls Qt's 'bool QSGNodeVisitorEx::visit(QSGRootNode *a0)'.
+    Qt's 'bool QSGNodeVisitorEx::visit(QSGRootNode *a0)', an abstract method:
+    a class built on QSGNodeVisitorEx writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#visit
 
@@ -474,16 +469,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QSGNodeVisitorEx::visit(QSGRootNode *a0)
-    return self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx5visitEP11QSGRootNode',
-        self._addressOf(node, 'QSGRootNode'),
-    )
 
   @overload(QSGRenderNode)
+  @abstract
   def visit(self, node: Optional[QSGRenderNode]) -> bool:
     """
-    Calls Qt's 'bool QSGNodeVisitorEx::visit(QSGRenderNode *a0)'.
+    Qt's 'bool QSGNodeVisitorEx::visit(QSGRenderNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#visit
 
@@ -494,17 +488,16 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QSGNodeVisitorEx::visit(QSGRenderNode *a0)
-    return self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx5visitEP13QSGRenderNode',
-        self._addressOf(node),
-    )
 
   @overload(QSGTransformNode)
   @overload(NoneType)
+  @abstract
   def endVisit(self, a0: Optional[QSGTransformNode]) -> None:
     """
-    Calls Qt's 'void QSGNodeVisitorEx::endVisit(QSGTransformNode *a0)'.
+    Qt's 'void QSGNodeVisitorEx::endVisit(QSGTransformNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#endVisit
 
@@ -515,16 +508,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGNodeVisitorEx::endVisit(QSGTransformNode *a0)
-    self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx8endVisitEP16QSGTransformNode',
-        self._addressOf(a0, 'QSGTransformNode'),
-    )
 
   @overload(QSGClipNode)
+  @abstract
   def endVisit(self, a0: Optional[QSGClipNode]) -> None:
     """
-    Calls Qt's 'void QSGNodeVisitorEx::endVisit(QSGClipNode *a0)'.
+    Qt's 'void QSGNodeVisitorEx::endVisit(QSGClipNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#endVisit
 
@@ -535,16 +527,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGNodeVisitorEx::endVisit(QSGClipNode *a0)
-    self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx8endVisitEP11QSGClipNode',
-        self._addressOf(a0),
-    )
 
   @overload(QSGInternalImageNode)
+  @abstract
   def endVisit(self, a0: Optional[QSGInternalImageNode]) -> None:
     """
-    Calls Qt's 'void QSGNodeVisitorEx::endVisit(QSGInternalImageNode *a0)'.
+    Qt's 'void QSGNodeVisitorEx::endVisit(QSGInternalImageNode *a0)', an
+    abstract method: a class built on QSGNodeVisitorEx writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#endVisit
 
@@ -555,16 +546,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGNodeVisitorEx::endVisit(QSGInternalImageNode *a0)
-    self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx8endVisitEP20QSGInternalImageNode',
-        self._addressOf(a0),
-    )
 
   @overload(QSGPainterNode)
+  @abstract
   def endVisit(self, a0: Optional[QSGPainterNode]) -> None:
     """
-    Calls Qt's 'void QSGNodeVisitorEx::endVisit(QSGPainterNode *a0)'.
+    Qt's 'void QSGNodeVisitorEx::endVisit(QSGPainterNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#endVisit
 
@@ -575,17 +565,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGNodeVisitorEx::endVisit(QSGPainterNode *a0)
-    self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx8endVisitEP14QSGPainterNode',
-        self._addressOf(a0),
-    )
 
   @overload(QSGInternalRectangleNode)
+  @abstract
   def endVisit(self, a0: Optional[QSGInternalRectangleNode]) -> None:
     """
-    Calls Qt's 'void QSGNodeVisitorEx::endVisit(QSGInternalRectangleNode
-    *a0)'.
+    Qt's 'void QSGNodeVisitorEx::endVisit(QSGInternalRectangleNode *a0)', an
+    abstract method: a class built on QSGNodeVisitorEx writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#endVisit
 
@@ -596,16 +584,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGNodeVisitorEx::endVisit(QSGInternalRectangleNode *a0)
-    self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx8endVisitEP24QSGInternalRectangleNode',
-        self._addressOf(a0),
-    )
 
   @overload(QSGGlyphNode)
+  @abstract
   def endVisit(self, a0: Optional[QSGGlyphNode]) -> None:
     """
-    Calls Qt's 'void QSGNodeVisitorEx::endVisit(QSGGlyphNode *a0)'.
+    Qt's 'void QSGNodeVisitorEx::endVisit(QSGGlyphNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#endVisit
 
@@ -616,16 +603,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGNodeVisitorEx::endVisit(QSGGlyphNode *a0)
-    self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx8endVisitEP12QSGGlyphNode',
-        self._addressOf(a0),
-    )
 
   @overload(QSGSpriteNode)
+  @abstract
   def endVisit(self, a0: Optional[QSGSpriteNode]) -> None:
     """
-    Calls Qt's 'void QSGNodeVisitorEx::endVisit(QSGSpriteNode *a0)'.
+    Qt's 'void QSGNodeVisitorEx::endVisit(QSGSpriteNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#endVisit
 
@@ -636,16 +622,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGNodeVisitorEx::endVisit(QSGSpriteNode *a0)
-    self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx8endVisitEP13QSGSpriteNode',
-        self._addressOf(a0),
-    )
 
   @overload(QSGGeometryNode)
+  @abstract
   def endVisit(self, a0: Optional[QSGGeometryNode]) -> None:
     """
-    Calls Qt's 'void QSGNodeVisitorEx::endVisit(QSGGeometryNode *a0)'.
+    Qt's 'void QSGNodeVisitorEx::endVisit(QSGGeometryNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#endVisit
 
@@ -656,16 +641,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGNodeVisitorEx::endVisit(QSGGeometryNode *a0)
-    self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx8endVisitEP15QSGGeometryNode',
-        self._addressOf(a0, 'QSGGeometryNode'),
-    )
 
   @overload(QSGOpacityNode)
+  @abstract
   def endVisit(self, a0: Optional[QSGOpacityNode]) -> None:
     """
-    Calls Qt's 'void QSGNodeVisitorEx::endVisit(QSGOpacityNode *a0)'.
+    Qt's 'void QSGNodeVisitorEx::endVisit(QSGOpacityNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#endVisit
 
@@ -676,16 +660,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGNodeVisitorEx::endVisit(QSGOpacityNode *a0)
-    self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx8endVisitEP14QSGOpacityNode',
-        self._addressOf(a0),
-    )
 
   @overload(QSGRootNode)
+  @abstract
   def endVisit(self, a0: Optional[QSGRootNode]) -> None:
     """
-    Calls Qt's 'void QSGNodeVisitorEx::endVisit(QSGRootNode *a0)'.
+    Qt's 'void QSGNodeVisitorEx::endVisit(QSGRootNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#endVisit
 
@@ -696,16 +679,15 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGNodeVisitorEx::endVisit(QSGRootNode *a0)
-    self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx8endVisitEP11QSGRootNode',
-        self._addressOf(a0, 'QSGRootNode'),
-    )
 
   @overload(QSGRenderNode)
+  @abstract
   def endVisit(self, a0: Optional[QSGRenderNode]) -> None:
     """
-    Calls Qt's 'void QSGNodeVisitorEx::endVisit(QSGRenderNode *a0)'.
+    Qt's 'void QSGNodeVisitorEx::endVisit(QSGRenderNode *a0)', an abstract
+    method: a class built on QSGNodeVisitorEx writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitorex.html#endVisit
 
@@ -716,11 +698,6 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGNodeVisitorEx::endVisit(QSGRenderNode *a0)
-    self.uglySide.call(
-        'ritual_ZN16QSGNodeVisitorEx8endVisitEP13QSGRenderNode',
-        self._addressOf(a0),
-    )
 
   @overload(QSGNode)
   @overload(NoneType)

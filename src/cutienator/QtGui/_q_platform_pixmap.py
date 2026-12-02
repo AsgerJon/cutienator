@@ -12,7 +12,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -168,10 +168,6 @@ class QPlatformPixmap(QSharedData):
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'fromImageInPlace': (
-          'void QPlatformPixmap::fromImageInPlace(QImage &, '
-          'Qt::ImageConversionFlags)',
-      ),
       'fromFile': (
           'bool QPlatformPixmap::fromFile(const QString &, const char *, '
           'Qt::ImageConversionFlags)',
@@ -206,6 +202,15 @@ class QPlatformPixmap(QSharedData):
            ('nothing', 'nothing', ''),
            (
                ('address', 'value', 'QtGui:QImage'),
+               ('int', 'flags', 'QtCore:Qt.ImageConversionFlag'),
+           )),
+      ),
+      'fromImageInPlace': (
+          ('_ZN15QPlatformPixmap16fromImageInPlaceER6QImage6QFlagsIN2Qt19Im'
+           'ageConversionFlagEE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QImage'),
                ('int', 'flags', 'QtCore:Qt.ImageConversionFlag'),
            )),
       ),
@@ -437,10 +442,13 @@ class QPlatformPixmap(QSharedData):
     return QPlatformPixmap._cuteAt(address)
 
   @overload(QPaintDevice.PaintDeviceMetric)
+  @abstract
   def metric(self, metric: QPaintDevice.PaintDeviceMetric) -> int:
     """
-    Calls Qt's 'int QPlatformPixmap::metric(QPaintDevice::PaintDeviceMetric
-    metric) const'.
+    Qt's 'int QPlatformPixmap::metric(QPaintDevice::PaintDeviceMetric metric)
+    const', an abstract method: a class built on QPlatformPixmap writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformpixmap.html#metric
 
@@ -450,13 +458,6 @@ class QPlatformPixmap(QSharedData):
     metric : QPaintDevice.PaintDeviceMetric
       Passed on as its number.
     """
-    #  int QPlatformPixmap::metric(QPaintDevice::PaintDeviceMetric metric)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK15QPlatformPixmap6metricEN12QPaintDevice17PaintDeviceMet'
-        'ricE',
-        metric.value,
-    )
 
   def mask(self) -> QBitmap:
     """
@@ -478,17 +479,17 @@ class QPlatformPixmap(QSharedData):
     from . import QBitmap
     return QBitmap._cuteOwning(address)
 
+  @abstract
   def hasAlphaChannel(self) -> bool:
     """
-    Calls Qt's 'bool QPlatformPixmap::hasAlphaChannel() const'.
+    Qt's 'bool QPlatformPixmap::hasAlphaChannel() const', an abstract method:
+    a class built on QPlatformPixmap writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformpixmap.html#hasAlphaChannel
     """
-    #  bool QPlatformPixmap::hasAlphaChannel() const
-    return self.uglySide.call(
-        'ritual_ZNK15QPlatformPixmap15hasAlphaChannelEv',
-    )
 
   @overload(QTransform, Qt.TransformationMode)
   def transformed(
@@ -532,9 +533,13 @@ class QPlatformPixmap(QSharedData):
     return QPixmap._cuteOwning(address)
 
   @overload()
+  @abstract
   def toImage(self) -> QImage:
     """
-    Calls Qt's 'QImage QPlatformPixmap::toImage() const'.
+    Qt's 'QImage QPlatformPixmap::toImage() const', an abstract method: a
+    class built on QPlatformPixmap writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformpixmap.html#toImage
 
@@ -544,10 +549,6 @@ class QPlatformPixmap(QSharedData):
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
     """
-    #  QImage QPlatformPixmap::toImage() const
-    address = self.uglySide.call('ritual_ZNK15QPlatformPixmap7toImageEv')
-    from . import QImage
-    return QImage._cuteOwning(address)
 
   @overload(QRect)
   def toImage(self, rect: QRect) -> QImage:
@@ -576,9 +577,13 @@ class QPlatformPixmap(QSharedData):
     from . import QImage
     return QImage._cuteOwning(address)
 
+  @abstract
   def paintEngine(self) -> Optional[QPaintEngine]:
     """
-    Calls Qt's 'QPaintEngine *QPlatformPixmap::paintEngine() const'.
+    Qt's 'QPaintEngine *QPlatformPixmap::paintEngine() const', an abstract
+    method: a class built on QPlatformPixmap writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformpixmap.html#paintEngine
 
@@ -589,12 +594,6 @@ class QPlatformPixmap(QSharedData):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPaintEngine *QPlatformPixmap::paintEngine() const
-    address = self.uglySide.call(
-        'ritual_ZNK15QPlatformPixmap11paintEngineEv',
-    )
-    from . import QPaintEngine
-    return QPaintEngine._cuteAt(address)
 
   def serialNumber(self) -> int:
     """
@@ -641,17 +640,17 @@ class QPlatformPixmap(QSharedData):
         'ritual_ZNK15QPlatformPixmap7classIdEv',
     ))
 
+  @abstract
   def devicePixelRatio(self) -> float:
     """
-    Calls Qt's 'qreal QPlatformPixmap::devicePixelRatio() const'.
+    Qt's 'qreal QPlatformPixmap::devicePixelRatio() const', an abstract
+    method: a class built on QPlatformPixmap writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformpixmap.html#devicePixelRatio
     """
-    #  qreal QPlatformPixmap::devicePixelRatio() const
-    return self.uglySide.call(
-        'ritual_ZNK15QPlatformPixmap16devicePixelRatioEv',
-    )
 
   def width(self) -> int:
     """
@@ -832,10 +831,13 @@ class QPlatformPixmap(QSharedData):
     self.uglySide.call(ritual, self._valueOf(mask))
 
   @overload(float)
+  @abstract
   def setDevicePixelRatio(self, scaleFactor: float) -> None:
     """
-    Calls Qt's 'void QPlatformPixmap::setDevicePixelRatio(qreal
-    scaleFactor)'.
+    Qt's 'void QPlatformPixmap::setDevicePixelRatio(qreal scaleFactor)', an
+    abstract method: a class built on QPlatformPixmap writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformpixmap.html#setDevicePixelRatio
@@ -846,10 +848,6 @@ class QPlatformPixmap(QSharedData):
     scaleFactor : float
       Passed on as it is.
     """
-    #  void QPlatformPixmap::setDevicePixelRatio(qreal scaleFactor)
-    self.uglySide.call(
-        'ritual_ZN15QPlatformPixmap19setDevicePixelRatioEd', scaleFactor,
-    )
 
   @overload(int)
   def setSerialNumber(self, serNo: int) -> None:
@@ -947,9 +945,13 @@ class QPlatformPixmap(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, int)
+  @abstract
   def resize(self, width: int, height: int) -> None:
     """
-    Calls Qt's 'void QPlatformPixmap::resize(int width, int height)'.
+    Qt's 'void QPlatformPixmap::resize(int width, int height)', an abstract
+    method: a class built on QPlatformPixmap writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformpixmap.html#resize
 
@@ -962,14 +964,15 @@ class QPlatformPixmap(QSharedData):
     height : int
       Passed on as it is.
     """
-    #  void QPlatformPixmap::resize(int width, int height)
-    self.uglySide.call('ritual_ZN15QPlatformPixmap6resizeEii', width, height)
 
   @overload(QImage, Qt.ImageConversionFlags)
+  @abstract
   def fromImage(self, image: QImage, flags: Qt.ImageConversionFlags) -> None:
     """
-    Calls Qt's 'void QPlatformPixmap::fromImage(const QImage &image,
-    Qt::ImageConversionFlags flags)'.
+    Qt's 'void QPlatformPixmap::fromImage(const QImage &image,
+    Qt::ImageConversionFlags flags)', an abstract method: a class built on
+    QPlatformPixmap writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformpixmap.html#fromImage
 
@@ -983,13 +986,6 @@ class QPlatformPixmap(QSharedData):
     flags : Qt.ImageConversionFlags
       Passed on as its number.
     """
-    #  void QPlatformPixmap::fromImage(const QImage &image,
-    #      Qt::ImageConversionFlags flags)
-    self.uglySide.call(
-        'ritual_ZN15QPlatformPixmap9fromImageERK6QImage6QFlagsIN2Qt19ImageC'
-        'onversionFlagEE',
-        self._valueOf(image), flags.value,
-    )
 
   @overload(QImage, Qt.ImageConversionFlags)
   def fromImageInPlace(
@@ -1016,11 +1012,14 @@ class QPlatformPixmap(QSharedData):
     """
     #  void QPlatformPixmap::fromImageInPlace(QImage &image,
     #      Qt::ImageConversionFlags flags)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN15QPlatformPixmap16fromImageInPlaceER6QImage6QFlagsIN2Qt1'
-        '9ImageConversionFlagEE',
-        self._addressOf(image), flags.value,
-    )
+        '9ImageConversionFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QPlatformPixmap16fromImageInPlaceER6QImage6QFlags'
+          'IN2Qt19ImageConversionFlagEE')
+    self.uglySide.call(ritual, self._addressOf(image), flags.value)
 
   @overload(QImageReader, Qt.ImageConversionFlags)
   @overload(NoneType, Qt.ImageConversionFlags)
@@ -1187,9 +1186,13 @@ class QPlatformPixmap(QSharedData):
     return self.uglySide.call(ritual, dx, dy, self._valueOf(rect))
 
   @overload(QColor)
+  @abstract
   def fill(self, color: QColor) -> None:
     """
-    Calls Qt's 'void QPlatformPixmap::fill(const QColor &color)'.
+    Qt's 'void QPlatformPixmap::fill(const QColor &color)', an abstract
+    method: a class built on QPlatformPixmap writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformpixmap.html#fill
 
@@ -1200,10 +1203,6 @@ class QPlatformPixmap(QSharedData):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QPlatformPixmap::fill(const QColor &color)
-    self.uglySide.call(
-        'ritual_ZN15QPlatformPixmap4fillERK6QColor', self._valueOf(color),
-    )
 
   def buffer(self) -> Optional[QImage]:
     """

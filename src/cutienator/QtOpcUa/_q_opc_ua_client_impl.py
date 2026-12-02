@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -387,9 +387,13 @@ class QOpcUaClientImpl(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def backend(self) -> str:
     """
-    Calls Qt's 'QString QOpcUaClientImpl::backend() const'.
+    Qt's 'QString QOpcUaClientImpl::backend() const', an abstract method: a
+    class built on QOpcUaClientImpl writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuaclientimpl.html#backend
 
@@ -399,8 +403,6 @@ class QOpcUaClientImpl(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QOpcUaClientImpl::backend() const
-    return self.uglySide.call('ritual_ZNK16QOpcUaClientImpl7backendEv')
 
   def supportedSecurityPolicies(self) -> QStringList:
     """
@@ -521,10 +523,13 @@ class QOpcUaClientImpl(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QOpcUaEndpointDescription)
+  @abstract
   def connectToEndpoint(self, endpoint: QOpcUaEndpointDescription) -> None:
     """
-    Calls Qt's 'void QOpcUaClientImpl::connectToEndpoint(const
-    QOpcUaEndpointDescription &endpoint)'.
+    Qt's 'void QOpcUaClientImpl::connectToEndpoint(const
+    QOpcUaEndpointDescription &endpoint)', an abstract method: a class built
+    on QOpcUaClientImpl writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaclientimpl.html#connectToEndpoint
@@ -536,30 +541,27 @@ class QOpcUaClientImpl(QObject):
       Passed on as a value: Qt reads the C++ QOpcUaEndpointDescription, which
       stays Python's own.
     """
-    #  void QOpcUaClientImpl::connectToEndpoint(const
-    #      QOpcUaEndpointDescription &endpoint)
-    self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl17connectToEndpointERK25QOpcUaEndpointD'
-        'escription',
-        self._valueOf(endpoint),
-    )
 
+  @abstract
   def disconnectFromEndpoint(self) -> None:
     """
-    Calls Qt's 'void QOpcUaClientImpl::disconnectFromEndpoint()'.
+    Qt's 'void QOpcUaClientImpl::disconnectFromEndpoint()', an abstract
+    method: a class built on QOpcUaClientImpl writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaclientimpl.html#disconnectFromEndpoint
     """
-    #  void QOpcUaClientImpl::disconnectFromEndpoint()
-    self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl22disconnectFromEndpointEv',
-    )
 
   @overload(str)
+  @abstract
   def node(self, nodeId: str) -> Optional[QOpcUaNode]:
     """
-    Calls Qt's 'QOpcUaNode *QOpcUaClientImpl::node(const QString &nodeId)'.
+    Qt's 'QOpcUaNode *QOpcUaClientImpl::node(const QString &nodeId)', an
+    abstract method: a class built on QOpcUaClientImpl writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuaclientimpl.html#node
 
@@ -576,17 +578,15 @@ class QOpcUaClientImpl(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QOpcUaNode *QOpcUaClientImpl::node(const QString &nodeId)
-    address = self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl4nodeERK7QString', nodeId,
-    )
-    from . import QOpcUaNode
-    return QOpcUaNode._cuteAt(address)
 
   @overload(QUrl)
+  @abstract
   def requestEndpoints(self, url: QUrl) -> bool:
     """
-    Calls Qt's 'bool QOpcUaClientImpl::requestEndpoints(const QUrl &url)'.
+    Qt's 'bool QOpcUaClientImpl::requestEndpoints(const QUrl &url)', an
+    abstract method: a class built on QOpcUaClientImpl writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaclientimpl.html#requestEndpoints
@@ -597,11 +597,6 @@ class QOpcUaClientImpl(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
-    #  bool QOpcUaClientImpl::requestEndpoints(const QUrl &url)
-    return self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl16requestEndpointsERK4QUrl',
-        self._valueOf(url),
-    )
 
   @overload(QUrl, QStringList, QStringList)
   def findServers(
@@ -695,14 +690,16 @@ class QOpcUaClientImpl(QObject):
     )
 
   @overload(QOpcUaHistoryReadRawRequest)
+  @abstract
   def readHistoryData(
       self,
       request: QOpcUaHistoryReadRawRequest,
   ) -> Optional[QOpcUaHistoryReadResponse]:
     """
-    Calls Qt's 'QOpcUaHistoryReadResponse
-    *QOpcUaClientImpl::readHistoryData(const QOpcUaHistoryReadRawRequest
-    &request)'.
+    Qt's 'QOpcUaHistoryReadResponse *QOpcUaClientImpl::readHistoryData(const
+    QOpcUaHistoryReadRawRequest &request)', an abstract method: a class built
+    on QOpcUaClientImpl writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaclientimpl.html#readHistoryData
@@ -721,25 +718,19 @@ class QOpcUaClientImpl(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QOpcUaHistoryReadResponse *QOpcUaClientImpl::readHistoryData(const
-    #      QOpcUaHistoryReadRawRequest &request)
-    address = self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl15readHistoryDataERK27QOpcUaHistoryRead'
-        'RawRequest',
-        self._valueOf(request),
-    )
-    from . import QOpcUaHistoryReadResponse
-    return QOpcUaHistoryReadResponse._cuteAt(address)
 
   @overload(QOpcUaHistoryReadEventRequest)
+  @abstract
   def readHistoryEvents(
       self,
       request: QOpcUaHistoryReadEventRequest,
   ) -> Optional[QOpcUaHistoryReadResponse]:
     """
-    Calls Qt's 'QOpcUaHistoryReadResponse
+    Qt's 'QOpcUaHistoryReadResponse
     *QOpcUaClientImpl::readHistoryEvents(const QOpcUaHistoryReadEventRequest
-    &request)'.
+    &request)', an abstract method: a class built on QOpcUaClientImpl writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaclientimpl.html#readHistoryEvents
@@ -758,21 +749,15 @@ class QOpcUaClientImpl(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QOpcUaHistoryReadResponse *QOpcUaClientImpl::readHistoryEvents(const
-    #      QOpcUaHistoryReadEventRequest &request)
-    address = self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl17readHistoryEventsERK29QOpcUaHistoryRe'
-        'adEventRequest',
-        self._valueOf(request),
-    )
-    from . import QOpcUaHistoryReadResponse
-    return QOpcUaHistoryReadResponse._cuteAt(address)
 
   @overload(QOpcUaAddNodeItem)
+  @abstract
   def addNode(self, nodeToAdd: QOpcUaAddNodeItem) -> bool:
     """
-    Calls Qt's 'bool QOpcUaClientImpl::addNode(const QOpcUaAddNodeItem
-    &nodeToAdd)'.
+    Qt's 'bool QOpcUaClientImpl::addNode(const QOpcUaAddNodeItem
+    &nodeToAdd)', an abstract method: a class built on QOpcUaClientImpl
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuaclientimpl.html#addNode
 
@@ -783,17 +768,15 @@ class QOpcUaClientImpl(QObject):
       Passed on as a value: Qt reads the C++ QOpcUaAddNodeItem, which stays
       Python's own.
     """
-    #  bool QOpcUaClientImpl::addNode(const QOpcUaAddNodeItem &nodeToAdd)
-    return self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl7addNodeERK17QOpcUaAddNodeItem',
-        self._valueOf(nodeToAdd),
-    )
 
   @overload(str, bool)
+  @abstract
   def deleteNode(self, nodeId: str, deleteTargetReferences: bool) -> bool:
     """
-    Calls Qt's 'bool QOpcUaClientImpl::deleteNode(const QString &nodeId, bool
-    deleteTargetReferences)'.
+    Qt's 'bool QOpcUaClientImpl::deleteNode(const QString &nodeId, bool
+    deleteTargetReferences)', an abstract method: a class built on
+    QOpcUaClientImpl writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuaclientimpl.html#deleteNode
 
@@ -806,18 +789,15 @@ class QOpcUaClientImpl(QObject):
     deleteTargetReferences : bool
       Passed on as it is.
     """
-    #  bool QOpcUaClientImpl::deleteNode(const QString &nodeId, bool
-    #      deleteTargetReferences)
-    return self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl10deleteNodeERK7QStringb',
-        nodeId, deleteTargetReferences,
-    )
 
   @overload(QOpcUaAddReferenceItem)
+  @abstract
   def addReference(self, referenceToAdd: QOpcUaAddReferenceItem) -> bool:
     """
-    Calls Qt's 'bool QOpcUaClientImpl::addReference(const
-    QOpcUaAddReferenceItem &referenceToAdd)'.
+    Qt's 'bool QOpcUaClientImpl::addReference(const QOpcUaAddReferenceItem
+    &referenceToAdd)', an abstract method: a class built on QOpcUaClientImpl
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuaclientimpl.html#addReference
 
@@ -828,22 +808,19 @@ class QOpcUaClientImpl(QObject):
       Passed on as a value: Qt reads the C++ QOpcUaAddReferenceItem, which
       stays Python's own.
     """
-    #  bool QOpcUaClientImpl::addReference(const QOpcUaAddReferenceItem
-    #      &referenceToAdd)
-    return self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl12addReferenceERK22QOpcUaAddReferenceIt'
-        'em',
-        self._valueOf(referenceToAdd),
-    )
 
   @overload(QOpcUaDeleteReferenceItem)
+  @abstract
   def deleteReference(
       self,
       referenceToDelete: QOpcUaDeleteReferenceItem,
   ) -> bool:
     """
-    Calls Qt's 'bool QOpcUaClientImpl::deleteReference(const
-    QOpcUaDeleteReferenceItem &referenceToDelete)'.
+    Qt's 'bool QOpcUaClientImpl::deleteReference(const
+    QOpcUaDeleteReferenceItem &referenceToDelete)', an abstract method: a
+    class built on QOpcUaClientImpl writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaclientimpl.html#deleteReference
@@ -855,13 +832,6 @@ class QOpcUaClientImpl(QObject):
       Passed on as a value: Qt reads the C++ QOpcUaDeleteReferenceItem, which
       stays Python's own.
     """
-    #  bool QOpcUaClientImpl::deleteReference(const QOpcUaDeleteReferenceItem
-    #      &referenceToDelete)
-    return self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl15deleteReferenceERK25QOpcUaDeleteRefer'
-        'enceItem',
-        self._valueOf(referenceToDelete),
-    )
 
   @overload(QOpcUaBackend)
   @overload(NoneType)

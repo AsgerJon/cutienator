@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -153,14 +153,18 @@ class BoundingVolumeJobProcessor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DCore.BoundingVolumeComputeResult'], bool)
+  @abstract
   def process(
       self,
       result: Qt3DCore.BoundingVolumeComputeResult,
       computedResult: bool,
   ) -> None:
     """
-    Calls Qt's 'void Qt3DCore::BoundingVolumeJobProcessor::process(const
-    BoundingVolumeComputeResult &result, bool computedResult)'.
+    Qt's 'void Qt3DCore::BoundingVolumeJobProcessor::process(const
+    BoundingVolumeComputeResult &result, bool computedResult)', an abstract
+    method: a class built on BoundingVolumeJobProcessor writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-boundingvolumejobprocessor.html#process
@@ -175,11 +179,3 @@ class BoundingVolumeJobProcessor(CuteMixin, metaclass=MetaCute):
     computedResult : bool
       Passed on as it is.
     """
-    #  void Qt3DCore::BoundingVolumeJobProcessor::process(const
-    #      BoundingVolumeComputeResult &result, bool computedResult)
-    self._callAs(
-        'Qt3DCore::BoundingVolumeJobProcessor',
-        'ritual_ZN8Qt3DCore26BoundingVolumeJobProcessor7processERKNS_27Boun'
-        'dingVolumeComputeResultEb',
-        self._valueOf(result), computedResult,
-    )

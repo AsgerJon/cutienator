@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -142,20 +142,22 @@ class QAbstractUndoItem(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def undo(self) -> None:
     """
-    Calls Qt's 'void QAbstractUndoItem::undo()'.
+    Qt's 'void QAbstractUndoItem::undo()', an abstract method: a class built
+    on QAbstractUndoItem writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractundoitem.html#undo
     """
-    #  void QAbstractUndoItem::undo()
-    self.uglySide.call('ritual_ZN17QAbstractUndoItem4undoEv')
 
+  @abstract
   def redo(self) -> None:
     """
-    Calls Qt's 'void QAbstractUndoItem::redo()'.
+    Qt's 'void QAbstractUndoItem::redo()', an abstract method: a class built
+    on QAbstractUndoItem writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractundoitem.html#redo
     """
-    #  void QAbstractUndoItem::redo()
-    self.uglySide.call('ritual_ZN17QAbstractUndoItem4redoEv')

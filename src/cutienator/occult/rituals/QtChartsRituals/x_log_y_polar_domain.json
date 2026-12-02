@@ -82,6 +82,12 @@
     "ritual_get_16XLogYPolarDomain10m_logBaseY": ["double", "address"],
     "ritual_set_16XLogYPolarDomain10m_logBaseY": [
       "nothing", "address", "double"
+    ],
+    "ritual_own_ZNK16XLogYPolarDomain19toAngularCoordinateEdRb": [
+      "double", "address", "double", "address"
+    ],
+    "ritual_own_ZNK16XLogYPolarDomain18toRadialCoordinateEdRb": [
+      "double", "address", "double", "address"
     ]
   }
 }

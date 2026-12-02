@@ -401,10 +401,13 @@ class QCanvasBoxShadowPrivate(QCanvasBrushPrivate):
     """
     #  bool QCanvasBoxShadowPrivate::equals(const QCanvasBrushPrivate &other)
     #      const
-    return self.uglySide.call(
-        'ritual_ZNK23QCanvasBoxShadowPrivate6equalsERK19QCanvasBrushPrivate',
-        self._addressOf(other),
-    )
+    ritual = (
+        'ritual_ZNK23QCanvasBoxShadowPrivate6equalsERK19QCanvasBrushPrivate')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK23QCanvasBoxShadowPrivate6equalsERK19QCanvasBrushP'
+          'rivate')
+    return self.uglySide.call(ritual, self._addressOf(other))
 
   @overload(QCanvasPainter)
   @overload(NoneType)

@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -25,7 +25,7 @@ from ..QtCore import QSharedData
 from . import QCanvasBrush
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QCPaint, QCanvasPainter
 else:
@@ -52,10 +52,9 @@ class QCanvasBrushPrivate(QSharedData):
 
   Every function of Qt's QCanvasBrushPrivate that has a ritual and that
   Python can call so far, 5 names in all: 'clone', 'createPaint', 'equals',
-  'get', 'create'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QCanvasBrushPrivate that Python can read are attributes, 1 in all: 'type';
-  see the section 'NAMESPACE'.
+  'get', 'create'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QCanvasBrushPrivate that Python can read are
+  attributes, 1 in all: 'type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,13 +64,6 @@ class QCanvasBrushPrivate(QSharedData):
   - Qt's 'QCanvasBrushPrivate *QCanvasBrushPrivate::get(QCanvasBrush
     &brush)': takes in Python what 'QCanvasBrushPrivate
     *QCanvasBrushPrivate::get(const QCanvasBrush &brush)' takes.
-
-  What has no ritual
-  ------------------
-
-  1 of the 8 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -84,9 +76,6 @@ class QCanvasBrushPrivate(QSharedData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCanvasBrushPrivate.
-  - Each name of Qt's QCanvasBrushPrivate that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +150,12 @@ class QCanvasBrushPrivate(QSharedData):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCanvasBrushPrivate'
 
+  #  What C++ makes a QCanvasBrushPrivate of, unasked, where a
+  #  QCanvasBrushPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QCanvasBrushPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCanvasBrush.BrushType',)
+
   #  A C++ QCanvasBrushPrivate Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -228,10 +223,13 @@ class QCanvasBrushPrivate(QSharedData):
 
   @overload(QCanvasPainter)
   @overload(NoneType)
+  @abstract
   def createPaint(self, painter: Optional[QCanvasPainter]) -> QCPaint:
     """
-    Calls Qt's 'QCPaint QCanvasBrushPrivate::createPaint(QCanvasPainter
-    *painter) const'.
+    Qt's 'QCPaint QCanvasBrushPrivate::createPaint(QCanvasPainter *painter)
+    const', an abstract method: a class built on QCanvasBrushPrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasbrushprivate.html#createPaint
@@ -249,20 +247,15 @@ class QCanvasBrushPrivate(QSharedData):
     QCPaint
       A new cute QCPaint around the copy Qt gave back. Python owns it.
     """
-    #  QCPaint QCanvasBrushPrivate::createPaint(QCanvasPainter *painter)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK19QCanvasBrushPrivate11createPaintEP14QCanvasPainter',
-        self._addressOf(painter),
-    )
-    from . import QCPaint
-    return QCPaint._cuteOwning(address)
 
   @overload(THIS)
+  @abstract
   def equals(self, other: QCanvasBrushPrivate) -> bool:
     """
-    Calls Qt's 'bool QCanvasBrushPrivate::equals(const QCanvasBrushPrivate
-    &other) const'.
+    Qt's 'bool QCanvasBrushPrivate::equals(const QCanvasBrushPrivate &other)
+    const', an abstract method: a class built on QCanvasBrushPrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanvasbrushprivate.html#equals
 
@@ -273,12 +266,6 @@ class QCanvasBrushPrivate(QSharedData):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  bool QCanvasBrushPrivate::equals(const QCanvasBrushPrivate &other)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK19QCanvasBrushPrivate6equalsERKS_',
-        self._addressOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,18 +296,27 @@ class QCanvasBrushPrivate(QSharedData):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QCanvasBrush.BrushType)
+  def __init__(self, t: QCanvasBrush.BrushType) -> None:
     """
-    Qt's 'QCanvasBrushPrivate::QCanvasBrushPrivate(QCanvasBrush::BrushType
-    t)': the class is abstract, so C++ cannot make one, and the C++ class of
-    ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QCanvasBrushPrivate::QCanvasBrushPrivate(QCanvasBrush::BrushType t)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasbrushprivate.html#QCanvasBrushPrivate
+
+    Parameters
+    ----------
+
+    t : QCanvasBrush.BrushType
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QCanvasBrushPrivate.__init__' has no cute function yet. Qt's "
-        "'QCanvasBrushPrivate::QCanvasBrushPrivate(QCanvasBrush::BrushType "
-        "t)': the class is abstract, so C++ cannot make one, and the C++ "
-        "class of ours does not fill in every function it leaves open.")
+    #  QCanvasBrushPrivate::QCanvasBrushPrivate(QCanvasBrush::BrushType t)
+    self._noteCreation(QCanvasBrushPrivate, lambda: Rituals.call(
+        'ritual_ZN19QCanvasBrushPrivateC1EN12QCanvasBrush9BrushTypeE',
+        t.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,9 +338,13 @@ class QCanvasBrushPrivate(QSharedData):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def clone(self) -> Optional[QCanvasBrushPrivate]:
     """
-    Calls Qt's 'QCanvasBrushPrivate *QCanvasBrushPrivate::clone()'.
+    Qt's 'QCanvasBrushPrivate *QCanvasBrushPrivate::clone()', an abstract
+    method: a class built on QCanvasBrushPrivate writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanvasbrushprivate.html#clone
 
@@ -355,6 +355,3 @@ class QCanvasBrushPrivate(QSharedData):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QCanvasBrushPrivate *QCanvasBrushPrivate::clone()
-    address = self.uglySide.call('ritual_ZN19QCanvasBrushPrivate5cloneEv')
-    return QCanvasBrushPrivate._cuteAt(address)

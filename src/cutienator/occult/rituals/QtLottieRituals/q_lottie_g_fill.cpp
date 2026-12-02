@@ -14,12 +14,13 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQLottieGFillCall0)(const void *, int *);
 typedef void (*CuteQLottieGFillCall1)(const void *, int, int *);
-typedef int (*CuteQLottieGFillCall2)(const void *, const QJsonObject *, int *);
+typedef void (*CuteQLottieGFillCall2)(const void *, QLottieRenderer *, int *);
+typedef int (*CuteQLottieGFillCall3)(const void *, const QJsonObject *, int *);
 class CuteQLottieGFill : public QLottieGFill {
 public:
   using QLottieGFill::QLottieGFill;
   CuteQLottieGFill(const QLottieGFill & other) : QLottieGFill(other) {}
-  void *taken[3] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK12QLottieGFill5cloneEv")) {
@@ -30,8 +31,12 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QLottieGFill5parseERK11QJsonObject")) {
+    if (!std::strcmp(key, "_ZNK12QLottieGFill6renderER15QLottieRenderer")) {
       taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN12QLottieGFill5parseERK11QJsonObject")) {
+      taken[3] = call;
       return true;
     }
     return false;
@@ -59,11 +64,22 @@ public:
     QLottieGFill::updateProperties(frame);
   }
 
-  //  int QLottieGFill::parse(const QJsonObject &definition)
-  int parse(const QJsonObject &definition) override {
+  //  void QLottieGFill::render(QLottieRenderer &renderer) const
+  void render(QLottieRenderer &renderer) const override {
     if (taken[2]) {
       int handled = 0;
       CuteQLottieGFillCall2 call = reinterpret_cast<CuteQLottieGFillCall2>(taken[2]);
+      call(this, &renderer, &handled);
+      if (handled) return;
+    }
+    QLottieGFill::render(renderer);
+  }
+
+  //  int QLottieGFill::parse(const QJsonObject &definition)
+  int parse(const QJsonObject &definition) override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQLottieGFillCall3 call = reinterpret_cast<CuteQLottieGFillCall3>(taken[3]);
       int given = call(this, &definition, &handled);
       if (handled) return given;
     }
@@ -173,4 +189,16 @@ void ritual_set_12QLottieGFill10m_fillRule(
     QLottieGFill *self,
     Qt::FillRule value) {
   self->m_fillRule = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QLottieGFill::render(QLottieRenderer &renderer) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK12QLottieGFill6renderER15QLottieRenderer(
+    const QLottieGFill *self,
+    QLottieRenderer *renderer) {
+  self->QLottieGFill::render(*renderer);
 }

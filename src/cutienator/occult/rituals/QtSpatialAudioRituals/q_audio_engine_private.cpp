@@ -134,10 +134,13 @@ typedef void (*CuteQAudioEnginePrivateCall6)(const void *, const QAudioDevice *,
 typedef const QAudioDevice * (*CuteQAudioEnginePrivateCall7)(const void *, int *);
 typedef void (*CuteQAudioEnginePrivateCall8)(const void *, QSpatialAudioSoundPrivate *, int *);
 typedef void (*CuteQAudioEnginePrivateCall9)(const void *, QSpatialAudioSoundPrivate *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQAudioEnginePrivateCall10)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQAudioEnginePrivate : public QAudioEnginePrivate {
 public:
   using QAudioEnginePrivate::QAudioEnginePrivate;
-  void *taken[10] = {};
+  void *taken[11] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN19QAudioEnginePrivate13setOutputModeEN12QAudioEngine10OutputModeE")) {
@@ -180,6 +183,12 @@ public:
       taken[9] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[10] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -242,7 +251,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  void QAudioEnginePrivate::setOutputDevice(const QAudioDevice &a0)
@@ -263,7 +272,7 @@ public:
       const QAudioDevice * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QAudioDevice();
   }
 
   //  void QAudioEnginePrivate::addSound(QSpatialAudioSoundPrivate *a0)
@@ -285,6 +294,19 @@ public:
       if (handled) return;
     }
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[10]) {
+      int handled = 0;
+      CuteQAudioEnginePrivateCall10 call = reinterpret_cast<CuteQAudioEnginePrivateCall10>(taken[10]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QAudioEngine *QAudioEnginePrivate::q_func()

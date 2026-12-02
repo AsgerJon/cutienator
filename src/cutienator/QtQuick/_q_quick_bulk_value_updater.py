@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -115,9 +115,13 @@ class QQuickBulkValueUpdater(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
+  @abstract
   def setValue(self, value: float) -> None:
     """
-    Calls Qt's 'void QQuickBulkValueUpdater::setValue(qreal value)'.
+    Qt's 'void QQuickBulkValueUpdater::setValue(qreal value)', an abstract
+    method: a class built on QQuickBulkValueUpdater writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickbulkvalueupdater.html#setValue
@@ -128,8 +132,6 @@ class QQuickBulkValueUpdater(CuteMixin, metaclass=MetaCute):
     value : float
       Passed on as it is.
     """
-    #  void QQuickBulkValueUpdater::setValue(qreal value)
-    self.uglySide.call('ritual_ZN22QQuickBulkValueUpdater8setValueEd', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

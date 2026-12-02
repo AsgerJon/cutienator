@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList
@@ -223,10 +223,13 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def supportedApiVersion(self) -> QVersionNumber:
     """
-    Calls Qt's 'QVersionNumber QPlatformVulkanInstance::supportedApiVersion()
-    const'.
+    Qt's 'QVersionNumber QPlatformVulkanInstance::supportedApiVersion()
+    const', an abstract method: a class built on QPlatformVulkanInstance
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformvulkaninstance.html#supportedApiVersion
@@ -237,24 +240,18 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
     QVersionNumber
       A new cute QVersionNumber around the copy Qt gave back. Python owns it.
     """
-    #  QVersionNumber QPlatformVulkanInstance::supportedApiVersion() const
-    address = self.uglySide.call(
-        'ritual_ZNK23QPlatformVulkanInstance19supportedApiVersionEv',
-    )
-    from ..QtCore import QVersionNumber
-    return QVersionNumber._cuteOwning(address)
 
+  @abstract
   def isValid(self) -> bool:
     """
-    Calls Qt's 'bool QPlatformVulkanInstance::isValid() const'.
+    Qt's 'bool QPlatformVulkanInstance::isValid() const', an abstract method:
+    a class built on QPlatformVulkanInstance writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformvulkaninstance.html#isValid
     """
-    #  bool QPlatformVulkanInstance::isValid() const
-    return self.uglySide.call(
-        'ritual_ZNK23QPlatformVulkanInstance7isValidEv',
-    )
 
   def enabledLayers(self) -> QList[QByteArray]:
     """
@@ -365,22 +362,23 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
     #  QPlatformVulkanInstancePrivate *QPlatformVulkanInstance::d_func()
     return self.uglySide.call('ritual_ZN23QPlatformVulkanInstance6d_funcEv')
 
+  @abstract
   def createOrAdoptInstance(self) -> None:
     """
-    Calls Qt's 'void QPlatformVulkanInstance::createOrAdoptInstance()'.
+    Qt's 'void QPlatformVulkanInstance::createOrAdoptInstance()', an abstract
+    method: a class built on QPlatformVulkanInstance writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformvulkaninstance.html#createOrAdoptInstance
     """
-    #  void QPlatformVulkanInstance::createOrAdoptInstance()
-    self.uglySide.call(
-        'ritual_ZN23QPlatformVulkanInstance21createOrAdoptInstanceEv',
-    )
 
   @overload(int, int, QWindow)
   @overload(int, int, NoneType)
   @overload(NoneType, int, QWindow)
   @overload(NoneType, int, NoneType)
+  @abstract
   def supportsPresent(
       self,
       physicalDevice: Optional[int],
@@ -388,9 +386,11 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
       window: Optional[QWindow],
   ) -> bool:
     """
-    Calls Qt's 'bool
-    QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice physicalDevice,
-    uint32_t queueFamilyIndex, QWindow *window)'.
+    Qt's 'bool QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
+    physicalDevice, uint32_t queueFamilyIndex, QWindow *window)', an abstract
+    method: a class built on QPlatformVulkanInstance writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformvulkaninstance.html#supportsPresent
@@ -410,13 +410,6 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
-    #      physicalDevice, uint32_t queueFamilyIndex, QWindow *window)
-    return self.uglySide.call(
-        'ritual_ZN23QPlatformVulkanInstance15supportsPresentEP18VkPhysicalD'
-        'evice_TjP7QWindow',
-        physicalDevice, queueFamilyIndex, self._addressOf(window),
-    )
 
   @overload(QWindow)
   @overload(NoneType)

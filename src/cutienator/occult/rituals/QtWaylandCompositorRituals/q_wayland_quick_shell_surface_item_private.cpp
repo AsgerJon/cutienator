@@ -118,10 +118,13 @@ typedef void * (*CuteQWaylandQuickShellSurfaceItemPrivateCall16)(const void *, i
 typedef void (*CuteQWaylandQuickShellSurfaceItemPrivateCall17)(const void *, int *);
 typedef void (*CuteQWaylandQuickShellSurfaceItemPrivateCall18)(const void *, int *);
 typedef void (*CuteQWaylandQuickShellSurfaceItemPrivateCall19)(const void *, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQWaylandQuickShellSurfaceItemPrivateCall20)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQWaylandQuickShellSurfaceItemPrivate : public QWaylandQuickShellSurfaceItemPrivate {
 public:
   using QWaylandQuickShellSurfaceItemPrivate::QWaylandQuickShellSurfaceItemPrivate;
-  void *taken[20] = {};
+  void *taken[21] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN24QWaylandQuickItemPrivate5raiseEv")) {
@@ -208,6 +211,12 @@ public:
       taken[19] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[20] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -441,6 +450,19 @@ public:
     }
     QQuickItemPrivate::dumpItemTree(indent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[20]) {
+      int handled = 0;
+      CuteQWaylandQuickShellSurfaceItemPrivateCall20 call = reinterpret_cast<CuteQWaylandQuickShellSurfaceItemPrivateCall20>(taken[20]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QWaylandQuickShellSurfaceItem

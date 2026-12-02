@@ -115,9 +115,6 @@ class QHwVideoBuffer(QAbstractVideoBuffer, QVideoFrameTexturesHandles):
           'QVideoFrameTexturesUPtr QHwVideoBuffer::mapTextures(QRhi &, '
           'QVideoFrameTexturesUPtr &)',
       ),
-      'initTextureConverter': (
-          'void QHwVideoBuffer::initTextureConverter(QRhi &)',
-      ),
   }
 
   #  The functions Qt calls itself that QHwVideoBuffer is the first to
@@ -134,6 +131,13 @@ class QHwVideoBuffer(QAbstractVideoBuffer, QVideoFrameTexturesHandles):
           ('_ZNK14QHwVideoBuffer21externalTextureMatrixEv',
            ('address', 'value', 'QtGui:QMatrix4x4'),
            ()),
+      ),
+      'initTextureConverter': (
+          ('_ZN14QHwVideoBuffer20initTextureConverterER4QRhi',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QRhi'),
+           )),
       ),
       'isDmaBuf': (
           ('_ZNK14QHwVideoBuffer8isDmaBufEv',
@@ -349,10 +353,10 @@ class QHwVideoBuffer(QAbstractVideoBuffer, QVideoFrameTexturesHandles):
       change: the change is seen in the object.
     """
     #  void QHwVideoBuffer::initTextureConverter(QRhi &a0)
-    self.uglySide.call(
-        'ritual_ZN14QHwVideoBuffer20initTextureConverterER4QRhi',
-        self._addressOf(a0),
-    )
+    ritual = 'ritual_ZN14QHwVideoBuffer20initTextureConverterER4QRhi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN14QHwVideoBuffer20initTextureConverterER4QRhi'
+    self.uglySide.call(ritual, self._addressOf(a0))
 
   @staticmethod
   def mapTextures(*__, **_) -> Never:

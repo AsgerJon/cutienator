@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -936,19 +936,20 @@ class QAbstractOAuth(QObject):
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
-  @overload(QNetworkRequest, QByteArray)
-  @overload(NoneType, QByteArray)
   @overload(QNetworkRequest, QByteArray, QByteArray)
   @overload(NoneType, QByteArray, QByteArray)
+  @abstract
   def prepareRequest(
       self,
       request: Optional[QNetworkRequest],
       verb: QByteArray,
-      body: Optional[QByteArray] = None,
+      body: QByteArray,
   ) -> None:
     """
-    Calls Qt's 'void QAbstractOAuth::prepareRequest(QNetworkRequest *request,
-    const QByteArray &verb, const QByteArray &body)'.
+    Qt's 'void QAbstractOAuth::prepareRequest(QNetworkRequest *request, const
+    QByteArray &verb, const QByteArray &body)', an abstract method: a class
+    built on QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#prepareRequest
 
@@ -963,29 +964,20 @@ class QAbstractOAuth(QObject):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
-    body : Optional[QByteArray]
+    body : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own. May be left out, as in Qt: a new 'QByteArray()' is then passed on.
+      own.
     """
-    #  void QAbstractOAuth::prepareRequest(QNetworkRequest *request, const
-    #      QByteArray &verb, const QByteArray &body)
-    if body is None:
-      from ..QtCore import QByteArray
-      body = QByteArray()
-    self.uglySide.call(
-        'ritual_ZN14QAbstractOAuth14prepareRequestEP15QNetworkRequestRK10QB'
-        'yteArrayS4_',
-        self._addressOf(request), self._valueOf(verb), self._valueOf(body),
-    )
 
+  @abstract
   def grant(self) -> None:
     """
-    Calls Qt's 'void QAbstractOAuth::grant()'.
+    Qt's 'void QAbstractOAuth::grant()', an abstract method: a class built on
+    QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#grant
     """
-    #  void QAbstractOAuth::grant()
-    self.uglySide.call('ritual_ZN14QAbstractOAuth5grantEv')
 
   @overload(str)
   def clientIdentifierChanged(self, clientIdentifier: str) -> None:

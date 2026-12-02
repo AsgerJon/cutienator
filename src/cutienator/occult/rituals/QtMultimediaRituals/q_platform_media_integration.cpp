@@ -37,36 +37,37 @@ struct OwnQPlatformMediaIntegration : QPlatformMediaIntegration {
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQPlatformMediaIntegrationCall0)(const void *, QScreenCapture *, int *);
 typedef void * (*CuteQPlatformMediaIntegrationCall1)(const void *, QWindowCapture *, int *);
-typedef bool (*CuteQPlatformMediaIntegrationCall2)(const void *, int *);
-typedef void * (*CuteQPlatformMediaIntegrationCall3)(const void *, int *);
+typedef const QVideoFrame * (*CuteQPlatformMediaIntegrationCall2)(const void *, QVideoFrame *, const QVideoFrameFormat *, int *);
+typedef bool (*CuteQPlatformMediaIntegrationCall3)(const void *, int *);
 typedef void * (*CuteQPlatformMediaIntegrationCall4)(const void *, int *);
 typedef void * (*CuteQPlatformMediaIntegrationCall5)(const void *, int *);
 typedef void * (*CuteQPlatformMediaIntegrationCall6)(const void *, int *);
+typedef void * (*CuteQPlatformMediaIntegrationCall7)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPlatformMediaIntegrationCall7)(const void *, QEvent *, int *);
+typedef bool (*CuteQPlatformMediaIntegrationCall8)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPlatformMediaIntegrationCall8)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQPlatformMediaIntegrationCall9)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlatformMediaIntegrationCall9)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQPlatformMediaIntegrationCall10)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlatformMediaIntegrationCall10)(const void *, QChildEvent *, int *);
+typedef void (*CuteQPlatformMediaIntegrationCall11)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlatformMediaIntegrationCall11)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlatformMediaIntegrationCall12)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPlatformMediaIntegrationCall12)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQPlatformMediaIntegrationCall13)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQPlatformMediaIntegrationCall14)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQPlatformMediaIntegration : public QPlatformMediaIntegration {
 public:
   using QPlatformMediaIntegration::QPlatformMediaIntegration;
-  void *taken[14] = {};
+  void *taken[15] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN25QPlatformMediaIntegration19createScreenCaptureEP14QScreenCapture")) {
@@ -77,65 +78,69 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK25QPlatformMediaIntegration41isCameraSwitchingDuringRecordingSupportedEv")) {
+    if (!std::strcmp(key, "_ZN25QPlatformMediaIntegration17convertVideoFrameER11QVideoFrameRK17QVideoFrameFormat")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN25QPlatformMediaIntegration18gstreamerInterfaceEv")) {
+    if (!std::strcmp(key, "_ZNK25QPlatformMediaIntegration41isCameraSwitchingDuringRecordingSupportedEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN25QPlatformMediaIntegration16createFormatInfoEv")) {
+    if (!std::strcmp(key, "_ZN25QPlatformMediaIntegration18gstreamerInterfaceEv")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN25QPlatformMediaIntegration18createVideoDevicesEv")) {
+    if (!std::strcmp(key, "_ZN25QPlatformMediaIntegration16createFormatInfoEv")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN25QPlatformMediaIntegration23createCapturableWindowsEv")) {
+    if (!std::strcmp(key, "_ZN25QPlatformMediaIntegration18createVideoDevicesEv")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN25QPlatformMediaIntegration23createCapturableWindowsEv")) {
+      taken[7] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[7] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[13] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -168,12 +173,26 @@ public:
     return QPlatformMediaIntegration::createWindowCapture(a0);
   }
 
-  //  bool QPlatformMediaIntegration::isCameraSwitchingDuringRecordingSuppo
-  //      rted() const
-  bool isCameraSwitchingDuringRecordingSupported() const override {
+  //  QVideoFrame QPlatformMediaIntegration::convertVideoFrame(QVideoFrame
+  //      &a0, const QVideoFrameFormat &a1)
+  QVideoFrame convertVideoFrame(
+      QVideoFrame &a0,
+      const QVideoFrameFormat &a1) override {
     if (taken[2]) {
       int handled = 0;
       CuteQPlatformMediaIntegrationCall2 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall2>(taken[2]);
+      const QVideoFrame * given = call(this, &a0, &a1, &handled);
+      if (handled && given) return *given;
+    }
+    return QPlatformMediaIntegration::convertVideoFrame(a0, a1);
+  }
+
+  //  bool QPlatformMediaIntegration::isCameraSwitchingDuringRecordingSuppo
+  //      rted() const
+  bool isCameraSwitchingDuringRecordingSupported() const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQPlatformMediaIntegrationCall3 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall3>(taken[3]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -182,9 +201,9 @@ public:
 
   //  QGStreamerInterface *QPlatformMediaIntegration::gstreamerInterface()
   QGStreamerInterface *gstreamerInterface() override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQPlatformMediaIntegrationCall3 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall3>(taken[3]);
+      CuteQPlatformMediaIntegrationCall4 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall4>(taken[4]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QGStreamerInterface *>(given);
     }
@@ -194,9 +213,9 @@ public:
   //  QPlatformMediaFormatInfo
   //      *QPlatformMediaIntegration::createFormatInfo()
   QPlatformMediaFormatInfo *createFormatInfo() override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQPlatformMediaIntegrationCall4 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall4>(taken[4]);
+      CuteQPlatformMediaIntegrationCall5 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall5>(taken[5]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPlatformMediaFormatInfo *>(given);
     }
@@ -206,9 +225,9 @@ public:
   //  QPlatformVideoDevices
   //      *QPlatformMediaIntegration::createVideoDevices()
   QPlatformVideoDevices *createVideoDevices() override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQPlatformMediaIntegrationCall5 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall5>(taken[5]);
+      CuteQPlatformMediaIntegrationCall6 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall6>(taken[6]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPlatformVideoDevices *>(given);
     }
@@ -218,9 +237,9 @@ public:
   //  QPlatformCapturableWindows
   //      *QPlatformMediaIntegration::createCapturableWindows()
   QPlatformCapturableWindows *createCapturableWindows() override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQPlatformMediaIntegrationCall6 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall6>(taken[6]);
+      CuteQPlatformMediaIntegrationCall7 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall7>(taken[7]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPlatformCapturableWindows *>(given);
     }
@@ -230,9 +249,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQPlatformMediaIntegrationCall7 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall7>(taken[7]);
+      CuteQPlatformMediaIntegrationCall8 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall8>(taken[8]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -243,9 +262,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQPlatformMediaIntegrationCall8 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall8>(taken[8]);
+      CuteQPlatformMediaIntegrationCall9 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall9>(taken[9]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -256,9 +275,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQPlatformMediaIntegrationCall9 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall9>(taken[9]);
+      CuteQPlatformMediaIntegrationCall10 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall10>(taken[10]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -269,9 +288,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQPlatformMediaIntegrationCall10 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall10>(taken[10]);
+      CuteQPlatformMediaIntegrationCall11 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -282,9 +301,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQPlatformMediaIntegrationCall11 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall11>(taken[11]);
+      CuteQPlatformMediaIntegrationCall12 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -295,9 +314,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQPlatformMediaIntegrationCall12 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall12>(taken[12]);
+      CuteQPlatformMediaIntegrationCall13 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall13>(taken[13]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -308,9 +327,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQPlatformMediaIntegrationCall13 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall13>(taken[13]);
+      CuteQPlatformMediaIntegrationCall14 call = reinterpret_cast<CuteQPlatformMediaIntegrationCall14>(taken[14]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -826,4 +845,21 @@ extern "C" Q_DECL_EXPORT
 QLatin1String *ritual_get_25QPlatformMediaIntegration13m_backendName(
     QPlatformMediaIntegration *self) {
   return new QLatin1String(self->m_backendName);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QVideoFrame QPlatformMediaIntegration::convertVideoFrame(QVideoFrame &a0,
+//      const QVideoFrameFormat &a1)
+extern "C" Q_DECL_EXPORT
+QVideoFrame *ritual_own_ZN25QPlatformMediaIntegration17convertVideoFrameER11QVideoFrameRK17QVideoFrameFormat(
+    QPlatformMediaIntegration *self,
+    QVideoFrame *a0,
+    const QVideoFrameFormat *a1) {
+  return new QVideoFrame(
+      self->QPlatformMediaIntegration::convertVideoFrame(
+          *a0,
+          *a1));
 }

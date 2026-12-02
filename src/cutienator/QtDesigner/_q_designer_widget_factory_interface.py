@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -241,10 +241,14 @@ class QDesignerWidgetFactoryInterface(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def core(self) -> Optional[QDesignerFormEditorInterface]:
     """
-    Calls Qt's 'QDesignerFormEditorInterface
-    *QDesignerWidgetFactoryInterface::core() const'.
+    Qt's 'QDesignerFormEditorInterface
+    *QDesignerWidgetFactoryInterface::core() const', an abstract method: a
+    class built on QDesignerWidgetFactoryInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetfactoryinterface.html#core
@@ -256,20 +260,17 @@ class QDesignerWidgetFactoryInterface(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QDesignerFormEditorInterface *QDesignerWidgetFactoryInterface::core()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK31QDesignerWidgetFactoryInterface4coreEv',
-    )
-    from . import QDesignerFormEditorInterface
-    return QDesignerFormEditorInterface._cuteAt(address)
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def containerOfWidget(self, w: Optional[QWidget]) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget
-    *QDesignerWidgetFactoryInterface::containerOfWidget(QWidget *w) const'.
+    Qt's 'QWidget *QDesignerWidgetFactoryInterface::containerOfWidget(QWidget
+    *w) const', an abstract method: a class built on
+    QDesignerWidgetFactoryInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetfactoryinterface.html
@@ -288,22 +289,17 @@ class QDesignerWidgetFactoryInterface(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerWidgetFactoryInterface::containerOfWidget(QWidget
-    #      *w) const
-    address = self.uglySide.call(
-        'ritual_ZNK31QDesignerWidgetFactoryInterface17containerOfWidgetEP7Q'
-        'Widget',
-        self._addressOf(w),
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def widgetOfContainer(self, w: Optional[QWidget]) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget
-    *QDesignerWidgetFactoryInterface::widgetOfContainer(QWidget *w) const'.
+    Qt's 'QWidget *QDesignerWidgetFactoryInterface::widgetOfContainer(QWidget
+    *w) const', an abstract method: a class built on
+    QDesignerWidgetFactoryInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetfactoryinterface.html
@@ -322,27 +318,21 @@ class QDesignerWidgetFactoryInterface(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerWidgetFactoryInterface::widgetOfContainer(QWidget
-    #      *w) const
-    address = self.uglySide.call(
-        'ritual_ZNK31QDesignerWidgetFactoryInterface17widgetOfContainerEP7Q'
-        'Widget',
-        self._addressOf(w),
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
 
-  @overload(str)
   @overload(str, QWidget)
   @overload(str, NoneType)
+  @abstract
   def createWidget(
       self,
       name: str,
-      parentWidget: Optional[QWidget] = None,
+      parentWidget: Optional[QWidget],
   ) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *QDesignerWidgetFactoryInterface::createWidget(const
-    QString &name, QWidget *parentWidget) const'.
+    Qt's 'QWidget *QDesignerWidgetFactoryInterface::createWidget(const
+    QString &name, QWidget *parentWidget) const', an abstract method: a class
+    built on QDesignerWidgetFactoryInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetfactoryinterface.html#createWidget
@@ -355,7 +345,7 @@ class QDesignerWidgetFactoryInterface(QObject):
 
     parentWidget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     Returns
     -------
@@ -364,20 +354,12 @@ class QDesignerWidgetFactoryInterface(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerWidgetFactoryInterface::createWidget(const QString
-    #      &name, QWidget *parentWidget) const
-    address = self.uglySide.call(
-        'ritual_ZNK31QDesignerWidgetFactoryInterface12createWidgetERK7QStri'
-        'ngP7QWidget',
-        name, self._addressOf(parentWidget),
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
 
   @overload(QWidget, QLayout, int)
   @overload(QWidget, NoneType, int)
   @overload(NoneType, QLayout, int)
   @overload(NoneType, NoneType, int)
+  @abstract
   def createLayout(
       self,
       widget: Optional[QWidget],
@@ -385,9 +367,11 @@ class QDesignerWidgetFactoryInterface(QObject):
       type: int,
   ) -> Optional[QLayout]:
     """
-    Calls Qt's 'QLayout
-    *QDesignerWidgetFactoryInterface::createLayout(QWidget *widget, QLayout
-    *layout, int type) const'.
+    Qt's 'QLayout *QDesignerWidgetFactoryInterface::createLayout(QWidget
+    *widget, QLayout *layout, int type) const', an abstract method: a class
+    built on QDesignerWidgetFactoryInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetfactoryinterface.html#createLayout
@@ -413,15 +397,6 @@ class QDesignerWidgetFactoryInterface(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QLayout *QDesignerWidgetFactoryInterface::createLayout(QWidget
-    #      *widget, QLayout *layout, int type) const
-    address = self.uglySide.call(
-        'ritual_ZNK31QDesignerWidgetFactoryInterface12createLayoutEP7QWidge'
-        'tP7QLayouti',
-        self._addressOf(widget), self._addressOf(layout), type,
-    )
-    from ..QtWidgets import QLayout
-    return QLayout._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -487,10 +462,14 @@ class QDesignerWidgetFactoryInterface(QObject):
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def isPassiveInteractor(self, widget: Optional[QWidget]) -> bool:
     """
-    Calls Qt's 'bool
-    QDesignerWidgetFactoryInterface::isPassiveInteractor(QWidget *widget)'.
+    Qt's 'bool QDesignerWidgetFactoryInterface::isPassiveInteractor(QWidget
+    *widget)', an abstract method: a class built on
+    QDesignerWidgetFactoryInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetfactoryinterface.html
@@ -502,20 +481,17 @@ class QDesignerWidgetFactoryInterface(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool QDesignerWidgetFactoryInterface::isPassiveInteractor(QWidget
-    #      *widget)
-    return self.uglySide.call(
-        'ritual_ZN31QDesignerWidgetFactoryInterface19isPassiveInteractorEP7'
-        'QWidget',
-        self._addressOf(widget),
-    )
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def initialize(self, object: Optional[QObject]) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetFactoryInterface::initialize(QObject
-    *object) const'.
+    Qt's 'void QDesignerWidgetFactoryInterface::initialize(QObject *object)
+    const', an abstract method: a class built on
+    QDesignerWidgetFactoryInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetfactoryinterface.html#initialize
@@ -527,9 +503,3 @@ class QDesignerWidgetFactoryInterface(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerWidgetFactoryInterface::initialize(QObject *object)
-    #      const
-    self.uglySide.call(
-        'ritual_ZNK31QDesignerWidgetFactoryInterface10initializeEP7QObject',
-        self._addressOf(object, 'QObject'),
-    )

@@ -16,7 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -618,15 +618,19 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QMetaProperty, DirtyPropertyHint)
+  @abstract
   def markTrackedPropertyDirty(
       self,
       property: QMetaProperty,
       hint: DirtyPropertyHint,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QQuick3DPropertyChangedTracker::markTrackedPropertyDirty(QMetaProperty
-    property, DirtyPropertyHint hint)'.
+    property, DirtyPropertyHint hint)', an abstract method: a class built on
+    QQuick3DPropertyChangedTracker writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquick3dpropertychangedtracker.html
@@ -641,14 +645,6 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
     hint : DirtyPropertyHint
       Passed on as its number.
     """
-    #  void QQuick3DPropertyChangedTracker::markTrackedPropertyDirty(
-    #      QMetaProperty property, DirtyPropertyHint hint)
-    self._callAs(
-        'QQuick3DPropertyChangedTracker',
-        'ritual_ZN30QQuick3DPropertyChangedTracker24markTrackedPropertyDirt'
-        'yE13QMetaPropertyNS_17DirtyPropertyHintE',
-        self._valueOf(property), hint.value,
-    )
 
   @overload(QMetaProperty, bool)
   def createOrUpdateTrackedProperty(

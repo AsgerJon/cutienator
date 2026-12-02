@@ -12,7 +12,6 @@ QRhiMetal binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS

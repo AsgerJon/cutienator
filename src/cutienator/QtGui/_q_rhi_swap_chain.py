@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -860,10 +860,13 @@ class QRhiSwapChain(QRhiResource):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def currentFrameCommandBuffer(self) -> Optional[QRhiCommandBuffer]:
     """
-    Calls Qt's 'QRhiCommandBuffer
-    *QRhiSwapChain::currentFrameCommandBuffer()'.
+    Qt's 'QRhiCommandBuffer *QRhiSwapChain::currentFrameCommandBuffer()', an
+    abstract method: a class built on QRhiSwapChain writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiswapchain.html#currentFrameCommandBuffer
@@ -875,17 +878,15 @@ class QRhiSwapChain(QRhiResource):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiCommandBuffer *QRhiSwapChain::currentFrameCommandBuffer()
-    address = self.uglySide.call(
-        'ritual_ZN13QRhiSwapChain25currentFrameCommandBufferEv',
-    )
-    from . import QRhiCommandBuffer
-    return QRhiCommandBuffer._cuteAt(address)
 
   @overload()
+  @abstract
   def currentFrameRenderTarget(self) -> Optional[QRhiRenderTarget]:
     """
-    Calls Qt's 'QRhiRenderTarget *QRhiSwapChain::currentFrameRenderTarget()'.
+    Qt's 'QRhiRenderTarget *QRhiSwapChain::currentFrameRenderTarget()', an
+    abstract method: a class built on QRhiSwapChain writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiswapchain.html#currentFrameRenderTarget
@@ -897,12 +898,6 @@ class QRhiSwapChain(QRhiResource):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiRenderTarget *QRhiSwapChain::currentFrameRenderTarget()
-    address = self.uglySide.call(
-        'ritual_ZN13QRhiSwapChain24currentFrameRenderTargetEv',
-    )
-    from . import QRhiRenderTarget
-    return QRhiRenderTarget._cuteAt(address)
 
   @overload(StereoTargetBuffer)
   def currentFrameRenderTarget(
@@ -944,9 +939,13 @@ class QRhiSwapChain(QRhiResource):
     from . import QRhiRenderTarget
     return QRhiRenderTarget._cuteAt(address)
 
+  @abstract
   def surfacePixelSize(self) -> QSize:
     """
-    Calls Qt's 'QSize QRhiSwapChain::surfacePixelSize()'.
+    Qt's 'QSize QRhiSwapChain::surfacePixelSize()', an abstract method: a
+    class built on QRhiSwapChain writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiswapchain.html#surfacePixelSize
@@ -957,17 +956,15 @@ class QRhiSwapChain(QRhiResource):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize QRhiSwapChain::surfacePixelSize()
-    address = self.uglySide.call(
-        'ritual_ZN13QRhiSwapChain16surfacePixelSizeEv',
-    )
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
   @overload(Format)
+  @abstract
   def isFormatSupported(self, f: Format) -> bool:
     """
-    Calls Qt's 'bool QRhiSwapChain::isFormatSupported(Format f)'.
+    Qt's 'bool QRhiSwapChain::isFormatSupported(Format f)', an abstract
+    method: a class built on QRhiSwapChain writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiswapchain.html#isFormatSupported
@@ -978,17 +975,17 @@ class QRhiSwapChain(QRhiResource):
     f : Format
       Passed on as its number.
     """
-    #  bool QRhiSwapChain::isFormatSupported(Format f)
-    return self.uglySide.call(
-        'ritual_ZN13QRhiSwapChain17isFormatSupportedENS_6FormatE', f.value,
-    )
 
+  @abstract
   def newCompatibleRenderPassDescriptor(
       self,
   ) -> Optional[QRhiRenderPassDescriptor]:
     """
-    Calls Qt's 'QRhiRenderPassDescriptor
-    *QRhiSwapChain::newCompatibleRenderPassDescriptor()'.
+    Qt's 'QRhiRenderPassDescriptor
+    *QRhiSwapChain::newCompatibleRenderPassDescriptor()', an abstract method:
+    a class built on QRhiSwapChain writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiswapchain.html
@@ -1000,22 +997,16 @@ class QRhiSwapChain(QRhiResource):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiRenderPassDescriptor
-    #      *QRhiSwapChain::newCompatibleRenderPassDescriptor()
-    address = self.uglySide.call(
-        'ritual_ZN13QRhiSwapChain33newCompatibleRenderPassDescriptorEv',
-    )
-    from . import QRhiRenderPassDescriptor
-    return QRhiRenderPassDescriptor._cuteAt(address)
 
+  @abstract
   def createOrResize(self) -> bool:
     """
-    Calls Qt's 'bool QRhiSwapChain::createOrResize()'.
+    Qt's 'bool QRhiSwapChain::createOrResize()', an abstract method: a class
+    built on QRhiSwapChain writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiswapchain.html#createOrResize
     """
-    #  bool QRhiSwapChain::createOrResize()
-    return self.uglySide.call('ritual_ZN13QRhiSwapChain14createOrResizeEv')
 
   def hdrInfo(self) -> QRhiSwapChainHdrInfo:
     """

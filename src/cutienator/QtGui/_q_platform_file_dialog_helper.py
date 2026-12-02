@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -297,22 +297,25 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def defaultNameFilterDisables(self) -> bool:
     """
-    Calls Qt's 'bool QPlatformFileDialogHelper::defaultNameFilterDisables()
-    const'.
+    Qt's 'bool QPlatformFileDialogHelper::defaultNameFilterDisables() const',
+    an abstract method: a class built on QPlatformFileDialogHelper writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformfiledialoghelper.html
     """
-    #  bool QPlatformFileDialogHelper::defaultNameFilterDisables() const
-    return self.uglySide.call(
-        'ritual_ZNK25QPlatformFileDialogHelper25defaultNameFilterDisablesEv',
-    )
 
+  @abstract
   def directory(self) -> QUrl:
     """
-    Calls Qt's 'QUrl QPlatformFileDialogHelper::directory() const'.
+    Qt's 'QUrl QPlatformFileDialogHelper::directory() const', an abstract
+    method: a class built on QPlatformFileDialogHelper writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformfiledialoghelper.html#directory
@@ -323,12 +326,6 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     QUrl
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
-    #  QUrl QPlatformFileDialogHelper::directory() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QPlatformFileDialogHelper9directoryEv',
-    )
-    from ..QtCore import QUrl
-    return QUrl._cuteOwning(address)
 
   def selectedFiles(self) -> QList[QUrl]:
     """
@@ -374,10 +371,13 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
           'rEv')
     return self.uglySide.call(ritual)
 
+  @abstract
   def selectedNameFilter(self) -> str:
     """
-    Calls Qt's 'QString QPlatformFileDialogHelper::selectedNameFilter()
-    const'.
+    Qt's 'QString QPlatformFileDialogHelper::selectedNameFilter() const', an
+    abstract method: a class built on QPlatformFileDialogHelper writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformfiledialoghelper.html#selectedNameFilter
@@ -388,10 +388,6 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     str
       The text Qt gave back.
     """
-    #  QString QPlatformFileDialogHelper::selectedNameFilter() const
-    return self.uglySide.call(
-        'ritual_ZNK25QPlatformFileDialogHelper18selectedNameFilterEv',
-    )
 
   @overload(QUrl)
   def isSupportedUrl(self, url: QUrl) -> bool:
@@ -421,10 +417,14 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl)
+  @abstract
   def setDirectory(self, directory: QUrl) -> None:
     """
-    Calls Qt's 'void QPlatformFileDialogHelper::setDirectory(const QUrl
-    &directory)'.
+    Qt's 'void QPlatformFileDialogHelper::setDirectory(const QUrl
+    &directory)', an abstract method: a class built on
+    QPlatformFileDialogHelper writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformfiledialoghelper.html#setDirectory
@@ -435,21 +435,18 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     directory : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
-    #  void QPlatformFileDialogHelper::setDirectory(const QUrl &directory)
-    self.uglySide.call(
-        'ritual_ZN25QPlatformFileDialogHelper12setDirectoryERK4QUrl',
-        self._valueOf(directory),
-    )
 
+  @abstract
   def setFilter(self) -> None:
     """
-    Calls Qt's 'void QPlatformFileDialogHelper::setFilter()'.
+    Qt's 'void QPlatformFileDialogHelper::setFilter()', an abstract method: a
+    class built on QPlatformFileDialogHelper writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformfiledialoghelper.html#setFilter
     """
-    #  void QPlatformFileDialogHelper::setFilter()
-    self.uglySide.call('ritual_ZN25QPlatformFileDialogHelper9setFilterEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,10 +494,13 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl)
+  @abstract
   def selectFile(self, filename: QUrl) -> None:
     """
-    Calls Qt's 'void QPlatformFileDialogHelper::selectFile(const QUrl
-    &filename)'.
+    Qt's 'void QPlatformFileDialogHelper::selectFile(const QUrl &filename)',
+    an abstract method: a class built on QPlatformFileDialogHelper writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformfiledialoghelper.html#selectFile
@@ -511,11 +511,6 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     filename : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
-    #  void QPlatformFileDialogHelper::selectFile(const QUrl &filename)
-    self.uglySide.call(
-        'ritual_ZN25QPlatformFileDialogHelper10selectFileERK4QUrl',
-        self._valueOf(filename),
-    )
 
   @overload(str)
   def selectMimeTypeFilter(self, filter: str) -> None:
@@ -544,10 +539,13 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     self.uglySide.call(ritual, filter)
 
   @overload(str)
+  @abstract
   def selectNameFilter(self, filter: str) -> None:
     """
-    Calls Qt's 'void QPlatformFileDialogHelper::selectNameFilter(const
-    QString &filter)'.
+    Qt's 'void QPlatformFileDialogHelper::selectNameFilter(const QString
+    &filter)', an abstract method: a class built on QPlatformFileDialogHelper
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformfiledialoghelper.html#selectNameFilter
@@ -558,12 +556,6 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     filter : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QPlatformFileDialogHelper::selectNameFilter(const QString
-    #      &filter)
-    self.uglySide.call(
-        'ritual_ZN25QPlatformFileDialogHelper16selectNameFilterERK7QString',
-        filter,
-    )
 
   @overload(QUrl)
   def fileSelected(self, file: QUrl) -> None:

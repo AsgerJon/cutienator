@@ -1997,11 +1997,14 @@ class QQmlDelegateModelItem(QObject):
     """
     #  bool QQmlDelegateModelItem::resolveIndex(const QQmlAdaptorModel &a0,
     #      int a1)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN21QQmlDelegateModelItem12resolveIndexERK16QQmlAdaptorMode'
-        'li',
-        self._addressOf(a0), idx,
-    )
+        'li')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QQmlDelegateModelItem12resolveIndexERK16QQmlAdapt'
+          'orModeli')
+    return self.uglySide.call(ritual, self._addressOf(a0), idx)
 
   def disableStructuredModelData(self) -> None:
     """

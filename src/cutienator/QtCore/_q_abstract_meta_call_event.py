@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -311,9 +311,13 @@ class QAbstractMetaCallEvent(QEvent):
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def placeMetaCall(self, object: Optional[QObject]) -> None:
     """
-    Calls Qt's 'void QAbstractMetaCallEvent::placeMetaCall(QObject *object)'.
+    Qt's 'void QAbstractMetaCallEvent::placeMetaCall(QObject *object)', an
+    abstract method: a class built on QAbstractMetaCallEvent writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractmetacallevent.html#placeMetaCall
@@ -325,8 +329,3 @@ class QAbstractMetaCallEvent(QEvent):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstractMetaCallEvent::placeMetaCall(QObject *object)
-    self.uglySide.call(
-        'ritual_ZN22QAbstractMetaCallEvent13placeMetaCallEP7QObject',
-        self._addressOf(object, 'QObject'),
-    )

@@ -16,7 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -927,25 +927,27 @@ class QSGGuiThreadShaderEffectManager(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def hasSeparateSamplerAndTextureObjects(self) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     QSGGuiThreadShaderEffectManager::hasSeparateSamplerAndTextureObjects()
-    const'.
+    const', an abstract method: a class built on
+    QSGGuiThreadShaderEffectManager writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgguithreadshadereffectmanager.html
     """
-    #  bool QSGGuiThreadShaderEffectManager::
-    #      hasSeparateSamplerAndTextureObjects() const
-    return self.uglySide.call(
-        'ritual_ZNK31QSGGuiThreadShaderEffectManager35hasSeparateSamplerAnd'
-        'TextureObjectsEv',
-    )
 
+  @abstract
   def log(self) -> str:
     """
-    Calls Qt's 'QString QSGGuiThreadShaderEffectManager::log() const'.
+    Qt's 'QString QSGGuiThreadShaderEffectManager::log() const', an abstract
+    method: a class built on QSGGuiThreadShaderEffectManager writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgguithreadshadereffectmanager.html#log
@@ -956,14 +958,14 @@ class QSGGuiThreadShaderEffectManager(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QSGGuiThreadShaderEffectManager::log() const
-    return self.uglySide.call(
-        'ritual_ZNK31QSGGuiThreadShaderEffectManager3logEv',
-    )
 
+  @abstract
   def status(self) -> Status:
     """
-    Calls Qt's 'Status QSGGuiThreadShaderEffectManager::status() const'.
+    Qt's 'Status QSGGuiThreadShaderEffectManager::status() const', an
+    abstract method: a class built on QSGGuiThreadShaderEffectManager writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgguithreadshadereffectmanager.html#status
@@ -975,10 +977,6 @@ class QSGGuiThreadShaderEffectManager(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Status(number)' gives.
     """
-    #  Status QSGGuiThreadShaderEffectManager::status() const
-    return QSGGuiThreadShaderEffectManager.Status(self.uglySide.call(
-        'ritual_ZNK31QSGGuiThreadShaderEffectManager6statusEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

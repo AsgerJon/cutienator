@@ -38,31 +38,34 @@ typedef void (*CuteQAbstractOAuth2Call4)(const void *, QNetworkRequest *, const 
 #if !defined(QT_NO_HTTP)
 typedef void (*CuteQAbstractOAuth2Call5)(const void *, int *);
 #endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+typedef void (*CuteQAbstractOAuth2Call6)(const void *, const QUrl *, const QMultiMap<QString, QVariant> *, int *);
+#endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQAbstractOAuth2Call6)(const void *, QEvent *, int *);
+typedef bool (*CuteQAbstractOAuth2Call7)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQAbstractOAuth2Call7)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQAbstractOAuth2Call8)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractOAuth2Call8)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQAbstractOAuth2Call9)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractOAuth2Call9)(const void *, QChildEvent *, int *);
+typedef void (*CuteQAbstractOAuth2Call10)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractOAuth2Call10)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractOAuth2Call11)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQAbstractOAuth2Call11)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQAbstractOAuth2Call12)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQAbstractOAuth2Call13)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQAbstractOAuth2 : public QAbstractOAuth2 {
 public:
   using QAbstractOAuth2::QAbstractOAuth2;
-  void *taken[13] = {};
+  void *taken[14] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_HTTP)
@@ -101,45 +104,51 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+#if !defined(QT_NO_HTTP)
+    if (!std::strcmp(key, "_ZN14QAbstractOAuth26resourceOwnerAuthorizationERK4QUrlRK9QMultiMapI7QString8QVariantE")) {
       taken[6] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
+#endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[12] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -231,12 +240,28 @@ public:
   }
 #endif  // !defined(QT_NO_HTTP)
 
-#if !defined(QT_NO_QOBJECT)
-  //  bool QObject::event(QEvent *event)
-  bool event(QEvent *event) override {
+#if !defined(QT_NO_HTTP)
+  //  void QAbstractOAuth::resourceOwnerAuthorization(const QUrl &url,
+  //      const QMultiMap<QString, QVariant> &parameters)
+  void resourceOwnerAuthorization(
+      const QUrl &url,
+      const QMultiMap<QString, QVariant> &parameters) override {
     if (taken[6]) {
       int handled = 0;
       CuteQAbstractOAuth2Call6 call = reinterpret_cast<CuteQAbstractOAuth2Call6>(taken[6]);
+      call(this, &url, &parameters, &handled);
+      if (handled) return;
+    }
+    QAbstractOAuth::resourceOwnerAuthorization(url, parameters);
+  }
+#endif  // !defined(QT_NO_HTTP)
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::event(QEvent *event)
+  bool event(QEvent *event) override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQAbstractOAuth2Call7 call = reinterpret_cast<CuteQAbstractOAuth2Call7>(taken[7]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -247,9 +272,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQAbstractOAuth2Call7 call = reinterpret_cast<CuteQAbstractOAuth2Call7>(taken[7]);
+      CuteQAbstractOAuth2Call8 call = reinterpret_cast<CuteQAbstractOAuth2Call8>(taken[8]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -260,9 +285,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQAbstractOAuth2Call8 call = reinterpret_cast<CuteQAbstractOAuth2Call8>(taken[8]);
+      CuteQAbstractOAuth2Call9 call = reinterpret_cast<CuteQAbstractOAuth2Call9>(taken[9]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -273,9 +298,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQAbstractOAuth2Call9 call = reinterpret_cast<CuteQAbstractOAuth2Call9>(taken[9]);
+      CuteQAbstractOAuth2Call10 call = reinterpret_cast<CuteQAbstractOAuth2Call10>(taken[10]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -286,9 +311,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQAbstractOAuth2Call10 call = reinterpret_cast<CuteQAbstractOAuth2Call10>(taken[10]);
+      CuteQAbstractOAuth2Call11 call = reinterpret_cast<CuteQAbstractOAuth2Call11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -299,9 +324,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQAbstractOAuth2Call11 call = reinterpret_cast<CuteQAbstractOAuth2Call11>(taken[11]);
+      CuteQAbstractOAuth2Call12 call = reinterpret_cast<CuteQAbstractOAuth2Call12>(taken[12]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -312,9 +337,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQAbstractOAuth2Call12 call = reinterpret_cast<CuteQAbstractOAuth2Call12>(taken[12]);
+      CuteQAbstractOAuth2Call13 call = reinterpret_cast<CuteQAbstractOAuth2Call13>(taken[13]);
       call(this, &signal, &handled);
       if (handled) return;
     }

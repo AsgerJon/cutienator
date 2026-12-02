@@ -21,23 +21,67 @@
 //  A QWindowsMimeConverter that Python can take functions over in. Every QWindowsMimeConverter
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef bool (*CuteQWindowsMimeConverterCall0)(const void *, const QString *, IDataObject *, int *);
-typedef const QVariant * (*CuteQWindowsMimeConverterCall1)(const void *, const QString *, IDataObject *, const QMetaType *, int *);
+typedef bool (*CuteQWindowsMimeConverterCall0)(const void *, const FORMATETC *, const QMimeData *, int *);
+typedef bool (*CuteQWindowsMimeConverterCall1)(const void *, const FORMATETC *, const QMimeData *, STGMEDIUM *, int *);
+typedef bool (*CuteQWindowsMimeConverterCall2)(const void *, const QString *, IDataObject *, int *);
+typedef const QVariant * (*CuteQWindowsMimeConverterCall3)(const void *, const QString *, IDataObject *, const QMetaType *, int *);
+typedef QString * (*CuteQWindowsMimeConverterCall4)(const void *, const FORMATETC *, int *);
 class CuteQWindowsMimeConverter : public QWindowsMimeConverter {
 public:
   using QWindowsMimeConverter::QWindowsMimeConverter;
-  void *taken[2] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK21QWindowsMimeConverter16canConvertToMimeERK7QStringP11IDataObject")) {
+    if (!std::strcmp(key, "_ZNK21QWindowsMimeConverter18canConvertFromMimeERK12tagFORMATETCPK9QMimeData")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK21QWindowsMimeConverter13convertToMimeERK7QStringP11IDataObject9QMetaType")) {
+    if (!std::strcmp(key, "_ZNK21QWindowsMimeConverter15convertFromMimeERK12tagFORMATETCPK9QMimeDataP12tagSTGMEDIUM")) {
       taken[1] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZNK21QWindowsMimeConverter16canConvertToMimeERK7QStringP11IDataObject")) {
+      taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK21QWindowsMimeConverter13convertToMimeERK7QStringP11IDataObject9QMetaType")) {
+      taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK21QWindowsMimeConverter13mimeForFormatERK12tagFORMATETC")) {
+      taken[4] = call;
+      return true;
+    }
     return false;
+  }
+
+  //  bool QWindowsMimeConverter::canConvertFromMime(const FORMATETC
+  //      &formatetc, const QMimeData *mimeData) const
+  bool canConvertFromMime(
+      const FORMATETC &formatetc,
+      const QMimeData *mimeData) const override {
+    if (taken[0]) {
+      int handled = 0;
+      CuteQWindowsMimeConverterCall0 call = reinterpret_cast<CuteQWindowsMimeConverterCall0>(taken[0]);
+      bool given = call(this, &formatetc, mimeData, &handled);
+      if (handled) return given;
+    }
+    return bool();
+  }
+
+  //  bool QWindowsMimeConverter::convertFromMime(const FORMATETC
+  //      &formatetc, const QMimeData *mimeData, STGMEDIUM *pmedium) const
+  bool convertFromMime(
+      const FORMATETC &formatetc,
+      const QMimeData *mimeData,
+      STGMEDIUM *pmedium) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQWindowsMimeConverterCall1 call = reinterpret_cast<CuteQWindowsMimeConverterCall1>(taken[1]);
+      bool given = call(this, &formatetc, mimeData, pmedium, &handled);
+      if (handled) return given;
+    }
+    return bool();
   }
 
   //  bool QWindowsMimeConverter::canConvertToMime(const QString &mimeType,
@@ -45,13 +89,13 @@ public:
   bool canConvertToMime(
       const QString &mimeType,
       IDataObject *pDataObj) const override {
-    if (taken[0]) {
+    if (taken[2]) {
       int handled = 0;
-      CuteQWindowsMimeConverterCall0 call = reinterpret_cast<CuteQWindowsMimeConverterCall0>(taken[0]);
+      CuteQWindowsMimeConverterCall2 call = reinterpret_cast<CuteQWindowsMimeConverterCall2>(taken[2]);
       bool given = call(this, &mimeType, pDataObj, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  QVariant QWindowsMimeConverter::convertToMime(const QString
@@ -60,13 +104,29 @@ public:
       const QString &mimeType,
       IDataObject *pDataObj,
       QMetaType preferredType) const override {
-    if (taken[1]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQWindowsMimeConverterCall1 call = reinterpret_cast<CuteQWindowsMimeConverterCall1>(taken[1]);
+      CuteQWindowsMimeConverterCall3 call = reinterpret_cast<CuteQWindowsMimeConverterCall3>(taken[3]);
       const QVariant * given = call(this, &mimeType, pDataObj, &preferredType, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QVariant();
+  }
+
+  //  QString QWindowsMimeConverter::mimeForFormat(const FORMATETC
+  //      &formatetc) const
+  QString mimeForFormat(const FORMATETC &formatetc) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQWindowsMimeConverterCall4 call = reinterpret_cast<CuteQWindowsMimeConverterCall4>(taken[4]);
+      QString * given = call(this, &formatetc, &handled);
+      if (handled && given) {
+        QString back(*given);
+        delete given;
+        return back;
+      }
+    }
+    return QString();
   }
 };
 

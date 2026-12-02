@@ -441,10 +441,13 @@ typedef void * (*CuteQQuickOverlayPrivateCall16)(const void *, int *);
 typedef void (*CuteQQuickOverlayPrivateCall17)(const void *, int *);
 typedef void (*CuteQQuickOverlayPrivateCall18)(const void *, int *);
 typedef void (*CuteQQuickOverlayPrivateCall19)(const void *, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickOverlayPrivateCall20)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickOverlayPrivate : public QQuickOverlayPrivate {
 public:
   using QQuickOverlayPrivate::QQuickOverlayPrivate;
-  void *taken[20] = {};
+  void *taken[21] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QQuickOverlayPrivate19itemGeometryChangedEP10QQuickItem20QQuickGeometryChangeRK6QRectF")) {
@@ -531,6 +534,12 @@ public:
       taken[19] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[20] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -768,6 +777,19 @@ public:
     }
     QQuickItemPrivate::dumpItemTree(indent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[20]) {
+      int handled = 0;
+      CuteQQuickOverlayPrivateCall20 call = reinterpret_cast<CuteQQuickOverlayPrivateCall20>(taken[20]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickOverlay *QQuickOverlayPrivate::q_func()

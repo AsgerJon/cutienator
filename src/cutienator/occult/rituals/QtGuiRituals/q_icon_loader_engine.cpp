@@ -212,11 +212,13 @@ typedef QString * (*CuteQIconLoaderEngineCall7)(const void *, int *);
 #endif  // !defined(QT_NO_ICON)
 typedef void (*CuteQIconLoaderEngineCall8)(const void *, const QPixmap *, int, int, int *);
 typedef void (*CuteQIconLoaderEngineCall9)(const void *, const QString *, const QSize *, int, int, int *);
-typedef void (*CuteQIconLoaderEngineCall10)(const void *, int, void *, int *);
+typedef bool (*CuteQIconLoaderEngineCall10)(const void *, QDataStream *, int *);
+typedef bool (*CuteQIconLoaderEngineCall11)(const void *, QDataStream *, int *);
+typedef void (*CuteQIconLoaderEngineCall12)(const void *, int, void *, int *);
 class CuteQIconLoaderEngine : public QIconLoaderEngine {
 public:
   using QIconLoaderEngine::QIconLoaderEngine;
-  void *taken[11] = {};
+  void *taken[13] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_ICON)
@@ -275,8 +277,16 @@ public:
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QIconEngine12virtual_hookEiPv")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine4readER11QDataStream")) {
       taken[10] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QIconEngine5writeER11QDataStream")) {
+      taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN11QIconEngine12virtual_hookEiPv")) {
+      taken[12] = call;
       return true;
     }
     return false;
@@ -443,11 +453,33 @@ public:
     QIconEngine::addFile(fileName, size, mode, state);
   }
 
-  //  void QIconEngine::virtual_hook(int id, void *data)
-  void virtual_hook(int id, void *data) override {
+  //  bool QIconEngine::read(QDataStream &in)
+  bool read(QDataStream &in) override {
     if (taken[10]) {
       int handled = 0;
       CuteQIconLoaderEngineCall10 call = reinterpret_cast<CuteQIconLoaderEngineCall10>(taken[10]);
+      bool given = call(this, &in, &handled);
+      if (handled) return given;
+    }
+    return QIconEngine::read(in);
+  }
+
+  //  bool QIconEngine::write(QDataStream &out) const
+  bool write(QDataStream &out) const override {
+    if (taken[11]) {
+      int handled = 0;
+      CuteQIconLoaderEngineCall11 call = reinterpret_cast<CuteQIconLoaderEngineCall11>(taken[11]);
+      bool given = call(this, &out, &handled);
+      if (handled) return given;
+    }
+    return QIconEngine::write(out);
+  }
+
+  //  void QIconEngine::virtual_hook(int id, void *data)
+  void virtual_hook(int id, void *data) override {
+    if (taken[12]) {
+      int handled = 0;
+      CuteQIconLoaderEngineCall12 call = reinterpret_cast<CuteQIconLoaderEngineCall12>(taken[12]);
       call(this, id, data, &handled);
       if (handled) return;
     }

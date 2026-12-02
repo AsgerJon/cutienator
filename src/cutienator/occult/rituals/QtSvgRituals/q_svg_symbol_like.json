@@ -50,6 +50,12 @@
     "ritual_get_14QSvgSymbolLike10m_overflow": ["unsigned char", "address"],
     "ritual_set_14QSvgSymbolLike10m_overflow": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_own_ZN14QSvgSymbolLike11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZNK14QSvgSymbolLike23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
     ]
   }
 }

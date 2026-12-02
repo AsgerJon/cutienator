@@ -15,13 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QJsonObject, QUrlQuery
   from . import QGeoRouteSegment
 else:
@@ -43,8 +42,7 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QGeoRouteParserOsrmV5Extension that has a ritual and
   that Python can call so far, 2 names in all: 'updateQuery',
-  'updateSegment'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'updateSegment'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,13 +50,6 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGeoRouteParserOsrmV5Extension::~QGeoRouteParserOsrmV5Extension()':
     the destructor: Python never removes a C++
     QGeoRouteParserOsrmV5Extension.
-
-  What has no ritual
-  ------------------
-
-  1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -71,9 +62,6 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGeoRouteParserOsrmV5Extension.
-  - Each name of Qt's QGeoRouteParserOsrmV5Extension that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,20 +76,32 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoRouteParserOsrmV5Extension'
 
+  #  A C++ QGeoRouteParserOsrmV5Extension Python makes is of a C++ class of
+  #  ours, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QGeoRouteParserOsrmV5Extension'
+
   #  The functions Qt calls itself that QGeoRouteParserOsrmV5Extension is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'updateQuery': (
-          'void QGeoRouteParserOsrmV5Extension::updateQuery(QUrlQuery &) '
-          'const',
+          ('_ZNK30QGeoRouteParserOsrmV5Extension11updateQueryER9QUrlQuery',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QUrlQuery'),
+           )),
       ),
       'updateSegment': (
-          'void '
-          'QGeoRouteParserOsrmV5Extension::updateSegment(QGeoRouteSegment '
-          '&, const QJsonObject &, const QJsonObject &) const',
+          ('_ZNK30QGeoRouteParserOsrmV5Extension13updateSegmentER16QGeoRout'
+           'eSegmentRK11QJsonObjectS4_',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtLocation:QGeoRouteSegment'),
+               ('address', 'value', 'QtCore:QJsonObject'),
+               ('address', 'value', 'QtCore:QJsonObject'),
+           )),
       ),
   }
 
@@ -133,19 +133,20 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QGeoRouteParserOsrmV5Extension::QGeoRouteParserOsrmV5Extension()':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QGeoRouteParserOsrmV5Extension::QGeoRouteParserOsrmV5Extension()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeorouteparserosrmv5extension.html
     """
-    raise NotImplementedError(
-        "'QGeoRouteParserOsrmV5Extension.__init__' has no cute function "
-        "yet. Qt's "
-        "'QGeoRouteParserOsrmV5Extension::QGeoRouteParserOsrmV5Extension()':"
-        " the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QGeoRouteParserOsrmV5Extension::QGeoRouteParserOsrmV5Extension()
+    self._noteCreation(QGeoRouteParserOsrmV5Extension, lambda: Rituals.call(
+        'ritual_ZN30QGeoRouteParserOsrmV5ExtensionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,10 +169,14 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrlQuery)
+  @abstract
   def updateQuery(self, query: QUrlQuery) -> None:
     """
-    Calls Qt's 'void QGeoRouteParserOsrmV5Extension::updateQuery(QUrlQuery
-    &query) const'.
+    Qt's 'void QGeoRouteParserOsrmV5Extension::updateQuery(QUrlQuery &query)
+    const', an abstract method: a class built on
+    QGeoRouteParserOsrmV5Extension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeorouteparserosrmv5extension.html#updateQuery
@@ -183,15 +188,9 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QGeoRouteParserOsrmV5Extension::updateQuery(QUrlQuery &query)
-    #      const
-    self.uglySide.call(
-        'ritual_ZNK30QGeoRouteParserOsrmV5Extension11updateQueryER9QUrlQuer'
-        'y',
-        self._addressOf(query),
-    )
 
   @overload(QGeoRouteSegment, QJsonObject, QJsonObject)
+  @abstract
   def updateSegment(
       self,
       segment: QGeoRouteSegment,
@@ -199,9 +198,11 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
       maneuver: QJsonObject,
   ) -> None:
     """
-    Calls Qt's 'void
-    QGeoRouteParserOsrmV5Extension::updateSegment(QGeoRouteSegment &segment,
-    const QJsonObject &step, const QJsonObject &maneuver) const'.
+    Qt's 'void QGeoRouteParserOsrmV5Extension::updateSegment(QGeoRouteSegment
+    &segment, const QJsonObject &step, const QJsonObject &maneuver) const',
+    an abstract method: a class built on QGeoRouteParserOsrmV5Extension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeorouteparserosrmv5extension.html#updateSegment
@@ -221,12 +222,3 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QJsonObject, which stays
       Python's own.
     """
-    #  void QGeoRouteParserOsrmV5Extension::updateSegment(QGeoRouteSegment
-    #      &segment, const QJsonObject &step, const QJsonObject &maneuver)
-    #      const
-    self.uglySide.call(
-        'ritual_ZNK30QGeoRouteParserOsrmV5Extension13updateSegmentER16QGeoR'
-        'outeSegmentRK11QJsonObjectS4_',
-        self._addressOf(segment), self._valueOf(step),
-        self._valueOf(maneuver),
-    )

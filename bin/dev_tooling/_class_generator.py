@@ -4,9 +4,11 @@
 from __future__ import annotations
 
 import collections
+import io
 import keyword
 import os
 import re
+import tokenize
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
@@ -2060,6 +2062,9 @@ class ClassGenerator:
       if '%s.' % module in handWritten and line not in text:
         text = text.replace(
             '%s\n' % marker, '%s\n%s' % (marker, line), 1)
+    #  What they use of cutienator's own, as 'CuteJoin' in the options
+    #  of 'QUrl._formattingOf', joins the names the file brings in.
+    text = self._joinCuteNames(text, handWritten, path)
     marker = marker.strip()
     #  The heading of the kept file, which says what a hand keeps.
     ownHead = text.partition(marker)[0]
@@ -2069,6 +2074,49 @@ class ClassGenerator:
       raise ValueError('%s has no heading of the generator' % path)
     return '%s%s%s' % (
         ownHead[:ownStart], head[keptStart:], text[len(ownHead):])
+
+  @staticmethod
+  def _joinCuteNames(text: str, handWritten: str, path: str) -> str:
+    """
+    Gives the text of a class file with the names of 'cutienator.cute'
+    that the functions a hand keeps use, and the file does not bring in
+    yet, joined to its line 'from ..cute import ...', after the names
+    the generator brings in.
+
+    Raises
+    ------
+
+    ValueError
+      The functions kept use such a name, and the file has no such line.
+    """
+    names = (
+        'CuteMixin', 'CuteFlags', 'CuteNum', 'CuteJoin', 'MetaCute', 'WAIT',
+        'DoorNumber', 'UnsupportedMeta', 'Signal', 'CuteMap',
+    )
+    #  The names the code reads, not words of its docstrings or
+    #  comments.
+    tokens = tokenize.generate_tokens(io.StringIO(handWritten).readline)
+    read = {token.string for token in tokens
+            if token.type == tokenize.NAME}
+    used = [name for name in names if name in read]
+    found = re.search(r'^from \.\.cute import ([^\n]+)\n', text, re.M)
+    if found is None:
+      if used:
+        infoSpec = """The functions kept by hand in %s use %s of
+        cutienator.cute, and the file has no line bringing in from
+        it."""
+        info = infoSpec % (path, ', '.join(used))
+        raise ValueError(' '.join(info.split()))
+      return text
+    have = [name.strip() for name in found.group(1).split(',')]
+    more = [name for name in used if name not in have]
+    if not more:
+      return text
+    line = 'from ..cute import %s\n' % ', '.join([*have, *more])
+    if len(line) > 78:
+      line = 'from ..cute import (\n%s)\n' % ''.join(
+          '    %s,\n' % name for name in [*have, *more])
+    return '%s%s%s' % (text[:found.start()], line, text[found.end():])
 
   def writeStandIn(self, reason: str) -> str:
     """

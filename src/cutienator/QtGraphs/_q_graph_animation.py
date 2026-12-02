@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -295,10 +295,13 @@ class QGraphAnimation(QVariantAnimation):
     )
 
   @overload(QVariant, QVariant)
+  @abstract
   def setAnimatingValue(self, start: QVariant, end: QVariant) -> None:
     """
-    Calls Qt's 'void QGraphAnimation::setAnimatingValue(const QVariant
-    &start, const QVariant &end)'.
+    Qt's 'void QGraphAnimation::setAnimatingValue(const QVariant &start,
+    const QVariant &end)', an abstract method: a class built on
+    QGraphAnimation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphanimation.html#setAnimatingValue
@@ -314,12 +317,6 @@ class QGraphAnimation(QVariantAnimation):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QGraphAnimation::setAnimatingValue(const QVariant &start, const
-    #      QVariant &end)
-    self.uglySide.call(
-        'ritual_ZN15QGraphAnimation17setAnimatingValueERK8QVariantS2_',
-        self._valueOf(start), self._valueOf(end),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,9 +365,13 @@ class QGraphAnimation(QVariantAnimation):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def animationType(self) -> GraphAnimationType:
     """
-    Calls Qt's 'GraphAnimationType QGraphAnimation::animationType()'.
+    Qt's 'GraphAnimationType QGraphAnimation::animationType()', an abstract
+    method: a class built on QGraphAnimation writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphanimation.html#animationType
 
@@ -382,33 +383,35 @@ class QGraphAnimation(QVariantAnimation):
       no name it is the member without a name that
       'GraphAnimationType(number)' gives.
     """
-    #  GraphAnimationType QGraphAnimation::animationType()
-    return QGraphAnimation.GraphAnimationType(self.uglySide.call(
-        'ritual_ZN15QGraphAnimation13animationTypeEv',
-    ))
 
+  @abstract
   def animate(self) -> None:
     """
-    Calls Qt's 'void QGraphAnimation::animate()'.
+    Qt's 'void QGraphAnimation::animate()', an abstract method: a class built
+    on QGraphAnimation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphanimation.html#animate
     """
-    #  void QGraphAnimation::animate()
-    self.uglySide.call('ritual_ZN15QGraphAnimation7animateEv')
 
+  @abstract
   def end(self) -> None:
     """
-    Calls Qt's 'void QGraphAnimation::end()'.
+    Qt's 'void QGraphAnimation::end()', an abstract method: a class built on
+    QGraphAnimation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphanimation.html#end
     """
-    #  void QGraphAnimation::end()
-    self.uglySide.call('ritual_ZN15QGraphAnimation3endEv')
 
   @overload(QVariant)
+  @abstract
   def valueUpdated(self, value: QVariant) -> None:
     """
-    Calls Qt's 'void QGraphAnimation::valueUpdated(const QVariant &value)'.
+    Qt's 'void QGraphAnimation::valueUpdated(const QVariant &value)', an
+    abstract method: a class built on QGraphAnimation writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphanimation.html#valueUpdated
 
@@ -419,11 +422,6 @@ class QGraphAnimation(QVariantAnimation):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QGraphAnimation::valueUpdated(const QVariant &value)
-    self.uglySide.call(
-        'ritual_ZN15QGraphAnimation12valueUpdatedERK8QVariant',
-        self._valueOf(value),
-    )
 
   def animatingChanged(self) -> None:
     """

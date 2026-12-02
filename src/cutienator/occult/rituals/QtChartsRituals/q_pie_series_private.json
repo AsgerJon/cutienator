@@ -134,6 +134,9 @@
     ],
     "ritual_set_17QPieSeriesPrivate18m_holeRelativeSize": [
       "nothing", "address", "double"
+    ],
+    "ritual_own_ZN17QPieSeriesPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve": [
+      "nothing", "address", "int", "int", "address"
     ]
   }
 }

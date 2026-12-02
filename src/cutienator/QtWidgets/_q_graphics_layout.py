@@ -10,7 +10,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -196,19 +196,24 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     #  bool QGraphicsLayout::isActivated() const
     return self.uglySide.call('ritual_ZNK15QGraphicsLayout11isActivatedEv')
 
+  @abstract
   def count(self) -> int:
     """
-    Calls Qt's 'int QGraphicsLayout::count() const'.
+    Qt's 'int QGraphicsLayout::count() const', an abstract method: a class
+    built on QGraphicsLayout writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicslayout.html#count
     """
-    #  int QGraphicsLayout::count() const
-    return self.uglySide.call('ritual_ZNK15QGraphicsLayout5countEv')
 
   @overload(int)
+  @abstract
   def itemAt(self, i: int) -> Optional[QGraphicsLayoutItem]:
     """
-    Calls Qt's 'QGraphicsLayoutItem *QGraphicsLayout::itemAt(int i) const'.
+    Qt's 'QGraphicsLayoutItem *QGraphicsLayout::itemAt(int i) const', an
+    abstract method: a class built on QGraphicsLayout writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicslayout.html#itemAt
 
@@ -225,9 +230,6 @@ class QGraphicsLayout(QGraphicsLayoutItem):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QGraphicsLayoutItem *QGraphicsLayout::itemAt(int i) const
-    address = self.uglySide.call('ritual_ZNK15QGraphicsLayout6itemAtEi', i)
-    return QGraphicsLayoutItem._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,9 +446,13 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(int)
+  @abstract
   def removeAt(self, index: int) -> None:
     """
-    Calls Qt's 'void QGraphicsLayout::removeAt(int index)'.
+    Qt's 'void QGraphicsLayout::removeAt(int index)', an abstract method: a
+    class built on QGraphicsLayout writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicslayout.html#removeAt
 
@@ -456,8 +462,6 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     index : int
       Passed on as it is.
     """
-    #  void QGraphicsLayout::removeAt(int index)
-    self.uglySide.call('ritual_ZN15QGraphicsLayout8removeAtEi', index)
 
   @overload(QGraphicsLayoutItem)
   @overload(NoneType)

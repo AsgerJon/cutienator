@@ -74,6 +74,9 @@
     "ritual_get_11LogXYDomain11m_logRightX": ["double", "address"],
     "ritual_set_11LogXYDomain11m_logRightX": ["nothing", "address", "double"],
     "ritual_get_11LogXYDomain10m_logBaseX": ["double", "address"],
-    "ritual_set_11LogXYDomain10m_logBaseX": ["nothing", "address", "double"]
+    "ritual_set_11LogXYDomain10m_logBaseX": ["nothing", "address", "double"],
+    "ritual_own_ZNK11LogXYDomain22calculateGeometryPointERK7QPointFRb": [
+      "address", "address", "address", "address"
+    ]
   }
 }

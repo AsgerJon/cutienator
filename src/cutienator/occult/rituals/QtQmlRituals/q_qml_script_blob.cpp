@@ -21,6 +21,15 @@
 #include <QtQml/private/qv4runtimecodegen_p.h>
 #include <QtQml/private/qv4script_p.h>
 #include <QtCore/qloggingcategory.h>
+#include <QtQml/private/qqmldatablob_p.h>
+#include <QtQml/private/qqmlglobal_p.h>
+#include <QtQml/private/qqmlprofiler_p.h>
+#include <QtQml/private/qqmlsourcecoordinate_p.h>
+#include <QtQml/private/qqmltypedata_p.h>
+#include <QtQml/private/qqmltypeloader_p.h>
+#include <QtQml/private/qqmltypeloaderthread_p.h>
+#include <QtQml/qqmlengine.h>
+#include <QtCore/qcryptographichash.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -276,11 +285,84 @@ inline void QQmlScriptBlob::initializeFromCompilationUnit(
                 /*namespace*/QString());
     }
 }
+
+//  from ../qtdeclarative/src/qml/qml/qqmldatablob.cpp, line 635, as _ZNK12QQmlDataBlob14SourceCodeData15sourceTimeStampEv
+inline QDateTime QQmlDataBlob::SourceCodeData::sourceTimeStamp() const
+{
+    if (hasInlineSourceCode)
+        return QDateTime();
+
+    // If the file is from the resource file system we're never
+    // interested in the timestamp. Either it's content-hashed anyway
+    // (if we're checking against a .qmlc file), or we use the
+    // application timestamp because we don't trust qrc timestamps.
+    // So don't query the file system here.
+    if (QQmlTypeLoader::isResource(fileInfo.path()))
+        return QDateTime();
+
+    return fileInfo.lastModified();
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmldatablob.cpp, line 607, as _ZNK12QQmlDataBlob14SourceCodeData7readAllEP7QString
+inline QString QQmlDataBlob::SourceCodeData::readAll(QString *error) const
+{
+    error->clear();
+    if (hasInlineSourceCode)
+        return inlineSourceCode;
+
+    QFile f(fileInfo.filePath());
+    if (!f.open(QIODevice::ReadOnly)) {
+        *error = f.errorString();
+        return QString();
+    }
+
+    const qint64 fileSize = f.size();
+
+    if (uchar *mappedData = f.map(0, fileSize)) {
+        QString source = QString::fromUtf8(reinterpret_cast<const char *>(mappedData), fileSize);
+        f.unmap(mappedData);
+        return source;
+    }
+
+    QByteArray data(fileSize, Qt::Uninitialized);
+    if (f.read(data.data(), data.size()) != data.size()) {
+        *error = f.errorString();
+        return QString();
+    }
+    return QString::fromUtf8(data);
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmldatablob.cpp, line 651, as _ZNK12QQmlDataBlob14SourceCodeData8checksumEv
+inline QByteArray QQmlDataBlob::SourceCodeData::checksum() const
+{
+    QCryptographicHash hash(QCryptographicHash::Md5);
+    if (hasInlineSourceCode) {
+        hash.addData(inlineSourceCode.toUtf8());
+        return hash.result();
+    }
+
+    QFile f(fileInfo.filePath());
+    if (!f.open(QIODevice::ReadOnly))
+        return QByteArray();
+    if (!hash.addData(&f))
+        return QByteArray();
+    return hash.result();
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmlscriptblob.cpp, line 19, as _ZN14QQmlScriptBlobC1ERK4QUrlP14QQmlTypeLoaderNS_10IsESModuleE
+inline QQmlScriptBlob::QQmlScriptBlob(const QUrl &url, QQmlTypeLoader *loader, IsESModule isESModule)
+    : QQmlNotifyingBlob(url, JavaScriptFile, loader)
+    , m_isModule(isESModule == IsESModule::Yes)
+{
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQmlScriptBlob may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
 struct OwnQQmlScriptBlob : QQmlScriptBlob {
+  using QQmlScriptBlob::dataReceived;
+  using QQmlScriptBlob::initializeFromCachedUnit;
+  using QQmlScriptBlob::done;
   using QQmlScriptBlob::stringAt;
 };
 
@@ -291,16 +373,20 @@ typedef void (*CuteQQmlScriptBlobCall0)(const void *, const QQmlDataBlob::Source
 typedef void (*CuteQQmlScriptBlobCall1)(const void *, const QQmlPrivate::CachedQmlUnit *, int *);
 typedef void (*CuteQQmlScriptBlobCall2)(const void *, int *);
 typedef QString * (*CuteQQmlScriptBlobCall3)(const void *, int, int *);
-typedef void (*CuteQQmlScriptBlobCall4)(const void *, int *);
-typedef void (*CuteQQmlScriptBlobCall5)(const void *, qreal, int *);
+typedef void (*CuteQQmlScriptBlobCall4)(const void *, const QQmlRefPointer<QQmlScriptBlob> *, const QV4::CompiledData::Location *, const QString *, const QString *, int *);
+typedef void (*CuteQQmlScriptBlobCall5)(const void *, int *);
+typedef void (*CuteQQmlScriptBlobCall6)(const void *, qreal, int *);
+typedef bool (*CuteQQmlScriptBlobCall7)(const void *, const QQmlRefPointer<QQmlQmldirData> *, QList<QQmlError> *, int *);
+typedef void (*CuteQQmlScriptBlobCall8)(const void *, const QQmlDataBlob::Ptr *, int *);
 #if QT_CONFIG(qml_network)
-typedef void (*CuteQQmlScriptBlobCall6)(const void *, int, int *);
+typedef void (*CuteQQmlScriptBlobCall9)(const void *, int, int *);
 #endif  // QT_CONFIG(qml_network)
-typedef void (*CuteQQmlScriptBlobCall7)(const void *, int *);
+typedef void (*CuteQQmlScriptBlobCall10)(const void *, const QQmlDataBlob::Ptr *, int *);
+typedef void (*CuteQQmlScriptBlobCall11)(const void *, int *);
 class CuteQQmlScriptBlob : public QQmlScriptBlob {
 public:
   using QQmlScriptBlob::QQmlScriptBlob;
-  void *taken[8] = {};
+  void *taken[12] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN12QQmlDataBlob12dataReceivedERKNS_14SourceCodeDataE")) {
@@ -319,22 +405,38 @@ public:
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QQmlDataBlob9completedEv")) {
+    if (!std::strcmp(key, "_ZN14QQmlTypeLoader4Blob14scriptImportedERK14QQmlRefPointerI14QQmlScriptBlobERKN3QV412CompiledData8LocationERK7QStringSD_")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QQmlDataBlob23downloadProgressChangedEd")) {
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob9completedEv")) {
       taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob23downloadProgressChangedEd")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN14QQmlTypeLoader4Blob19qmldirDataAvailableERK14QQmlRefPointerI14QQmlQmldirDataEP5QListI9QQmlErrorE")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob18dependencyCompleteERK14QQmlRefPointerIS_E")) {
+      taken[8] = call;
       return true;
     }
 #if QT_CONFIG(qml_network)
     if (!std::strcmp(key, "_ZN12QQmlDataBlob12networkErrorEN13QNetworkReply12NetworkErrorE")) {
-      taken[6] = call;
+      taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_network)
+    if (!std::strcmp(key, "_ZN12QQmlDataBlob15dependencyErrorERK14QQmlRefPointerIS_E")) {
+      taken[10] = call;
+      return true;
+    }
     if (!std::strcmp(key, "_ZN12QQmlDataBlob19allDependenciesDoneEv")) {
-      taken[7] = call;
+      taken[11] = call;
       return true;
     }
     return false;
@@ -390,11 +492,29 @@ public:
     return QQmlScriptBlob::stringAt(index);
   }
 
-  //  void QQmlNotifyingBlob::completed()
-  void completed() override {
+  //  void QQmlScriptBlob::scriptImported(const
+  //      QQmlRefPointer<QQmlScriptBlob> &blob, const
+  //      QV4::CompiledData::Location &location, const QString &qualifier,
+  //      const QString &nameSpace)
+  void scriptImported(
+      const QQmlRefPointer<QQmlScriptBlob> &blob,
+      const QV4::CompiledData::Location &location,
+      const QString &qualifier,
+      const QString &nameSpace) override {
     if (taken[4]) {
       int handled = 0;
       CuteQQmlScriptBlobCall4 call = reinterpret_cast<CuteQQmlScriptBlobCall4>(taken[4]);
+      call(this, &blob, &location, &qualifier, &nameSpace, &handled);
+      if (handled) return;
+    }
+    QQmlScriptBlob::scriptImported(blob, location, qualifier, nameSpace);
+  }
+
+  //  void QQmlNotifyingBlob::completed()
+  void completed() override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQQmlScriptBlobCall5 call = reinterpret_cast<CuteQQmlScriptBlobCall5>(taken[5]);
       call(this, &handled);
       if (handled) return;
     }
@@ -403,21 +523,47 @@ public:
 
   //  void QQmlNotifyingBlob::downloadProgressChanged(qreal a0)
   void downloadProgressChanged(qreal a0) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQQmlScriptBlobCall5 call = reinterpret_cast<CuteQQmlScriptBlobCall5>(taken[5]);
+      CuteQQmlScriptBlobCall6 call = reinterpret_cast<CuteQQmlScriptBlobCall6>(taken[6]);
       call(this, a0, &handled);
       if (handled) return;
     }
     QQmlNotifyingBlob::downloadProgressChanged(a0);
   }
 
+  //  bool QQmlTypeLoader::Blob::qmldirDataAvailable(const
+  //      QQmlRefPointer<QQmlQmldirData> &a0, QList<QQmlError> *a1)
+  bool qmldirDataAvailable(
+      const QQmlRefPointer<QQmlQmldirData> &a0,
+      QList<QQmlError> *a1) override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQQmlScriptBlobCall7 call = reinterpret_cast<CuteQQmlScriptBlobCall7>(taken[7]);
+      bool given = call(this, &a0, a1, &handled);
+      if (handled) return given;
+    }
+    return QQmlTypeLoader::Blob::qmldirDataAvailable(a0, a1);
+  }
+
+  //  void QQmlTypeLoader::Blob::dependencyComplete(const QQmlDataBlob::Ptr
+  //      &a0)
+  void dependencyComplete(const QQmlDataBlob::Ptr &a0) override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQQmlScriptBlobCall8 call = reinterpret_cast<CuteQQmlScriptBlobCall8>(taken[8]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QQmlTypeLoader::Blob::dependencyComplete(a0);
+  }
+
 #if QT_CONFIG(qml_network)
   //  void QQmlDataBlob::networkError(QNetworkReply::NetworkError a0)
   void networkError(QNetworkReply::NetworkError a0) override {
-    if (taken[6]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQQmlScriptBlobCall6 call = reinterpret_cast<CuteQQmlScriptBlobCall6>(taken[6]);
+      CuteQQmlScriptBlobCall9 call = reinterpret_cast<CuteQQmlScriptBlobCall9>(taken[9]);
       call(this, static_cast<int>(a0), &handled);
       if (handled) return;
     }
@@ -425,11 +571,22 @@ public:
   }
 #endif  // QT_CONFIG(qml_network)
 
+  //  void QQmlDataBlob::dependencyError(const QQmlDataBlob::Ptr &a0)
+  void dependencyError(const QQmlDataBlob::Ptr &a0) override {
+    if (taken[10]) {
+      int handled = 0;
+      CuteQQmlScriptBlobCall10 call = reinterpret_cast<CuteQQmlScriptBlobCall10>(taken[10]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QQmlDataBlob::dependencyError(a0);
+  }
+
   //  void QQmlDataBlob::allDependenciesDone()
   void allDependenciesDone() override {
-    if (taken[7]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQQmlScriptBlobCall7 call = reinterpret_cast<CuteQQmlScriptBlobCall7>(taken[7]);
+      CuteQQmlScriptBlobCall11 call = reinterpret_cast<CuteQQmlScriptBlobCall11>(taken[11]);
       call(this, &handled);
       if (handled) return;
     }
@@ -546,4 +703,60 @@ void ritual_set_14QQmlScriptBlob9m_scripts(
 extern "C" Q_DECL_EXPORT
 bool ritual_get_14QQmlScriptBlob10m_isModule(QQmlScriptBlob *self) {
   return self->m_isModule;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlScriptBlob::QQmlScriptBlob(const QUrl &url, QQmlTypeLoader
+//      *typeLoader, IsESModule isESModule)
+extern "C" Q_DECL_EXPORT
+QQmlScriptBlob *ritual_ZN14QQmlScriptBlobC1ERK4QUrlP14QQmlTypeLoaderNS_10IsESModuleE(
+    const QUrl *url,
+    QQmlTypeLoader *typeLoader,
+    QQmlScriptBlob::IsESModule isESModule) {
+  return new CuteQQmlScriptBlob(*url, typeLoader, isESModule);
+}
+
+//  void QQmlScriptBlob::dataReceived(const SourceCodeData &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN14QQmlScriptBlob12dataReceivedERKN12QQmlDataBlob14SourceCodeDataE(
+    QQmlScriptBlob *self,
+    const QQmlDataBlob::SourceCodeData *a0) {
+  static_cast<OwnQQmlScriptBlob *>(self)->OwnQQmlScriptBlob::dataReceived(
+      *a0);
+}
+
+//  void QQmlScriptBlob::initializeFromCachedUnit(const
+//      QQmlPrivate::CachedQmlUnit *unit)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN14QQmlScriptBlob24initializeFromCachedUnitEPKN11QQmlPrivate13CachedQmlUnitE(
+    QQmlScriptBlob *self,
+    const QQmlPrivate::CachedQmlUnit *unit) {
+  static_cast<OwnQQmlScriptBlob *>(self)->OwnQQmlScriptBlob::initializeFromCachedUnit(
+      unit);
+}
+
+//  void QQmlScriptBlob::done()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN14QQmlScriptBlob4doneEv(QQmlScriptBlob *self) {
+  static_cast<OwnQQmlScriptBlob *>(self)->OwnQQmlScriptBlob::done();
+}
+
+//  void QQmlScriptBlob::scriptImported(const QQmlRefPointer<QQmlScriptBlob>
+//      &blob, const QV4::CompiledData::Location &location, const QString
+//      &qualifier, const QString &nameSpace)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN14QQmlScriptBlob14scriptImportedERK14QQmlRefPointerIS_ERKN3QV412CompiledData8LocationERK7QStringSB_(
+    QQmlScriptBlob *self,
+    const QQmlRefPointer<QQmlScriptBlob> *blob,
+    const QV4::CompiledData::Location *location,
+    const QString *qualifier,
+    const QString *nameSpace) {
+  self->QQmlScriptBlob::scriptImported(
+      *blob,
+      *location,
+      *qualifier,
+      *nameSpace);
 }

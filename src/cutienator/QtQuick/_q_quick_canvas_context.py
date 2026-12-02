@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..QtCore import QMap, QObject, QStringList
@@ -228,9 +228,13 @@ class QQuickCanvasContext(QObject):
     )
     return QStringList._cuteOwning(address)
 
+  @abstract
   def v4Engine(self) -> Optional[QV4.ExecutionEngine]:
     """
-    Calls Qt's 'QV4::ExecutionEngine *QQuickCanvasContext::v4Engine() const'.
+    Qt's 'QV4::ExecutionEngine *QQuickCanvasContext::v4Engine() const', an
+    abstract method: a class built on QQuickCanvasContext writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickcanvascontext.html#v4Engine
 
@@ -241,20 +245,17 @@ class QQuickCanvasContext(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QV4::ExecutionEngine *QQuickCanvasContext::v4Engine() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QQuickCanvasContext8v4EngineEv',
-    )
-    return QV4.ExecutionEngine._cuteAt(address)
 
+  @abstract
   def v4value(self) -> int:
     """
-    Calls Qt's 'QV4::ReturnedValue QQuickCanvasContext::v4value() const'.
+    Qt's 'QV4::ReturnedValue QQuickCanvasContext::v4value() const', an
+    abstract method: a class built on QQuickCanvasContext writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickcanvascontext.html#v4value
     """
-    #  QV4::ReturnedValue QQuickCanvasContext::v4value() const
-    return self.uglySide.call('ritual_ZNK19QQuickCanvasContext7v4valueEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,10 +263,13 @@ class QQuickCanvasContext(QObject):
 
   @overload(WAIT['QV4.ExecutionEngine'])
   @overload(NoneType)
+  @abstract
   def setV4Engine(self, engine: Optional[QV4.ExecutionEngine]) -> None:
     """
-    Calls Qt's 'void QQuickCanvasContext::setV4Engine(QV4::ExecutionEngine
-    *engine)'.
+    Qt's 'void QQuickCanvasContext::setV4Engine(QV4::ExecutionEngine
+    *engine)', an abstract method: a class built on QQuickCanvasContext
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickcanvascontext.html#setV4Engine
@@ -277,12 +281,6 @@ class QQuickCanvasContext(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickCanvasContext::setV4Engine(QV4::ExecutionEngine *engine)
-    self.uglySide.call(
-        'ritual_ZN19QQuickCanvasContext11setV4EngineEPN3QV415ExecutionEngin'
-        'eE',
-        self._addressOf(engine),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,9 +427,13 @@ class QQuickCanvasContext(QObject):
     self.uglySide.call(ritual)
 
   @overload(QRectF)
+  @abstract
   def toImage(self, bounds: QRectF) -> QImage:
     """
-    Calls Qt's 'QImage QQuickCanvasContext::toImage(const QRectF &bounds)'.
+    Qt's 'QImage QQuickCanvasContext::toImage(const QRectF &bounds)', an
+    abstract method: a class built on QQuickCanvasContext writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickcanvascontext.html#toImage
 
@@ -448,13 +450,6 @@ class QQuickCanvasContext(QObject):
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
     """
-    #  QImage QQuickCanvasContext::toImage(const QRectF &bounds)
-    address = self.uglySide.call(
-        'ritual_ZN19QQuickCanvasContext7toImageERK6QRectF',
-        self._valueOf(bounds),
-    )
-    from ..QtGui import QImage
-    return QImage._cuteOwning(address)
 
   def textureChanged(self) -> None:
     """

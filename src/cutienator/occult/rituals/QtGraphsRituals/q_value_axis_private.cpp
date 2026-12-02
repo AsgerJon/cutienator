@@ -165,10 +165,13 @@ typedef void (*CuteQValueAxisPrivateCall2)(const void *, qreal, qreal, int *);
 typedef void (*CuteQValueAxisPrivateCall3)(const void *, const QVariant *, int *);
 typedef void (*CuteQValueAxisPrivateCall4)(const void *, const QVariant *, int *);
 typedef void (*CuteQValueAxisPrivateCall5)(const void *, const QVariant *, const QVariant *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQValueAxisPrivateCall6)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQValueAxisPrivate : public QValueAxisPrivate {
 public:
   using QValueAxisPrivate::QValueAxisPrivate;
-  void *taken[6] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate3minEv")) {
@@ -195,6 +198,12 @@ public:
       taken[5] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[6] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -264,6 +273,19 @@ public:
     }
     QValueAxisPrivate::setRange(min, max);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQValueAxisPrivateCall6 call = reinterpret_cast<CuteQValueAxisPrivateCall6>(taken[6]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QValueAxisPrivate::QValueAxisPrivate()

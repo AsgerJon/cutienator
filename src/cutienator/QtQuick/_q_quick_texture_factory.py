@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -239,13 +239,16 @@ class QQuickTextureFactory(QObject):
 
   @overload(QQuickWindow)
   @overload(NoneType)
+  @abstract
   def createTexture(
       self,
       window: Optional[QQuickWindow],
   ) -> Optional[QSGTexture]:
     """
-    Calls Qt's 'QSGTexture *QQuickTextureFactory::createTexture(QQuickWindow
-    *window) const'.
+    Qt's 'QSGTexture *QQuickTextureFactory::createTexture(QQuickWindow
+    *window) const', an abstract method: a class built on
+    QQuickTextureFactory writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquicktexturefactory.html#createTexture
@@ -264,18 +267,14 @@ class QQuickTextureFactory(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGTexture *QQuickTextureFactory::createTexture(QQuickWindow *window)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK20QQuickTextureFactory13createTextureEP12QQuickWindow',
-        self._addressOf(window),
-    )
-    from . import QSGTexture
-    return QSGTexture._cuteAt(address)
 
+  @abstract
   def textureSize(self) -> QSize:
     """
-    Calls Qt's 'QSize QQuickTextureFactory::textureSize() const'.
+    Qt's 'QSize QQuickTextureFactory::textureSize() const', an abstract
+    method: a class built on QQuickTextureFactory writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquicktexturefactory.html#textureSize
@@ -286,24 +285,18 @@ class QQuickTextureFactory(QObject):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize QQuickTextureFactory::textureSize() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QQuickTextureFactory11textureSizeEv',
-    )
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
+  @abstract
   def textureByteCount(self) -> int:
     """
-    Calls Qt's 'int QQuickTextureFactory::textureByteCount() const'.
+    Qt's 'int QQuickTextureFactory::textureByteCount() const', an abstract
+    method: a class built on QQuickTextureFactory writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquicktexturefactory.html#textureByteCount
     """
-    #  int QQuickTextureFactory::textureByteCount() const
-    return self.uglySide.call(
-        'ritual_ZNK20QQuickTextureFactory16textureByteCountEv',
-    )
 
   def image(self) -> QImage:
     """

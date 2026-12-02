@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -942,17 +942,17 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     )
     return QList[int]._cuteOwning(address)
 
+  @abstract
   def ubufAlignment(self) -> int:
     """
-    Calls Qt's 'int QRhiImplementation::ubufAlignment() const'.
+    Qt's 'int QRhiImplementation::ubufAlignment() const', an abstract method:
+    a class built on QRhiImplementation writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#ubufAlignment
     """
-    #  int QRhiImplementation::ubufAlignment() const
-    return self.uglySide.call(
-        'ritual_ZNK18QRhiImplementation13ubufAlignmentEv',
-    )
 
   @overload(int)
   def supportedShadingRates(self, sampleCount: int) -> QList[QSize]:
@@ -984,42 +984,48 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QSize
     return QList[QSize]._cuteOwning(address)
 
+  @abstract
   def isYUpInFramebuffer(self) -> bool:
     """
-    Calls Qt's 'bool QRhiImplementation::isYUpInFramebuffer() const'.
+    Qt's 'bool QRhiImplementation::isYUpInFramebuffer() const', an abstract
+    method: a class built on QRhiImplementation writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#isYUpInFramebuffer
     """
-    #  bool QRhiImplementation::isYUpInFramebuffer() const
-    return self.uglySide.call(
-        'ritual_ZNK18QRhiImplementation18isYUpInFramebufferEv',
-    )
 
+  @abstract
   def isYUpInNDC(self) -> bool:
     """
-    Calls Qt's 'bool QRhiImplementation::isYUpInNDC() const'.
+    Qt's 'bool QRhiImplementation::isYUpInNDC() const', an abstract method: a
+    class built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiimplementation.html#isYUpInNDC
     """
-    #  bool QRhiImplementation::isYUpInNDC() const
-    return self.uglySide.call('ritual_ZNK18QRhiImplementation10isYUpInNDCEv')
 
+  @abstract
   def isClipDepthZeroToOne(self) -> bool:
     """
-    Calls Qt's 'bool QRhiImplementation::isClipDepthZeroToOne() const'.
+    Qt's 'bool QRhiImplementation::isClipDepthZeroToOne() const', an abstract
+    method: a class built on QRhiImplementation writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#isClipDepthZeroToOne
     """
-    #  bool QRhiImplementation::isClipDepthZeroToOne() const
-    return self.uglySide.call(
-        'ritual_ZNK18QRhiImplementation20isClipDepthZeroToOneEv',
-    )
 
+  @abstract
   def clipSpaceCorrMatrix(self) -> QMatrix4x4:
     """
-    Calls Qt's 'QMatrix4x4 QRhiImplementation::clipSpaceCorrMatrix() const'.
+    Qt's 'QMatrix4x4 QRhiImplementation::clipSpaceCorrMatrix() const', an
+    abstract method: a class built on QRhiImplementation writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#clipSpaceCorrMatrix
@@ -1030,23 +1036,20 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     QMatrix4x4
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
-    #  QMatrix4x4 QRhiImplementation::clipSpaceCorrMatrix() const
-    address = self.uglySide.call(
-        'ritual_ZNK18QRhiImplementation19clipSpaceCorrMatrixEv',
-    )
-    from . import QMatrix4x4
-    return QMatrix4x4._cuteOwning(address)
 
   @overload(QRhiTexture.Format, QRhiTexture.Flags)
+  @abstract
   def isTextureFormatSupported(
       self,
       format: QRhiTexture.Format,
       flags: QRhiTexture.Flags,
   ) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     QRhiImplementation::isTextureFormatSupported(QRhiTexture::Format format,
-    QRhiTexture::Flags flags) const'.
+    QRhiTexture::Flags flags) const', an abstract method: a class built on
+    QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#isTextureFormatSupported
@@ -1060,19 +1063,15 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     flags : QRhiTexture.Flags
       Passed on as its number.
     """
-    #  bool QRhiImplementation::isTextureFormatSupported(QRhiTexture::Format
-    #      format, QRhiTexture::Flags flags) const
-    return self.uglySide.call(
-        'ritual_ZNK18QRhiImplementation24isTextureFormatSupportedEN11QRhiTe'
-        'xture6FormatE6QFlagsINS0_4FlagEE',
-        format.value, flags.value,
-    )
 
   @overload(QRhi.Feature)
+  @abstract
   def isFeatureSupported(self, feature: QRhi.Feature) -> bool:
     """
-    Calls Qt's 'bool QRhiImplementation::isFeatureSupported(QRhi::Feature
-    feature) const'.
+    Qt's 'bool QRhiImplementation::isFeatureSupported(QRhi::Feature feature)
+    const', an abstract method: a class built on QRhiImplementation writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#isFeatureSupported
@@ -1083,18 +1082,15 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     feature : QRhi.Feature
       Passed on as its number.
     """
-    #  bool QRhiImplementation::isFeatureSupported(QRhi::Feature feature)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK18QRhiImplementation18isFeatureSupportedEN4QRhi7FeatureE',
-        feature.value,
-    )
 
   @overload(QRhi.ResourceLimit)
+  @abstract
   def resourceLimit(self, limit: QRhi.ResourceLimit) -> int:
     """
-    Calls Qt's 'int QRhiImplementation::resourceLimit(QRhi::ResourceLimit
-    limit) const'.
+    Qt's 'int QRhiImplementation::resourceLimit(QRhi::ResourceLimit limit)
+    const', an abstract method: a class built on QRhiImplementation writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#resourceLimit
@@ -1105,16 +1101,14 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     limit : QRhi.ResourceLimit
       Passed on as its number.
     """
-    #  int QRhiImplementation::resourceLimit(QRhi::ResourceLimit limit) const
-    return self.uglySide.call(
-        'ritual_ZNK18QRhiImplementation13resourceLimitEN4QRhi13ResourceLimi'
-        'tE',
-        limit.value,
-    )
 
+  @abstract
   def driverInfo(self) -> QRhiDriverInfo:
     """
-    Calls Qt's 'QRhiDriverInfo QRhiImplementation::driverInfo() const'.
+    Qt's 'QRhiDriverInfo QRhiImplementation::driverInfo() const', an abstract
+    method: a class built on QRhiImplementation writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiimplementation.html#driverInfo
 
@@ -1124,24 +1118,18 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     QRhiDriverInfo
       A new cute QRhiDriverInfo around the copy Qt gave back. Python owns it.
     """
-    #  QRhiDriverInfo QRhiImplementation::driverInfo() const
-    address = self.uglySide.call(
-        'ritual_ZNK18QRhiImplementation10driverInfoEv',
-    )
-    from . import QRhiDriverInfo
-    return QRhiDriverInfo._cuteOwning(address)
 
+  @abstract
   def isDeviceLost(self) -> bool:
     """
-    Calls Qt's 'bool QRhiImplementation::isDeviceLost() const'.
+    Qt's 'bool QRhiImplementation::isDeviceLost() const', an abstract method:
+    a class built on QRhiImplementation writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#isDeviceLost
     """
-    #  bool QRhiImplementation::isDeviceLost() const
-    return self.uglySide.call(
-        'ritual_ZNK18QRhiImplementation12isDeviceLostEv',
-    )
 
   @overload(QRhiTexture.Format)
   def isCompressedFormat(self, format: QRhiTexture.Format) -> bool:
@@ -1538,15 +1526,17 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   @overload(QRhiCommandBuffer, NoneType)
   @overload(NoneType, QRhiGraphicsPipeline)
   @overload(NoneType, NoneType)
+  @abstract
   def setGraphicsPipeline(
       self,
       cb: Optional[QRhiCommandBuffer],
       ps: Optional[QRhiGraphicsPipeline],
   ) -> None:
     """
-    Calls Qt's 'void
-    QRhiImplementation::setGraphicsPipeline(QRhiCommandBuffer *cb,
-    QRhiGraphicsPipeline *ps)'.
+    Qt's 'void QRhiImplementation::setGraphicsPipeline(QRhiCommandBuffer *cb,
+    QRhiGraphicsPipeline *ps)', an abstract method: a class built on
+    QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#setGraphicsPipeline
@@ -1562,13 +1552,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QRhiImplementation::setGraphicsPipeline(QRhiCommandBuffer *cb,
-    #      QRhiGraphicsPipeline *ps)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation19setGraphicsPipelineEP17QRhiCommandB'
-        'ufferP20QRhiGraphicsPipeline',
-        self._addressOf(cb), self._addressOf(ps),
-    )
 
   @overload(QRhiCommandBuffer, QRhiShaderResourceBindings, int, int)
   @overload(QRhiCommandBuffer, QRhiShaderResourceBindings, int, NoneType)
@@ -1578,6 +1561,7 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QRhiShaderResourceBindings, int, NoneType)
   @overload(NoneType, NoneType, int, int)
   @overload(NoneType, NoneType, int, NoneType)
+  @abstract
   def setShaderResources(
       self,
       cb: Optional[QRhiCommandBuffer],
@@ -1586,9 +1570,12 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       dynamicOffsets: Optional[int],
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::setShaderResources(QRhiCommandBuffer
-    *cb, QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
-    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)'.
+    Qt's 'void QRhiImplementation::setShaderResources(QRhiCommandBuffer *cb,
+    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)', an abstract method: a
+    class built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#setShaderResources
@@ -1612,15 +1599,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       class stands for, as a number: an int, passed on as it is. None is
       passed on as no address.
     """
-    #  void QRhiImplementation::setShaderResources(QRhiCommandBuffer *cb,
-    #      QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
-    #      QRhiCommandBuffer::DynamicOffset *dynamicOffsets)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation18setShaderResourcesEP17QRhiCommandBu'
-        'fferP26QRhiShaderResourceBindingsiPKSt4pairIijE',
-        self._addressOf(cb), self._addressOf(srb), dynamicOffsetCount,
-        dynamicOffsets,
-    )
 
   @overload(
       QRhiCommandBuffer, int, int, int, QRhiBuffer, int,
@@ -1653,6 +1631,7 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       NoneType, int, int, NoneType, NoneType, int,
       QRhiCommandBuffer.IndexFormat,
   )
+  @abstract
   def setVertexInput(
       self,
       cb: Optional[QRhiCommandBuffer],
@@ -1664,10 +1643,13 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       indexFormat: QRhiCommandBuffer.IndexFormat,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::setVertexInput(QRhiCommandBuffer
-    *cb, int startBinding, int bindingCount, const
-    QRhiCommandBuffer::VertexInput *bindings, QRhiBuffer *indexBuf, quint32
-    indexOffset, QRhiCommandBuffer::IndexFormat indexFormat)'.
+    Qt's 'void QRhiImplementation::setVertexInput(QRhiCommandBuffer *cb, int
+    startBinding, int bindingCount, const QRhiCommandBuffer::VertexInput
+    *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
+    QRhiCommandBuffer::IndexFormat indexFormat)', an abstract method: a class
+    built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#setVertexInput
@@ -1700,27 +1682,20 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     indexFormat : QRhiCommandBuffer.IndexFormat
       Passed on as its number.
     """
-    #  void QRhiImplementation::setVertexInput(QRhiCommandBuffer *cb, int
-    #      startBinding, int bindingCount, const
-    #      QRhiCommandBuffer::VertexInput *bindings, QRhiBuffer *indexBuf,
-    #      quint32 indexOffset, QRhiCommandBuffer::IndexFormat indexFormat)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation14setVertexInputEP17QRhiCommandBuffer'
-        'iiPKSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE',
-        self._addressOf(cb), startBinding, bindingCount, bindings,
-        self._addressOf(indexBuf), indexOffset, indexFormat.value,
-    )
 
   @overload(QRhiCommandBuffer, QRhiViewport)
   @overload(NoneType, QRhiViewport)
+  @abstract
   def setViewport(
       self,
       cb: Optional[QRhiCommandBuffer],
       viewport: QRhiViewport,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::setViewport(QRhiCommandBuffer *cb,
-    const QRhiViewport &viewport)'.
+    Qt's 'void QRhiImplementation::setViewport(QRhiCommandBuffer *cb, const
+    QRhiViewport &viewport)', an abstract method: a class built on
+    QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#setViewport
@@ -1736,24 +1711,20 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QRhiViewport, which stays
       Python's own.
     """
-    #  void QRhiImplementation::setViewport(QRhiCommandBuffer *cb, const
-    #      QRhiViewport &viewport)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation11setViewportEP17QRhiCommandBufferRK1'
-        '2QRhiViewport',
-        self._addressOf(cb), self._valueOf(viewport),
-    )
 
   @overload(QRhiCommandBuffer, QRhiScissor)
   @overload(NoneType, QRhiScissor)
+  @abstract
   def setScissor(
       self,
       cb: Optional[QRhiCommandBuffer],
       scissor: QRhiScissor,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::setScissor(QRhiCommandBuffer *cb,
-    const QRhiScissor &scissor)'.
+    Qt's 'void QRhiImplementation::setScissor(QRhiCommandBuffer *cb, const
+    QRhiScissor &scissor)', an abstract method: a class built on
+    QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiimplementation.html#setScissor
 
@@ -1768,24 +1739,20 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QRhiScissor, which stays
       Python's own.
     """
-    #  void QRhiImplementation::setScissor(QRhiCommandBuffer *cb, const
-    #      QRhiScissor &scissor)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation10setScissorEP17QRhiCommandBufferRK11'
-        'QRhiScissor',
-        self._addressOf(cb), self._valueOf(scissor),
-    )
 
   @overload(QRhiCommandBuffer, QColor)
   @overload(NoneType, QColor)
+  @abstract
   def setBlendConstants(
       self,
       cb: Optional[QRhiCommandBuffer],
       c: QColor,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::setBlendConstants(QRhiCommandBuffer
-    *cb, const QColor &c)'.
+    Qt's 'void QRhiImplementation::setBlendConstants(QRhiCommandBuffer *cb,
+    const QColor &c)', an abstract method: a class built on
+    QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#setBlendConstants
@@ -1801,24 +1768,20 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QRhiImplementation::setBlendConstants(QRhiCommandBuffer *cb,
-    #      const QColor &c)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation17setBlendConstantsEP17QRhiCommandBuf'
-        'ferRK6QColor',
-        self._addressOf(cb), self._valueOf(c),
-    )
 
   @overload(QRhiCommandBuffer, int)
   @overload(NoneType, int)
+  @abstract
   def setStencilRef(
       self,
       cb: Optional[QRhiCommandBuffer],
       refValue: int,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::setStencilRef(QRhiCommandBuffer *cb,
-    quint32 refValue)'.
+    Qt's 'void QRhiImplementation::setStencilRef(QRhiCommandBuffer *cb,
+    quint32 refValue)', an abstract method: a class built on
+    QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#setStencilRef
@@ -1833,23 +1796,20 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     refValue : int
       Passed on as it is.
     """
-    #  void QRhiImplementation::setStencilRef(QRhiCommandBuffer *cb, quint32
-    #      refValue)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation13setStencilRefEP17QRhiCommandBufferj',
-        self._addressOf(cb), refValue,
-    )
 
   @overload(QRhiCommandBuffer, QSize)
   @overload(NoneType, QSize)
+  @abstract
   def setShadingRate(
       self,
       cb: Optional[QRhiCommandBuffer],
       coarsePixelSize: QSize,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::setShadingRate(QRhiCommandBuffer
-    *cb, const QSize &coarsePixelSize)'.
+    Qt's 'void QRhiImplementation::setShadingRate(QRhiCommandBuffer *cb,
+    const QSize &coarsePixelSize)', an abstract method: a class built on
+    QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#setShadingRate
@@ -1864,26 +1824,22 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     coarsePixelSize : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
-    #  void QRhiImplementation::setShadingRate(QRhiCommandBuffer *cb, const
-    #      QSize &coarsePixelSize)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation14setShadingRateEP17QRhiCommandBuffer'
-        'RK5QSize',
-        self._addressOf(cb), self._valueOf(coarsePixelSize),
-    )
 
   @overload(QRhiCommandBuffer, QRhiComputePipeline)
   @overload(QRhiCommandBuffer, NoneType)
   @overload(NoneType, QRhiComputePipeline)
   @overload(NoneType, NoneType)
+  @abstract
   def setComputePipeline(
       self,
       cb: Optional[QRhiCommandBuffer],
       ps: Optional[QRhiComputePipeline],
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::setComputePipeline(QRhiCommandBuffer
-    *cb, QRhiComputePipeline *ps)'.
+    Qt's 'void QRhiImplementation::setComputePipeline(QRhiCommandBuffer *cb,
+    QRhiComputePipeline *ps)', an abstract method: a class built on
+    QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#setComputePipeline
@@ -1899,23 +1855,19 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QRhiImplementation::setComputePipeline(QRhiCommandBuffer *cb,
-    #      QRhiComputePipeline *ps)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation18setComputePipelineEP17QRhiCommandBu'
-        'fferP19QRhiComputePipeline',
-        self._addressOf(cb), self._addressOf(ps),
-    )
 
   @overload(QRhiNativeHandles)
   @overload(NoneType)
+  @abstract
   def setQueueSubmitParams(
       self,
       params: Optional[QRhiNativeHandles],
   ) -> None:
     """
-    Calls Qt's 'void
-    QRhiImplementation::setQueueSubmitParams(QRhiNativeHandles *params)'.
+    Qt's 'void QRhiImplementation::setQueueSubmitParams(QRhiNativeHandles
+    *params)', an abstract method: a class built on QRhiImplementation writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#setQueueSubmitParams
@@ -1927,19 +1879,15 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QRhiImplementation::setQueueSubmitParams(QRhiNativeHandles
-    #      *params)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation20setQueueSubmitParamsEP17QRhiNativeH'
-        'andles',
-        self._addressOf(params),
-    )
 
   @overload(QByteArray)
+  @abstract
   def setPipelineCacheData(self, data: QByteArray) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::setPipelineCacheData(const
-    QByteArray &data)'.
+    Qt's 'void QRhiImplementation::setPipelineCacheData(const QByteArray
+    &data)', an abstract method: a class built on QRhiImplementation writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#setPipelineCacheData
@@ -1951,11 +1899,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
-    #  void QRhiImplementation::setPipelineCacheData(const QByteArray &data)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation20setPipelineCacheDataERK10QByteArray',
-        self._valueOf(data),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2003,9 +1946,13 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRhi.Flags)
+  @abstract
   def create(self, flags: QRhi.Flags) -> bool:
     """
-    Calls Qt's 'bool QRhiImplementation::create(QRhi::Flags flags)'.
+    Qt's 'bool QRhiImplementation::create(QRhi::Flags flags)', an abstract
+    method: a class built on QRhiImplementation writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiimplementation.html#create
 
@@ -2015,25 +1962,26 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     flags : QRhi.Flags
       Passed on as its number.
     """
-    #  bool QRhiImplementation::create(QRhi::Flags flags)
-    return self.uglySide.call(
-        'ritual_ZN18QRhiImplementation6createE6QFlagsIN4QRhi4FlagEE',
-        flags.value,
-    )
 
+  @abstract
   def destroy(self) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::destroy()'.
+    Qt's 'void QRhiImplementation::destroy()', an abstract method: a class
+    built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiimplementation.html#destroy
     """
-    #  void QRhiImplementation::destroy()
-    self.uglySide.call('ritual_ZN18QRhiImplementation7destroyEv')
 
+  @abstract
   def createGraphicsPipeline(self) -> Optional[QRhiGraphicsPipeline]:
     """
-    Calls Qt's 'QRhiGraphicsPipeline
-    *QRhiImplementation::createGraphicsPipeline()'.
+    Qt's 'QRhiGraphicsPipeline
+    *QRhiImplementation::createGraphicsPipeline()', an abstract method: a
+    class built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#createGraphicsPipeline
@@ -2045,17 +1993,14 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiGraphicsPipeline *QRhiImplementation::createGraphicsPipeline()
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation22createGraphicsPipelineEv',
-    )
-    from . import QRhiGraphicsPipeline
-    return QRhiGraphicsPipeline._cuteAt(address)
 
+  @abstract
   def createComputePipeline(self) -> Optional[QRhiComputePipeline]:
     """
-    Calls Qt's 'QRhiComputePipeline
-    *QRhiImplementation::createComputePipeline()'.
+    Qt's 'QRhiComputePipeline *QRhiImplementation::createComputePipeline()',
+    an abstract method: a class built on QRhiImplementation writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#createComputePipeline
@@ -2067,19 +2012,17 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiComputePipeline *QRhiImplementation::createComputePipeline()
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation21createComputePipelineEv',
-    )
-    from . import QRhiComputePipeline
-    return QRhiComputePipeline._cuteAt(address)
 
+  @abstract
   def createShaderResourceBindings(
       self,
   ) -> Optional[QRhiShaderResourceBindings]:
     """
-    Calls Qt's 'QRhiShaderResourceBindings
-    *QRhiImplementation::createShaderResourceBindings()'.
+    Qt's 'QRhiShaderResourceBindings
+    *QRhiImplementation::createShaderResourceBindings()', an abstract method:
+    a class built on QRhiImplementation writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html
@@ -2091,15 +2034,9 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiShaderResourceBindings
-    #      *QRhiImplementation::createShaderResourceBindings()
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation28createShaderResourceBindingsEv',
-    )
-    from . import QRhiShaderResourceBindings
-    return QRhiShaderResourceBindings._cuteAt(address)
 
   @overload(QRhiBuffer.Type, QRhiBuffer.UsageFlags, int)
+  @abstract
   def createBuffer(
       self,
       type: QRhiBuffer.Type,
@@ -2107,8 +2044,11 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       size: int,
   ) -> Optional[QRhiBuffer]:
     """
-    Calls Qt's 'QRhiBuffer *QRhiImplementation::createBuffer(QRhiBuffer::Type
-    type, QRhiBuffer::UsageFlags usage, quint32 size)'.
+    Qt's 'QRhiBuffer *QRhiImplementation::createBuffer(QRhiBuffer::Type type,
+    QRhiBuffer::UsageFlags usage, quint32 size)', an abstract method: a class
+    built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#createBuffer
@@ -2132,19 +2072,12 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiBuffer *QRhiImplementation::createBuffer(QRhiBuffer::Type type,
-    #      QRhiBuffer::UsageFlags usage, quint32 size)
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation12createBufferEN10QRhiBuffer4TypeE6QF'
-        'lagsINS0_9UsageFlagEEj',
-        type.value, usage.value, size,
-    )
-    return QRhiBuffer._cuteAt(address)
 
   @overload(
       QRhiRenderBuffer.Type, QSize, int, QRhiRenderBuffer.Flags,
       QRhiTexture.Format,
   )
+  @abstract
   def createRenderBuffer(
       self,
       type: QRhiRenderBuffer.Type,
@@ -2154,10 +2087,13 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       backingFormatHint: QRhiTexture.Format,
   ) -> Optional[QRhiRenderBuffer]:
     """
-    Calls Qt's 'QRhiRenderBuffer
+    Qt's 'QRhiRenderBuffer
     *QRhiImplementation::createRenderBuffer(QRhiRenderBuffer::Type type,
     const QSize &pixelSize, int sampleCount, QRhiRenderBuffer::Flags flags,
-    QRhiTexture::Format backingFormatHint)'.
+    QRhiTexture::Format backingFormatHint)', an abstract method: a class
+    built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#createRenderBuffer
@@ -2187,20 +2123,9 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiRenderBuffer
-    #      *QRhiImplementation::createRenderBuffer(QRhiRenderBuffer::Type
-    #      type, const QSize &pixelSize, int sampleCount,
-    #      QRhiRenderBuffer::Flags flags, QRhiTexture::Format
-    #      backingFormatHint)
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation18createRenderBufferEN16QRhiRenderBuf'
-        'fer4TypeERK5QSizei6QFlagsINS0_4FlagEEN11QRhiTexture6FormatE',
-        type.value, self._valueOf(pixelSize), sampleCount, flags.value,
-        backingFormatHint.value,
-    )
-    return QRhiRenderBuffer._cuteAt(address)
 
   @overload(QRhiTexture.Format, QSize, int, int, int, QRhiTexture.Flags)
+  @abstract
   def createTexture(
       self,
       format: QRhiTexture.Format,
@@ -2211,10 +2136,12 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       flags: QRhiTexture.Flags,
   ) -> Optional[QRhiTexture]:
     """
-    Calls Qt's 'QRhiTexture
-    *QRhiImplementation::createTexture(QRhiTexture::Format format, const
-    QSize &pixelSize, int depth, int arraySize, int sampleCount,
-    QRhiTexture::Flags flags)'.
+    Qt's 'QRhiTexture *QRhiImplementation::createTexture(QRhiTexture::Format
+    format, const QSize &pixelSize, int depth, int arraySize, int
+    sampleCount, QRhiTexture::Flags flags)', an abstract method: a class
+    built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#createTexture
@@ -2247,22 +2174,13 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiTexture *QRhiImplementation::createTexture(QRhiTexture::Format
-    #      format, const QSize &pixelSize, int depth, int arraySize, int
-    #      sampleCount, QRhiTexture::Flags flags)
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation13createTextureEN11QRhiTexture6Format'
-        'ERK5QSizeiii6QFlagsINS0_4FlagEE',
-        format.value, self._valueOf(pixelSize), depth, arraySize,
-        sampleCount, flags.value,
-    )
-    return QRhiTexture._cuteAt(address)
 
   @overload(
       QRhiSampler.Filter, QRhiSampler.Filter, QRhiSampler.Filter,
       QRhiSampler.AddressMode, QRhiSampler.AddressMode,
       QRhiSampler.AddressMode,
   )
+  @abstract
   def createSampler(
       self,
       magFilter: QRhiSampler.Filter,
@@ -2273,11 +2191,12 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       w: QRhiSampler.AddressMode,
   ) -> Optional[QRhiSampler]:
     """
-    Calls Qt's 'QRhiSampler
-    *QRhiImplementation::createSampler(QRhiSampler::Filter magFilter,
-    QRhiSampler::Filter minFilter, QRhiSampler::Filter mipmapMode,
+    Qt's 'QRhiSampler *QRhiImplementation::createSampler(QRhiSampler::Filter
+    magFilter, QRhiSampler::Filter minFilter, QRhiSampler::Filter mipmapMode,
     QRhiSampler::AddressMode u, QRhiSampler::AddressMode v,
-    QRhiSampler::AddressMode w)'.
+    QRhiSampler::AddressMode w)', an abstract method: a class built on
+    QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#createSampler
@@ -2310,31 +2229,23 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiSampler *QRhiImplementation::createSampler(QRhiSampler::Filter
-    #      magFilter, QRhiSampler::Filter minFilter, QRhiSampler::Filter
-    #      mipmapMode, QRhiSampler::AddressMode u, QRhiSampler::AddressMode
-    #      v, QRhiSampler::AddressMode w)
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation13createSamplerEN11QRhiSampler6Filter'
-        'ES1_S1_NS0_11AddressModeES2_S2_',
-        magFilter.value, minFilter.value, mipmapMode.value, u.value, v.value,
-        w.value,
-    )
-    return QRhiSampler._cuteAt(address)
 
   @overload(
       QRhiTextureRenderTargetDescription, QRhiTextureRenderTarget.Flags,
   )
+  @abstract
   def createTextureRenderTarget(
       self,
       desc: QRhiTextureRenderTargetDescription,
       flags: QRhiTextureRenderTarget.Flags,
   ) -> Optional[QRhiTextureRenderTarget]:
     """
-    Calls Qt's 'QRhiTextureRenderTarget
+    Qt's 'QRhiTextureRenderTarget
     *QRhiImplementation::createTextureRenderTarget(const
     QRhiTextureRenderTargetDescription &desc, QRhiTextureRenderTarget::Flags
-    flags)'.
+    flags)', an abstract method: a class built on QRhiImplementation writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#createTextureRenderTarget
@@ -2356,22 +2267,14 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiTextureRenderTarget
-    #      *QRhiImplementation::createTextureRenderTarget(const
-    #      QRhiTextureRenderTargetDescription &desc,
-    #      QRhiTextureRenderTarget::Flags flags)
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation25createTextureRenderTargetERK34QRhiT'
-        'extureRenderTargetDescription6QFlagsIN23QRhiTextureRenderTarget4Fl'
-        'agEE',
-        self._valueOf(desc), flags.value,
-    )
-    return QRhiTextureRenderTarget._cuteAt(address)
 
+  @abstract
   def createShadingRateMap(self) -> Optional[QRhiShadingRateMap]:
     """
-    Calls Qt's 'QRhiShadingRateMap
-    *QRhiImplementation::createShadingRateMap()'.
+    Qt's 'QRhiShadingRateMap *QRhiImplementation::createShadingRateMap()', an
+    abstract method: a class built on QRhiImplementation writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#createShadingRateMap
@@ -2383,16 +2286,14 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiShadingRateMap *QRhiImplementation::createShadingRateMap()
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation20createShadingRateMapEv',
-    )
-    from . import QRhiShadingRateMap
-    return QRhiShadingRateMap._cuteAt(address)
 
+  @abstract
   def createSwapChain(self) -> Optional[QRhiSwapChain]:
     """
-    Calls Qt's 'QRhiSwapChain *QRhiImplementation::createSwapChain()'.
+    Qt's 'QRhiSwapChain *QRhiImplementation::createSwapChain()', an abstract
+    method: a class built on QRhiImplementation writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#createSwapChain
@@ -2404,24 +2305,21 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRhiSwapChain *QRhiImplementation::createSwapChain()
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation15createSwapChainEv',
-    )
-    from . import QRhiSwapChain
-    return QRhiSwapChain._cuteAt(address)
 
   @overload(QRhiSwapChain, QRhi.EndFrameFlags)
   @overload(NoneType, QRhi.EndFrameFlags)
+  @abstract
   def endFrame(
       self,
       swapChain: Optional[QRhiSwapChain],
       flags: QRhi.EndFrameFlags,
   ) -> QRhi.FrameOpResult:
     """
-    Calls Qt's 'QRhi::FrameOpResult
-    QRhiImplementation::endFrame(QRhiSwapChain *swapChain,
-    QRhi::EndFrameFlags flags)'.
+    Qt's 'QRhi::FrameOpResult QRhiImplementation::endFrame(QRhiSwapChain
+    *swapChain, QRhi::EndFrameFlags flags)', an abstract method: a class
+    built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiimplementation.html#endFrame
 
@@ -2443,22 +2341,19 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QRhi.FrameOpResult(number)' gives.
     """
-    #  QRhi::FrameOpResult QRhiImplementation::endFrame(QRhiSwapChain
-    #      *swapChain, QRhi::EndFrameFlags flags)
-    return QRhi.FrameOpResult(self.uglySide.call(
-        'ritual_ZN18QRhiImplementation8endFrameEP13QRhiSwapChain6QFlagsIN4Q'
-        'Rhi12EndFrameFlagEE',
-        self._addressOf(swapChain), flags.value,
-    ))
 
   @overload(QRhi.EndFrameFlags)
+  @abstract
   def endOffscreenFrame(
       self,
       flags: QRhi.EndFrameFlags,
   ) -> QRhi.FrameOpResult:
     """
-    Calls Qt's 'QRhi::FrameOpResult
-    QRhiImplementation::endOffscreenFrame(QRhi::EndFrameFlags flags)'.
+    Qt's 'QRhi::FrameOpResult
+    QRhiImplementation::endOffscreenFrame(QRhi::EndFrameFlags flags)', an
+    abstract method: a class built on QRhiImplementation writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#endOffscreenFrame
@@ -2477,17 +2372,14 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QRhi.FrameOpResult(number)' gives.
     """
-    #  QRhi::FrameOpResult
-    #      QRhiImplementation::endOffscreenFrame(QRhi::EndFrameFlags flags)
-    return QRhi.FrameOpResult(self.uglySide.call(
-        'ritual_ZN18QRhiImplementation17endOffscreenFrameE6QFlagsIN4QRhi12E'
-        'ndFrameFlagEE',
-        flags.value,
-    ))
 
+  @abstract
   def finish(self) -> QRhi.FrameOpResult:
     """
-    Calls Qt's 'QRhi::FrameOpResult QRhiImplementation::finish()'.
+    Qt's 'QRhi::FrameOpResult QRhiImplementation::finish()', an abstract
+    method: a class built on QRhiImplementation writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiimplementation.html#finish
 
@@ -2499,23 +2391,23 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QRhi.FrameOpResult(number)' gives.
     """
-    #  QRhi::FrameOpResult QRhiImplementation::finish()
-    return QRhi.FrameOpResult(self.uglySide.call(
-        'ritual_ZN18QRhiImplementation6finishEv',
-    ))
 
   @overload(QRhiCommandBuffer, QRhiResourceUpdateBatch)
   @overload(QRhiCommandBuffer, NoneType)
   @overload(NoneType, QRhiResourceUpdateBatch)
   @overload(NoneType, NoneType)
+  @abstract
   def resourceUpdate(
       self,
       cb: Optional[QRhiCommandBuffer],
       resourceUpdates: Optional[QRhiResourceUpdateBatch],
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::resourceUpdate(QRhiCommandBuffer
-    *cb, QRhiResourceUpdateBatch *resourceUpdates)'.
+    Qt's 'void QRhiImplementation::resourceUpdate(QRhiCommandBuffer *cb,
+    QRhiResourceUpdateBatch *resourceUpdates)', an abstract method: a class
+    built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#resourceUpdate
@@ -2531,13 +2423,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QRhiImplementation::resourceUpdate(QRhiCommandBuffer *cb,
-    #      QRhiResourceUpdateBatch *resourceUpdates)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation14resourceUpdateEP17QRhiCommandBuffer'
-        'P23QRhiResourceUpdateBatch',
-        self._addressOf(cb), self._addressOf(resourceUpdates),
-    )
 
   @overload(
       QRhiCommandBuffer, QRhiRenderTarget, QColor,
@@ -2572,6 +2457,7 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       NoneType, NoneType, QColor, QRhiDepthStencilClearValue, NoneType,
       QRhiCommandBuffer.BeginPassFlags,
   )
+  @abstract
   def beginPass(
       self,
       cb: Optional[QRhiCommandBuffer],
@@ -2582,11 +2468,14 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       flags: QRhiCommandBuffer.BeginPassFlags,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::beginPass(QRhiCommandBuffer *cb,
+    Qt's 'void QRhiImplementation::beginPass(QRhiCommandBuffer *cb,
     QRhiRenderTarget *rt, const QColor &colorClearValue, const
     QRhiDepthStencilClearValue &depthStencilClearValue,
     QRhiResourceUpdateBatch *resourceUpdates,
-    QRhiCommandBuffer::BeginPassFlags flags)'.
+    QRhiCommandBuffer::BeginPassFlags flags)', an abstract method: a class
+    built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiimplementation.html#beginPass
 
@@ -2616,33 +2505,23 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     flags : QRhiCommandBuffer.BeginPassFlags
       Passed on as its number.
     """
-    #  void QRhiImplementation::beginPass(QRhiCommandBuffer *cb,
-    #      QRhiRenderTarget *rt, const QColor &colorClearValue, const
-    #      QRhiDepthStencilClearValue &depthStencilClearValue,
-    #      QRhiResourceUpdateBatch *resourceUpdates,
-    #      QRhiCommandBuffer::BeginPassFlags flags)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation9beginPassEP17QRhiCommandBufferP16QRh'
-        'iRenderTargetRK6QColorRK26QRhiDepthStencilClearValueP23QRhiResourc'
-        'eUpdateBatch6QFlagsINS0_13BeginPassFlagEE',
-        self._addressOf(cb), self._addressOf(rt),
-        self._valueOf(colorClearValue),
-        self._valueOf(depthStencilClearValue),
-        self._addressOf(resourceUpdates), flags.value,
-    )
 
   @overload(QRhiCommandBuffer, QRhiResourceUpdateBatch)
   @overload(QRhiCommandBuffer, NoneType)
   @overload(NoneType, QRhiResourceUpdateBatch)
   @overload(NoneType, NoneType)
+  @abstract
   def endPass(
       self,
       cb: Optional[QRhiCommandBuffer],
       resourceUpdates: Optional[QRhiResourceUpdateBatch],
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::endPass(QRhiCommandBuffer *cb,
-    QRhiResourceUpdateBatch *resourceUpdates)'.
+    Qt's 'void QRhiImplementation::endPass(QRhiCommandBuffer *cb,
+    QRhiResourceUpdateBatch *resourceUpdates)', an abstract method: a class
+    built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiimplementation.html#endPass
 
@@ -2657,16 +2536,10 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QRhiImplementation::endPass(QRhiCommandBuffer *cb,
-    #      QRhiResourceUpdateBatch *resourceUpdates)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation7endPassEP17QRhiCommandBufferP23QRhiR'
-        'esourceUpdateBatch',
-        self._addressOf(cb), self._addressOf(resourceUpdates),
-    )
 
   @overload(QRhiCommandBuffer, int, int, int, int)
   @overload(NoneType, int, int, int, int)
+  @abstract
   def draw(
       self,
       cb: Optional[QRhiCommandBuffer],
@@ -2676,9 +2549,11 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       firstInstance: int,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::draw(QRhiCommandBuffer *cb, quint32
+    Qt's 'void QRhiImplementation::draw(QRhiCommandBuffer *cb, quint32
     vertexCount, quint32 instanceCount, quint32 firstVertex, quint32
-    firstInstance)'.
+    firstInstance)', an abstract method: a class built on QRhiImplementation
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiimplementation.html#draw
 
@@ -2701,17 +2576,10 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     firstInstance : int
       Passed on as it is.
     """
-    #  void QRhiImplementation::draw(QRhiCommandBuffer *cb, quint32
-    #      vertexCount, quint32 instanceCount, quint32 firstVertex, quint32
-    #      firstInstance)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation4drawEP17QRhiCommandBufferjjjj',
-        self._addressOf(cb), vertexCount, instanceCount, firstVertex,
-        firstInstance,
-    )
 
   @overload(QRhiCommandBuffer, int, int, int, int, int)
   @overload(NoneType, int, int, int, int, int)
+  @abstract
   def drawIndexed(
       self,
       cb: Optional[QRhiCommandBuffer],
@@ -2722,9 +2590,11 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       firstInstance: int,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::drawIndexed(QRhiCommandBuffer *cb,
-    quint32 indexCount, quint32 instanceCount, quint32 firstIndex, qint32
-    vertexOffset, quint32 firstInstance)'.
+    Qt's 'void QRhiImplementation::drawIndexed(QRhiCommandBuffer *cb, quint32
+    indexCount, quint32 instanceCount, quint32 firstIndex, qint32
+    vertexOffset, quint32 firstInstance)', an abstract method: a class built
+    on QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#drawIndexed
@@ -2751,20 +2621,12 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     firstInstance : int
       Passed on as it is.
     """
-    #  void QRhiImplementation::drawIndexed(QRhiCommandBuffer *cb, quint32
-    #      indexCount, quint32 instanceCount, quint32 firstIndex, qint32
-    #      vertexOffset, quint32 firstInstance)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation11drawIndexedEP17QRhiCommandBufferjjj'
-        'ij',
-        self._addressOf(cb), indexCount, instanceCount, firstIndex,
-        vertexOffset, firstInstance,
-    )
 
   @overload(QRhiCommandBuffer, QRhiBuffer, int, int, int)
   @overload(QRhiCommandBuffer, NoneType, int, int, int)
   @overload(NoneType, QRhiBuffer, int, int, int)
   @overload(NoneType, NoneType, int, int, int)
+  @abstract
   def drawIndirect(
       self,
       cb: Optional[QRhiCommandBuffer],
@@ -2774,9 +2636,11 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       stride: int,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::drawIndirect(QRhiCommandBuffer *cb,
+    Qt's 'void QRhiImplementation::drawIndirect(QRhiCommandBuffer *cb,
     QRhiBuffer *indirectBuffer, quint32 offset, quint32 drawCount, quint32
-    stride)'.
+    stride)', an abstract method: a class built on QRhiImplementation writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#drawIndirect
@@ -2801,20 +2665,12 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     stride : int
       Passed on as it is.
     """
-    #  void QRhiImplementation::drawIndirect(QRhiCommandBuffer *cb,
-    #      QRhiBuffer *indirectBuffer, quint32 offset, quint32 drawCount,
-    #      quint32 stride)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation12drawIndirectEP17QRhiCommandBufferP1'
-        '0QRhiBufferjjj',
-        self._addressOf(cb), self._addressOf(indirectBuffer), offset,
-        drawCount, stride,
-    )
 
   @overload(QRhiCommandBuffer, QRhiBuffer, int, int, int)
   @overload(QRhiCommandBuffer, NoneType, int, int, int)
   @overload(NoneType, QRhiBuffer, int, int, int)
   @overload(NoneType, NoneType, int, int, int)
+  @abstract
   def drawIndexedIndirect(
       self,
       cb: Optional[QRhiCommandBuffer],
@@ -2824,9 +2680,11 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       stride: int,
   ) -> None:
     """
-    Calls Qt's 'void
-    QRhiImplementation::drawIndexedIndirect(QRhiCommandBuffer *cb, QRhiBuffer
-    *indirectBuffer, quint32 offset, quint32 drawCount, quint32 stride)'.
+    Qt's 'void QRhiImplementation::drawIndexedIndirect(QRhiCommandBuffer *cb,
+    QRhiBuffer *indirectBuffer, quint32 offset, quint32 drawCount, quint32
+    stride)', an abstract method: a class built on QRhiImplementation writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#drawIndexedIndirect
@@ -2851,26 +2709,20 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     stride : int
       Passed on as it is.
     """
-    #  void QRhiImplementation::drawIndexedIndirect(QRhiCommandBuffer *cb,
-    #      QRhiBuffer *indirectBuffer, quint32 offset, quint32 drawCount,
-    #      quint32 stride)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation19drawIndexedIndirectEP17QRhiCommandB'
-        'ufferP10QRhiBufferjjj',
-        self._addressOf(cb), self._addressOf(indirectBuffer), offset,
-        drawCount, stride,
-    )
 
   @overload(QRhiCommandBuffer, QByteArray)
   @overload(NoneType, QByteArray)
+  @abstract
   def debugMarkBegin(
       self,
       cb: Optional[QRhiCommandBuffer],
       name: QByteArray,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::debugMarkBegin(QRhiCommandBuffer
-    *cb, const QByteArray &name)'.
+    Qt's 'void QRhiImplementation::debugMarkBegin(QRhiCommandBuffer *cb,
+    const QByteArray &name)', an abstract method: a class built on
+    QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#debugMarkBegin
@@ -2886,20 +2738,16 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
-    #  void QRhiImplementation::debugMarkBegin(QRhiCommandBuffer *cb, const
-    #      QByteArray &name)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation14debugMarkBeginEP17QRhiCommandBuffer'
-        'RK10QByteArray',
-        self._addressOf(cb), self._valueOf(name),
-    )
 
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
+  @abstract
   def debugMarkEnd(self, cb: Optional[QRhiCommandBuffer]) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::debugMarkEnd(QRhiCommandBuffer
-    *cb)'.
+    Qt's 'void QRhiImplementation::debugMarkEnd(QRhiCommandBuffer *cb)', an
+    abstract method: a class built on QRhiImplementation writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#debugMarkEnd
@@ -2911,22 +2759,20 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QRhiImplementation::debugMarkEnd(QRhiCommandBuffer *cb)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation12debugMarkEndEP17QRhiCommandBuffer',
-        self._addressOf(cb),
-    )
 
   @overload(QRhiCommandBuffer, QByteArray)
   @overload(NoneType, QByteArray)
+  @abstract
   def debugMarkMsg(
       self,
       cb: Optional[QRhiCommandBuffer],
       msg: QByteArray,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::debugMarkMsg(QRhiCommandBuffer *cb,
-    const QByteArray &msg)'.
+    Qt's 'void QRhiImplementation::debugMarkMsg(QRhiCommandBuffer *cb, const
+    QByteArray &msg)', an abstract method: a class built on
+    QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#debugMarkMsg
@@ -2942,13 +2788,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
-    #  void QRhiImplementation::debugMarkMsg(QRhiCommandBuffer *cb, const
-    #      QByteArray &msg)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation12debugMarkMsgEP17QRhiCommandBufferRK'
-        '10QByteArray',
-        self._addressOf(cb), self._valueOf(msg),
-    )
 
   @overload(
       QRhiCommandBuffer, QRhiResourceUpdateBatch,
@@ -2959,6 +2798,7 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       NoneType, QRhiResourceUpdateBatch, QRhiCommandBuffer.BeginPassFlags,
   )
   @overload(NoneType, NoneType, QRhiCommandBuffer.BeginPassFlags)
+  @abstract
   def beginComputePass(
       self,
       cb: Optional[QRhiCommandBuffer],
@@ -2966,9 +2806,12 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       flags: QRhiCommandBuffer.BeginPassFlags,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::beginComputePass(QRhiCommandBuffer
-    *cb, QRhiResourceUpdateBatch *resourceUpdates,
-    QRhiCommandBuffer::BeginPassFlags flags)'.
+    Qt's 'void QRhiImplementation::beginComputePass(QRhiCommandBuffer *cb,
+    QRhiResourceUpdateBatch *resourceUpdates,
+    QRhiCommandBuffer::BeginPassFlags flags)', an abstract method: a class
+    built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#beginComputePass
@@ -2987,27 +2830,23 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     flags : QRhiCommandBuffer.BeginPassFlags
       Passed on as its number.
     """
-    #  void QRhiImplementation::beginComputePass(QRhiCommandBuffer *cb,
-    #      QRhiResourceUpdateBatch *resourceUpdates,
-    #      QRhiCommandBuffer::BeginPassFlags flags)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation16beginComputePassEP17QRhiCommandBuff'
-        'erP23QRhiResourceUpdateBatch6QFlagsINS0_13BeginPassFlagEE',
-        self._addressOf(cb), self._addressOf(resourceUpdates), flags.value,
-    )
 
   @overload(QRhiCommandBuffer, QRhiResourceUpdateBatch)
   @overload(QRhiCommandBuffer, NoneType)
   @overload(NoneType, QRhiResourceUpdateBatch)
   @overload(NoneType, NoneType)
+  @abstract
   def endComputePass(
       self,
       cb: Optional[QRhiCommandBuffer],
       resourceUpdates: Optional[QRhiResourceUpdateBatch],
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::endComputePass(QRhiCommandBuffer
-    *cb, QRhiResourceUpdateBatch *resourceUpdates)'.
+    Qt's 'void QRhiImplementation::endComputePass(QRhiCommandBuffer *cb,
+    QRhiResourceUpdateBatch *resourceUpdates)', an abstract method: a class
+    built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#endComputePass
@@ -3023,16 +2862,10 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QRhiImplementation::endComputePass(QRhiCommandBuffer *cb,
-    #      QRhiResourceUpdateBatch *resourceUpdates)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation14endComputePassEP17QRhiCommandBuffer'
-        'P23QRhiResourceUpdateBatch',
-        self._addressOf(cb), self._addressOf(resourceUpdates),
-    )
 
   @overload(QRhiCommandBuffer, int, int, int)
   @overload(NoneType, int, int, int)
+  @abstract
   def dispatch(
       self,
       cb: Optional[QRhiCommandBuffer],
@@ -3041,8 +2874,10 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       z: int,
   ) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::dispatch(QRhiCommandBuffer *cb, int
-    x, int y, int z)'.
+    Qt's 'void QRhiImplementation::dispatch(QRhiCommandBuffer *cb, int x, int
+    y, int z)', an abstract method: a class built on QRhiImplementation
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiimplementation.html#dispatch
 
@@ -3062,22 +2897,20 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     z : int
       Passed on as it is.
     """
-    #  void QRhiImplementation::dispatch(QRhiCommandBuffer *cb, int x, int y,
-    #      int z)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation8dispatchEP17QRhiCommandBufferiii',
-        self._addressOf(cb), x, y, z,
-    )
 
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
+  @abstract
   def nativeHandles(
       self,
       cb: Optional[QRhiCommandBuffer],
   ) -> Optional[QRhiNativeHandles]:
     """
-    Calls Qt's 'const QRhiNativeHandles
-    *QRhiImplementation::nativeHandles(QRhiCommandBuffer *cb)'.
+    Qt's 'const QRhiNativeHandles
+    *QRhiImplementation::nativeHandles(QRhiCommandBuffer *cb)', an abstract
+    method: a class built on QRhiImplementation writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#nativeHandles
@@ -3096,20 +2929,15 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QRhiNativeHandles
-    #      *QRhiImplementation::nativeHandles(QRhiCommandBuffer *cb)
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation13nativeHandlesEP17QRhiCommandBuffer',
-        self._addressOf(cb),
-    )
-    from . import QRhiNativeHandles
-    return QRhiNativeHandles._cuteAt(address)
 
   @overload()
+  @abstract
   def nativeHandles(self) -> Optional[QRhiNativeHandles]:
     """
-    Calls Qt's 'const QRhiNativeHandles
-    *QRhiImplementation::nativeHandles()'.
+    Qt's 'const QRhiNativeHandles *QRhiImplementation::nativeHandles()', an
+    abstract method: a class built on QRhiImplementation writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#nativeHandles
@@ -3121,19 +2949,16 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QRhiNativeHandles *QRhiImplementation::nativeHandles()
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation13nativeHandlesEv',
-    )
-    from . import QRhiNativeHandles
-    return QRhiNativeHandles._cuteAt(address)
 
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
+  @abstract
   def beginExternal(self, cb: Optional[QRhiCommandBuffer]) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::beginExternal(QRhiCommandBuffer
-    *cb)'.
+    Qt's 'void QRhiImplementation::beginExternal(QRhiCommandBuffer *cb)', an
+    abstract method: a class built on QRhiImplementation writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#beginExternal
@@ -3145,17 +2970,16 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QRhiImplementation::beginExternal(QRhiCommandBuffer *cb)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation13beginExternalEP17QRhiCommandBuffer',
-        self._addressOf(cb),
-    )
 
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
+  @abstract
   def endExternal(self, cb: Optional[QRhiCommandBuffer]) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::endExternal(QRhiCommandBuffer *cb)'.
+    Qt's 'void QRhiImplementation::endExternal(QRhiCommandBuffer *cb)', an
+    abstract method: a class built on QRhiImplementation writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#endExternal
@@ -3167,18 +2991,16 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QRhiImplementation::endExternal(QRhiCommandBuffer *cb)
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation11endExternalEP17QRhiCommandBuffer',
-        self._addressOf(cb),
-    )
 
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
+  @abstract
   def lastCompletedGpuTime(self, cb: Optional[QRhiCommandBuffer]) -> float:
     """
-    Calls Qt's 'double
-    QRhiImplementation::lastCompletedGpuTime(QRhiCommandBuffer *cb)'.
+    Qt's 'double QRhiImplementation::lastCompletedGpuTime(QRhiCommandBuffer
+    *cb)', an abstract method: a class built on QRhiImplementation writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#lastCompletedGpuTime
@@ -3190,16 +3012,14 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  double QRhiImplementation::lastCompletedGpuTime(QRhiCommandBuffer *cb)
-    return self.uglySide.call(
-        'ritual_ZN18QRhiImplementation20lastCompletedGpuTimeEP17QRhiCommand'
-        'Buffer',
-        self._addressOf(cb),
-    )
 
+  @abstract
   def statistics(self) -> QRhiStats:
     """
-    Calls Qt's 'QRhiStats QRhiImplementation::statistics()'.
+    Qt's 'QRhiStats QRhiImplementation::statistics()', an abstract method: a
+    class built on QRhiImplementation writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiimplementation.html#statistics
 
@@ -3209,42 +3029,38 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     QRhiStats
       A new cute QRhiStats around the copy Qt gave back. Python owns it.
     """
-    #  QRhiStats QRhiImplementation::statistics()
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation10statisticsEv',
-    )
-    from . import QRhiStats
-    return QRhiStats._cuteOwning(address)
 
+  @abstract
   def makeThreadLocalNativeContextCurrent(self) -> bool:
     """
-    Calls Qt's 'bool
-    QRhiImplementation::makeThreadLocalNativeContextCurrent()'.
+    Qt's 'bool QRhiImplementation::makeThreadLocalNativeContextCurrent()', an
+    abstract method: a class built on QRhiImplementation writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html
     """
-    #  bool QRhiImplementation::makeThreadLocalNativeContextCurrent()
-    return self.uglySide.call(
-        'ritual_ZN18QRhiImplementation35makeThreadLocalNativeContextCurrent'
-        'Ev',
-    )
 
+  @abstract
   def releaseCachedResources(self) -> None:
     """
-    Calls Qt's 'void QRhiImplementation::releaseCachedResources()'.
+    Qt's 'void QRhiImplementation::releaseCachedResources()', an abstract
+    method: a class built on QRhiImplementation writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#releaseCachedResources
     """
-    #  void QRhiImplementation::releaseCachedResources()
-    self.uglySide.call(
-        'ritual_ZN18QRhiImplementation22releaseCachedResourcesEv',
-    )
 
+  @abstract
   def pipelineCacheData(self) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QRhiImplementation::pipelineCacheData()'.
+    Qt's 'QByteArray QRhiImplementation::pipelineCacheData()', an abstract
+    method: a class built on QRhiImplementation writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#pipelineCacheData
@@ -3255,12 +3071,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QRhiImplementation::pipelineCacheData()
-    address = self.uglySide.call(
-        'ritual_ZN18QRhiImplementation17pipelineCacheDataEv',
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   @overload(QRhi, QRhi.Implementation, QRhi.Flags, QRhiAdapter)
   @overload(QRhi, QRhi.Implementation, QRhi.Flags, NoneType)

@@ -31,6 +31,18 @@
     "ritual_own_ZNK8QSvgLine4typeEv": ["int", "address"],
     "ritual_own_ZNK8QSvgLine22requiresGroupRenderingEv": ["bool", "address"],
     "ritual_get_8QSvgLine6m_line": ["address", "address"],
-    "ritual_set_8QSvgLine6m_line": ["nothing", "address", "address"]
+    "ritual_set_8QSvgLine6m_line": ["nothing", "address", "address"],
+    "ritual_own_ZN8QSvgLine11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZNK8QSvgLine18internalFastBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK8QSvgLine14internalBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK8QSvgLine23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
+    ]
   }
 }

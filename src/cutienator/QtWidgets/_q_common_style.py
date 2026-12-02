@@ -1034,9 +1034,10 @@ class QCommonStyle(QStyle):
       change: the change is seen in the object.
     """
     #  void QCommonStyle::polish(QPalette &a0)
-    self.uglySide.call(
-        'ritual_ZN12QCommonStyle6polishER8QPalette', self._addressOf(a0),
-    )
+    ritual = 'ritual_ZN12QCommonStyle6polishER8QPalette'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QCommonStyle6polishER8QPalette'
+    self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(QApplication)
   @overload(NoneType)

@@ -25,34 +25,35 @@ struct OwnQQuickXAnimator : QQuickXAnimator {
 typedef void * (*CuteQQuickXAnimatorCall0)(const void *, int *);
 typedef QString * (*CuteQQuickXAnimatorCall1)(const void *, int *);
 typedef int (*CuteQQuickXAnimatorCall2)(const void *, int *);
-typedef void (*CuteQQuickXAnimatorCall3)(const void *, int *);
+typedef void * (*CuteQQuickXAnimatorCall3)(const void *, QQuickStateActions *, QQmlProperties *, int, QObject *, int *);
 typedef void (*CuteQQuickXAnimatorCall4)(const void *, int *);
-typedef void (*CuteQQuickXAnimatorCall5)(const void *, const QQmlProperty *, int *);
+typedef void (*CuteQQuickXAnimatorCall5)(const void *, int *);
+typedef void (*CuteQQuickXAnimatorCall6)(const void *, const QQmlProperty *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickXAnimatorCall6)(const void *, QEvent *, int *);
+typedef bool (*CuteQQuickXAnimatorCall7)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickXAnimatorCall7)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQuickXAnimatorCall8)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickXAnimatorCall8)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQuickXAnimatorCall9)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickXAnimatorCall9)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQuickXAnimatorCall10)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickXAnimatorCall10)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickXAnimatorCall11)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickXAnimatorCall11)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQuickXAnimatorCall12)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickXAnimatorCall13)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQuickXAnimator : public QQuickXAnimator {
 public:
   using QQuickXAnimator::QQuickXAnimator;
-  void *taken[13] = {};
+  void *taken[14] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK14QQuickAnimator9createJobEv")) {
@@ -67,57 +68,61 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQmlParserStatus10classBeginEv")) {
+    if (!std::strcmp(key, "_ZN23QQuickAbstractAnimation10transitionER5QListI17QQuickStateActionERS0_I12QQmlPropertyENS_19TransitionDirectionEP7QObject")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQmlParserStatus17componentCompleteEv")) {
+    if (!std::strcmp(key, "_ZN16QQmlParserStatus10classBeginEv")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN23QQmlPropertyValueSource9setTargetERK12QQmlProperty")) {
+    if (!std::strcmp(key, "_ZN16QQmlParserStatus17componentCompleteEv")) {
       taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN23QQmlPropertyValueSource9setTargetERK12QQmlProperty")) {
+      taken[6] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[6] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[12] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -161,11 +166,28 @@ public:
     return QQuickAnimator::threadingModel();
   }
 
-  //  void QQuickAbstractAnimation::classBegin()
-  void classBegin() override {
+  //  QAbstractAnimationJob *QQuickAnimator::transition(QQuickStateActions
+  //      &actions, QQmlProperties &modified, TransitionDirection a2,
+  //      QObject *a3)
+  QAbstractAnimationJob *transition(
+      QQuickStateActions &actions,
+      QQmlProperties &modified,
+      QQuickAbstractAnimation::TransitionDirection a2,
+      QObject *a3) override {
     if (taken[3]) {
       int handled = 0;
       CuteQQuickXAnimatorCall3 call = reinterpret_cast<CuteQQuickXAnimatorCall3>(taken[3]);
+      void * given = call(this, &actions, &modified, static_cast<int>(a2), a3, &handled);
+      if (handled) return static_cast<QAbstractAnimationJob *>(given);
+    }
+    return QQuickAnimator::transition(actions, modified, a2, a3);
+  }
+
+  //  void QQuickAbstractAnimation::classBegin()
+  void classBegin() override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQQuickXAnimatorCall4 call = reinterpret_cast<CuteQQuickXAnimatorCall4>(taken[4]);
       call(this, &handled);
       if (handled) return;
     }
@@ -174,9 +196,9 @@ public:
 
   //  void QQuickAbstractAnimation::componentComplete()
   void componentComplete() override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQQuickXAnimatorCall4 call = reinterpret_cast<CuteQQuickXAnimatorCall4>(taken[4]);
+      CuteQQuickXAnimatorCall5 call = reinterpret_cast<CuteQQuickXAnimatorCall5>(taken[5]);
       call(this, &handled);
       if (handled) return;
     }
@@ -185,9 +207,9 @@ public:
 
   //  void QQuickAbstractAnimation::setTarget(const QQmlProperty &a0)
   void setTarget(const QQmlProperty &a0) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQQuickXAnimatorCall5 call = reinterpret_cast<CuteQQuickXAnimatorCall5>(taken[5]);
+      CuteQQuickXAnimatorCall6 call = reinterpret_cast<CuteQQuickXAnimatorCall6>(taken[6]);
       call(this, &a0, &handled);
       if (handled) return;
     }
@@ -197,9 +219,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQQuickXAnimatorCall6 call = reinterpret_cast<CuteQQuickXAnimatorCall6>(taken[6]);
+      CuteQQuickXAnimatorCall7 call = reinterpret_cast<CuteQQuickXAnimatorCall7>(taken[7]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -210,9 +232,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQQuickXAnimatorCall7 call = reinterpret_cast<CuteQQuickXAnimatorCall7>(taken[7]);
+      CuteQQuickXAnimatorCall8 call = reinterpret_cast<CuteQQuickXAnimatorCall8>(taken[8]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -223,9 +245,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQQuickXAnimatorCall8 call = reinterpret_cast<CuteQQuickXAnimatorCall8>(taken[8]);
+      CuteQQuickXAnimatorCall9 call = reinterpret_cast<CuteQQuickXAnimatorCall9>(taken[9]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -236,9 +258,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQQuickXAnimatorCall9 call = reinterpret_cast<CuteQQuickXAnimatorCall9>(taken[9]);
+      CuteQQuickXAnimatorCall10 call = reinterpret_cast<CuteQQuickXAnimatorCall10>(taken[10]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -249,9 +271,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQQuickXAnimatorCall10 call = reinterpret_cast<CuteQQuickXAnimatorCall10>(taken[10]);
+      CuteQQuickXAnimatorCall11 call = reinterpret_cast<CuteQQuickXAnimatorCall11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -262,9 +284,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQQuickXAnimatorCall11 call = reinterpret_cast<CuteQQuickXAnimatorCall11>(taken[11]);
+      CuteQQuickXAnimatorCall12 call = reinterpret_cast<CuteQQuickXAnimatorCall12>(taken[12]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -275,9 +297,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQQuickXAnimatorCall12 call = reinterpret_cast<CuteQQuickXAnimatorCall12>(taken[12]);
+      CuteQQuickXAnimatorCall13 call = reinterpret_cast<CuteQQuickXAnimatorCall13>(taken[13]);
       call(this, &signal, &handled);
       if (handled) return;
     }

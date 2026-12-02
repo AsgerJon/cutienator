@@ -16,13 +16,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,8 +40,7 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::Render::RenderStateImpl that has a
   ritual and that Python can call so far, 3 names in all: 'mask', 'equalTo',
-  'updateProperties'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'updateProperties'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,13 +48,6 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::Render::RenderStateImpl::~RenderStateImpl()': the
     destructor: Python never removes a C++
     Qt3DRender::Render::RenderStateImpl.
-
-  What has no ritual
-  ------------------
-
-  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -67,9 +60,6 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::RenderStateImpl.
-  - Each name of Qt's Qt3DRender::Render::RenderStateImpl that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -133,9 +123,13 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def mask(self) -> Qt3DRender.Render.StateMask:
     """
-    Calls Qt's 'StateMask Qt3DRender::Render::RenderStateImpl::mask() const'.
+    Qt's 'StateMask Qt3DRender::Render::RenderStateImpl::mask() const', an
+    abstract method: a class built on RenderStateImpl writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-renderstateimpl.html#mask
@@ -148,16 +142,15 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'Qt3DRender.Render.StateMask(number)' gives.
     """
-    #  StateMask Qt3DRender::Render::RenderStateImpl::mask() const
-    return Qt3DRender.Render.StateMask(self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render15RenderStateImpl4maskEv',
-    ))
 
   @overload(THIS)
+  @abstract
   def equalTo(self, renderState: RenderStateImpl) -> bool:
     """
-    Calls Qt's 'bool Qt3DRender::Render::RenderStateImpl::equalTo(const
-    RenderStateImpl &renderState) const'.
+    Qt's 'bool Qt3DRender::Render::RenderStateImpl::equalTo(const
+    RenderStateImpl &renderState) const', an abstract method: a class built
+    on RenderStateImpl writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-renderstateimpl.html#equalTo
@@ -169,12 +162,6 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  bool Qt3DRender::Render::RenderStateImpl::equalTo(const
-    #      RenderStateImpl &renderState) const
-    return self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render15RenderStateImpl7equalToERKS1_',
-        self._addressOf(renderState),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,19 +179,20 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'Qt3DRender::Render::RenderStateImpl::RenderStateImpl()': the class
-    is abstract, so C++ cannot make one, and the C++ class of ours does not
-    fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::RenderStateImpl::RenderStateImpl()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-renderstateimpl.html
     """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.RenderStateImpl.__init__' has no cute function "
-        "yet. Qt's "
-        "'Qt3DRender::Render::RenderStateImpl::RenderStateImpl()': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+    #  Qt3DRender::Render::RenderStateImpl::RenderStateImpl()
+    self._noteCreation(RenderStateImpl, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render15RenderStateImplC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

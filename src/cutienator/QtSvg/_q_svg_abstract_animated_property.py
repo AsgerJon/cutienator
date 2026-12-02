@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -541,10 +541,13 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int, float)
+  @abstract
   def interpolate(self, index: int, t: float) -> None:
     """
-    Calls Qt's 'void QSvgAbstractAnimatedProperty::interpolate(uint index,
-    qreal t) const'.
+    Qt's 'void QSvgAbstractAnimatedProperty::interpolate(uint index, qreal t)
+    const', an abstract method: a class built on QSvgAbstractAnimatedProperty
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsvgabstractanimatedproperty.html#interpolate
@@ -558,11 +561,6 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
     t : float
       Passed on as it is.
     """
-    #  void QSvgAbstractAnimatedProperty::interpolate(uint index, qreal t)
-    #      const
-    self.uglySide.call(
-        'ritual_ZNK28QSvgAbstractAnimatedProperty11interpolateEjd', index, t,
-    )
 
   @staticmethod
   def appendEasing(*__, **_) -> Never:

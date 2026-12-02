@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -345,12 +345,14 @@ class QDownloadRequest(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN8Qt3DCore16QDownloadRequest12onDownloadedEv'
     self.uglySide.call(ritual)
 
+  @abstract
   def onCompleted(self) -> None:
     """
-    Calls Qt's 'void Qt3DCore::QDownloadRequest::onCompleted()'.
+    Qt's 'void Qt3DCore::QDownloadRequest::onCompleted()', an abstract
+    method: a class built on QDownloadRequest writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qdownloadrequest.html#onCompleted
     """
-    #  void Qt3DCore::QDownloadRequest::onCompleted()
-    self.uglySide.call('ritual_ZN8Qt3DCore16QDownloadRequest11onCompletedEv')

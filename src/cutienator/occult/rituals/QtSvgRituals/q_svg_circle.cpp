@@ -17,11 +17,17 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef int (*CuteQSvgCircleCall0)(const void *, int *);
 typedef bool (*CuteQSvgCircleCall1)(const void *, const QPainter *, const QSvgExtraStates *, int *);
-typedef bool (*CuteQSvgCircleCall2)(const void *, int *);
+typedef void (*CuteQSvgCircleCall2)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgCircleCall3)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgCircleCall4)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgCircleCall5)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgCircleCall6)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgCircleCall7)(const void *, int *);
+typedef bool (*CuteQSvgCircleCall8)(const void *, QPainter *, QSvgExtraStates *, int *);
 class CuteQSvgCircle : public QSvgCircle {
 public:
   using QSvgCircle::QSvgCircle;
-  void *taken[3] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
@@ -32,8 +38,32 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+    if (!std::strcmp(key, "_ZN8QSvgNode11drawCommandEP8QPainterR15QSvgExtraStates")) {
       taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates")) {
+      taken[8] = call;
       return true;
     }
     return false;
@@ -64,15 +94,94 @@ public:
     return QSvgEllipse::separateFillStroke(a0, a1);
   }
 
-  //  bool QSvgNode::requiresGroupRendering() const
-  bool requiresGroupRendering() const override {
+  //  void QSvgEllipse::drawCommand(QPainter *p, QSvgExtraStates &states)
+  void drawCommand(QPainter *p, QSvgExtraStates &states) override {
     if (taken[2]) {
       int handled = 0;
       CuteQSvgCircleCall2 call = reinterpret_cast<CuteQSvgCircleCall2>(taken[2]);
+      call(this, p, &states, &handled);
+      if (handled) return;
+    }
+    QSvgEllipse::drawCommand(p, states);
+  }
+
+  //  QRectF QSvgEllipse::internalFastBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF internalFastBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQSvgCircleCall3 call = reinterpret_cast<CuteQSvgCircleCall3>(taken[3]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgEllipse::internalFastBounds(p, states);
+  }
+
+  //  QRectF QSvgEllipse::internalBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF internalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQSvgCircleCall4 call = reinterpret_cast<CuteQSvgCircleCall4>(taken[4]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgEllipse::internalBounds(p, states);
+  }
+
+  //  QRectF QSvgEllipse::decoratedInternalBounds(QPainter *p,
+  //      QSvgExtraStates &states) const
+  QRectF decoratedInternalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQSvgCircleCall5 call = reinterpret_cast<CuteQSvgCircleCall5>(taken[5]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgEllipse::decoratedInternalBounds(p, states);
+  }
+
+  //  QRectF QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF decoratedBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQSvgCircleCall6 call = reinterpret_cast<CuteQSvgCircleCall6>(taken[6]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgNode::decoratedBounds(p, states);
+  }
+
+  //  bool QSvgNode::requiresGroupRendering() const
+  bool requiresGroupRendering() const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQSvgCircleCall7 call = reinterpret_cast<CuteQSvgCircleCall7>(taken[7]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
     return QSvgNode::requiresGroupRendering();
+  }
+
+  //  bool QSvgNode::shouldDrawNode(QPainter *p, QSvgExtraStates &states)
+  //      const
+  bool shouldDrawNode(QPainter *p, QSvgExtraStates &states) const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQSvgCircleCall8 call = reinterpret_cast<CuteQSvgCircleCall8>(taken[8]);
+      bool given = call(this, p, &states, &handled);
+      if (handled) return given;
+    }
+    return QSvgNode::shouldDrawNode(p, states);
   }
 };
 

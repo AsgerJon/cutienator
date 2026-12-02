@@ -14,81 +14,86 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQt3DCore_QAspectJobManagerCall0)(const void *, int *);
-typedef int (*CuteQt3DCore_QAspectJobManagerCall1)(const void *, int *);
+typedef void (*CuteQt3DCore_QAspectJobManagerCall1)(const void *, const std::vector<Qt3DCore::QAspectJobPtr> *, int *);
+typedef int (*CuteQt3DCore_QAspectJobManagerCall2)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQt3DCore_QAspectJobManagerCall2)(const void *, QEvent *, int *);
+typedef bool (*CuteQt3DCore_QAspectJobManagerCall3)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQt3DCore_QAspectJobManagerCall3)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQt3DCore_QAspectJobManagerCall4)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DCore_QAspectJobManagerCall4)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQt3DCore_QAspectJobManagerCall5)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DCore_QAspectJobManagerCall5)(const void *, QChildEvent *, int *);
+typedef void (*CuteQt3DCore_QAspectJobManagerCall6)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DCore_QAspectJobManagerCall6)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DCore_QAspectJobManagerCall7)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQt3DCore_QAspectJobManagerCall7)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQt3DCore_QAspectJobManagerCall8)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQt3DCore_QAspectJobManagerCall9)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQt3DCore_QAspectJobManager : public Qt3DCore::QAspectJobManager {
 public:
   using Qt3DCore::QAspectJobManager::QAspectJobManager;
-  void *taken[9] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN8Qt3DCore25QAbstractAspectJobManager10initializeEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN8Qt3DCore25QAbstractAspectJobManager14waitForAllJobsEv")) {
+    if (!std::strcmp(key, "_ZN8Qt3DCore25QAbstractAspectJobManager11enqueueJobsERKSt6vectorI14QSharedPointerINS_10QAspectJobEESaIS4_EE")) {
       taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN8Qt3DCore25QAbstractAspectJobManager14waitForAllJobsEv")) {
+      taken[2] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[2] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[8] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -106,11 +111,24 @@ public:
     Qt3DCore::QAspectJobManager::initialize();
   }
 
-  //  int Qt3DCore::QAspectJobManager::waitForAllJobs()
-  int waitForAllJobs() override {
+  //  void Qt3DCore::QAspectJobManager::enqueueJobs(const
+  //      std::vector<QAspectJobPtr> &jobQueue)
+  void enqueueJobs(
+      const std::vector<Qt3DCore::QAspectJobPtr> &jobQueue) override {
     if (taken[1]) {
       int handled = 0;
       CuteQt3DCore_QAspectJobManagerCall1 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall1>(taken[1]);
+      call(this, &jobQueue, &handled);
+      if (handled) return;
+    }
+    Qt3DCore::QAspectJobManager::enqueueJobs(jobQueue);
+  }
+
+  //  int Qt3DCore::QAspectJobManager::waitForAllJobs()
+  int waitForAllJobs() override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQt3DCore_QAspectJobManagerCall2 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall2>(taken[2]);
       int given = call(this, &handled);
       if (handled) return given;
     }
@@ -120,9 +138,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQt3DCore_QAspectJobManagerCall2 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall2>(taken[2]);
+      CuteQt3DCore_QAspectJobManagerCall3 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall3>(taken[3]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -133,9 +151,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQt3DCore_QAspectJobManagerCall3 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall3>(taken[3]);
+      CuteQt3DCore_QAspectJobManagerCall4 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall4>(taken[4]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -146,9 +164,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQt3DCore_QAspectJobManagerCall4 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall4>(taken[4]);
+      CuteQt3DCore_QAspectJobManagerCall5 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall5>(taken[5]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -159,9 +177,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQt3DCore_QAspectJobManagerCall5 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall5>(taken[5]);
+      CuteQt3DCore_QAspectJobManagerCall6 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall6>(taken[6]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -172,9 +190,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQt3DCore_QAspectJobManagerCall6 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall6>(taken[6]);
+      CuteQt3DCore_QAspectJobManagerCall7 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall7>(taken[7]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -185,9 +203,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQt3DCore_QAspectJobManagerCall7 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall7>(taken[7]);
+      CuteQt3DCore_QAspectJobManagerCall8 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall8>(taken[8]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -198,9 +216,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQt3DCore_QAspectJobManagerCall8 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall8>(taken[8]);
+      CuteQt3DCore_QAspectJobManagerCall9 call = reinterpret_cast<CuteQt3DCore_QAspectJobManagerCall9>(taken[9]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -360,4 +378,17 @@ void ritual_set_8Qt3DCore17QAspectJobManager15m_aspectManager(
     Qt3DCore::QAspectJobManager *self,
     Qt3DCore::QAspectManager *value) {
   self->m_aspectManager = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DCore::QAspectJobManager::enqueueJobs(const
+//      std::vector<QAspectJobPtr> &jobQueue)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN8Qt3DCore17QAspectJobManager11enqueueJobsERKSt6vectorI14QSharedPointerINS_10QAspectJobEESaIS4_EE(
+    Qt3DCore::QAspectJobManager *self,
+    const std::vector<Qt3DCore::QAspectJobPtr> *jobQueue) {
+  self->Qt3DCore::QAspectJobManager::enqueueJobs(*jobQueue);
 }

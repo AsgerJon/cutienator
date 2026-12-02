@@ -272,6 +272,11 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   #  'CuteSpace'.
   __implicit_from__ = ('QGraphicsScene',)
 
+  #  A C++ QGraphicsSceneBspTreeIndexPrivate Python makes is of a C++ class
+  #  of ours, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QGraphicsSceneBspTreeIndexPrivate'
+
   #  Fallback Variables
 
   #  Private Variables

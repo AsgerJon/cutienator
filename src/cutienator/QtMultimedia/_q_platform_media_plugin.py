@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -246,10 +246,13 @@ class QPlatformMediaPlugin(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def create(self, key: str) -> Optional[QPlatformMediaIntegration]:
     """
-    Calls Qt's 'QPlatformMediaIntegration *QPlatformMediaPlugin::create(const
-    QString &key)'.
+    Qt's 'QPlatformMediaIntegration *QPlatformMediaPlugin::create(const
+    QString &key)', an abstract method: a class built on QPlatformMediaPlugin
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmediaplugin.html#create
 
@@ -266,10 +269,3 @@ class QPlatformMediaPlugin(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlatformMediaIntegration *QPlatformMediaPlugin::create(const QString
-    #      &key)
-    address = self.uglySide.call(
-        'ritual_ZN20QPlatformMediaPlugin6createERK7QString', key,
-    )
-    from . import QPlatformMediaIntegration
-    return QPlatformMediaIntegration._cuteAt(address)

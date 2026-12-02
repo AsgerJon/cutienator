@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -113,9 +113,13 @@ class QAccessibleHyperlinkInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def anchor(self) -> str:
     """
-    Calls Qt's 'QString QAccessibleHyperlinkInterface::anchor() const'.
+    Qt's 'QString QAccessibleHyperlinkInterface::anchor() const', an abstract
+    method: a class built on QAccessibleHyperlinkInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblehyperlinkinterface.html#anchor
@@ -126,14 +130,14 @@ class QAccessibleHyperlinkInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QAccessibleHyperlinkInterface::anchor() const
-    return self.uglySide.call(
-        'ritual_ZNK29QAccessibleHyperlinkInterface6anchorEv',
-    )
 
+  @abstract
   def anchorTarget(self) -> str:
     """
-    Calls Qt's 'QString QAccessibleHyperlinkInterface::anchorTarget() const'.
+    Qt's 'QString QAccessibleHyperlinkInterface::anchorTarget() const', an
+    abstract method: a class built on QAccessibleHyperlinkInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblehyperlinkinterface.html#anchorTarget
@@ -144,46 +148,42 @@ class QAccessibleHyperlinkInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QAccessibleHyperlinkInterface::anchorTarget() const
-    return self.uglySide.call(
-        'ritual_ZNK29QAccessibleHyperlinkInterface12anchorTargetEv',
-    )
 
+  @abstract
   def startIndex(self) -> int:
     """
-    Calls Qt's 'int QAccessibleHyperlinkInterface::startIndex() const'.
+    Qt's 'int QAccessibleHyperlinkInterface::startIndex() const', an abstract
+    method: a class built on QAccessibleHyperlinkInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblehyperlinkinterface.html#startIndex
     """
-    #  int QAccessibleHyperlinkInterface::startIndex() const
-    return self.uglySide.call(
-        'ritual_ZNK29QAccessibleHyperlinkInterface10startIndexEv',
-    )
 
+  @abstract
   def endIndex(self) -> int:
     """
-    Calls Qt's 'int QAccessibleHyperlinkInterface::endIndex() const'.
+    Qt's 'int QAccessibleHyperlinkInterface::endIndex() const', an abstract
+    method: a class built on QAccessibleHyperlinkInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblehyperlinkinterface.html#endIndex
     """
-    #  int QAccessibleHyperlinkInterface::endIndex() const
-    return self.uglySide.call(
-        'ritual_ZNK29QAccessibleHyperlinkInterface8endIndexEv',
-    )
 
+  @abstract
   def isValid(self) -> bool:
     """
-    Calls Qt's 'bool QAccessibleHyperlinkInterface::isValid() const'.
+    Qt's 'bool QAccessibleHyperlinkInterface::isValid() const', an abstract
+    method: a class built on QAccessibleHyperlinkInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblehyperlinkinterface.html#isValid
     """
-    #  bool QAccessibleHyperlinkInterface::isValid() const
-    return self.uglySide.call(
-        'ritual_ZNK29QAccessibleHyperlinkInterface7isValidEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

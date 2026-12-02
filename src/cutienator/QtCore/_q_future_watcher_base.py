@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -326,10 +326,13 @@ class QFutureWatcherBase(QObject):
         'ritual_ZNK18QFutureWatcherBase11isSuspendedEv',
     )
 
+  @abstract
   def futureInterface(self) -> QFutureInterfaceBase:
     """
-    Calls Qt's 'const QFutureInterfaceBase
-    &QFutureWatcherBase::futureInterface() const'.
+    Qt's 'const QFutureInterfaceBase &QFutureWatcherBase::futureInterface()
+    const', an abstract method: a class built on QFutureWatcherBase writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qfuturewatcherbase.html#futureInterface
@@ -341,13 +344,6 @@ class QFutureWatcherBase(QObject):
       A new cute QFutureInterfaceBase around the copy Qt gave back. Python
       owns it.
     """
-    #  const QFutureInterfaceBase &QFutureWatcherBase::futureInterface()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK18QFutureWatcherBase15futureInterfaceEv',
-    )
-    from . import QFutureInterfaceBase
-    return QFutureInterfaceBase._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

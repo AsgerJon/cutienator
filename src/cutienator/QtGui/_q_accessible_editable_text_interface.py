@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -168,10 +168,14 @@ class QAccessibleEditableTextInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, int)
+  @abstract
   def deleteText(self, startOffset: int, endOffset: int) -> None:
     """
-    Calls Qt's 'void QAccessibleEditableTextInterface::deleteText(int
-    startOffset, int endOffset)'.
+    Qt's 'void QAccessibleEditableTextInterface::deleteText(int startOffset,
+    int endOffset)', an abstract method: a class built on
+    QAccessibleEditableTextInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleeditabletextinterface.html#deleteText
@@ -185,19 +189,16 @@ class QAccessibleEditableTextInterface(CuteMixin, metaclass=MetaCute):
     endOffset : int
       Passed on as it is.
     """
-    #  void QAccessibleEditableTextInterface::deleteText(int startOffset, int
-    #      endOffset)
-    self._callAs(
-        'QAccessibleEditableTextInterface',
-        'ritual_ZN32QAccessibleEditableTextInterface10deleteTextEii',
-        startOffset, endOffset,
-    )
 
   @overload(int, str)
+  @abstract
   def insertText(self, offset: int, text: str) -> None:
     """
-    Calls Qt's 'void QAccessibleEditableTextInterface::insertText(int offset,
-    const QString &text)'.
+    Qt's 'void QAccessibleEditableTextInterface::insertText(int offset, const
+    QString &text)', an abstract method: a class built on
+    QAccessibleEditableTextInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleeditabletextinterface.html#insertText
@@ -211,20 +212,16 @@ class QAccessibleEditableTextInterface(CuteMixin, metaclass=MetaCute):
     text : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QAccessibleEditableTextInterface::insertText(int offset, const
-    #      QString &text)
-    self._callAs(
-        'QAccessibleEditableTextInterface',
-        'ritual_ZN32QAccessibleEditableTextInterface10insertTextEiRK7QStrin'
-        'g',
-        offset, text,
-    )
 
   @overload(int, int, str)
+  @abstract
   def replaceText(self, startOffset: int, endOffset: int, text: str) -> None:
     """
-    Calls Qt's 'void QAccessibleEditableTextInterface::replaceText(int
-    startOffset, int endOffset, const QString &text)'.
+    Qt's 'void QAccessibleEditableTextInterface::replaceText(int startOffset,
+    int endOffset, const QString &text)', an abstract method: a class built
+    on QAccessibleEditableTextInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleeditabletextinterface.html#replaceText
@@ -241,11 +238,3 @@ class QAccessibleEditableTextInterface(CuteMixin, metaclass=MetaCute):
     text : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QAccessibleEditableTextInterface::replaceText(int startOffset,
-    #      int endOffset, const QString &text)
-    self._callAs(
-        'QAccessibleEditableTextInterface',
-        'ritual_ZN32QAccessibleEditableTextInterface11replaceTextEiiRK7QStr'
-        'ing',
-        startOffset, endOffset, text,
-    )

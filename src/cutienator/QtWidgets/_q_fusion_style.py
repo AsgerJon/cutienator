@@ -1243,9 +1243,10 @@ class QFusionStyle(QCommonStyle):
       change: the change is seen in the object.
     """
     #  void QFusionStyle::polish(QPalette &pal)
-    self.uglySide.call(
-        'ritual_ZN12QFusionStyle6polishER8QPalette', self._addressOf(pal),
-    )
+    ritual = 'ritual_ZN12QFusionStyle6polishER8QPalette'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QFusionStyle6polishER8QPalette'
+    self.uglySide.call(ritual, self._addressOf(pal))
 
   @overload(QWidget)
   @overload(NoneType)

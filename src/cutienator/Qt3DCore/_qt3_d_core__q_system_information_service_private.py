@@ -455,6 +455,11 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QSystemInformationServicePrivate'
 
+  #  A C++ Qt3DCore::QSystemInformationServicePrivate Python makes is of a
+  #  C++ class of ours, in which Python can take functions over. This ritual
+  #  hands one over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_Qt3DCore_QSystemInformationServicePrivate'
+
   #  Fallback Variables
 
   #  Private Variables

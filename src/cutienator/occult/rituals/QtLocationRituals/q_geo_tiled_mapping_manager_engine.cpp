@@ -27,86 +27,91 @@ struct OwnQGeoTiledMappingManagerEngine : QGeoTiledMappingManagerEngine {
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQGeoTiledMappingManagerEngineCall0)(const void *, int *);
-typedef void (*CuteQGeoTiledMappingManagerEngineCall1)(const void *, const QGeoTileSpec *, const QByteArray *, const QString *, int *);
-typedef void (*CuteQGeoTiledMappingManagerEngineCall2)(const void *, const QGeoTileSpec *, const QString *, int *);
+typedef void (*CuteQGeoTiledMappingManagerEngineCall1)(const void *, QGeoTiledMap *, const QSet<QGeoTileSpec> *, const QSet<QGeoTileSpec> *, int *);
+typedef void (*CuteQGeoTiledMappingManagerEngineCall2)(const void *, const QGeoTileSpec *, const QByteArray *, const QString *, int *);
+typedef void (*CuteQGeoTiledMappingManagerEngineCall3)(const void *, const QGeoTileSpec *, const QString *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQGeoTiledMappingManagerEngineCall3)(const void *, QEvent *, int *);
+typedef bool (*CuteQGeoTiledMappingManagerEngineCall4)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQGeoTiledMappingManagerEngineCall4)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQGeoTiledMappingManagerEngineCall5)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGeoTiledMappingManagerEngineCall5)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQGeoTiledMappingManagerEngineCall6)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGeoTiledMappingManagerEngineCall6)(const void *, QChildEvent *, int *);
+typedef void (*CuteQGeoTiledMappingManagerEngineCall7)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGeoTiledMappingManagerEngineCall7)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGeoTiledMappingManagerEngineCall8)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQGeoTiledMappingManagerEngineCall8)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQGeoTiledMappingManagerEngineCall9)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQGeoTiledMappingManagerEngineCall10)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQGeoTiledMappingManagerEngine : public QGeoTiledMappingManagerEngine {
 public:
   using QGeoTiledMappingManagerEngine::QGeoTiledMappingManagerEngine;
-  void *taken[10] = {};
+  void *taken[11] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN24QGeoMappingManagerEngine9createMapEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN29QGeoTiledMappingManagerEngine18engineTileFinishedERK12QGeoTileSpecRK10QByteArrayRK7QString")) {
+    if (!std::strcmp(key, "_ZN29QGeoTiledMappingManagerEngine18updateTileRequestsEP12QGeoTiledMapRK4QSetI12QGeoTileSpecES6_")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN29QGeoTiledMappingManagerEngine15engineTileErrorERK12QGeoTileSpecRK7QString")) {
+    if (!std::strcmp(key, "_ZN29QGeoTiledMappingManagerEngine18engineTileFinishedERK12QGeoTileSpecRK10QByteArrayRK7QString")) {
       taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN29QGeoTiledMappingManagerEngine15engineTileErrorERK12QGeoTileSpecRK7QString")) {
+      taken[3] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[3] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[9] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -124,6 +129,22 @@ public:
     return QGeoTiledMappingManagerEngine::createMap();
   }
 
+  //  void QGeoTiledMappingManagerEngine::updateTileRequests(QGeoTiledMap
+  //      *map, const QSet<QGeoTileSpec> &tilesAdded, const
+  //      QSet<QGeoTileSpec> &tilesRemoved)
+  void updateTileRequests(
+      QGeoTiledMap *map,
+      const QSet<QGeoTileSpec> &tilesAdded,
+      const QSet<QGeoTileSpec> &tilesRemoved) override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQGeoTiledMappingManagerEngineCall1 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall1>(taken[1]);
+      call(this, map, &tilesAdded, &tilesRemoved, &handled);
+      if (handled) return;
+    }
+    QGeoTiledMappingManagerEngine::updateTileRequests(map, tilesAdded, tilesRemoved);
+  }
+
   //  void QGeoTiledMappingManagerEngine::engineTileFinished(const
   //      QGeoTileSpec &spec, const QByteArray &bytes, const QString
   //      &format)
@@ -131,9 +152,9 @@ public:
       const QGeoTileSpec &spec,
       const QByteArray &bytes,
       const QString &format) override {
-    if (taken[1]) {
+    if (taken[2]) {
       int handled = 0;
-      CuteQGeoTiledMappingManagerEngineCall1 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall1>(taken[1]);
+      CuteQGeoTiledMappingManagerEngineCall2 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall2>(taken[2]);
       call(this, &spec, &bytes, &format, &handled);
       if (handled) return;
     }
@@ -145,9 +166,9 @@ public:
   void engineTileError(
       const QGeoTileSpec &spec,
       const QString &errorString) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQGeoTiledMappingManagerEngineCall2 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall2>(taken[2]);
+      CuteQGeoTiledMappingManagerEngineCall3 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall3>(taken[3]);
       call(this, &spec, &errorString, &handled);
       if (handled) return;
     }
@@ -157,9 +178,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQGeoTiledMappingManagerEngineCall3 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall3>(taken[3]);
+      CuteQGeoTiledMappingManagerEngineCall4 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall4>(taken[4]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -170,9 +191,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQGeoTiledMappingManagerEngineCall4 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall4>(taken[4]);
+      CuteQGeoTiledMappingManagerEngineCall5 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall5>(taken[5]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -183,9 +204,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQGeoTiledMappingManagerEngineCall5 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall5>(taken[5]);
+      CuteQGeoTiledMappingManagerEngineCall6 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall6>(taken[6]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -196,9 +217,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQGeoTiledMappingManagerEngineCall6 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall6>(taken[6]);
+      CuteQGeoTiledMappingManagerEngineCall7 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall7>(taken[7]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -209,9 +230,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQGeoTiledMappingManagerEngineCall7 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall7>(taken[7]);
+      CuteQGeoTiledMappingManagerEngineCall8 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall8>(taken[8]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -222,9 +243,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQGeoTiledMappingManagerEngineCall8 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall8>(taken[8]);
+      CuteQGeoTiledMappingManagerEngineCall9 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall9>(taken[9]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -235,9 +256,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQGeoTiledMappingManagerEngineCall9 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall9>(taken[9]);
+      CuteQGeoTiledMappingManagerEngineCall10 call = reinterpret_cast<CuteQGeoTiledMappingManagerEngineCall10>(taken[10]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -555,4 +576,23 @@ void ritual_set_29QGeoTiledMappingManagerEngine5d_ptr(
     QGeoTiledMappingManagerEngine *self,
     QGeoTiledMappingManagerEnginePrivate *value) {
   self->d_ptr = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QGeoTiledMappingManagerEngine::updateTileRequests(QGeoTiledMap *map,
+//      const QSet<QGeoTileSpec> &tilesAdded, const QSet<QGeoTileSpec>
+//      &tilesRemoved)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN29QGeoTiledMappingManagerEngine18updateTileRequestsEP12QGeoTiledMapRK4QSetI12QGeoTileSpecES6_(
+    QGeoTiledMappingManagerEngine *self,
+    QGeoTiledMap *map,
+    const QSet<QGeoTileSpec> *tilesAdded,
+    const QSet<QGeoTileSpec> *tilesRemoved) {
+  self->QGeoTiledMappingManagerEngine::updateTileRequests(
+      map,
+      *tilesAdded,
+      *tilesRemoved);
 }

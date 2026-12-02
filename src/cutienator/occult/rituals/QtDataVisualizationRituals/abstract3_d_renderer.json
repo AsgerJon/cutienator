@@ -729,6 +729,9 @@
     ],
     "ritual_own_ZN18Abstract3DRenderer20updateSelectionStateENS_14SelectionStateE": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZN18Abstract3DRenderer15fixMeshFileNameER7QStringN17QAbstract3DSeries4MeshE": [
+      "nothing", "address", "address", "int"
     ]
   }
 }

@@ -190,7 +190,10 @@ class QSvgDummyNode(QSvgNode):
       change: the change is seen in the object.
     """
     #  void QSvgDummyNode::drawCommand(QPainter *a0, QSvgExtraStates &a1)
-    self.uglySide.call(
-        'ritual_ZN13QSvgDummyNode11drawCommandEP8QPainterR15QSvgExtraStates',
-        self._addressOf(a0), self._addressOf(a1),
-    )
+    ritual = (
+        'ritual_ZN13QSvgDummyNode11drawCommandEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QSvgDummyNode11drawCommandEP8QPainterR15QSvgExtra'
+          'States')
+    self.uglySide.call(ritual, self._addressOf(a0), self._addressOf(a1))

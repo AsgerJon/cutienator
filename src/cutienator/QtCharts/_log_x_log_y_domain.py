@@ -284,9 +284,14 @@ class LogXLogYDomain(AbstractDomain):
     #  QPointF LogXLogYDomain::calculateGeometryPoint(const QPointF &point,
     #      bool &ok) const
     ok = ctypes.c_bool(ok)
+    ritual = (
+        'ritual_ZNK14LogXLogYDomain22calculateGeometryPointERK7QPointFRb')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK14LogXLogYDomain22calculateGeometryPointERK7QPoint'
+          'FRb')
     address = self.uglySide.call(
-        'ritual_ZNK14LogXLogYDomain22calculateGeometryPointERK7QPointFRb',
-        self._valueOf(point, 'QPointF'), ctypes.addressof(ok),
+        ritual, self._valueOf(point, 'QPointF'), ctypes.addressof(ok),
     )
     from ..QtCore import QPointF
     given = QPointF._cuteOwning(address)

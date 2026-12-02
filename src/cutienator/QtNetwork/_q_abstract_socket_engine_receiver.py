@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -190,83 +190,81 @@ class QAbstractSocketEngineReceiver(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def readNotification(self) -> None:
     """
-    Calls Qt's 'void QAbstractSocketEngineReceiver::readNotification()'.
+    Qt's 'void QAbstractSocketEngineReceiver::readNotification()', an
+    abstract method: a class built on QAbstractSocketEngineReceiver writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketenginereceiver.html
     """
-    #  void QAbstractSocketEngineReceiver::readNotification()
-    self._callAs(
-        'QAbstractSocketEngineReceiver',
-        'ritual_ZN29QAbstractSocketEngineReceiver16readNotificationEv',
-    )
 
+  @abstract
   def writeNotification(self) -> None:
     """
-    Calls Qt's 'void QAbstractSocketEngineReceiver::writeNotification()'.
+    Qt's 'void QAbstractSocketEngineReceiver::writeNotification()', an
+    abstract method: a class built on QAbstractSocketEngineReceiver writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketenginereceiver.html
     """
-    #  void QAbstractSocketEngineReceiver::writeNotification()
-    self._callAs(
-        'QAbstractSocketEngineReceiver',
-        'ritual_ZN29QAbstractSocketEngineReceiver17writeNotificationEv',
-    )
 
+  @abstract
   def closeNotification(self) -> None:
     """
-    Calls Qt's 'void QAbstractSocketEngineReceiver::closeNotification()'.
+    Qt's 'void QAbstractSocketEngineReceiver::closeNotification()', an
+    abstract method: a class built on QAbstractSocketEngineReceiver writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketenginereceiver.html
     """
-    #  void QAbstractSocketEngineReceiver::closeNotification()
-    self._callAs(
-        'QAbstractSocketEngineReceiver',
-        'ritual_ZN29QAbstractSocketEngineReceiver17closeNotificationEv',
-    )
 
+  @abstract
   def exceptionNotification(self) -> None:
     """
-    Calls Qt's 'void QAbstractSocketEngineReceiver::exceptionNotification()'.
+    Qt's 'void QAbstractSocketEngineReceiver::exceptionNotification()', an
+    abstract method: a class built on QAbstractSocketEngineReceiver writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketenginereceiver.html
     """
-    #  void QAbstractSocketEngineReceiver::exceptionNotification()
-    self._callAs(
-        'QAbstractSocketEngineReceiver',
-        'ritual_ZN29QAbstractSocketEngineReceiver21exceptionNotificationEv',
-    )
 
+  @abstract
   def connectionNotification(self) -> None:
     """
-    Calls Qt's 'void
-    QAbstractSocketEngineReceiver::connectionNotification()'.
+    Qt's 'void QAbstractSocketEngineReceiver::connectionNotification()', an
+    abstract method: a class built on QAbstractSocketEngineReceiver writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketenginereceiver.html
     """
-    #  void QAbstractSocketEngineReceiver::connectionNotification()
-    self._callAs(
-        'QAbstractSocketEngineReceiver',
-        'ritual_ZN29QAbstractSocketEngineReceiver22connectionNotificationEv',
-    )
 
   @overload(QNetworkProxy, QAuthenticator)
   @overload(QNetworkProxy, NoneType)
+  @abstract
   def proxyAuthenticationRequired(
       self,
       proxy: QNetworkProxy,
       authenticator: Optional[QAuthenticator],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QAbstractSocketEngineReceiver::proxyAuthenticationRequired(const
-    QNetworkProxy &proxy, QAuthenticator *authenticator)'.
+    QNetworkProxy &proxy, QAuthenticator *authenticator)', an abstract
+    method: a class built on QAbstractSocketEngineReceiver writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketenginereceiver.html
@@ -282,11 +280,3 @@ class QAbstractSocketEngineReceiver(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstractSocketEngineReceiver::proxyAuthenticationRequired(const
-    #      QNetworkProxy &proxy, QAuthenticator *authenticator)
-    self._callAs(
-        'QAbstractSocketEngineReceiver',
-        'ritual_ZN29QAbstractSocketEngineReceiver27proxyAuthenticationRequi'
-        'redERK13QNetworkProxyP14QAuthenticator',
-        self._valueOf(proxy), self._addressOf(authenticator),
-    )

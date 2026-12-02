@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteFlags, CuteNum, WAIT
@@ -419,43 +419,48 @@ class QAbstractSocketEngine(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def socketDescriptor(self) -> int:
     """
-    Calls Qt's 'qintptr QAbstractSocketEngine::socketDescriptor() const'.
+    Qt's 'qintptr QAbstractSocketEngine::socketDescriptor() const', an
+    abstract method: a class built on QAbstractSocketEngine writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#socketDescriptor
     """
-    #  qintptr QAbstractSocketEngine::socketDescriptor() const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractSocketEngine16socketDescriptorEv',
-    )
 
+  @abstract
   def isValid(self) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::isValid() const'.
+    Qt's 'bool QAbstractSocketEngine::isValid() const', an abstract method: a
+    class built on QAbstractSocketEngine writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractsocketengine.html#isValid
     """
-    #  bool QAbstractSocketEngine::isValid() const
-    return self.uglySide.call('ritual_ZNK21QAbstractSocketEngine7isValidEv')
 
+  @abstract
   def bytesAvailable(self) -> int:
     """
-    Calls Qt's 'qint64 QAbstractSocketEngine::bytesAvailable() const'.
+    Qt's 'qint64 QAbstractSocketEngine::bytesAvailable() const', an abstract
+    method: a class built on QAbstractSocketEngine writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#bytesAvailable
     """
-    #  qint64 QAbstractSocketEngine::bytesAvailable() const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractSocketEngine14bytesAvailableEv',
-    )
 
+  @abstract
   def multicastInterface(self) -> QNetworkInterface:
     """
-    Calls Qt's 'QNetworkInterface QAbstractSocketEngine::multicastInterface()
-    const'.
+    Qt's 'QNetworkInterface QAbstractSocketEngine::multicastInterface()
+    const', an abstract method: a class built on QAbstractSocketEngine writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#multicastInterface
@@ -467,54 +472,51 @@ class QAbstractSocketEngine(QObject):
       A new cute QNetworkInterface around the copy Qt gave back. Python owns
       it.
     """
-    #  QNetworkInterface QAbstractSocketEngine::multicastInterface() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QAbstractSocketEngine18multicastInterfaceEv',
-    )
-    from . import QNetworkInterface
-    return QNetworkInterface._cuteOwning(address)
 
+  @abstract
   def hasPendingDatagrams(self) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::hasPendingDatagrams() const'.
+    Qt's 'bool QAbstractSocketEngine::hasPendingDatagrams() const', an
+    abstract method: a class built on QAbstractSocketEngine writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#hasPendingDatagrams
     """
-    #  bool QAbstractSocketEngine::hasPendingDatagrams() const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractSocketEngine19hasPendingDatagramsEv',
-    )
 
+  @abstract
   def pendingDatagramSize(self) -> int:
     """
-    Calls Qt's 'qint64 QAbstractSocketEngine::pendingDatagramSize() const'.
+    Qt's 'qint64 QAbstractSocketEngine::pendingDatagramSize() const', an
+    abstract method: a class built on QAbstractSocketEngine writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#pendingDatagramSize
     """
-    #  qint64 QAbstractSocketEngine::pendingDatagramSize() const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractSocketEngine19pendingDatagramSizeEv',
-    )
 
+  @abstract
   def bytesToWrite(self) -> int:
     """
-    Calls Qt's 'qint64 QAbstractSocketEngine::bytesToWrite() const'.
+    Qt's 'qint64 QAbstractSocketEngine::bytesToWrite() const', an abstract
+    method: a class built on QAbstractSocketEngine writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#bytesToWrite
     """
-    #  qint64 QAbstractSocketEngine::bytesToWrite() const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractSocketEngine12bytesToWriteEv',
-    )
 
   @overload(SocketOption)
+  @abstract
   def option(self, option: SocketOption) -> int:
     """
-    Calls Qt's 'int QAbstractSocketEngine::option(SocketOption option)
-    const'.
+    Qt's 'int QAbstractSocketEngine::option(SocketOption option) const', an
+    abstract method: a class built on QAbstractSocketEngine writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractsocketengine.html#option
 
@@ -524,11 +526,6 @@ class QAbstractSocketEngine(QObject):
     option : SocketOption
       Passed on as its number.
     """
-    #  int QAbstractSocketEngine::option(SocketOption option) const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractSocketEngine6optionENS_12SocketOptionE',
-        option.value,
-    )
 
   def error(self) -> QAbstractSocket.SocketError:
     """
@@ -717,55 +714,54 @@ class QAbstractSocketEngine(QObject):
         'ritual_ZNK21QAbstractSocketEngine19outboundStreamCountEv',
     )
 
+  @abstract
   def isReadNotificationEnabled(self) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::isReadNotificationEnabled()
-    const'.
+    Qt's 'bool QAbstractSocketEngine::isReadNotificationEnabled() const', an
+    abstract method: a class built on QAbstractSocketEngine writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html
     """
-    #  bool QAbstractSocketEngine::isReadNotificationEnabled() const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractSocketEngine25isReadNotificationEnabledEv',
-    )
 
+  @abstract
   def isWriteNotificationEnabled(self) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::isWriteNotificationEnabled()
-    const'.
+    Qt's 'bool QAbstractSocketEngine::isWriteNotificationEnabled() const', an
+    abstract method: a class built on QAbstractSocketEngine writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html
     """
-    #  bool QAbstractSocketEngine::isWriteNotificationEnabled() const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractSocketEngine26isWriteNotificationEnabledEv',
-    )
 
+  @abstract
   def isExceptionNotificationEnabled(self) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::isExceptionNotificationEnabled()
-    const'.
+    Qt's 'bool QAbstractSocketEngine::isExceptionNotificationEnabled()
+    const', an abstract method: a class built on QAbstractSocketEngine writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html
     """
-    #  bool QAbstractSocketEngine::isExceptionNotificationEnabled() const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractSocketEngine30isExceptionNotificationEnabledE'
-        'v',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QNetworkInterface)
+  @abstract
   def setMulticastInterface(self, iface: QNetworkInterface) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::setMulticastInterface(const
-    QNetworkInterface &iface)'.
+    Qt's 'bool QAbstractSocketEngine::setMulticastInterface(const
+    QNetworkInterface &iface)', an abstract method: a class built on
+    QAbstractSocketEngine writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#setMulticastInterface
@@ -777,19 +773,15 @@ class QAbstractSocketEngine(QObject):
       Passed on as a value: Qt reads the C++ QNetworkInterface, which stays
       Python's own.
     """
-    #  bool QAbstractSocketEngine::setMulticastInterface(const
-    #      QNetworkInterface &iface)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine21setMulticastInterfaceERK17QNetwo'
-        'rkInterface',
-        self._valueOf(iface),
-    )
 
   @overload(SocketOption, int)
+  @abstract
   def setOption(self, option: SocketOption, value: int) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::setOption(SocketOption option,
-    int value)'.
+    Qt's 'bool QAbstractSocketEngine::setOption(SocketOption option, int
+    value)', an abstract method: a class built on QAbstractSocketEngine
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#setOption
@@ -803,17 +795,15 @@ class QAbstractSocketEngine(QObject):
     value : int
       Passed on as it is.
     """
-    #  bool QAbstractSocketEngine::setOption(SocketOption option, int value)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine9setOptionENS_12SocketOptionEi',
-        option.value, value,
-    )
 
   @overload(bool)
+  @abstract
   def setReadNotificationEnabled(self, enable: bool) -> None:
     """
-    Calls Qt's 'void QAbstractSocketEngine::setReadNotificationEnabled(bool
-    enable)'.
+    Qt's 'void QAbstractSocketEngine::setReadNotificationEnabled(bool
+    enable)', an abstract method: a class built on QAbstractSocketEngine
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html
@@ -824,17 +814,15 @@ class QAbstractSocketEngine(QObject):
     enable : bool
       Passed on as it is.
     """
-    #  void QAbstractSocketEngine::setReadNotificationEnabled(bool enable)
-    self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine26setReadNotificationEnabledEb',
-        enable,
-    )
 
   @overload(bool)
+  @abstract
   def setWriteNotificationEnabled(self, enable: bool) -> None:
     """
-    Calls Qt's 'void QAbstractSocketEngine::setWriteNotificationEnabled(bool
-    enable)'.
+    Qt's 'void QAbstractSocketEngine::setWriteNotificationEnabled(bool
+    enable)', an abstract method: a class built on QAbstractSocketEngine
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html
@@ -845,17 +833,15 @@ class QAbstractSocketEngine(QObject):
     enable : bool
       Passed on as it is.
     """
-    #  void QAbstractSocketEngine::setWriteNotificationEnabled(bool enable)
-    self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine27setWriteNotificationEnabledEb',
-        enable,
-    )
 
   @overload(bool)
+  @abstract
   def setExceptionNotificationEnabled(self, enable: bool) -> None:
     """
-    Calls Qt's 'void
-    QAbstractSocketEngine::setExceptionNotificationEnabled(bool enable)'.
+    Qt's 'void QAbstractSocketEngine::setExceptionNotificationEnabled(bool
+    enable)', an abstract method: a class built on QAbstractSocketEngine
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html
@@ -866,13 +852,6 @@ class QAbstractSocketEngine(QObject):
     enable : bool
       Passed on as it is.
     """
-    #  void QAbstractSocketEngine::setExceptionNotificationEnabled(bool
-    #      enable)
-    self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine31setExceptionNotificationEnabledE'
-        'b',
-        enable,
-    )
 
   @overload(QAbstractSocketEngineReceiver)
   @overload(NoneType)
@@ -1145,18 +1124,19 @@ class QAbstractSocketEngine(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QAbstractSocket.SocketType)
   @overload(QAbstractSocket.SocketType, QAbstractSocket.NetworkLayerProtocol)
+  @abstract
   def initialize(
       self,
       type: QAbstractSocket.SocketType,
-      protocol: QAbstractSocket.NetworkLayerProtocol = (
-          QAbstractSocket.NetworkLayerProtocol.IPv4Protocol),
+      protocol: QAbstractSocket.NetworkLayerProtocol,
   ) -> bool:
     """
-    Calls Qt's 'bool
-    QAbstractSocketEngine::initialize(QAbstractSocket::SocketType type,
-    QAbstractSocket::NetworkLayerProtocol protocol)'.
+    Qt's 'bool QAbstractSocketEngine::initialize(QAbstractSocket::SocketType
+    type, QAbstractSocket::NetworkLayerProtocol protocol)', an abstract
+    method: a class built on QAbstractSocketEngine writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#initialize
@@ -1168,28 +1148,22 @@ class QAbstractSocketEngine(QObject):
       Passed on as its number.
 
     protocol : QAbstractSocket.NetworkLayerProtocol
-      Passed on as its number. May be left out, as in Qt: it is then
-      QAbstractSocket.NetworkLayerProtocol.IPv4Protocol.
+      Passed on as its number.
     """
-    #  bool QAbstractSocketEngine::initialize(QAbstractSocket::SocketType
-    #      type, QAbstractSocket::NetworkLayerProtocol protocol)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine10initializeEN15QAbstractSocket10S'
-        'ocketTypeENS0_20NetworkLayerProtocolE',
-        type.value, protocol.value,
-    )
 
-  @overload(int)
   @overload(int, QAbstractSocket.SocketState)
+  @abstract
   def initialize(
       self,
       socketDescriptor: int,
-      socketState: QAbstractSocket.SocketState = (
-          QAbstractSocket.SocketState.ConnectedState),
+      socketState: QAbstractSocket.SocketState,
   ) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::initialize(qintptr
-    socketDescriptor, QAbstractSocket::SocketState socketState)'.
+    Qt's 'bool QAbstractSocketEngine::initialize(qintptr socketDescriptor,
+    QAbstractSocket::SocketState socketState)', an abstract method: a class
+    built on QAbstractSocketEngine writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#initialize
@@ -1201,22 +1175,17 @@ class QAbstractSocketEngine(QObject):
       Passed on as it is.
 
     socketState : QAbstractSocket.SocketState
-      Passed on as its number. May be left out, as in Qt: it is then
-      QAbstractSocket.SocketState.ConnectedState.
+      Passed on as its number.
     """
-    #  bool QAbstractSocketEngine::initialize(qintptr socketDescriptor,
-    #      QAbstractSocket::SocketState socketState)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine10initializeExN15QAbstractSocket11'
-        'SocketStateE',
-        socketDescriptor, socketState.value,
-    )
 
   @overload(QHostAddress, int)
+  @abstract
   def connectToHost(self, address: QHostAddress, port: int) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::connectToHost(const QHostAddress
-    &address, quint16 port)'.
+    Qt's 'bool QAbstractSocketEngine::connectToHost(const QHostAddress
+    &address, quint16 port)', an abstract method: a class built on
+    QAbstractSocketEngine writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#connectToHost
@@ -1231,18 +1200,15 @@ class QAbstractSocketEngine(QObject):
     port : int
       Passed on as it is.
     """
-    #  bool QAbstractSocketEngine::connectToHost(const QHostAddress &address,
-    #      quint16 port)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine13connectToHostERK12QHostAddresst',
-        self._valueOf(address), port,
-    )
 
   @overload(str, int)
+  @abstract
   def connectToHostByName(self, name: str, port: int) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::connectToHostByName(const QString
-    &name, quint16 port)'.
+    Qt's 'bool QAbstractSocketEngine::connectToHostByName(const QString
+    &name, quint16 port)', an abstract method: a class built on
+    QAbstractSocketEngine writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#connectToHostByName
@@ -1256,18 +1222,15 @@ class QAbstractSocketEngine(QObject):
     port : int
       Passed on as it is.
     """
-    #  bool QAbstractSocketEngine::connectToHostByName(const QString &name,
-    #      quint16 port)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine19connectToHostByNameERK7QStringt',
-        name, port,
-    )
 
   @overload(QHostAddress, int)
+  @abstract
   def bind(self, address: QHostAddress, port: int) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::bind(const QHostAddress &address,
-    quint16 port)'.
+    Qt's 'bool QAbstractSocketEngine::bind(const QHostAddress &address,
+    quint16 port)', an abstract method: a class built on
+    QAbstractSocketEngine writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractsocketengine.html#bind
 
@@ -1281,17 +1244,15 @@ class QAbstractSocketEngine(QObject):
     port : int
       Passed on as it is.
     """
-    #  bool QAbstractSocketEngine::bind(const QHostAddress &address, quint16
-    #      port)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine4bindERK12QHostAddresst',
-        self._valueOf(address), port,
-    )
 
   @overload(int)
+  @abstract
   def listen(self, backlog: int) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::listen(int backlog)'.
+    Qt's 'bool QAbstractSocketEngine::listen(int backlog)', an abstract
+    method: a class built on QAbstractSocketEngine writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractsocketengine.html#listen
 
@@ -1301,34 +1262,37 @@ class QAbstractSocketEngine(QObject):
     backlog : int
       Passed on as it is.
     """
-    #  bool QAbstractSocketEngine::listen(int backlog)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine6listenEi', backlog,
-    )
 
+  @abstract
   def accept(self) -> int:
     """
-    Calls Qt's 'qintptr QAbstractSocketEngine::accept()'.
+    Qt's 'qintptr QAbstractSocketEngine::accept()', an abstract method: a
+    class built on QAbstractSocketEngine writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractsocketengine.html#accept
     """
-    #  qintptr QAbstractSocketEngine::accept()
-    return self.uglySide.call('ritual_ZN21QAbstractSocketEngine6acceptEv')
 
+  @abstract
   def close(self) -> None:
     """
-    Calls Qt's 'void QAbstractSocketEngine::close()'.
+    Qt's 'void QAbstractSocketEngine::close()', an abstract method: a class
+    built on QAbstractSocketEngine writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractsocketengine.html#close
     """
-    #  void QAbstractSocketEngine::close()
-    self.uglySide.call('ritual_ZN21QAbstractSocketEngine5closeEv')
 
   @overload(object, int)
+  @abstract
   def read(self, data: object, maxlen: int) -> int:
     """
-    Calls Qt's 'qint64 QAbstractSocketEngine::read(char *data, qint64
-    maxlen)'.
+    Qt's 'qint64 QAbstractSocketEngine::read(char *data, qint64 maxlen)', an
+    abstract method: a class built on QAbstractSocketEngine writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractsocketengine.html#read
 
@@ -1345,11 +1309,6 @@ class QAbstractSocketEngine(QObject):
     maxlen : int
       Passed on as it is.
     """
-    #  qint64 QAbstractSocketEngine::read(char *data, qint64 maxlen)
-    data = self._memoryOf(data, ctypes.c_char, True)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine4readEPcx', data[0], maxlen,
-    )
 
   @overload(bytes)
   def write(self, data: bytes) -> int:
@@ -1372,14 +1331,18 @@ class QAbstractSocketEngine(QObject):
     )
 
   @overload(QHostAddress, QNetworkInterface)
+  @abstract
   def joinMulticastGroup(
       self,
       groupAddress: QHostAddress,
       iface: QNetworkInterface,
   ) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::joinMulticastGroup(const
-    QHostAddress &groupAddress, const QNetworkInterface &iface)'.
+    Qt's 'bool QAbstractSocketEngine::joinMulticastGroup(const QHostAddress
+    &groupAddress, const QNetworkInterface &iface)', an abstract method: a
+    class built on QAbstractSocketEngine writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#joinMulticastGroup
@@ -1395,23 +1358,20 @@ class QAbstractSocketEngine(QObject):
       Passed on as a value: Qt reads the C++ QNetworkInterface, which stays
       Python's own.
     """
-    #  bool QAbstractSocketEngine::joinMulticastGroup(const QHostAddress
-    #      &groupAddress, const QNetworkInterface &iface)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine18joinMulticastGroupERK12QHostAddr'
-        'essRK17QNetworkInterface',
-        self._valueOf(groupAddress), self._valueOf(iface),
-    )
 
   @overload(QHostAddress, QNetworkInterface)
+  @abstract
   def leaveMulticastGroup(
       self,
       groupAddress: QHostAddress,
       iface: QNetworkInterface,
   ) -> bool:
     """
-    Calls Qt's 'bool QAbstractSocketEngine::leaveMulticastGroup(const
-    QHostAddress &groupAddress, const QNetworkInterface &iface)'.
+    Qt's 'bool QAbstractSocketEngine::leaveMulticastGroup(const QHostAddress
+    &groupAddress, const QNetworkInterface &iface)', an abstract method: a
+    class built on QAbstractSocketEngine writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#leaveMulticastGroup
@@ -1427,29 +1387,23 @@ class QAbstractSocketEngine(QObject):
       Passed on as a value: Qt reads the C++ QNetworkInterface, which stays
       Python's own.
     """
-    #  bool QAbstractSocketEngine::leaveMulticastGroup(const QHostAddress
-    #      &groupAddress, const QNetworkInterface &iface)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine19leaveMulticastGroupERK12QHostAdd'
-        'ressRK17QNetworkInterface',
-        self._valueOf(groupAddress), self._valueOf(iface),
-    )
 
-  @overload(object, int)
-  @overload(object, int, QIpPacketHeader)
-  @overload(object, int, NoneType)
   @overload(object, int, QIpPacketHeader, PacketHeaderOptions)
   @overload(object, int, NoneType, PacketHeaderOptions)
+  @abstract
   def readDatagram(
       self,
       data: object,
       maxlen: int,
-      header: Optional[QIpPacketHeader] = None,
-      a3: PacketHeaderOptions = PacketHeaderOptions.WantNone,
+      header: Optional[QIpPacketHeader],
+      a3: PacketHeaderOptions,
   ) -> int:
     """
-    Calls Qt's 'qint64 QAbstractSocketEngine::readDatagram(char *data, qint64
-    maxlen, QIpPacketHeader *header, PacketHeaderOptions a3)'.
+    Qt's 'qint64 QAbstractSocketEngine::readDatagram(char *data, qint64
+    maxlen, QIpPacketHeader *header, PacketHeaderOptions a3)', an abstract
+    method: a class built on QAbstractSocketEngine writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#readDatagram
@@ -1469,20 +1423,11 @@ class QAbstractSocketEngine(QObject):
 
     header : Optional[QIpPacketHeader]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     a3 : PacketHeaderOptions
-      Passed on as its number. May be left out, as in Qt: it is then
-      PacketHeaderOptions.WantNone.
+      Passed on as its number.
     """
-    #  qint64 QAbstractSocketEngine::readDatagram(char *data, qint64 maxlen,
-    #      QIpPacketHeader *header, PacketHeaderOptions a3)
-    data = self._memoryOf(data, ctypes.c_char, True)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine12readDatagramEPcxP15QIpPacketHead'
-        'er6QFlagsINS_18PacketHeaderOptionEE',
-        data[0], maxlen, self._addressOf(header), a3.value,
-    )
 
   @overload(bytes, QIpPacketHeader)
   def writeDatagram(self, data: bytes, header: QIpPacketHeader) -> int:

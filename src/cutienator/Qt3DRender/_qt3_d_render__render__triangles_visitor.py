@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -323,6 +323,7 @@ class TrianglesVisitor(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int, QVector3D, int, QVector3D, int, QVector3D)
+  @abstract
   def visit(
       self,
       andx: int,
@@ -333,9 +334,11 @@ class TrianglesVisitor(CuteMixin, metaclass=MetaCute):
       c: QVector3D,
   ) -> None:
     """
-    Calls Qt's 'void Qt3DRender::Render::TrianglesVisitor::visit(uint andx,
-    const Vector3D &a, uint bndx, const Vector3D &b, uint cndx, const
-    Vector3D &c)'.
+    Qt's 'void Qt3DRender::Render::TrianglesVisitor::visit(uint andx, const
+    Vector3D &a, uint bndx, const Vector3D &b, uint cndx, const Vector3D
+    &c)', an abstract method: a class built on TrianglesVisitor writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-trianglesvisitor.html#visit
@@ -364,12 +367,3 @@ class TrianglesVisitor(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
       own.
     """
-    #  void Qt3DRender::Render::TrianglesVisitor::visit(uint andx, const
-    #      Vector3D &a, uint bndx, const Vector3D &b, uint cndx, const
-    #      Vector3D &c)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16TrianglesVisitor5visitEjRK9QVector3D'
-        'jS4_jS4_',
-        andx, self._valueOf(a), bndx, self._valueOf(b), cndx,
-        self._valueOf(c),
-    )

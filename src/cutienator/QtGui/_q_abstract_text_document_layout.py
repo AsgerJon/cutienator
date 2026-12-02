@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -834,10 +834,14 @@ class QAbstractTextDocumentLayout(QObject):
     return QMetaObject._cuteAt(address)
 
   @overload(QPointF, Qt.HitTestAccuracy)
+  @abstract
   def hitTest(self, point: QPointF, accuracy: Qt.HitTestAccuracy) -> int:
     """
-    Calls Qt's 'int QAbstractTextDocumentLayout::hitTest(const QPointF
-    &point, Qt::HitTestAccuracy accuracy) const'.
+    Qt's 'int QAbstractTextDocumentLayout::hitTest(const QPointF &point,
+    Qt::HitTestAccuracy accuracy) const', an abstract method: a class built
+    on QAbstractTextDocumentLayout writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#hitTest
@@ -852,13 +856,6 @@ class QAbstractTextDocumentLayout(QObject):
     accuracy : Qt.HitTestAccuracy
       Passed on as its number.
     """
-    #  int QAbstractTextDocumentLayout::hitTest(const QPointF &point,
-    #      Qt::HitTestAccuracy accuracy) const
-    return self.uglySide.call(
-        'ritual_ZNK27QAbstractTextDocumentLayout7hitTestERK7QPointFN2Qt15Hi'
-        'tTestAccuracyE',
-        self._valueOf(point, 'QPointF'), accuracy.value,
-    )
 
   @overload(QPointF)
   def anchorAt(self, pos: QPointF) -> str:
@@ -981,21 +978,25 @@ class QAbstractTextDocumentLayout(QObject):
     from . import QTextBlock
     return QTextBlock._cuteOwning(address)
 
+  @abstract
   def pageCount(self) -> int:
     """
-    Calls Qt's 'int QAbstractTextDocumentLayout::pageCount() const'.
+    Qt's 'int QAbstractTextDocumentLayout::pageCount() const', an abstract
+    method: a class built on QAbstractTextDocumentLayout writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#pageCount
     """
-    #  int QAbstractTextDocumentLayout::pageCount() const
-    return self.uglySide.call(
-        'ritual_ZNK27QAbstractTextDocumentLayout9pageCountEv',
-    )
 
+  @abstract
   def documentSize(self) -> QSizeF:
     """
-    Calls Qt's 'QSizeF QAbstractTextDocumentLayout::documentSize() const'.
+    Qt's 'QSizeF QAbstractTextDocumentLayout::documentSize() const', an
+    abstract method: a class built on QAbstractTextDocumentLayout writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#documentSize
@@ -1006,19 +1007,17 @@ class QAbstractTextDocumentLayout(QObject):
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
-    #  QSizeF QAbstractTextDocumentLayout::documentSize() const
-    address = self.uglySide.call(
-        'ritual_ZNK27QAbstractTextDocumentLayout12documentSizeEv',
-    )
-    from ..QtCore import QSizeF
-    return QSizeF._cuteOwning(address)
 
   @overload(QTextFrame)
   @overload(NoneType)
+  @abstract
   def frameBoundingRect(self, frame: Optional[QTextFrame]) -> QRectF:
     """
-    Calls Qt's 'QRectF
-    QAbstractTextDocumentLayout::frameBoundingRect(QTextFrame *frame) const'.
+    Qt's 'QRectF QAbstractTextDocumentLayout::frameBoundingRect(QTextFrame
+    *frame) const', an abstract method: a class built on
+    QAbstractTextDocumentLayout writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#frameBoundingRect
@@ -1036,21 +1035,16 @@ class QAbstractTextDocumentLayout(QObject):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
-    #  QRectF QAbstractTextDocumentLayout::frameBoundingRect(QTextFrame
-    #      *frame) const
-    address = self.uglySide.call(
-        'ritual_ZNK27QAbstractTextDocumentLayout17frameBoundingRectEP10QTex'
-        'tFrame',
-        self._addressOf(frame),
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
 
   @overload(QTextBlock)
+  @abstract
   def blockBoundingRect(self, block: QTextBlock) -> QRectF:
     """
-    Calls Qt's 'QRectF QAbstractTextDocumentLayout::blockBoundingRect(const
-    QTextBlock &block) const'.
+    Qt's 'QRectF QAbstractTextDocumentLayout::blockBoundingRect(const
+    QTextBlock &block) const', an abstract method: a class built on
+    QAbstractTextDocumentLayout writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#blockBoundingRect
@@ -1068,15 +1062,6 @@ class QAbstractTextDocumentLayout(QObject):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
-    #  QRectF QAbstractTextDocumentLayout::blockBoundingRect(const QTextBlock
-    #      &block) const
-    address = self.uglySide.call(
-        'ritual_ZNK27QAbstractTextDocumentLayout17blockBoundingRectERK10QTe'
-        'xtBlock',
-        self._valueOf(block),
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
 
   def paintDevice(self) -> Optional[QPaintDevice]:
     """
@@ -1302,10 +1287,14 @@ class QAbstractTextDocumentLayout(QObject):
 
   @overload(QPainter, PaintContext)
   @overload(NoneType, PaintContext)
+  @abstract
   def draw(self, painter: Optional[QPainter], context: PaintContext) -> None:
     """
-    Calls Qt's 'void QAbstractTextDocumentLayout::draw(QPainter *painter,
-    const PaintContext &context)'.
+    Qt's 'void QAbstractTextDocumentLayout::draw(QPainter *painter, const
+    PaintContext &context)', an abstract method: a class built on
+    QAbstractTextDocumentLayout writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#draw
@@ -1321,13 +1310,6 @@ class QAbstractTextDocumentLayout(QObject):
       Passed on as a value: Qt reads the C++
       QAbstractTextDocumentLayout::PaintContext, which stays Python's own.
     """
-    #  void QAbstractTextDocumentLayout::draw(QPainter *painter, const
-    #      PaintContext &context)
-    self.uglySide.call(
-        'ritual_ZN27QAbstractTextDocumentLayout4drawEP8QPainterRKNS_12Paint'
-        'ContextE',
-        self._addressOf(painter), self._valueOf(context),
-    )
 
   @overload(int, QObject)
   @overload(int, NoneType)
@@ -1487,6 +1469,7 @@ class QAbstractTextDocumentLayout(QObject):
     )
 
   @overload(int, int, int)
+  @abstract
   def documentChanged(
       self,
       from_: int,
@@ -1494,8 +1477,11 @@ class QAbstractTextDocumentLayout(QObject):
       charsAdded: int,
   ) -> None:
     """
-    Calls Qt's 'void QAbstractTextDocumentLayout::documentChanged(int from,
-    int charsRemoved, int charsAdded)'.
+    Qt's 'void QAbstractTextDocumentLayout::documentChanged(int from, int
+    charsRemoved, int charsAdded)', an abstract method: a class built on
+    QAbstractTextDocumentLayout writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#documentChanged
@@ -1512,12 +1498,6 @@ class QAbstractTextDocumentLayout(QObject):
     charsAdded : int
       Passed on as it is.
     """
-    #  void QAbstractTextDocumentLayout::documentChanged(int from, int
-    #      charsRemoved, int charsAdded)
-    self.uglySide.call(
-        'ritual_ZN27QAbstractTextDocumentLayout15documentChangedEiii',
-        from_, charsRemoved, charsAdded,
-    )
 
   @overload(QTextInlineObject, int, QTextFormat)
   def resizeInlineObject(

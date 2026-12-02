@@ -18,13 +18,15 @@
 typedef void (*CuteDeclarativeAbstractRenderNodeCall0)(const void *, const QSize *, int *);
 typedef const QSize * (*CuteDeclarativeAbstractRenderNodeCall1)(const void *, int *);
 typedef void (*CuteDeclarativeAbstractRenderNodeCall2)(const void *, const QRectF *, int *);
-typedef void (*CuteDeclarativeAbstractRenderNodeCall3)(const void *, bool, int *);
-typedef bool (*CuteDeclarativeAbstractRenderNodeCall4)(const void *, int *);
-typedef void (*CuteDeclarativeAbstractRenderNodeCall5)(const void *, int *);
+typedef void (*CuteDeclarativeAbstractRenderNodeCall3)(const void *, bool, const GLXYDataMap *, int *);
+typedef void (*CuteDeclarativeAbstractRenderNodeCall4)(const void *, bool, int *);
+typedef void (*CuteDeclarativeAbstractRenderNodeCall5)(const void *, QList<MouseEventResponse> *, int *);
+typedef bool (*CuteDeclarativeAbstractRenderNodeCall6)(const void *, int *);
+typedef void (*CuteDeclarativeAbstractRenderNodeCall7)(const void *, int *);
 class CuteDeclarativeAbstractRenderNode : public DeclarativeAbstractRenderNode {
 public:
   using DeclarativeAbstractRenderNode::DeclarativeAbstractRenderNode;
-  void *taken[6] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode14setTextureSizeERK5QSize")) {
@@ -39,16 +41,24 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode15setAntialiasingEb")) {
+    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode13setSeriesDataEbRK5QHashIPK9QXYSeriesP14GLXYSeriesDataE")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
+    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode15setAntialiasingEb")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QSGNode10preprocessEv")) {
+    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode23takeMouseEventResponsesER5QListI18MouseEventResponseE")) {
       taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QSGNode10preprocessEv")) {
+      taken[7] = call;
       return true;
     }
     return false;
@@ -73,7 +83,7 @@ public:
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QSize();
   }
 
   //  void DeclarativeAbstractRenderNode::setRect(const QRectF &rect)
@@ -86,21 +96,44 @@ public:
     }
   }
 
-  //  void DeclarativeAbstractRenderNode::setAntialiasing(bool enable)
-  void setAntialiasing(bool enable) override {
+  //  void DeclarativeAbstractRenderNode::setSeriesData(bool mapDirty,
+  //      const GLXYDataMap &dataMap)
+  void setSeriesData(bool mapDirty, const GLXYDataMap &dataMap) override {
     if (taken[3]) {
       int handled = 0;
       CuteDeclarativeAbstractRenderNodeCall3 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall3>(taken[3]);
+      call(this, mapDirty, &dataMap, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void DeclarativeAbstractRenderNode::setAntialiasing(bool enable)
+  void setAntialiasing(bool enable) override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteDeclarativeAbstractRenderNodeCall4 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall4>(taken[4]);
       call(this, enable, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void DeclarativeAbstractRenderNode::takeMouseEventResponses(QList<Mou
+  //      seEventResponse> &responses)
+  void takeMouseEventResponses(
+      QList<MouseEventResponse> &responses) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteDeclarativeAbstractRenderNodeCall5 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall5>(taken[5]);
+      call(this, &responses, &handled);
       if (handled) return;
     }
   }
 
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
-    if (taken[4]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteDeclarativeAbstractRenderNodeCall4 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall4>(taken[4]);
+      CuteDeclarativeAbstractRenderNodeCall6 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall6>(taken[6]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -109,9 +142,9 @@ public:
 
   //  void QSGNode::preprocess()
   void preprocess() override {
-    if (taken[5]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteDeclarativeAbstractRenderNodeCall5 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall5>(taken[5]);
+      CuteDeclarativeAbstractRenderNodeCall7 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall7>(taken[7]);
       call(this, &handled);
       if (handled) return;
     }

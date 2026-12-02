@@ -622,10 +622,11 @@ class QLottieBasicTransform(QLottieShape):
       change: the change is seen in the object.
     """
     #  void QLottieBasicTransform::render(QLottieRenderer &renderer) const
-    self.uglySide.call(
-        'ritual_ZNK21QLottieBasicTransform6renderER15QLottieRenderer',
-        self._addressOf(renderer),
-    )
+    ritual = 'ritual_ZNK21QLottieBasicTransform6renderER15QLottieRenderer'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QLottieBasicTransform6renderER15QLottieRenderer')
+    self.uglySide.call(ritual, self._addressOf(renderer))
 
   @staticmethod
   def opacityProperty(*__, **_) -> Never:

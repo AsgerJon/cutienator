@@ -501,10 +501,17 @@ class QQuickTableViewResizeHandler(QQuickTableViewPointerHandler):
     #  void QQuickTableViewResizeHandler::onGrabChanged(QQuickPointerHandler
     #      *grabber, QPointingDevice::GrabTransition transition,
     #      QPointerEvent *ev, QEventPoint &point)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN28QQuickTableViewResizeHandler13onGrabChangedEP20QQuickPo'
         'interHandlerN15QPointingDevice14GrabTransitionEP13QPointerEventR11'
-        'QEventPoint',
+        'QEventPoint')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN28QQuickTableViewResizeHandler13onGrabChangedEP20QQ'
+          'uickPointerHandlerN15QPointingDevice14GrabTransitionEP13QPointer'
+          'EventR11QEventPoint')
+    self.uglySide.call(
+        ritual,
         self._addressOf(grabber), transition.value, self._addressOf(ev),
         self._addressOf(point),
     )

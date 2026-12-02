@@ -165,10 +165,13 @@ typedef void (*CuteQQuickBasePositionerPrivateCall19)(const void *, bool, int *)
 typedef void * (*CuteQQuickBasePositionerPrivateCall20)(const void *, int *);
 typedef void (*CuteQQuickBasePositionerPrivateCall21)(const void *, int *);
 typedef void (*CuteQQuickBasePositionerPrivateCall22)(const void *, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickBasePositionerPrivateCall23)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickBasePositionerPrivate : public QQuickBasePositionerPrivate {
 public:
   using QQuickBasePositionerPrivate::QQuickBasePositionerPrivate;
-  void *taken[23] = {};
+  void *taken[24] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(quick_positioners)
@@ -279,6 +282,12 @@ public:
       taken[22] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[23] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -563,6 +572,19 @@ public:
     }
     QQuickItemPrivate::dumpItemTree(indent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[23]) {
+      int handled = 0;
+      CuteQQuickBasePositionerPrivateCall23 call = reinterpret_cast<CuteQQuickBasePositionerPrivateCall23>(taken[23]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickBasePositioner *QQuickBasePositionerPrivate::q_func()

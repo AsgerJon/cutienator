@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -245,9 +245,13 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
         'QPaintDevice', 'ritual_ZNK12QPaintDevice14paintingActiveEv',
     )
 
+  @abstract
   def paintEngine(self) -> Optional[QPaintEngine]:
     """
-    Calls Qt's 'QPaintEngine *QPaintDevice::paintEngine() const'.
+    Qt's 'QPaintEngine *QPaintDevice::paintEngine() const', an abstract
+    method: a class built on QPaintDevice writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintdevice.html#paintEngine
 
@@ -258,12 +262,6 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPaintEngine *QPaintDevice::paintEngine() const
-    address = self._callAs(
-        'QPaintDevice', 'ritual_ZNK12QPaintDevice11paintEngineEv',
-    )
-    from . import QPaintEngine
-    return QPaintEngine._cuteAt(address)
 
   def width(self) -> int:
     """

@@ -54,10 +54,13 @@ inline Quick3DParameterPrivate::Quick3DParameterPrivate()
 typedef void (*CuteQt3DRender_Render_Quick_Quick3DParameterPrivateCall0)(const void *, const QVariant *, int *);
 typedef void (*CuteQt3DRender_Render_Quick_Quick3DParameterPrivateCall1)(const void *, Qt3DCore::QScene *, int *);
 typedef void (*CuteQt3DRender_Render_Quick_Quick3DParameterPrivateCall2)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQt3DRender_Render_Quick_Quick3DParameterPrivateCall3)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQt3DRender_Render_Quick_Quick3DParameterPrivate : public Qt3DRender::Render::Quick::Quick3DParameterPrivate {
 public:
   using Qt3DRender::Render::Quick::Quick3DParameterPrivate::Quick3DParameterPrivate;
-  void *taken[3] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN10Qt3DRender17QParameterPrivate8setValueERK8QVariant")) {
@@ -72,6 +75,12 @@ public:
       taken[2] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -109,6 +118,19 @@ public:
     }
     Qt3DCore::QNodePrivate::update();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQt3DRender_Render_Quick_Quick3DParameterPrivateCall3 call = reinterpret_cast<CuteQt3DRender_Render_Quick_Quick3DParameterPrivateCall3>(taken[3]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  Qt3DRender::Render::Quick::Quick3DParameterPrivate::Quick3DParameterPriva

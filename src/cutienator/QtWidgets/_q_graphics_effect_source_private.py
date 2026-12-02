@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -270,11 +270,14 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
     return QPixmapCache.Key._cuteInside(address, self)
 
   @overload(Qt.CoordinateSystem)
+  @abstract
   def boundingRect(self, system: Qt.CoordinateSystem) -> QRectF:
     """
-    Calls Qt's 'QRectF
+    Qt's 'QRectF
     QGraphicsEffectSourcePrivate::boundingRect(Qt::CoordinateSystem system)
-    const'.
+    const', an abstract method: a class built on QGraphicsEffectSourcePrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicseffectsourceprivate.html#boundingRect
@@ -291,19 +294,14 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
-    #  QRectF QGraphicsEffectSourcePrivate::boundingRect(Qt::CoordinateSystem
-    #      system) const
-    address = self.uglySide.call(
-        'ritual_ZNK28QGraphicsEffectSourcePrivate12boundingRectEN2Qt16Coord'
-        'inateSystemE',
-        system.value,
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
 
+  @abstract
   def deviceRect(self) -> QRect:
     """
-    Calls Qt's 'QRect QGraphicsEffectSourcePrivate::deviceRect() const'.
+    Qt's 'QRect QGraphicsEffectSourcePrivate::deviceRect() const', an
+    abstract method: a class built on QGraphicsEffectSourcePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicseffectsourceprivate.html#deviceRect
@@ -314,17 +312,14 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect QGraphicsEffectSourcePrivate::deviceRect() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QGraphicsEffectSourcePrivate10deviceRectEv',
-    )
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
+  @abstract
   def graphicsItem(self) -> Optional[QGraphicsItem]:
     """
-    Calls Qt's 'const QGraphicsItem
-    *QGraphicsEffectSourcePrivate::graphicsItem() const'.
+    Qt's 'const QGraphicsItem *QGraphicsEffectSourcePrivate::graphicsItem()
+    const', an abstract method: a class built on QGraphicsEffectSourcePrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicseffectsourceprivate.html#graphicsItem
@@ -336,17 +331,14 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QGraphicsItem *QGraphicsEffectSourcePrivate::graphicsItem()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK28QGraphicsEffectSourcePrivate12graphicsItemEv',
-    )
-    from . import QGraphicsItem
-    return QGraphicsItem._cuteAt(address)
 
+  @abstract
   def widget(self) -> Optional[QWidget]:
     """
-    Calls Qt's 'const QWidget *QGraphicsEffectSourcePrivate::widget() const'.
+    Qt's 'const QWidget *QGraphicsEffectSourcePrivate::widget() const', an
+    abstract method: a class built on QGraphicsEffectSourcePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicseffectsourceprivate.html#widget
@@ -358,17 +350,14 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QWidget *QGraphicsEffectSourcePrivate::widget() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QGraphicsEffectSourcePrivate6widgetEv',
-    )
-    from . import QWidget
-    return QWidget._cuteAt(address)
 
+  @abstract
   def styleOption(self) -> Optional[QStyleOption]:
     """
-    Calls Qt's 'const QStyleOption
-    *QGraphicsEffectSourcePrivate::styleOption() const'.
+    Qt's 'const QStyleOption *QGraphicsEffectSourcePrivate::styleOption()
+    const', an abstract method: a class built on QGraphicsEffectSourcePrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicseffectsourceprivate.html#styleOption
@@ -380,41 +369,34 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QStyleOption *QGraphicsEffectSourcePrivate::styleOption() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QGraphicsEffectSourcePrivate11styleOptionEv',
-    )
-    from . import QStyleOption
-    return QStyleOption._cuteAt(address)
 
+  @abstract
   def isPixmap(self) -> bool:
     """
-    Calls Qt's 'bool QGraphicsEffectSourcePrivate::isPixmap() const'.
+    Qt's 'bool QGraphicsEffectSourcePrivate::isPixmap() const', an abstract
+    method: a class built on QGraphicsEffectSourcePrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicseffectsourceprivate.html#isPixmap
     """
-    #  bool QGraphicsEffectSourcePrivate::isPixmap() const
-    return self.uglySide.call(
-        'ritual_ZNK28QGraphicsEffectSourcePrivate8isPixmapEv',
-    )
 
-  @overload(Qt.CoordinateSystem)
-  @overload(Qt.CoordinateSystem, QPoint)
-  @overload(Qt.CoordinateSystem, NoneType)
   @overload(Qt.CoordinateSystem, QPoint, QGraphicsEffect.PixmapPadMode)
   @overload(Qt.CoordinateSystem, NoneType, QGraphicsEffect.PixmapPadMode)
+  @abstract
   def pixmap(
       self,
       system: Qt.CoordinateSystem,
-      offset: Optional[QPoint] = None,
-      mode: QGraphicsEffect.PixmapPadMode = (
-          QGraphicsEffect.PixmapPadMode.PadToTransparentBorder),
+      offset: Optional[QPoint],
+      mode: QGraphicsEffect.PixmapPadMode,
   ) -> QPixmap:
     """
-    Calls Qt's 'QPixmap
-    QGraphicsEffectSourcePrivate::pixmap(Qt::CoordinateSystem system, QPoint
-    *offset, QGraphicsEffect::PixmapPadMode mode) const'.
+    Qt's 'QPixmap QGraphicsEffectSourcePrivate::pixmap(Qt::CoordinateSystem
+    system, QPoint *offset, QGraphicsEffect::PixmapPadMode mode) const', an
+    abstract method: a class built on QGraphicsEffectSourcePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicseffectsourceprivate.html#pixmap
@@ -427,11 +409,10 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
 
     offset : Optional[QPoint]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     mode : QGraphicsEffect.PixmapPadMode
-      Passed on as its number. May be left out, as in Qt: it is then
-      QGraphicsEffect.PixmapPadMode.PadToTransparentBorder.
+      Passed on as its number.
 
     Returns
     -------
@@ -439,15 +420,6 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
     """
-    #  QPixmap QGraphicsEffectSourcePrivate::pixmap(Qt::CoordinateSystem
-    #      system, QPoint *offset, QGraphicsEffect::PixmapPadMode mode) const
-    address = self.uglySide.call(
-        'ritual_ZNK28QGraphicsEffectSourcePrivate6pixmapEN2Qt16CoordinateSy'
-        'stemEP6QPointN15QGraphicsEffect13PixmapPadModeE',
-        system.value, self._addressOf(offset), mode.value,
-    )
-    from ..QtGui import QPixmap
-    return QPixmap._cuteOwning(address)
 
   def currentCachedSystem(self) -> Qt.CoordinateSystem:
     """
@@ -655,21 +627,27 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
     from . import QGraphicsEffectSource
     return QGraphicsEffectSource._cuteAt(address)
 
+  @abstract
   def detach(self) -> None:
     """
-    Calls Qt's 'void QGraphicsEffectSourcePrivate::detach()'.
+    Qt's 'void QGraphicsEffectSourcePrivate::detach()', an abstract method: a
+    class built on QGraphicsEffectSourcePrivate writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicseffectsourceprivate.html#detach
     """
-    #  void QGraphicsEffectSourcePrivate::detach()
-    self.uglySide.call('ritual_ZN28QGraphicsEffectSourcePrivate6detachEv')
 
   @overload(QPainter)
   @overload(NoneType)
+  @abstract
   def draw(self, p: Optional[QPainter]) -> None:
     """
-    Calls Qt's 'void QGraphicsEffectSourcePrivate::draw(QPainter *p)'.
+    Qt's 'void QGraphicsEffectSourcePrivate::draw(QPainter *p)', an abstract
+    method: a class built on QGraphicsEffectSourcePrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicseffectsourceprivate.html#draw
@@ -681,35 +659,30 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QGraphicsEffectSourcePrivate::draw(QPainter *p)
-    self.uglySide.call(
-        'ritual_ZN28QGraphicsEffectSourcePrivate4drawEP8QPainter',
-        self._addressOf(p),
-    )
 
+  @abstract
   def update(self) -> None:
     """
-    Calls Qt's 'void QGraphicsEffectSourcePrivate::update()'.
+    Qt's 'void QGraphicsEffectSourcePrivate::update()', an abstract method: a
+    class built on QGraphicsEffectSourcePrivate writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicseffectsourceprivate.html#update
     """
-    #  void QGraphicsEffectSourcePrivate::update()
-    self.uglySide.call('ritual_ZN28QGraphicsEffectSourcePrivate6updateEv')
 
+  @abstract
   def effectBoundingRectChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QGraphicsEffectSourcePrivate::effectBoundingRectChanged()'.
+    Qt's 'void QGraphicsEffectSourcePrivate::effectBoundingRectChanged()', an
+    abstract method: a class built on QGraphicsEffectSourcePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicseffectsourceprivate.html
     """
-    #  void QGraphicsEffectSourcePrivate::effectBoundingRectChanged()
-    self.uglySide.call(
-        'ritual_ZN28QGraphicsEffectSourcePrivate25effectBoundingRectChanged'
-        'Ev',
-    )
 
   @overload()
   @overload(InvalidateReason)

@@ -105,6 +105,9 @@
     "ritual_get_11QQmlBinding15m_boundFunction": ["address", "address"],
     "ritual_set_11QQmlBinding15m_boundFunction": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN11QQmlBinding8doUpdateERKN24QQmlJavaScriptExpression13DeleteWatcherE6QFlagsIN16QQmlPropertyData9WriteFlagEERN3QV45ScopeE": [
+      "nothing", "address", "address", "int", "address"
     ]
   }
 }

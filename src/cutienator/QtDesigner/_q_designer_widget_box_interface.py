@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -1127,23 +1127,26 @@ class QDesignerWidgetBoxInterface(QWidget):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def categoryCount(self) -> int:
     """
-    Calls Qt's 'int QDesignerWidgetBoxInterface::categoryCount() const'.
+    Qt's 'int QDesignerWidgetBoxInterface::categoryCount() const', an
+    abstract method: a class built on QDesignerWidgetBoxInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#categoryCount
     """
-    #  int QDesignerWidgetBoxInterface::categoryCount() const
-    return self.uglySide.call(
-        'ritual_ZNK27QDesignerWidgetBoxInterface13categoryCountEv',
-    )
 
   @overload(int)
+  @abstract
   def category(self, cat_idx: int) -> Category:
     """
-    Calls Qt's 'Category QDesignerWidgetBoxInterface::category(int cat_idx)
-    const'.
+    Qt's 'Category QDesignerWidgetBoxInterface::category(int cat_idx) const',
+    an abstract method: a class built on QDesignerWidgetBoxInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#category
@@ -1161,17 +1164,15 @@ class QDesignerWidgetBoxInterface(QWidget):
       A new cute QDesignerWidgetBoxInterface::Category around the copy Qt
       gave back. Python owns it.
     """
-    #  Category QDesignerWidgetBoxInterface::category(int cat_idx) const
-    address = self.uglySide.call(
-        'ritual_ZNK27QDesignerWidgetBoxInterface8categoryEi', cat_idx,
-    )
-    return QDesignerWidgetBoxInterface.Category._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def widgetCount(self, cat_idx: int) -> int:
     """
-    Calls Qt's 'int QDesignerWidgetBoxInterface::widgetCount(int cat_idx)
-    const'.
+    Qt's 'int QDesignerWidgetBoxInterface::widgetCount(int cat_idx) const',
+    an abstract method: a class built on QDesignerWidgetBoxInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#widgetCount
@@ -1182,16 +1183,16 @@ class QDesignerWidgetBoxInterface(QWidget):
     cat_idx : int
       Passed on as it is.
     """
-    #  int QDesignerWidgetBoxInterface::widgetCount(int cat_idx) const
-    return self.uglySide.call(
-        'ritual_ZNK27QDesignerWidgetBoxInterface11widgetCountEi', cat_idx,
-    )
 
   @overload(int, int)
+  @abstract
   def widget(self, cat_idx: int, wgt_idx: int) -> Widget:
     """
-    Calls Qt's 'Widget QDesignerWidgetBoxInterface::widget(int cat_idx, int
-    wgt_idx) const'.
+    Qt's 'Widget QDesignerWidgetBoxInterface::widget(int cat_idx, int
+    wgt_idx) const', an abstract method: a class built on
+    QDesignerWidgetBoxInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#widget
@@ -1212,17 +1213,14 @@ class QDesignerWidgetBoxInterface(QWidget):
       A new cute QDesignerWidgetBoxInterface::Widget around the copy Qt gave
       back. Python owns it.
     """
-    #  Widget QDesignerWidgetBoxInterface::widget(int cat_idx, int wgt_idx)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK27QDesignerWidgetBoxInterface6widgetEii',
-        cat_idx, wgt_idx,
-    )
-    return QDesignerWidgetBoxInterface.Widget._cuteOwning(address)
 
+  @abstract
   def fileName(self) -> str:
     """
-    Calls Qt's 'QString QDesignerWidgetBoxInterface::fileName() const'.
+    Qt's 'QString QDesignerWidgetBoxInterface::fileName() const', an abstract
+    method: a class built on QDesignerWidgetBoxInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#fileName
@@ -1233,20 +1231,20 @@ class QDesignerWidgetBoxInterface(QWidget):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerWidgetBoxInterface::fileName() const
-    return self.uglySide.call(
-        'ritual_ZNK27QDesignerWidgetBoxInterface8fileNameEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def setFileName(self, file_name: str) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetBoxInterface::setFileName(const QString
-    &file_name)'.
+    Qt's 'void QDesignerWidgetBoxInterface::setFileName(const QString
+    &file_name)', an abstract method: a class built on
+    QDesignerWidgetBoxInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#setFileName
@@ -1257,12 +1255,6 @@ class QDesignerWidgetBoxInterface(QWidget):
     file_name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerWidgetBoxInterface::setFileName(const QString
-    #      &file_name)
-    self.uglySide.call(
-        'ritual_ZN27QDesignerWidgetBoxInterface11setFileNameERK7QString',
-        file_name,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1313,10 +1305,13 @@ class QDesignerWidgetBoxInterface(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(Category)
+  @abstract
   def addCategory(self, cat: Category) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetBoxInterface::addCategory(const Category
-    &cat)'.
+    Qt's 'void QDesignerWidgetBoxInterface::addCategory(const Category
+    &cat)', an abstract method: a class built on QDesignerWidgetBoxInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#addCategory
@@ -1328,18 +1323,15 @@ class QDesignerWidgetBoxInterface(QWidget):
       Passed on as a value: Qt reads the C++
       QDesignerWidgetBoxInterface::Category, which stays Python's own.
     """
-    #  void QDesignerWidgetBoxInterface::addCategory(const Category &cat)
-    self.uglySide.call(
-        'ritual_ZN27QDesignerWidgetBoxInterface11addCategoryERKNS_8Category'
-        'E',
-        self._valueOf(cat),
-    )
 
   @overload(int)
+  @abstract
   def removeCategory(self, cat_idx: int) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetBoxInterface::removeCategory(int
-    cat_idx)'.
+    Qt's 'void QDesignerWidgetBoxInterface::removeCategory(int cat_idx)', an
+    abstract method: a class built on QDesignerWidgetBoxInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#removeCategory
@@ -1350,16 +1342,16 @@ class QDesignerWidgetBoxInterface(QWidget):
     cat_idx : int
       Passed on as it is.
     """
-    #  void QDesignerWidgetBoxInterface::removeCategory(int cat_idx)
-    self.uglySide.call(
-        'ritual_ZN27QDesignerWidgetBoxInterface14removeCategoryEi', cat_idx,
-    )
 
   @overload(int, Widget)
+  @abstract
   def addWidget(self, cat_idx: int, wgt: Widget) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetBoxInterface::addWidget(int cat_idx,
-    const Widget &wgt)'.
+    Qt's 'void QDesignerWidgetBoxInterface::addWidget(int cat_idx, const
+    Widget &wgt)', an abstract method: a class built on
+    QDesignerWidgetBoxInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#addWidget
@@ -1374,18 +1366,16 @@ class QDesignerWidgetBoxInterface(QWidget):
       Passed on as a value: Qt reads the C++
       QDesignerWidgetBoxInterface::Widget, which stays Python's own.
     """
-    #  void QDesignerWidgetBoxInterface::addWidget(int cat_idx, const Widget
-    #      &wgt)
-    self.uglySide.call(
-        'ritual_ZN27QDesignerWidgetBoxInterface9addWidgetEiRKNS_6WidgetE',
-        cat_idx, self._valueOf(wgt),
-    )
 
   @overload(int, int)
+  @abstract
   def removeWidget(self, cat_idx: int, wgt_idx: int) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetBoxInterface::removeWidget(int cat_idx,
-    int wgt_idx)'.
+    Qt's 'void QDesignerWidgetBoxInterface::removeWidget(int cat_idx, int
+    wgt_idx)', an abstract method: a class built on
+    QDesignerWidgetBoxInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#removeWidget
@@ -1399,12 +1389,6 @@ class QDesignerWidgetBoxInterface(QWidget):
     wgt_idx : int
       Passed on as it is.
     """
-    #  void QDesignerWidgetBoxInterface::removeWidget(int cat_idx, int
-    #      wgt_idx)
-    self.uglySide.call(
-        'ritual_ZN27QDesignerWidgetBoxInterface12removeWidgetEii',
-        cat_idx, wgt_idx,
-    )
 
   @overload(str)
   def findOrInsertCategory(self, categoryName: str) -> int:
@@ -1464,26 +1448,26 @@ class QDesignerWidgetBoxInterface(QWidget):
         self._valueOf(item_list), self._valueOf(global_mouse_pos),
     )
 
+  @abstract
   def load(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerWidgetBoxInterface::load()'.
+    Qt's 'bool QDesignerWidgetBoxInterface::load()', an abstract method: a
+    class built on QDesignerWidgetBoxInterface writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#load
     """
-    #  bool QDesignerWidgetBoxInterface::load()
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerWidgetBoxInterface4loadEv',
-    )
 
+  @abstract
   def save(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerWidgetBoxInterface::save()'.
+    Qt's 'bool QDesignerWidgetBoxInterface::save()', an abstract method: a
+    class built on QDesignerWidgetBoxInterface writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#save
     """
-    #  bool QDesignerWidgetBoxInterface::save()
-    return self.uglySide.call(
-        'ritual_ZN27QDesignerWidgetBoxInterface4saveEv',
-    )

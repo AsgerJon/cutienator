@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -297,9 +297,13 @@ class QMeshShape(QAbstractCollisionShape):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def shapeType(self) -> MeshType:
     """
-    Calls Qt's 'MeshType QMeshShape::shapeType() const'.
+    Qt's 'MeshType QMeshShape::shapeType() const', an abstract method: a
+    class built on QMeshShape writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmeshshape.html#shapeType
 
@@ -310,10 +314,6 @@ class QMeshShape(QAbstractCollisionShape):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'MeshType(number)' gives.
     """
-    #  MeshType QMeshShape::shapeType() const
-    return QMeshShape.MeshType(self.uglySide.call(
-        'ritual_ZNK10QMeshShape9shapeTypeEv',
-    ))
 
   def source(self) -> QUrl:
     """

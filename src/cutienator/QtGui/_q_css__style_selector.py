@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -461,14 +461,17 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(ritual, self._valueOf(node), nodeName)
 
   @overload(NodePtr, WAIT['QCss.AttributeSelector'])
+  @abstract
   def attributeValue(
       self,
       node: NodePtr,
       aSelector: QCss.AttributeSelector,
   ) -> str:
     """
-    Calls Qt's 'QString QCss::StyleSelector::attributeValue(NodePtr node,
-    const QCss::AttributeSelector &aSelector) const'.
+    Qt's 'QString QCss::StyleSelector::attributeValue(NodePtr node, const
+    QCss::AttributeSelector &aSelector) const', an abstract method: a class
+    built on StyleSelector writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcss-styleselector.html#attributeValue
@@ -490,18 +493,15 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QCss::StyleSelector::attributeValue(NodePtr node, const
-    #      QCss::AttributeSelector &aSelector) const
-    return self.uglySide.call(
-        'ritual_ZNK4QCss13StyleSelector14attributeValueENS0_7NodePtrERKNS_1'
-        '7AttributeSelectorE',
-        self._valueOf(node), self._valueOf(aSelector),
-    )
 
   @overload(NodePtr)
+  @abstract
   def hasAttributes(self, node: NodePtr) -> bool:
     """
-    Calls Qt's 'bool QCss::StyleSelector::hasAttributes(NodePtr node) const'.
+    Qt's 'bool QCss::StyleSelector::hasAttributes(NodePtr node) const', an
+    abstract method: a class built on StyleSelector writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcss-styleselector.html#hasAttributes
@@ -513,11 +513,6 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QCss::StyleSelector::NodePtr,
       which stays Python's own.
     """
-    #  bool QCss::StyleSelector::hasAttributes(NodePtr node) const
-    return self.uglySide.call(
-        'ritual_ZNK4QCss13StyleSelector13hasAttributesENS0_7NodePtrE',
-        self._valueOf(node),
-    )
 
   @overload(NodePtr)
   def nodeIds(self, node: NodePtr) -> QStringList:
@@ -576,9 +571,13 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     return QStringList._cuteOwning(address)
 
   @overload(NodePtr)
+  @abstract
   def isNullNode(self, node: NodePtr) -> bool:
     """
-    Calls Qt's 'bool QCss::StyleSelector::isNullNode(NodePtr node) const'.
+    Qt's 'bool QCss::StyleSelector::isNullNode(NodePtr node) const', an
+    abstract method: a class built on StyleSelector writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcss-styleselector.html#isNullNode
 
@@ -589,16 +588,15 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QCss::StyleSelector::NodePtr,
       which stays Python's own.
     """
-    #  bool QCss::StyleSelector::isNullNode(NodePtr node) const
-    return self.uglySide.call(
-        'ritual_ZNK4QCss13StyleSelector10isNullNodeENS0_7NodePtrE',
-        self._valueOf(node),
-    )
 
   @overload(NodePtr)
+  @abstract
   def parentNode(self, node: NodePtr) -> NodePtr:
     """
-    Calls Qt's 'NodePtr QCss::StyleSelector::parentNode(NodePtr node) const'.
+    Qt's 'NodePtr QCss::StyleSelector::parentNode(NodePtr node) const', an
+    abstract method: a class built on StyleSelector writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcss-styleselector.html#parentNode
 
@@ -616,18 +614,15 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
       A new cute QCss::StyleSelector::NodePtr around the copy Qt gave back.
       Python owns it.
     """
-    #  NodePtr QCss::StyleSelector::parentNode(NodePtr node) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QCss13StyleSelector10parentNodeENS0_7NodePtrE',
-        self._valueOf(node),
-    )
-    return QCss.StyleSelector.NodePtr._cuteOwning(address)
 
   @overload(NodePtr)
+  @abstract
   def previousSiblingNode(self, node: NodePtr) -> NodePtr:
     """
-    Calls Qt's 'NodePtr QCss::StyleSelector::previousSiblingNode(NodePtr
-    node) const'.
+    Qt's 'NodePtr QCss::StyleSelector::previousSiblingNode(NodePtr node)
+    const', an abstract method: a class built on StyleSelector writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcss-styleselector.html#previousSiblingNode
@@ -646,18 +641,15 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
       A new cute QCss::StyleSelector::NodePtr around the copy Qt gave back.
       Python owns it.
     """
-    #  NodePtr QCss::StyleSelector::previousSiblingNode(NodePtr node) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QCss13StyleSelector19previousSiblingNodeENS0_7NodePtrE',
-        self._valueOf(node),
-    )
-    return QCss.StyleSelector.NodePtr._cuteOwning(address)
 
   @overload(NodePtr)
+  @abstract
   def duplicateNode(self, node: NodePtr) -> NodePtr:
     """
-    Calls Qt's 'NodePtr QCss::StyleSelector::duplicateNode(NodePtr node)
-    const'.
+    Qt's 'NodePtr QCss::StyleSelector::duplicateNode(NodePtr node) const', an
+    abstract method: a class built on StyleSelector writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcss-styleselector.html#duplicateNode
@@ -676,12 +668,6 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
       A new cute QCss::StyleSelector::NodePtr around the copy Qt gave back.
       Python owns it.
     """
-    #  NodePtr QCss::StyleSelector::duplicateNode(NodePtr node) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QCss13StyleSelector13duplicateNodeENS0_7NodePtrE',
-        self._valueOf(node),
-    )
-    return QCss.StyleSelector.NodePtr._cuteOwning(address)
 
   @overload(WAIT['QCss.Selector'], NodePtr)
   def selectorMatches(self, rule: QCss.Selector, node: NodePtr) -> bool:
@@ -907,9 +893,13 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     return QList[QCss.Declaration]._cuteOwning(address)
 
   @overload(NodePtr)
+  @abstract
   def freeNode(self, node: NodePtr) -> None:
     """
-    Calls Qt's 'void QCss::StyleSelector::freeNode(NodePtr node) const'.
+    Qt's 'void QCss::StyleSelector::freeNode(NodePtr node) const', an
+    abstract method: a class built on StyleSelector writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcss-styleselector.html#freeNode
 
@@ -920,11 +910,6 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QCss::StyleSelector::NodePtr,
       which stays Python's own.
     """
-    #  void QCss::StyleSelector::freeNode(NodePtr node) const
-    self.uglySide.call(
-        'ritual_ZNK4QCss13StyleSelector8freeNodeENS0_7NodePtrE',
-        self._valueOf(node),
-    )
 
   @overload(NodePtr, WAIT['QCss.StyleRule'], QCss.StyleSheetOrigin, int, int)
   @overload(

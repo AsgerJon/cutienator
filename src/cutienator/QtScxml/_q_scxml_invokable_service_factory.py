@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -344,14 +344,18 @@ class QScxmlInvokableServiceFactory(QObject):
 
   @overload(QScxmlStateMachine)
   @overload(NoneType)
+  @abstract
   def invoke(
       self,
       parentStateMachine: Optional[QScxmlStateMachine],
   ) -> Optional[QScxmlInvokableService]:
     """
-    Calls Qt's 'QScxmlInvokableService
+    Qt's 'QScxmlInvokableService
     *QScxmlInvokableServiceFactory::invoke(QScxmlStateMachine
-    *parentStateMachine)'.
+    *parentStateMachine)', an abstract method: a class built on
+    QScxmlInvokableServiceFactory writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmlinvokableservicefactory.html#invoke
@@ -370,16 +374,6 @@ class QScxmlInvokableServiceFactory(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QScxmlInvokableService
-    #      *QScxmlInvokableServiceFactory::invoke(QScxmlStateMachine
-    #      *parentStateMachine)
-    address = self.uglySide.call(
-        'ritual_ZN29QScxmlInvokableServiceFactory6invokeEP18QScxmlStateMach'
-        'ine',
-        self._addressOf(parentStateMachine),
-    )
-    from . import QScxmlInvokableService
-    return QScxmlInvokableService._cuteAt(address)
 
   @staticmethod
   def names(*__, **_) -> Never:

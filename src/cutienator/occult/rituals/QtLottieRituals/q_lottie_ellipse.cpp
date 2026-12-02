@@ -23,21 +23,22 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQLottieEllipseCall0)(const void *, int *);
 typedef void (*CuteQLottieEllipseCall1)(const void *, int, int *);
-typedef int (*CuteQLottieEllipseCall2)(const void *, const QJsonObject *, int *);
-typedef bool (*CuteQLottieEllipseCall3)(const void *, int *);
+typedef void (*CuteQLottieEllipseCall2)(const void *, QLottieRenderer *, int *);
+typedef int (*CuteQLottieEllipseCall3)(const void *, const QJsonObject *, int *);
 typedef bool (*CuteQLottieEllipseCall4)(const void *, int *);
-typedef const QPainterPath * (*CuteQLottieEllipseCall5)(const void *, int *);
+typedef bool (*CuteQLottieEllipseCall5)(const void *, int *);
 typedef const QPainterPath * (*CuteQLottieEllipseCall6)(const void *, int *);
-typedef void (*CuteQLottieEllipseCall7)(const void *, const QLottieTrimPath *, int *);
-typedef bool (*CuteQLottieEllipseCall8)(const void *, int, const QVariant *, int *);
-typedef bool (*CuteQLottieEllipseCall9)(const void *, int, int *);
-typedef void * (*CuteQLottieEllipseCall10)(const void *, const QString *, int *);
-typedef const QSize * (*CuteQLottieEllipseCall11)(const void *, int *);
+typedef const QPainterPath * (*CuteQLottieEllipseCall7)(const void *, int *);
+typedef void (*CuteQLottieEllipseCall8)(const void *, const QLottieTrimPath *, int *);
+typedef bool (*CuteQLottieEllipseCall9)(const void *, int, const QVariant *, int *);
+typedef bool (*CuteQLottieEllipseCall10)(const void *, int, int *);
+typedef void * (*CuteQLottieEllipseCall11)(const void *, const QString *, int *);
+typedef const QSize * (*CuteQLottieEllipseCall12)(const void *, int *);
 class CuteQLottieEllipse : public QLottieEllipse {
 public:
   using QLottieEllipse::QLottieEllipse;
   CuteQLottieEllipse(const QLottieEllipse & other) : QLottieEllipse(other) {}
-  void *taken[12] = {};
+  void *taken[13] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QLottieBase5cloneEv")) {
@@ -48,44 +49,48 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase5parseERK11QJsonObject")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6renderER15QLottieRenderer")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QLottieShape11acceptsTrimEv")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase5parseERK11QJsonObject")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QLottieShape10isAnimatedEv")) {
+    if (!std::strcmp(key, "_ZNK12QLottieShape11acceptsTrimEv")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QLottieShape12fallbackPathEv")) {
+    if (!std::strcmp(key, "_ZNK12QLottieShape10isAnimatedEv")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QLottieShape4pathEv")) {
+    if (!std::strcmp(key, "_ZNK12QLottieShape12fallbackPathEv")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QLottieShape9applyTrimERK15QLottieTrimPath")) {
+    if (!std::strcmp(key, "_ZNK12QLottieShape4pathEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase11setPropertyEN14QLottieLiteral12PropertyTypeE8QVariant")) {
+    if (!std::strcmp(key, "_ZN12QLottieShape9applyTrimERK15QLottieTrimPath")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase6activeEi")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase11setPropertyEN14QLottieLiteral12PropertyTypeE8QVariant")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6activeEi")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
       taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+      taken[12] = call;
       return true;
     }
     return false;
@@ -113,11 +118,22 @@ public:
     QLottieEllipse::updateProperties(frame);
   }
 
-  //  int QLottieEllipse::parse(const QJsonObject &definition)
-  int parse(const QJsonObject &definition) override {
+  //  void QLottieEllipse::render(QLottieRenderer &renderer) const
+  void render(QLottieRenderer &renderer) const override {
     if (taken[2]) {
       int handled = 0;
       CuteQLottieEllipseCall2 call = reinterpret_cast<CuteQLottieEllipseCall2>(taken[2]);
+      call(this, &renderer, &handled);
+      if (handled) return;
+    }
+    QLottieEllipse::render(renderer);
+  }
+
+  //  int QLottieEllipse::parse(const QJsonObject &definition)
+  int parse(const QJsonObject &definition) override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQLottieEllipseCall3 call = reinterpret_cast<CuteQLottieEllipseCall3>(taken[3]);
       int given = call(this, &definition, &handled);
       if (handled) return given;
     }
@@ -126,9 +142,9 @@ public:
 
   //  bool QLottieEllipse::acceptsTrim() const
   bool acceptsTrim() const override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQLottieEllipseCall3 call = reinterpret_cast<CuteQLottieEllipseCall3>(taken[3]);
+      CuteQLottieEllipseCall4 call = reinterpret_cast<CuteQLottieEllipseCall4>(taken[4]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -137,9 +153,9 @@ public:
 
   //  bool QLottieEllipse::isAnimated() const
   bool isAnimated() const override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQLottieEllipseCall4 call = reinterpret_cast<CuteQLottieEllipseCall4>(taken[4]);
+      CuteQLottieEllipseCall5 call = reinterpret_cast<CuteQLottieEllipseCall5>(taken[5]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -148,9 +164,9 @@ public:
 
   //  QPainterPath QLottieEllipse::fallbackPath() const
   QPainterPath fallbackPath() const override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQLottieEllipseCall5 call = reinterpret_cast<CuteQLottieEllipseCall5>(taken[5]);
+      CuteQLottieEllipseCall6 call = reinterpret_cast<CuteQLottieEllipseCall6>(taken[6]);
       const QPainterPath * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -159,9 +175,9 @@ public:
 
   //  const QPainterPath &QLottieShape::path() const
   const QPainterPath &path() const override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQLottieEllipseCall6 call = reinterpret_cast<CuteQLottieEllipseCall6>(taken[6]);
+      CuteQLottieEllipseCall7 call = reinterpret_cast<CuteQLottieEllipseCall7>(taken[7]);
       const QPainterPath * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -170,9 +186,9 @@ public:
 
   //  void QLottieShape::applyTrim(const QLottieTrimPath &trimmer)
   void applyTrim(const QLottieTrimPath &trimmer) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQLottieEllipseCall7 call = reinterpret_cast<CuteQLottieEllipseCall7>(taken[7]);
+      CuteQLottieEllipseCall8 call = reinterpret_cast<CuteQLottieEllipseCall8>(taken[8]);
       call(this, &trimmer, &handled);
       if (handled) return;
     }
@@ -184,9 +200,9 @@ public:
   bool setProperty(
       QLottieLiteral::PropertyType propertyType,
       QVariant value) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQLottieEllipseCall8 call = reinterpret_cast<CuteQLottieEllipseCall8>(taken[8]);
+      CuteQLottieEllipseCall9 call = reinterpret_cast<CuteQLottieEllipseCall9>(taken[9]);
       bool given = call(this, static_cast<int>(propertyType), &value, &handled);
       if (handled) return given;
     }
@@ -195,9 +211,9 @@ public:
 
   //  bool QLottieBase::active(int frame) const
   bool active(int frame) const override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQLottieEllipseCall9 call = reinterpret_cast<CuteQLottieEllipseCall9>(taken[9]);
+      CuteQLottieEllipseCall10 call = reinterpret_cast<CuteQLottieEllipseCall10>(taken[10]);
       bool given = call(this, frame, &handled);
       if (handled) return given;
     }
@@ -206,9 +222,9 @@ public:
 
   //  QLottieBase *QLottieBase::findChild(const QString &childName)
   QLottieBase *findChild(const QString &childName) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQLottieEllipseCall10 call = reinterpret_cast<CuteQLottieEllipseCall10>(taken[10]);
+      CuteQLottieEllipseCall11 call = reinterpret_cast<CuteQLottieEllipseCall11>(taken[11]);
       void * given = call(this, &childName, &handled);
       if (handled) return static_cast<QLottieBase *>(given);
     }
@@ -217,9 +233,9 @@ public:
 
   //  QSize QLottieBase::layerSize() const
   QSize layerSize() const override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQLottieEllipseCall11 call = reinterpret_cast<CuteQLottieEllipseCall11>(taken[11]);
+      CuteQLottieEllipseCall12 call = reinterpret_cast<CuteQLottieEllipseCall12>(taken[12]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -393,4 +409,16 @@ void ritual_set_14QLottieEllipse10m_position(
     QLottieEllipse *self,
     const QLottieSpatialProperty *value) {
   self->m_position = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QLottieEllipse::render(QLottieRenderer &renderer) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK14QLottieEllipse6renderER15QLottieRenderer(
+    const QLottieEllipse *self,
+    QLottieRenderer *renderer) {
+  self->QLottieEllipse::render(*renderer);
 }

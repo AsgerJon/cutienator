@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QMetaObject
@@ -214,13 +214,16 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def toDynamicMetaObject(
       self,
       a0: Optional[QObject],
   ) -> Optional[QMetaObject]:
     """
-    Calls Qt's 'QMetaObject
-    *QDynamicMetaObjectData::toDynamicMetaObject(QObject *a0)'.
+    Qt's 'QMetaObject *QDynamicMetaObjectData::toDynamicMetaObject(QObject
+    *a0)', an abstract method: a class built on QDynamicMetaObjectData writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdynamicmetaobjectdata.html#toDynamicMetaObject
@@ -239,13 +242,6 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QMetaObject *QDynamicMetaObjectData::toDynamicMetaObject(QObject *a0)
-    address = self._callAs(
-        'QDynamicMetaObjectData',
-        'ritual_ZN22QDynamicMetaObjectData19toDynamicMetaObjectEP7QObject',
-        self._addressOf(a0, 'QObject'),
-    )
-    return QMetaObject._cuteAt(address)
 
   @overload(QObject, QMetaObject.Call, int, object)
   @overload(NoneType, QMetaObject.Call, int, object)

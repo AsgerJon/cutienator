@@ -24,10 +24,12 @@ typedef const QAudioDevice * (*CuteQGStreamerInterfaceCall3)(const void *, const
 typedef void * (*CuteQGStreamerInterfaceCall4)(const void *, QMediaPlayer *, int *);
 typedef void * (*CuteQGStreamerInterfaceCall5)(const void *, QMediaCaptureSession *, int *);
 typedef void * (*CuteQGStreamerInterfaceCall6)(const void *, const QVideoFrame *, int *);
+typedef const QVideoFrame * (*CuteQGStreamerInterfaceCall7)(const void *, GstBuffer *, const GstVideoInfo *, int *);
+typedef const QVideoFrame * (*CuteQGStreamerInterfaceCall8)(const void *, GstBuffer *, const GstVideoInfoDmaDrm *, int *);
 class CuteQGStreamerInterface : public QGStreamerInterface {
 public:
   using QGStreamerInterface::QGStreamerInterface;
-  void *taken[7] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN19QGStreamerInterface25makeCustomGStreamerCameraERK10QByteArrayP7QObject")) {
@@ -58,6 +60,14 @@ public:
       taken[6] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN19QGStreamerInterface24createFrameFromGstBufferEP10_GstBufferRK13_GstVideoInfo")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN19QGStreamerInterface24createFrameFromGstBufferEP10_GstBufferRK19_GstVideoInfoDmaDrm")) {
+      taken[8] = call;
+      return true;
+    }
     return false;
   }
 
@@ -72,7 +82,7 @@ public:
       void * given = call(this, &gstBinDescription, parent, &handled);
       if (handled) return static_cast<QCamera *>(given);
     }
-    return {};
+    return nullptr;
   }
 
   //  QCamera *QGStreamerInterface::makeCustomGStreamerCamera(GstElement
@@ -86,7 +96,7 @@ public:
       void * given = call(this, element, parent, &handled);
       if (handled) return static_cast<QCamera *>(given);
     }
-    return {};
+    return nullptr;
   }
 
   //  QAudioDevice QGStreamerInterface::makeCustomGStreamerAudioInput(const
@@ -99,7 +109,7 @@ public:
       const QAudioDevice * given = call(this, &gstreamerPipeline, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QAudioDevice();
   }
 
   //  QAudioDevice
@@ -113,7 +123,7 @@ public:
       const QAudioDevice * given = call(this, &gstreamerPipeline, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QAudioDevice();
   }
 
   //  GstPipeline *QGStreamerInterface::gstPipeline(QMediaPlayer *a0)
@@ -124,7 +134,7 @@ public:
       void * given = call(this, a0, &handled);
       if (handled) return static_cast<GstPipeline *>(given);
     }
-    return {};
+    return nullptr;
   }
 
   //  GstPipeline *QGStreamerInterface::gstPipeline(QMediaCaptureSession
@@ -136,7 +146,7 @@ public:
       void * given = call(this, a0, &handled);
       if (handled) return static_cast<GstPipeline *>(given);
     }
-    return {};
+    return nullptr;
   }
 
   //  GstBuffer *QGStreamerInterface::gstBuffer(const QVideoFrame &frame)
@@ -147,7 +157,35 @@ public:
       void * given = call(this, &frame, &handled);
       if (handled) return static_cast<GstBuffer *>(given);
     }
-    return {};
+    return nullptr;
+  }
+
+  //  QVideoFrame QGStreamerInterface::createFrameFromGstBuffer(GstBuffer
+  //      *buffer, const GstVideoInfo &videoInfo)
+  QVideoFrame createFrameFromGstBuffer(
+      GstBuffer *buffer,
+      const GstVideoInfo &videoInfo) override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQGStreamerInterfaceCall7 call = reinterpret_cast<CuteQGStreamerInterfaceCall7>(taken[7]);
+      const QVideoFrame * given = call(this, buffer, &videoInfo, &handled);
+      if (handled && given) return *given;
+    }
+    return QVideoFrame();
+  }
+
+  //  QVideoFrame QGStreamerInterface::createFrameFromGstBuffer(GstBuffer
+  //      *buffer, const GstVideoInfoDmaDrm &videoInfo)
+  QVideoFrame createFrameFromGstBuffer(
+      GstBuffer *buffer,
+      const GstVideoInfoDmaDrm &videoInfo) override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQGStreamerInterfaceCall8 call = reinterpret_cast<CuteQGStreamerInterfaceCall8>(taken[8]);
+      const QVideoFrame * given = call(this, buffer, &videoInfo, &handled);
+      if (handled && given) return *given;
+    }
+    return QVideoFrame();
   }
 };
 
@@ -257,6 +295,20 @@ bool ritual_take_QGStreamerInterface(
     const char *key,
     void *call) {
   return static_cast<CuteQGStreamerInterface *>(self)->take(key, call);
+}
+
+#endif  // QT_CONFIG(gstreamer_qt_api)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(gstreamer_qt_api)
+
+//  QGStreamerInterface::QGStreamerInterface()
+extern "C" Q_DECL_EXPORT
+QGStreamerInterface *ritual_ZN19QGStreamerInterfaceC1Ev() {
+  return new CuteQGStreamerInterface();
 }
 
 #endif  // QT_CONFIG(gstreamer_qt_api)

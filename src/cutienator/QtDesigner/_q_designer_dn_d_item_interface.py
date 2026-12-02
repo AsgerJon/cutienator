@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
@@ -140,9 +140,13 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def domUi(self) -> Optional[DomUI]:
     """
-    Calls Qt's 'DomUI *QDesignerDnDItemInterface::domUi() const'.
+    Qt's 'DomUI *QDesignerDnDItemInterface::domUi() const', an abstract
+    method: a class built on QDesignerDnDItemInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdnditeminterface.html#domUi
@@ -154,16 +158,14 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  DomUI *QDesignerDnDItemInterface::domUi() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QDesignerDnDItemInterface5domUiEv',
-    )
-    from . import DomUI
-    return DomUI._cuteAt(address)
 
+  @abstract
   def widget(self) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *QDesignerDnDItemInterface::widget() const'.
+    Qt's 'QWidget *QDesignerDnDItemInterface::widget() const', an abstract
+    method: a class built on QDesignerDnDItemInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdnditeminterface.html#widget
@@ -175,16 +177,14 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerDnDItemInterface::widget() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QDesignerDnDItemInterface6widgetEv',
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
 
+  @abstract
   def decoration(self) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *QDesignerDnDItemInterface::decoration() const'.
+    Qt's 'QWidget *QDesignerDnDItemInterface::decoration() const', an
+    abstract method: a class built on QDesignerDnDItemInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdnditeminterface.html#decoration
@@ -196,16 +196,14 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerDnDItemInterface::decoration() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QDesignerDnDItemInterface10decorationEv',
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
 
+  @abstract
   def hotSpot(self) -> QPoint:
     """
-    Calls Qt's 'QPoint QDesignerDnDItemInterface::hotSpot() const'.
+    Qt's 'QPoint QDesignerDnDItemInterface::hotSpot() const', an abstract
+    method: a class built on QDesignerDnDItemInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdnditeminterface.html#hotSpot
@@ -216,16 +214,14 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
     QPoint
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
-    #  QPoint QDesignerDnDItemInterface::hotSpot() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QDesignerDnDItemInterface7hotSpotEv',
-    )
-    from ..QtCore import QPoint
-    return QPoint._cuteOwning(address)
 
+  @abstract
   def type(self) -> DropType:
     """
-    Calls Qt's 'DropType QDesignerDnDItemInterface::type() const'.
+    Qt's 'DropType QDesignerDnDItemInterface::type() const', an abstract
+    method: a class built on QDesignerDnDItemInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdnditeminterface.html#type
@@ -237,14 +233,14 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'DropType(number)' gives.
     """
-    #  DropType QDesignerDnDItemInterface::type() const
-    return QDesignerDnDItemInterface.DropType(self.uglySide.call(
-        'ritual_ZNK25QDesignerDnDItemInterface4typeEv',
-    ))
 
+  @abstract
   def source(self) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *QDesignerDnDItemInterface::source() const'.
+    Qt's 'QWidget *QDesignerDnDItemInterface::source() const', an abstract
+    method: a class built on QDesignerDnDItemInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdnditeminterface.html#source
@@ -256,12 +252,6 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerDnDItemInterface::source() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QDesignerDnDItemInterface6sourceEv',
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

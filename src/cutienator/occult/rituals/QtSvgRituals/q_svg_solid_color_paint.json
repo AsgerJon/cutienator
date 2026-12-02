@@ -27,6 +27,9 @@
     "ritual_get_19QSvgSolidColorPaint11m_oldStroke": ["address", "address"],
     "ritual_set_19QSvgSolidColorPaint11m_oldStroke": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN19QSvgSolidColorPaint5brushEP8QPainterPK8QSvgNodeR15QSvgExtraStates": [
+      "address", "address", "address", "address", "address"
     ]
   }
 }

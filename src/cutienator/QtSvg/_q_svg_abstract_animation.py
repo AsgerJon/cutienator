@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -220,9 +220,13 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
     from . import QSvgAbstractAnimatedProperty
     return QList[QSvgAbstractAnimatedProperty]._cuteInside(address, self)
 
+  @abstract
   def animationType(self) -> AnimationType:
     """
-    Calls Qt's 'AnimationType QSvgAbstractAnimation::animationType() const'.
+    Qt's 'AnimationType QSvgAbstractAnimation::animationType() const', an
+    abstract method: a class built on QSvgAbstractAnimation writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsvgabstractanimation.html#animationType
@@ -235,11 +239,6 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'AnimationType(number)'
       gives.
     """
-    #  AnimationType QSvgAbstractAnimation::animationType() const
-    return QSvgAbstractAnimation.AnimationType(self._callAs(
-        'QSvgAbstractAnimation',
-        'ritual_ZNK21QSvgAbstractAnimation13animationTypeEv',
-    ))
 
   def start(self) -> int:
     """

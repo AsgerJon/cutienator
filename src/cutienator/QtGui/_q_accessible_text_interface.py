@@ -10,7 +10,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QAccessible
@@ -210,37 +210,38 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def selectionCount(self) -> int:
     """
-    Calls Qt's 'int QAccessibleTextInterface::selectionCount() const'.
+    Qt's 'int QAccessibleTextInterface::selectionCount() const', an abstract
+    method: a class built on QAccessibleTextInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#selectionCount
     """
-    #  int QAccessibleTextInterface::selectionCount() const
-    return self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZNK24QAccessibleTextInterface14selectionCountEv',
-    )
 
+  @abstract
   def cursorPosition(self) -> int:
     """
-    Calls Qt's 'int QAccessibleTextInterface::cursorPosition() const'.
+    Qt's 'int QAccessibleTextInterface::cursorPosition() const', an abstract
+    method: a class built on QAccessibleTextInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#cursorPosition
     """
-    #  int QAccessibleTextInterface::cursorPosition() const
-    return self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZNK24QAccessibleTextInterface14cursorPositionEv',
-    )
 
   @overload(int, int)
+  @abstract
   def text(self, startOffset: int, endOffset: int) -> str:
     """
-    Calls Qt's 'QString QAccessibleTextInterface::text(int startOffset, int
-    endOffset) const'.
+    Qt's 'QString QAccessibleTextInterface::text(int startOffset, int
+    endOffset) const', an abstract method: a class built on
+    QAccessibleTextInterface writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibletextinterface.html#text
 
@@ -259,13 +260,6 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QAccessibleTextInterface::text(int startOffset, int endOffset)
-    #      const
-    return self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZNK24QAccessibleTextInterface4textEii',
-        startOffset, endOffset,
-    )
 
   @overload(int, QAccessible.TextBoundaryType)
   def textBeforeOffset(
@@ -399,24 +393,26 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     )
     return given, startOffset.value, endOffset.value
 
+  @abstract
   def characterCount(self) -> int:
     """
-    Calls Qt's 'int QAccessibleTextInterface::characterCount() const'.
+    Qt's 'int QAccessibleTextInterface::characterCount() const', an abstract
+    method: a class built on QAccessibleTextInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#characterCount
     """
-    #  int QAccessibleTextInterface::characterCount() const
-    return self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZNK24QAccessibleTextInterface14characterCountEv',
-    )
 
   @overload(int)
+  @abstract
   def characterRect(self, offset: int) -> QRect:
     """
-    Calls Qt's 'QRect QAccessibleTextInterface::characterRect(int offset)
-    const'.
+    Qt's 'QRect QAccessibleTextInterface::characterRect(int offset) const',
+    an abstract method: a class built on QAccessibleTextInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#characterRect
@@ -433,20 +429,15 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect QAccessibleTextInterface::characterRect(int offset) const
-    address = self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZNK24QAccessibleTextInterface13characterRectEi',
-        offset,
-    )
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
   @overload(QPoint)
+  @abstract
   def offsetAtPoint(self, point: QPoint) -> int:
     """
-    Calls Qt's 'int QAccessibleTextInterface::offsetAtPoint(const QPoint
-    &point) const'.
+    Qt's 'int QAccessibleTextInterface::offsetAtPoint(const QPoint &point)
+    const', an abstract method: a class built on QAccessibleTextInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#offsetAtPoint
@@ -458,12 +449,6 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
-    #  int QAccessibleTextInterface::offsetAtPoint(const QPoint &point) const
-    return self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZNK24QAccessibleTextInterface13offsetAtPointERK6QPoint',
-        self._valueOf(point),
-    )
 
   @overload(int)
   def attributes(self, offset: int) -> Tuple[str, int, int]:
@@ -503,6 +488,7 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, int, int)
+  @abstract
   def setSelection(
       self,
       selectionIndex: int,
@@ -510,8 +496,10 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
       endOffset: int,
   ) -> None:
     """
-    Calls Qt's 'void QAccessibleTextInterface::setSelection(int
-    selectionIndex, int startOffset, int endOffset)'.
+    Qt's 'void QAccessibleTextInterface::setSelection(int selectionIndex, int
+    startOffset, int endOffset)', an abstract method: a class built on
+    QAccessibleTextInterface writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#setSelection
@@ -528,19 +516,15 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     endOffset : int
       Passed on as it is.
     """
-    #  void QAccessibleTextInterface::setSelection(int selectionIndex, int
-    #      startOffset, int endOffset)
-    self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZN24QAccessibleTextInterface12setSelectionEiii',
-        selectionIndex, startOffset, endOffset,
-    )
 
   @overload(int)
+  @abstract
   def setCursorPosition(self, position: int) -> None:
     """
-    Calls Qt's 'void QAccessibleTextInterface::setCursorPosition(int
-    position)'.
+    Qt's 'void QAccessibleTextInterface::setCursorPosition(int position)', an
+    abstract method: a class built on QAccessibleTextInterface writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#setCursorPosition
@@ -551,12 +535,6 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     position : int
       Passed on as it is.
     """
-    #  void QAccessibleTextInterface::setCursorPosition(int position)
-    self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZN24QAccessibleTextInterface17setCursorPositionEi',
-        position,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -637,10 +615,13 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     return startOffset.value, endOffset.value
 
   @overload(int, int)
+  @abstract
   def addSelection(self, startOffset: int, endOffset: int) -> None:
     """
-    Calls Qt's 'void QAccessibleTextInterface::addSelection(int startOffset,
-    int endOffset)'.
+    Qt's 'void QAccessibleTextInterface::addSelection(int startOffset, int
+    endOffset)', an abstract method: a class built on
+    QAccessibleTextInterface writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#addSelection
@@ -654,19 +635,15 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     endOffset : int
       Passed on as it is.
     """
-    #  void QAccessibleTextInterface::addSelection(int startOffset, int
-    #      endOffset)
-    self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZN24QAccessibleTextInterface12addSelectionEii',
-        startOffset, endOffset,
-    )
 
   @overload(int)
+  @abstract
   def removeSelection(self, selectionIndex: int) -> None:
     """
-    Calls Qt's 'void QAccessibleTextInterface::removeSelection(int
-    selectionIndex)'.
+    Qt's 'void QAccessibleTextInterface::removeSelection(int
+    selectionIndex)', an abstract method: a class built on
+    QAccessibleTextInterface writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#removeSelection
@@ -677,18 +654,15 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     selectionIndex : int
       Passed on as it is.
     """
-    #  void QAccessibleTextInterface::removeSelection(int selectionIndex)
-    self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZN24QAccessibleTextInterface15removeSelectionEi',
-        selectionIndex,
-    )
 
   @overload(int, int)
+  @abstract
   def scrollToSubstring(self, startIndex: int, endIndex: int) -> None:
     """
-    Calls Qt's 'void QAccessibleTextInterface::scrollToSubstring(int
-    startIndex, int endIndex)'.
+    Qt's 'void QAccessibleTextInterface::scrollToSubstring(int startIndex,
+    int endIndex)', an abstract method: a class built on
+    QAccessibleTextInterface writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#scrollToSubstring
@@ -702,10 +676,3 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     endIndex : int
       Passed on as it is.
     """
-    #  void QAccessibleTextInterface::scrollToSubstring(int startIndex, int
-    #      endIndex)
-    self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZN24QAccessibleTextInterface17scrollToSubstringEii',
-        startIndex, endIndex,
-    )

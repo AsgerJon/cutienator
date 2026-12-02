@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -226,13 +226,17 @@ class QDesignerMetaDataBaseInterface(QObject):
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def item(
       self,
       object: Optional[QObject],
   ) -> Optional[QDesignerMetaDataBaseItemInterface]:
     """
-    Calls Qt's 'QDesignerMetaDataBaseItemInterface
-    *QDesignerMetaDataBaseInterface::item(QObject *object) const'.
+    Qt's 'QDesignerMetaDataBaseItemInterface
+    *QDesignerMetaDataBaseInterface::item(QObject *object) const', an
+    abstract method: a class built on QDesignerMetaDataBaseInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseinterface.html#item
@@ -251,14 +255,6 @@ class QDesignerMetaDataBaseInterface(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QDesignerMetaDataBaseItemInterface
-    #      *QDesignerMetaDataBaseInterface::item(QObject *object) const
-    address = self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaDataBaseInterface4itemEP7QObject',
-        self._addressOf(object, 'QObject'),
-    )
-    from . import QDesignerMetaDataBaseItemInterface
-    return QDesignerMetaDataBaseItemInterface._cuteAt(address)
 
   def objects(self) -> QList[QObject]:
     """
@@ -280,10 +276,14 @@ class QDesignerMetaDataBaseInterface(QObject):
     )
     return QList[QObject]._cuteOwning(address)
 
+  @abstract
   def core(self) -> Optional[QDesignerFormEditorInterface]:
     """
-    Calls Qt's 'QDesignerFormEditorInterface
-    *QDesignerMetaDataBaseInterface::core() const'.
+    Qt's 'QDesignerFormEditorInterface
+    *QDesignerMetaDataBaseInterface::core() const', an abstract method: a
+    class built on QDesignerMetaDataBaseInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseinterface.html#core
@@ -295,13 +295,6 @@ class QDesignerMetaDataBaseInterface(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QDesignerFormEditorInterface *QDesignerMetaDataBaseInterface::core()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaDataBaseInterface4coreEv',
-    )
-    from . import QDesignerFormEditorInterface
-    return QDesignerFormEditorInterface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,9 +350,13 @@ class QDesignerMetaDataBaseInterface(QObject):
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def add(self, object: Optional[QObject]) -> None:
     """
-    Calls Qt's 'void QDesignerMetaDataBaseInterface::add(QObject *object)'.
+    Qt's 'void QDesignerMetaDataBaseInterface::add(QObject *object)', an
+    abstract method: a class built on QDesignerMetaDataBaseInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseinterface.html#add
@@ -371,18 +368,16 @@ class QDesignerMetaDataBaseInterface(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerMetaDataBaseInterface::add(QObject *object)
-    self.uglySide.call(
-        'ritual_ZN30QDesignerMetaDataBaseInterface3addEP7QObject',
-        self._addressOf(object, 'QObject'),
-    )
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def remove(self, object: Optional[QObject]) -> None:
     """
-    Calls Qt's 'void QDesignerMetaDataBaseInterface::remove(QObject
-    *object)'.
+    Qt's 'void QDesignerMetaDataBaseInterface::remove(QObject *object)', an
+    abstract method: a class built on QDesignerMetaDataBaseInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseinterface.html#remove
@@ -394,11 +389,6 @@ class QDesignerMetaDataBaseInterface(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerMetaDataBaseInterface::remove(QObject *object)
-    self.uglySide.call(
-        'ritual_ZN30QDesignerMetaDataBaseInterface6removeEP7QObject',
-        self._addressOf(object, 'QObject'),
-    )
 
   def changed(self) -> None:
     """

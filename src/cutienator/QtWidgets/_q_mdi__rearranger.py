@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -32,8 +34,8 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMdi::Rearranger that has a ritual and that Python
-  can call so far, 1 name in all: 'type'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'type'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,13 +45,6 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
     yet.
   - Qt's 'QMdi::Rearranger::~Rearranger()': the destructor: Python never
     removes a C++ QMdi::Rearranger.
-
-  What has no ritual
-  ------------------
-
-  1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -63,8 +58,8 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QMdi::Rearranger.
   - Each name of Qt's QMdi::Rearranger that has no cute function yet,
-    '__init__', 'rearrange', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'rearrange', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QMdi::Rearranger, each a class in here as in
@@ -131,9 +126,12 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def type(self) -> Type:
     """
-    Calls Qt's 'Type QMdi::Rearranger::type() const'.
+    Qt's 'Type QMdi::Rearranger::type() const', an abstract method: a class
+    built on Rearranger writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmdi-rearranger.html#type
 
@@ -144,10 +142,6 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Type(number)' gives.
     """
-    #  Type QMdi::Rearranger::type() const
-    return Rearranger.Type(self.uglySide.call(
-        'ritual_ZNK4QMdi10Rearranger4typeEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,18 +159,18 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QMdi::Rearranger::Rearranger()': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QMdi::Rearranger::Rearranger()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmdi-rearranger.html#Rearranger
     """
-    raise NotImplementedError(
-        "'QMdi.Rearranger.__init__' has no cute function yet. Qt's "
-        "'QMdi::Rearranger::Rearranger()': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QMdi::Rearranger::Rearranger()
+    self._noteCreation(Rearranger, lambda: Rituals.call(
+        'ritual_ZN4QMdi10RearrangerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

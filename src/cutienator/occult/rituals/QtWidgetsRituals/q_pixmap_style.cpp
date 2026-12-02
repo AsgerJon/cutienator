@@ -24,181 +24,186 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQPixmapStyleCall0)(const void *, QApplication *, int *);
-typedef void (*CuteQPixmapStyleCall1)(const void *, QWidget *, int *);
-typedef void (*CuteQPixmapStyleCall2)(const void *, QApplication *, int *);
-typedef void (*CuteQPixmapStyleCall3)(const void *, QWidget *, int *);
-typedef void (*CuteQPixmapStyleCall4)(const void *, int, const QStyleOption *, QPainter *, const QWidget *, int *);
+typedef void (*CuteQPixmapStyleCall1)(const void *, QPalette *, int *);
+typedef void (*CuteQPixmapStyleCall2)(const void *, QWidget *, int *);
+typedef void (*CuteQPixmapStyleCall3)(const void *, QApplication *, int *);
+typedef void (*CuteQPixmapStyleCall4)(const void *, QWidget *, int *);
 typedef void (*CuteQPixmapStyleCall5)(const void *, int, const QStyleOption *, QPainter *, const QWidget *, int *);
-typedef void (*CuteQPixmapStyleCall6)(const void *, int, const QStyleOptionComplex *, QPainter *, const QWidget *, int *);
-typedef const QSize * (*CuteQPixmapStyleCall7)(const void *, int, const QStyleOption *, const QSize *, const QWidget *, int *);
-typedef const QRect * (*CuteQPixmapStyleCall8)(const void *, int, const QStyleOption *, const QWidget *, int *);
-typedef const QRect * (*CuteQPixmapStyleCall9)(const void *, int, const QStyleOptionComplex *, int, const QWidget *, int *);
-typedef int (*CuteQPixmapStyleCall10)(const void *, int, const QStyleOption *, const QWidget *, int *);
-typedef int (*CuteQPixmapStyleCall11)(const void *, int, const QStyleOption *, const QWidget *, QStyleHintReturn *, int *);
-typedef int (*CuteQPixmapStyleCall12)(const void *, int, const QStyleOptionComplex *, const QPoint *, const QWidget *, int *);
+typedef void (*CuteQPixmapStyleCall6)(const void *, int, const QStyleOption *, QPainter *, const QWidget *, int *);
+typedef void (*CuteQPixmapStyleCall7)(const void *, int, const QStyleOptionComplex *, QPainter *, const QWidget *, int *);
+typedef const QSize * (*CuteQPixmapStyleCall8)(const void *, int, const QStyleOption *, const QSize *, const QWidget *, int *);
+typedef const QRect * (*CuteQPixmapStyleCall9)(const void *, int, const QStyleOption *, const QWidget *, int *);
+typedef const QRect * (*CuteQPixmapStyleCall10)(const void *, int, const QStyleOptionComplex *, int, const QWidget *, int *);
+typedef int (*CuteQPixmapStyleCall11)(const void *, int, const QStyleOption *, const QWidget *, int *);
+typedef int (*CuteQPixmapStyleCall12)(const void *, int, const QStyleOption *, const QWidget *, QStyleHintReturn *, int *);
+typedef int (*CuteQPixmapStyleCall13)(const void *, int, const QStyleOptionComplex *, const QPoint *, const QWidget *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPixmapStyleCall13)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQPixmapStyleCall14)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-typedef const QIcon * (*CuteQPixmapStyleCall14)(const void *, int, const QStyleOption *, const QWidget *, int *);
-typedef const QPixmap * (*CuteQPixmapStyleCall15)(const void *, int, const QStyleOption *, const QWidget *, int *);
-typedef const QPixmap * (*CuteQPixmapStyleCall16)(const void *, int, const QPixmap *, const QStyleOption *, int *);
-typedef int (*CuteQPixmapStyleCall17)(const void *, int, int, int, const QStyleOption *, const QWidget *, int *);
-typedef const QRect * (*CuteQPixmapStyleCall18)(const void *, const QFontMetrics *, const QRect *, int, bool, const QString *, int *);
-typedef const QRect * (*CuteQPixmapStyleCall19)(const void *, const QRect *, int, const QPixmap *, int *);
-typedef void (*CuteQPixmapStyleCall20)(const void *, QPainter *, const QRect *, int, const QPalette *, bool, const QString *, int, int *);
-typedef void (*CuteQPixmapStyleCall21)(const void *, QPainter *, const QRect *, int, const QPixmap *, int *);
-typedef const QPalette * (*CuteQPixmapStyleCall22)(const void *, int *);
+typedef const QIcon * (*CuteQPixmapStyleCall15)(const void *, int, const QStyleOption *, const QWidget *, int *);
+typedef const QPixmap * (*CuteQPixmapStyleCall16)(const void *, int, const QStyleOption *, const QWidget *, int *);
+typedef const QPixmap * (*CuteQPixmapStyleCall17)(const void *, int, const QPixmap *, const QStyleOption *, int *);
+typedef int (*CuteQPixmapStyleCall18)(const void *, int, int, int, const QStyleOption *, const QWidget *, int *);
+typedef const QRect * (*CuteQPixmapStyleCall19)(const void *, const QFontMetrics *, const QRect *, int, bool, const QString *, int *);
+typedef const QRect * (*CuteQPixmapStyleCall20)(const void *, const QRect *, int, const QPixmap *, int *);
+typedef void (*CuteQPixmapStyleCall21)(const void *, QPainter *, const QRect *, int, const QPalette *, bool, const QString *, int, int *);
+typedef void (*CuteQPixmapStyleCall22)(const void *, QPainter *, const QRect *, int, const QPixmap *, int *);
+typedef const QPalette * (*CuteQPixmapStyleCall23)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPixmapStyleCall23)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPixmapStyleCall24)(const void *, QTimerEvent *, int *);
+typedef bool (*CuteQPixmapStyleCall24)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPixmapStyleCall25)(const void *, QChildEvent *, int *);
+typedef void (*CuteQPixmapStyleCall25)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPixmapStyleCall26)(const void *, QEvent *, int *);
+typedef void (*CuteQPixmapStyleCall26)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPixmapStyleCall27)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPixmapStyleCall27)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQPixmapStyleCall28)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQPixmapStyleCall29)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQPixmapStyle : public QPixmapStyle {
 public:
   using QPixmapStyle::QPixmapStyle;
-  void *taken[29] = {};
+  void *taken[30] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN6QStyle6polishEP12QApplication")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QStyle6polishEP7QWidget")) {
+    if (!std::strcmp(key, "_ZN6QStyle6polishER8QPalette")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP12QApplication")) {
+    if (!std::strcmp(key, "_ZN6QStyle6polishEP7QWidget")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP7QWidget")) {
+    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP12QApplication")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle13drawPrimitiveENS_16PrimitiveElementEPK12QStyleOptionP8QPainterPK7QWidget")) {
+    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP7QWidget")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle11drawControlENS_14ControlElementEPK12QStyleOptionP8QPainterPK7QWidget")) {
+    if (!std::strcmp(key, "_ZNK6QStyle13drawPrimitiveENS_16PrimitiveElementEPK12QStyleOptionP8QPainterPK7QWidget")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle18drawComplexControlENS_14ComplexControlEPK19QStyleOptionComplexP8QPainterPK7QWidget")) {
+    if (!std::strcmp(key, "_ZNK6QStyle11drawControlENS_14ControlElementEPK12QStyleOptionP8QPainterPK7QWidget")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle16sizeFromContentsENS_12ContentsTypeEPK12QStyleOptionRK5QSizePK7QWidget")) {
+    if (!std::strcmp(key, "_ZNK6QStyle18drawComplexControlENS_14ComplexControlEPK19QStyleOptionComplexP8QPainterPK7QWidget")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle14subElementRectENS_10SubElementEPK12QStyleOptionPK7QWidget")) {
+    if (!std::strcmp(key, "_ZNK6QStyle16sizeFromContentsENS_12ContentsTypeEPK12QStyleOptionRK5QSizePK7QWidget")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle14subControlRectENS_14ComplexControlEPK19QStyleOptionComplexNS_10SubControlEPK7QWidget")) {
+    if (!std::strcmp(key, "_ZNK6QStyle14subElementRectENS_10SubElementEPK12QStyleOptionPK7QWidget")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle11pixelMetricENS_11PixelMetricEPK12QStyleOptionPK7QWidget")) {
+    if (!std::strcmp(key, "_ZNK6QStyle14subControlRectENS_14ComplexControlEPK19QStyleOptionComplexNS_10SubControlEPK7QWidget")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle9styleHintENS_9StyleHintEPK12QStyleOptionPK7QWidgetP16QStyleHintReturn")) {
+    if (!std::strcmp(key, "_ZNK6QStyle11pixelMetricENS_11PixelMetricEPK12QStyleOptionPK7QWidget")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle21hitTestComplexControlENS_14ComplexControlEPK19QStyleOptionComplexRK6QPointPK7QWidget")) {
+    if (!std::strcmp(key, "_ZNK6QStyle9styleHintENS_9StyleHintEPK12QStyleOptionPK7QWidgetP16QStyleHintReturn")) {
       taken[12] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle21hitTestComplexControlENS_14ComplexControlEPK19QStyleOptionComplexRK6QPointPK7QWidget")) {
+      taken[13] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[13] = call;
+      taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZNK6QStyle12standardIconENS_14StandardPixmapEPK12QStyleOptionPK7QWidget")) {
-      taken[14] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK6QStyle14standardPixmapENS_14StandardPixmapEPK12QStyleOptionPK7QWidget")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle19generatedIconPixmapEN5QIcon4ModeERK7QPixmapPK12QStyleOption")) {
+    if (!std::strcmp(key, "_ZNK6QStyle14standardPixmapENS_14StandardPixmapEPK12QStyleOptionPK7QWidget")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle13layoutSpacingEN11QSizePolicy11ControlTypeES1_N2Qt11OrientationEPK12QStyleOptionPK7QWidget")) {
+    if (!std::strcmp(key, "_ZNK6QStyle19generatedIconPixmapEN5QIcon4ModeERK7QPixmapPK12QStyleOption")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle12itemTextRectERK12QFontMetricsRK5QRectibRK7QString")) {
+    if (!std::strcmp(key, "_ZNK6QStyle13layoutSpacingEN11QSizePolicy11ControlTypeES1_N2Qt11OrientationEPK12QStyleOptionPK7QWidget")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle14itemPixmapRectERK5QRectiRK7QPixmap")) {
+    if (!std::strcmp(key, "_ZNK6QStyle12itemTextRectERK12QFontMetricsRK5QRectibRK7QString")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle12drawItemTextEP8QPainterRK5QRectiRK8QPalettebRK7QStringNS5_9ColorRoleE")) {
+    if (!std::strcmp(key, "_ZNK6QStyle14itemPixmapRectERK5QRectiRK7QPixmap")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle14drawItemPixmapEP8QPainterRK5QRectiRK7QPixmap")) {
+    if (!std::strcmp(key, "_ZNK6QStyle12drawItemTextEP8QPainterRK5QRectiRK8QPalettebRK7QStringNS5_9ColorRoleE")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle15standardPaletteEv")) {
+    if (!std::strcmp(key, "_ZNK6QStyle14drawItemPixmapEP8QPainterRK5QRectiRK7QPixmap")) {
       taken[22] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle15standardPaletteEv")) {
+      taken[23] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[23] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[24] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[25] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[26] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[28] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[29] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -216,11 +221,22 @@ public:
     QPixmapStyle::polish(application);
   }
 
-  //  void QPixmapStyle::polish(QWidget *widget)
-  void polish(QWidget *widget) override {
+  //  void QPixmapStyle::polish(QPalette &palette)
+  void polish(QPalette &palette) override {
     if (taken[1]) {
       int handled = 0;
       CuteQPixmapStyleCall1 call = reinterpret_cast<CuteQPixmapStyleCall1>(taken[1]);
+      call(this, &palette, &handled);
+      if (handled) return;
+    }
+    QPixmapStyle::polish(palette);
+  }
+
+  //  void QPixmapStyle::polish(QWidget *widget)
+  void polish(QWidget *widget) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQPixmapStyleCall2 call = reinterpret_cast<CuteQPixmapStyleCall2>(taken[2]);
       call(this, widget, &handled);
       if (handled) return;
     }
@@ -229,9 +245,9 @@ public:
 
   //  void QPixmapStyle::unpolish(QApplication *application)
   void unpolish(QApplication *application) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQPixmapStyleCall2 call = reinterpret_cast<CuteQPixmapStyleCall2>(taken[2]);
+      CuteQPixmapStyleCall3 call = reinterpret_cast<CuteQPixmapStyleCall3>(taken[3]);
       call(this, application, &handled);
       if (handled) return;
     }
@@ -240,9 +256,9 @@ public:
 
   //  void QPixmapStyle::unpolish(QWidget *widget)
   void unpolish(QWidget *widget) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQPixmapStyleCall3 call = reinterpret_cast<CuteQPixmapStyleCall3>(taken[3]);
+      CuteQPixmapStyleCall4 call = reinterpret_cast<CuteQPixmapStyleCall4>(taken[4]);
       call(this, widget, &handled);
       if (handled) return;
     }
@@ -257,9 +273,9 @@ public:
       const QStyleOption *option,
       QPainter *painter,
       const QWidget *widget) const override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQPixmapStyleCall4 call = reinterpret_cast<CuteQPixmapStyleCall4>(taken[4]);
+      CuteQPixmapStyleCall5 call = reinterpret_cast<CuteQPixmapStyleCall5>(taken[5]);
       call(this, static_cast<int>(element), option, painter, widget, &handled);
       if (handled) return;
     }
@@ -274,9 +290,9 @@ public:
       const QStyleOption *option,
       QPainter *painter,
       const QWidget *widget) const override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQPixmapStyleCall5 call = reinterpret_cast<CuteQPixmapStyleCall5>(taken[5]);
+      CuteQPixmapStyleCall6 call = reinterpret_cast<CuteQPixmapStyleCall6>(taken[6]);
       call(this, static_cast<int>(element), option, painter, widget, &handled);
       if (handled) return;
     }
@@ -291,9 +307,9 @@ public:
       const QStyleOptionComplex *option,
       QPainter *painter,
       const QWidget *widget) const override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQPixmapStyleCall6 call = reinterpret_cast<CuteQPixmapStyleCall6>(taken[6]);
+      CuteQPixmapStyleCall7 call = reinterpret_cast<CuteQPixmapStyleCall7>(taken[7]);
       call(this, static_cast<int>(cc), option, painter, widget, &handled);
       if (handled) return;
     }
@@ -308,9 +324,9 @@ public:
       const QStyleOption *option,
       const QSize &contentsSize,
       const QWidget *widget) const override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQPixmapStyleCall7 call = reinterpret_cast<CuteQPixmapStyleCall7>(taken[7]);
+      CuteQPixmapStyleCall8 call = reinterpret_cast<CuteQPixmapStyleCall8>(taken[8]);
       const QSize * given = call(this, static_cast<int>(type), option, &contentsSize, widget, &handled);
       if (handled && given) return *given;
     }
@@ -323,9 +339,9 @@ public:
       QStyle::SubElement element,
       const QStyleOption *option,
       const QWidget *widget) const override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQPixmapStyleCall8 call = reinterpret_cast<CuteQPixmapStyleCall8>(taken[8]);
+      CuteQPixmapStyleCall9 call = reinterpret_cast<CuteQPixmapStyleCall9>(taken[9]);
       const QRect * given = call(this, static_cast<int>(element), option, widget, &handled);
       if (handled && given) return *given;
     }
@@ -340,9 +356,9 @@ public:
       const QStyleOptionComplex *option,
       QStyle::SubControl sc,
       const QWidget *widget) const override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQPixmapStyleCall9 call = reinterpret_cast<CuteQPixmapStyleCall9>(taken[9]);
+      CuteQPixmapStyleCall10 call = reinterpret_cast<CuteQPixmapStyleCall10>(taken[10]);
       const QRect * given = call(this, static_cast<int>(cc), option, static_cast<int>(sc), widget, &handled);
       if (handled && given) return *given;
     }
@@ -355,9 +371,9 @@ public:
       QStyle::PixelMetric metric,
       const QStyleOption *option,
       const QWidget *widget) const override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQPixmapStyleCall10 call = reinterpret_cast<CuteQPixmapStyleCall10>(taken[10]);
+      CuteQPixmapStyleCall11 call = reinterpret_cast<CuteQPixmapStyleCall11>(taken[11]);
       int given = call(this, static_cast<int>(metric), option, widget, &handled);
       if (handled) return given;
     }
@@ -372,9 +388,9 @@ public:
       const QStyleOption *option,
       const QWidget *widget,
       QStyleHintReturn *returnData) const override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQPixmapStyleCall11 call = reinterpret_cast<CuteQPixmapStyleCall11>(taken[11]);
+      CuteQPixmapStyleCall12 call = reinterpret_cast<CuteQPixmapStyleCall12>(taken[12]);
       int given = call(this, static_cast<int>(hint), option, widget, returnData, &handled);
       if (handled) return given;
     }
@@ -389,9 +405,9 @@ public:
       const QStyleOptionComplex *option,
       const QPoint &pos,
       const QWidget *widget) const override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQPixmapStyleCall12 call = reinterpret_cast<CuteQPixmapStyleCall12>(taken[12]);
+      CuteQPixmapStyleCall13 call = reinterpret_cast<CuteQPixmapStyleCall13>(taken[13]);
       int given = call(this, static_cast<int>(control), option, &pos, widget, &handled);
       if (handled) return static_cast<QStyle::SubControl>(given);
     }
@@ -401,9 +417,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QPixmapStyle::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQPixmapStyleCall13 call = reinterpret_cast<CuteQPixmapStyleCall13>(taken[13]);
+      CuteQPixmapStyleCall14 call = reinterpret_cast<CuteQPixmapStyleCall14>(taken[14]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -417,9 +433,9 @@ public:
       QStyle::StandardPixmap standardIcon,
       const QStyleOption *opt,
       const QWidget *widget) const override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQPixmapStyleCall14 call = reinterpret_cast<CuteQPixmapStyleCall14>(taken[14]);
+      CuteQPixmapStyleCall15 call = reinterpret_cast<CuteQPixmapStyleCall15>(taken[15]);
       const QIcon * given = call(this, static_cast<int>(standardIcon), opt, widget, &handled);
       if (handled && given) return *given;
     }
@@ -432,9 +448,9 @@ public:
       QStyle::StandardPixmap sp,
       const QStyleOption *opt,
       const QWidget *widget) const override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQPixmapStyleCall15 call = reinterpret_cast<CuteQPixmapStyleCall15>(taken[15]);
+      CuteQPixmapStyleCall16 call = reinterpret_cast<CuteQPixmapStyleCall16>(taken[16]);
       const QPixmap * given = call(this, static_cast<int>(sp), opt, widget, &handled);
       if (handled && given) return *given;
     }
@@ -447,9 +463,9 @@ public:
       QIcon::Mode iconMode,
       const QPixmap &pixmap,
       const QStyleOption *opt) const override {
-    if (taken[16]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQPixmapStyleCall16 call = reinterpret_cast<CuteQPixmapStyleCall16>(taken[16]);
+      CuteQPixmapStyleCall17 call = reinterpret_cast<CuteQPixmapStyleCall17>(taken[17]);
       const QPixmap * given = call(this, static_cast<int>(iconMode), &pixmap, opt, &handled);
       if (handled && given) return *given;
     }
@@ -465,9 +481,9 @@ public:
       Qt::Orientation orientation,
       const QStyleOption *option,
       const QWidget *widget) const override {
-    if (taken[17]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQPixmapStyleCall17 call = reinterpret_cast<CuteQPixmapStyleCall17>(taken[17]);
+      CuteQPixmapStyleCall18 call = reinterpret_cast<CuteQPixmapStyleCall18>(taken[18]);
       int given = call(this, static_cast<int>(control1), static_cast<int>(control2), static_cast<int>(orientation), option, widget, &handled);
       if (handled) return given;
     }
@@ -482,9 +498,9 @@ public:
       int flags,
       bool enabled,
       const QString &text) const override {
-    if (taken[18]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQPixmapStyleCall18 call = reinterpret_cast<CuteQPixmapStyleCall18>(taken[18]);
+      CuteQPixmapStyleCall19 call = reinterpret_cast<CuteQPixmapStyleCall19>(taken[19]);
       const QRect * given = call(this, &fm, &r, flags, enabled, &text, &handled);
       if (handled && given) return *given;
     }
@@ -497,9 +513,9 @@ public:
       const QRect &r,
       int flags,
       const QPixmap &pixmap) const override {
-    if (taken[19]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQPixmapStyleCall19 call = reinterpret_cast<CuteQPixmapStyleCall19>(taken[19]);
+      CuteQPixmapStyleCall20 call = reinterpret_cast<CuteQPixmapStyleCall20>(taken[20]);
       const QRect * given = call(this, &r, flags, &pixmap, &handled);
       if (handled && given) return *given;
     }
@@ -517,9 +533,9 @@ public:
       bool enabled,
       const QString &text,
       QPalette::ColorRole textRole) const override {
-    if (taken[20]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQPixmapStyleCall20 call = reinterpret_cast<CuteQPixmapStyleCall20>(taken[20]);
+      CuteQPixmapStyleCall21 call = reinterpret_cast<CuteQPixmapStyleCall21>(taken[21]);
       call(this, painter, &rect, flags, &pal, enabled, &text, static_cast<int>(textRole), &handled);
       if (handled) return;
     }
@@ -533,9 +549,9 @@ public:
       const QRect &rect,
       int alignment,
       const QPixmap &pixmap) const override {
-    if (taken[21]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQPixmapStyleCall21 call = reinterpret_cast<CuteQPixmapStyleCall21>(taken[21]);
+      CuteQPixmapStyleCall22 call = reinterpret_cast<CuteQPixmapStyleCall22>(taken[22]);
       call(this, painter, &rect, alignment, &pixmap, &handled);
       if (handled) return;
     }
@@ -544,9 +560,9 @@ public:
 
   //  QPalette QStyle::standardPalette() const
   QPalette standardPalette() const override {
-    if (taken[22]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQPixmapStyleCall22 call = reinterpret_cast<CuteQPixmapStyleCall22>(taken[22]);
+      CuteQPixmapStyleCall23 call = reinterpret_cast<CuteQPixmapStyleCall23>(taken[23]);
       const QPalette * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -556,9 +572,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[23]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQPixmapStyleCall23 call = reinterpret_cast<CuteQPixmapStyleCall23>(taken[23]);
+      CuteQPixmapStyleCall24 call = reinterpret_cast<CuteQPixmapStyleCall24>(taken[24]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -569,9 +585,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[24]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQPixmapStyleCall24 call = reinterpret_cast<CuteQPixmapStyleCall24>(taken[24]);
+      CuteQPixmapStyleCall25 call = reinterpret_cast<CuteQPixmapStyleCall25>(taken[25]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -582,9 +598,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[25]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQPixmapStyleCall25 call = reinterpret_cast<CuteQPixmapStyleCall25>(taken[25]);
+      CuteQPixmapStyleCall26 call = reinterpret_cast<CuteQPixmapStyleCall26>(taken[26]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -595,9 +611,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[26]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQPixmapStyleCall26 call = reinterpret_cast<CuteQPixmapStyleCall26>(taken[26]);
+      CuteQPixmapStyleCall27 call = reinterpret_cast<CuteQPixmapStyleCall27>(taken[27]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -608,9 +624,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[27]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQPixmapStyleCall27 call = reinterpret_cast<CuteQPixmapStyleCall27>(taken[27]);
+      CuteQPixmapStyleCall28 call = reinterpret_cast<CuteQPixmapStyleCall28>(taken[28]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -621,9 +637,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[28]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQPixmapStyleCall28 call = reinterpret_cast<CuteQPixmapStyleCall28>(taken[28]);
+      CuteQPixmapStyleCall29 call = reinterpret_cast<CuteQPixmapStyleCall29>(taken[29]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1336,4 +1352,16 @@ bool ritual_own_ZN12QPixmapStyle11eventFilterEP7QObjectP6QEvent(
     QObject *watched,
     QEvent *event) {
   return self->QPixmapStyle::eventFilter(watched, event);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QPixmapStyle::polish(QPalette &palette)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN12QPixmapStyle6polishER8QPalette(
+    QPixmapStyle *self,
+    QPalette *palette) {
+  self->QPixmapStyle::polish(*palette);
 }

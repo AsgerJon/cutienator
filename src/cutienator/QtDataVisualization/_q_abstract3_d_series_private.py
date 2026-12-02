@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -1384,14 +1384,17 @@ class QAbstract3DSeriesPrivate(QObject):
 
   @overload(Abstract3DController)
   @overload(NoneType)
+  @abstract
   def connectControllerAndProxy(
       self,
       newController: Optional[Abstract3DController],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QAbstract3DSeriesPrivate::connectControllerAndProxy(Abstract3DController
-    *newController)'.
+    *newController)', an abstract method: a class built on
+    QAbstract3DSeriesPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstract3dseriesprivate.html
@@ -1403,25 +1406,18 @@ class QAbstract3DSeriesPrivate(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstract3DSeriesPrivate::connectControllerAndProxy(
-    #      Abstract3DController *newController)
-    self.uglySide.call(
-        'ritual_ZN24QAbstract3DSeriesPrivate25connectControllerAndProxyEP20'
-        'Abstract3DController',
-        self._addressOf(newController),
-    )
 
+  @abstract
   def createItemLabel(self) -> None:
     """
-    Calls Qt's 'void QAbstract3DSeriesPrivate::createItemLabel()'.
+    Qt's 'void QAbstract3DSeriesPrivate::createItemLabel()', an abstract
+    method: a class built on QAbstract3DSeriesPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstract3dseriesprivate.html#createItemLabel
     """
-    #  void QAbstract3DSeriesPrivate::createItemLabel()
-    self.uglySide.call(
-        'ritual_ZN24QAbstract3DSeriesPrivate15createItemLabelEv',
-    )
 
   @overload(Q3DTheme, int, bool)
   def resetToTheme(

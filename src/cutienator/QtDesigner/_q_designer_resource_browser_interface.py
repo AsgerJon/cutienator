@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -197,10 +197,13 @@ class QDesignerResourceBrowserInterface(QWidget):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def currentPath(self) -> str:
     """
-    Calls Qt's 'QString QDesignerResourceBrowserInterface::currentPath()
-    const'.
+    Qt's 'QString QDesignerResourceBrowserInterface::currentPath() const', an
+    abstract method: a class built on QDesignerResourceBrowserInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerresourcebrowserinterface.html#currentPath
@@ -211,20 +214,20 @@ class QDesignerResourceBrowserInterface(QWidget):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerResourceBrowserInterface::currentPath() const
-    return self.uglySide.call(
-        'ritual_ZNK33QDesignerResourceBrowserInterface11currentPathEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def setCurrentPath(self, filePath: str) -> None:
     """
-    Calls Qt's 'void QDesignerResourceBrowserInterface::setCurrentPath(const
-    QString &filePath)'.
+    Qt's 'void QDesignerResourceBrowserInterface::setCurrentPath(const
+    QString &filePath)', an abstract method: a class built on
+    QDesignerResourceBrowserInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerresourcebrowserinterface.html
@@ -235,13 +238,6 @@ class QDesignerResourceBrowserInterface(QWidget):
     filePath : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerResourceBrowserInterface::setCurrentPath(const QString
-    #      &filePath)
-    self.uglySide.call(
-        'ritual_ZN33QDesignerResourceBrowserInterface14setCurrentPathERK7QS'
-        'tring',
-        filePath,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

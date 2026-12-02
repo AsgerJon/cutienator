@@ -289,10 +289,10 @@ class XLogYPolarDomain(PolarDomain):
     #  qreal XLogYPolarDomain::toAngularCoordinate(qreal value, bool &ok)
     #      const
     ok = ctypes.c_bool(ok)
-    given = self.uglySide.call(
-        'ritual_ZNK16XLogYPolarDomain19toAngularCoordinateEdRb',
-        value, ctypes.addressof(ok),
-    )
+    ritual = 'ritual_ZNK16XLogYPolarDomain19toAngularCoordinateEdRb'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16XLogYPolarDomain19toAngularCoordinateEdRb'
+    given = self.uglySide.call(ritual, value, ctypes.addressof(ok))
     return given, ok.value
 
   @overload(float, bool)
@@ -323,10 +323,10 @@ class XLogYPolarDomain(PolarDomain):
     #  qreal XLogYPolarDomain::toRadialCoordinate(qreal value, bool &ok)
     #      const
     ok = ctypes.c_bool(ok)
-    given = self.uglySide.call(
-        'ritual_ZNK16XLogYPolarDomain18toRadialCoordinateEdRb',
-        value, ctypes.addressof(ok),
-    )
+    ritual = 'ritual_ZNK16XLogYPolarDomain18toRadialCoordinateEdRb'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16XLogYPolarDomain18toRadialCoordinateEdRb'
+    given = self.uglySide.call(ritual, value, ctypes.addressof(ok))
     return given, ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

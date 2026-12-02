@@ -31,6 +31,12 @@
     "ritual_get_21QSvgViewportFillStyle9m_oldFill": ["address", "address"],
     "ritual_set_21QSvgViewportFillStyle9m_oldFill": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN21QSvgViewportFillStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN21QSvgViewportFillStyle6revertEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

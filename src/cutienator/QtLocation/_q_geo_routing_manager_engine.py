@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -773,14 +773,16 @@ class QGeoRoutingManagerEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QGeoRouteRequest)
+  @abstract
   def calculateRoute(
       self,
       request: QGeoRouteRequest,
   ) -> Optional[QGeoRouteReply]:
     """
-    Calls Qt's 'QGeoRouteReply
-    *QGeoRoutingManagerEngine::calculateRoute(const QGeoRouteRequest
-    &request)'.
+    Qt's 'QGeoRouteReply *QGeoRoutingManagerEngine::calculateRoute(const
+    QGeoRouteRequest &request)', an abstract method: a class built on
+    QGeoRoutingManagerEngine writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoroutingmanagerengine.html#calculateRoute
@@ -799,14 +801,6 @@ class QGeoRoutingManagerEngine(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QGeoRouteReply *QGeoRoutingManagerEngine::calculateRoute(const
-    #      QGeoRouteRequest &request)
-    address = self.uglySide.call(
-        'ritual_ZN24QGeoRoutingManagerEngine14calculateRouteERK16QGeoRouteR'
-        'equest',
-        self._valueOf(request),
-    )
-    return QGeoRouteReply._cuteAt(address)
 
   @overload(QGeoRoute, QGeoCoordinate)
   def updateRoute(

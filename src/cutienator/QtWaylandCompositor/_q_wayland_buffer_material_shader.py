@@ -83,6 +83,11 @@ class QWaylandBufferMaterialShader(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandBufferMaterialShader'
 
+  #  A C++ QWaylandBufferMaterialShader Python makes is of a C++ class of
+  #  ours, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QWaylandBufferMaterialShader'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -182,9 +187,15 @@ class QWaylandBufferMaterialShader(CuteMixin, metaclass=MetaCute):
     """
     #  bool QWaylandBufferMaterialShader::updateUniformData(RenderState
     #      &state, QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN28QWaylandBufferMaterialShader17updateUniformDataERN17QSG'
-        'MaterialShader11RenderStateEP11QSGMaterialS4_',
+        'MaterialShader11RenderStateEP11QSGMaterialS4_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN28QWaylandBufferMaterialShader17updateUniformDataER'
+          'N17QSGMaterialShader11RenderStateEP11QSGMaterialS4_')
+    return self.uglySide.call(
+        ritual,
         self._addressOf(state), self._addressOf(newMaterial),
         self._addressOf(oldMaterial),
     )

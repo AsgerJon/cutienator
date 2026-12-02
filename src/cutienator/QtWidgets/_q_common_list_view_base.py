@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -383,10 +383,13 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QListViewItem)
+  @abstract
   def itemIndex(self, item: QListViewItem) -> int:
     """
-    Calls Qt's 'int QCommonListViewBase::itemIndex(const QListViewItem &item)
-    const'.
+    Qt's 'int QCommonListViewBase::itemIndex(const QListViewItem &item)
+    const', an abstract method: a class built on QCommonListViewBase writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcommonlistviewbase.html#itemIndex
 
@@ -397,17 +400,15 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QListViewItem, which stays
       Python's own.
     """
-    #  int QCommonListViewBase::itemIndex(const QListViewItem &item) const
-    return self.uglySide.call(
-        'ritual_ZNK19QCommonListViewBase9itemIndexERK13QListViewItem',
-        self._valueOf(item),
-    )
 
   @overload(QModelIndex)
+  @abstract
   def indexToListViewItem(self, index: QModelIndex) -> QListViewItem:
     """
-    Calls Qt's 'QListViewItem QCommonListViewBase::indexToListViewItem(const
-    QModelIndex &index) const'.
+    Qt's 'QListViewItem QCommonListViewBase::indexToListViewItem(const
+    QModelIndex &index) const', an abstract method: a class built on
+    QCommonListViewBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcommonlistviewbase.html#indexToListViewItem
@@ -425,15 +426,6 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     QListViewItem
       A new cute QListViewItem around the copy Qt gave back. Python owns it.
     """
-    #  QListViewItem QCommonListViewBase::indexToListViewItem(const
-    #      QModelIndex &index) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QCommonListViewBase19indexToListViewItemERK11QModelInd'
-        'ex',
-        self._valueOf(index),
-    )
-    from . import QListViewItem
-    return QListViewItem._cuteOwning(address)
 
   @overload(QRect)
   def intersectingSet(self, area: QRect) -> QList[QModelIndex]:
@@ -1006,9 +998,13 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
+  @abstract
   def setRowCount(self, a0: int) -> None:
     """
-    Calls Qt's 'void QCommonListViewBase::setRowCount(int a0)'.
+    Qt's 'void QCommonListViewBase::setRowCount(int a0)', an abstract method:
+    a class built on QCommonListViewBase writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcommonlistviewbase.html#setRowCount
@@ -1019,8 +1015,6 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     a0 : int
       Passed on as it is.
     """
-    #  void QCommonListViewBase::setRowCount(int a0)
-    self.uglySide.call('ritual_ZN19QCommonListViewBase11setRowCountEi', a0)
 
   @overload(QPoint, QModelIndex)
   def setPositionForIndex(
@@ -1104,10 +1098,13 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QListViewLayoutInfo, int)
+  @abstract
   def doBatchedItemLayout(self, info: QListViewLayoutInfo, max: int) -> bool:
     """
-    Calls Qt's 'bool QCommonListViewBase::doBatchedItemLayout(const
-    QListViewLayoutInfo &info, int max)'.
+    Qt's 'bool QCommonListViewBase::doBatchedItemLayout(const
+    QListViewLayoutInfo &info, int max)', an abstract method: a class built
+    on QCommonListViewBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcommonlistviewbase.html#doBatchedItemLayout
@@ -1122,32 +1119,30 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     max : int
       Passed on as it is.
     """
-    #  bool QCommonListViewBase::doBatchedItemLayout(const
-    #      QListViewLayoutInfo &info, int max)
-    return self.uglySide.call(
-        'ritual_ZN19QCommonListViewBase19doBatchedItemLayoutERK19QListViewL'
-        'ayoutInfoi',
-        self._valueOf(info), max,
-    )
 
+  @abstract
   def clear(self) -> None:
     """
-    Calls Qt's 'void QCommonListViewBase::clear()'.
+    Qt's 'void QCommonListViewBase::clear()', an abstract method: a class
+    built on QCommonListViewBase writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcommonlistviewbase.html#clear
     """
-    #  void QCommonListViewBase::clear()
-    self.uglySide.call('ritual_ZN19QCommonListViewBase5clearEv')
 
   @overload(QModelIndex, QModelIndex)
+  @abstract
   def dataChanged(
       self,
       topLeft: QModelIndex,
       bottomRight: QModelIndex,
   ) -> None:
     """
-    Calls Qt's 'void QCommonListViewBase::dataChanged(const QModelIndex &a0,
-    const QModelIndex &a1)'.
+    Qt's 'void QCommonListViewBase::dataChanged(const QModelIndex &a0, const
+    QModelIndex &a1)', an abstract method: a class built on
+    QCommonListViewBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcommonlistviewbase.html#dataChanged
@@ -1163,12 +1158,6 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
-    #  void QCommonListViewBase::dataChanged(const QModelIndex &a0, const
-    #      QModelIndex &a1)
-    self.uglySide.call(
-        'ritual_ZN19QCommonListViewBase11dataChangedERK11QModelIndexS2_',
-        self._valueOf(topLeft), self._valueOf(bottomRight),
-    )
 
   @overload(int, int, bool)
   def scrollContentsBy(

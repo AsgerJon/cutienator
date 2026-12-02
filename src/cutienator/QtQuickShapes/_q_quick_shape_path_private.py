@@ -149,6 +149,11 @@ class QQuickShapePathPrivate(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapePathPrivate'
 
+  #  A C++ QQuickShapePathPrivate Python makes is of a C++ class of ours, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QQuickShapePathPrivate'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -368,10 +373,13 @@ class QQuickShapePathPrivate(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QQuickShapePathPrivate::writeToDebugStream(QDebug &debug) const
-    self.uglySide.call(
-        'ritual_ZNK22QQuickShapePathPrivate18writeToDebugStreamER6QDebug',
-        self._addressOf(debug),
-    )
+    ritual = (
+        'ritual_ZNK22QQuickShapePathPrivate18writeToDebugStreamER6QDebug')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK22QQuickShapePathPrivate18writeToDebugStreamER6QDe'
+          'bug')
+    self.uglySide.call(ritual, self._addressOf(debug))
 
   @staticmethod
   def _q_pathChanged(*__, **_) -> Never:

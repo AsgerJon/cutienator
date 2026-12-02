@@ -846,6 +846,25 @@ inline void QQmlSortFilterProxyModelPrivate::_q_sourceColumnsMoved(
         parents << destParent;
     _q_sourceLayoutChanged(parents, QAbstractItemModel::NoLayoutChangeHint);
 }
+
+//  from ../qtdeclarative/src/qmlmodels/sfpm/qqmlsortfilterproxymodel.cpp, line 946, as _ZNK31QQmlSortFilterProxyModelPrivate16sort_source_rowsER5QListIiERK11QModelIndex
+inline void QQmlSortFilterProxyModelPrivate::sort_source_rows(
+        QList<int> &source_rows, const QModelIndex &source_parent) const
+{
+    if (m_primarySortColumn >= 0) {
+        if (m_sortOrder == Qt::AscendingOrder) {
+            QQmlSortFilterProxyModelLessThan lt(m_primarySortColumn, source_parent, model, this);
+            std::stable_sort(source_rows.begin(), source_rows.end(), lt);
+        } else {
+            QQmlSortFilterProxyModelGreaterThan gt(m_primarySortColumn, source_parent, model, this);
+            std::stable_sort(source_rows.begin(), source_rows.end(), gt);
+        }
+    } else if (m_sortOrder == Qt::AscendingOrder) {
+        std::stable_sort(source_rows.begin(), source_rows.end(), std::less{});
+    } else {
+        std::stable_sort(source_rows.begin(), source_rows.end(), std::greater{});
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  A QQmlSortFilterProxyModelPrivate that Python can take functions over in. Every QQmlSortFilterProxyModelPrivate
@@ -866,22 +885,27 @@ typedef bool (*CuteQQmlSortFilterProxyModelPrivateCall11)(const void *, int, con
 typedef bool (*CuteQQmlSortFilterProxyModelPrivateCall12)(const void *, int, const QModelIndex *, int *);
 typedef bool (*CuteQQmlSortFilterProxyModelPrivateCall13)(const void *, int, const QModelIndex *, int *);
 typedef bool (*CuteQQmlSortFilterProxyModelPrivateCall14)(const void *, int, const QModelIndex *, int *);
-typedef bool (*CuteQQmlSortFilterProxyModelPrivateCall15)(const void *, const QModelIndex *, const QModelIndex *, int *);
+typedef void (*CuteQQmlSortFilterProxyModelPrivateCall15)(const void *, QList<int> *, const QModelIndex *, int *);
+typedef bool (*CuteQQmlSortFilterProxyModelPrivateCall16)(const void *, const QModelIndex *, const QModelIndex *, int *);
 #if QT_CONFIG(proxymodel)
-typedef void (*CuteQQmlSortFilterProxyModelPrivateCall16)(const void *, int *);
+typedef void (*CuteQQmlSortFilterProxyModelPrivateCall17)(const void *, int *);
 #endif  // QT_CONFIG(proxymodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQQmlSortFilterProxyModelPrivateCall17)(const void *, int *);
+typedef void (*CuteQQmlSortFilterProxyModelPrivateCall18)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
-typedef void (*CuteQQmlSortFilterProxyModelPrivateCall18)(const void *, int, const QModelIndex *, int *);
-typedef void (*CuteQQmlSortFilterProxyModelPrivateCall19)(const void *, const QModelIndex *, int, int, int, int *);
-typedef void (*CuteQQmlSortFilterProxyModelPrivateCall20)(const void *, const QModelIndex *, int, int, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQmlSortFilterProxyModelPrivateCall19)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQmlSortFilterProxyModelPrivateCall20)(const void *, int, const QModelIndex *, int *);
 typedef void (*CuteQQmlSortFilterProxyModelPrivateCall21)(const void *, const QModelIndex *, int, int, int, int *);
-typedef void (*CuteQQmlSortFilterProxyModelPrivateCall22)(const void *, int *);
+typedef void (*CuteQQmlSortFilterProxyModelPrivateCall22)(const void *, const QModelIndex *, int, int, int, int *);
+typedef void (*CuteQQmlSortFilterProxyModelPrivateCall23)(const void *, const QModelIndex *, int, int, int, int *);
+typedef void (*CuteQQmlSortFilterProxyModelPrivateCall24)(const void *, QList<int> *, QList<int> *, int, int, const QModelIndex *, int, bool, int *);
+typedef void (*CuteQQmlSortFilterProxyModelPrivateCall25)(const void *, int *);
 class CuteQQmlSortFilterProxyModelPrivate : public QQmlSortFilterProxyModelPrivate {
 public:
   using QQmlSortFilterProxyModelPrivate::QQmlSortFilterProxyModelPrivate;
-  void *taken[23] = {};
+  void *taken[26] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN27QSortFilterProxyModelHelper15beginInsertRowsERK11QModelIndexii")) {
@@ -944,40 +968,54 @@ public:
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK27QSortFilterProxyModelHelper8lessThanERK11QModelIndexS2_")) {
+    if (!std::strcmp(key, "_ZNK27QSortFilterProxyModelHelper16sort_source_rowsER5QListIiERK11QModelIndex")) {
       taken[15] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK27QSortFilterProxyModelHelper8lessThanERK11QModelIndexS2_")) {
+      taken[16] = call;
       return true;
     }
 #if QT_CONFIG(proxymodel)
     if (!std::strcmp(key, "_ZN26QAbstractProxyModelPrivate23_q_sourceModelDestroyedEv")) {
-      taken[16] = call;
+      taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(proxymodel)
 #if QT_CONFIG(itemmodel)
     if (!std::strcmp(key, "_ZNK25QAbstractItemModelPrivate24executePendingOperationsEv")) {
-      taken[17] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN27QSortFilterProxyModelHelper14filter_changedENS_9DirectionERK11QModelIndex")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN27QSortFilterProxyModelHelper21source_items_insertedERK11QModelIndexiiNS_9DirectionE")) {
+#endif  // QT_CONFIG(itemmodel)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN27QSortFilterProxyModelHelper32source_items_about_to_be_removedERK11QModelIndexiiNS_9DirectionE")) {
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZN27QSortFilterProxyModelHelper14filter_changedENS_9DirectionERK11QModelIndex")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN27QSortFilterProxyModelHelper20source_items_removedERK11QModelIndexiiNS_9DirectionE")) {
+    if (!std::strcmp(key, "_ZN27QSortFilterProxyModelHelper21source_items_insertedERK11QModelIndexiiNS_9DirectionE")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN27QSortFilterProxyModelHelper4sortEv")) {
+    if (!std::strcmp(key, "_ZN27QSortFilterProxyModelHelper32source_items_about_to_be_removedERK11QModelIndexiiNS_9DirectionE")) {
       taken[22] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN27QSortFilterProxyModelHelper20source_items_removedERK11QModelIndexiiNS_9DirectionE")) {
+      taken[23] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN27QSortFilterProxyModelHelper21remove_proxy_intervalER5QListIiES2_iiRK11QModelIndexNS_9DirectionEb")) {
+      taken[24] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN27QSortFilterProxyModelHelper4sortEv")) {
+      taken[25] = call;
       return true;
     }
     return false;
@@ -1177,14 +1215,28 @@ public:
     return QQmlSortFilterProxyModelPrivate::filterAcceptsColumn(source_column, source_parent);
   }
 
+  //  void QQmlSortFilterProxyModelPrivate::sort_source_rows(QList<int>
+  //      &source_rows, const QModelIndex &source_parent) const
+  void sort_source_rows(
+      QList<int> &source_rows,
+      const QModelIndex &source_parent) const override {
+    if (taken[15]) {
+      int handled = 0;
+      CuteQQmlSortFilterProxyModelPrivateCall15 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall15>(taken[15]);
+      call(this, &source_rows, &source_parent, &handled);
+      if (handled) return;
+    }
+    QQmlSortFilterProxyModelPrivate::sort_source_rows(source_rows, source_parent);
+  }
+
   //  bool QQmlSortFilterProxyModelPrivate::lessThan(const QModelIndex
   //      &source_left, const QModelIndex &source_right) const
   bool lessThan(
       const QModelIndex &source_left,
       const QModelIndex &source_right) const override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQQmlSortFilterProxyModelPrivateCall15 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall15>(taken[15]);
+      CuteQQmlSortFilterProxyModelPrivateCall16 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall16>(taken[16]);
       bool given = call(this, &source_left, &source_right, &handled);
       if (handled) return given;
     }
@@ -1194,9 +1246,9 @@ public:
 #if QT_CONFIG(proxymodel)
   //  void QAbstractProxyModelPrivate::_q_sourceModelDestroyed()
   void _q_sourceModelDestroyed() override {
-    if (taken[16]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQQmlSortFilterProxyModelPrivateCall16 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall16>(taken[16]);
+      CuteQQmlSortFilterProxyModelPrivateCall17 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall17>(taken[17]);
       call(this, &handled);
       if (handled) return;
     }
@@ -1207,9 +1259,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModelPrivate::executePendingOperations() const
   void executePendingOperations() const override {
-    if (taken[17]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQQmlSortFilterProxyModelPrivateCall17 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall17>(taken[17]);
+      CuteQQmlSortFilterProxyModelPrivateCall18 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall18>(taken[18]);
       call(this, &handled);
       if (handled) return;
     }
@@ -1217,14 +1269,27 @@ public:
   }
 #endif  // QT_CONFIG(itemmodel)
 
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[19]) {
+      int handled = 0;
+      CuteQQmlSortFilterProxyModelPrivateCall19 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall19>(taken[19]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+
   //  void QSortFilterProxyModelHelper::filter_changed(Direction dir, const
   //      QModelIndex &source_parent)
   void filter_changed(
       QSortFilterProxyModelHelper::Direction dir,
       const QModelIndex &source_parent) override {
-    if (taken[18]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQQmlSortFilterProxyModelPrivateCall18 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall18>(taken[18]);
+      CuteQQmlSortFilterProxyModelPrivateCall20 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall20>(taken[20]);
       call(this, static_cast<int>(dir), &source_parent, &handled);
       if (handled) return;
     }
@@ -1239,9 +1304,9 @@ public:
       int start,
       int end,
       QSortFilterProxyModelHelper::Direction direction) override {
-    if (taken[19]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQQmlSortFilterProxyModelPrivateCall19 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall19>(taken[19]);
+      CuteQQmlSortFilterProxyModelPrivateCall21 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall21>(taken[21]);
       call(this, &source_parent, start, end, static_cast<int>(direction), &handled);
       if (handled) return;
     }
@@ -1257,9 +1322,9 @@ public:
       int start,
       int end,
       QSortFilterProxyModelHelper::Direction direction) override {
-    if (taken[20]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQQmlSortFilterProxyModelPrivateCall20 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall20>(taken[20]);
+      CuteQQmlSortFilterProxyModelPrivateCall22 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall22>(taken[22]);
       call(this, &source_parent, start, end, static_cast<int>(direction), &handled);
       if (handled) return;
     }
@@ -1274,20 +1339,41 @@ public:
       int start,
       int end,
       QSortFilterProxyModelHelper::Direction direction) override {
-    if (taken[21]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQQmlSortFilterProxyModelPrivateCall21 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall21>(taken[21]);
+      CuteQQmlSortFilterProxyModelPrivateCall23 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall23>(taken[23]);
       call(this, &source_parent, start, end, static_cast<int>(direction), &handled);
       if (handled) return;
     }
     QSortFilterProxyModelHelper::source_items_removed(source_parent, start, end, direction);
   }
 
+  //  void QSortFilterProxyModelHelper::remove_proxy_interval(QList<int>
+  //      &source_to_proxy, QList<int> &proxy_to_source, int proxy_start,
+  //      int proxy_end, const QModelIndex &proxy_parent, Direction
+  //      direction, bool emit_signal)
+  void remove_proxy_interval(
+      QList<int> &source_to_proxy,
+      QList<int> &proxy_to_source,
+      int proxy_start,
+      int proxy_end,
+      const QModelIndex &proxy_parent,
+      QSortFilterProxyModelHelper::Direction direction,
+      bool emit_signal) override {
+    if (taken[24]) {
+      int handled = 0;
+      CuteQQmlSortFilterProxyModelPrivateCall24 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall24>(taken[24]);
+      call(this, &source_to_proxy, &proxy_to_source, proxy_start, proxy_end, &proxy_parent, static_cast<int>(direction), emit_signal, &handled);
+      if (handled) return;
+    }
+    QSortFilterProxyModelHelper::remove_proxy_interval(source_to_proxy, proxy_to_source, proxy_start, proxy_end, proxy_parent, direction, emit_signal);
+  }
+
   //  void QSortFilterProxyModelHelper::sort()
   void sort() override {
-    if (taken[22]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQQmlSortFilterProxyModelPrivateCall22 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall22>(taken[22]);
+      CuteQQmlSortFilterProxyModelPrivateCall25 call = reinterpret_cast<CuteQQmlSortFilterProxyModelPrivateCall25>(taken[25]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2219,6 +2305,26 @@ void ritual_set_31QQmlSortFilterProxyModelPrivate11m_sortOrder(
     QQmlSortFilterProxyModelPrivate *self,
     Qt::SortOrder value) {
   self->m_sortOrder = value;
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  void QQmlSortFilterProxyModelPrivate::sort_source_rows(QList<int>
+//      &source_rows, const QModelIndex &source_parent) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK31QQmlSortFilterProxyModelPrivate16sort_source_rowsER5QListIiERK11QModelIndex(
+    const QQmlSortFilterProxyModelPrivate *self,
+    QList<int> *source_rows,
+    const QModelIndex *source_parent) {
+  self->QQmlSortFilterProxyModelPrivate::sort_source_rows(
+      *source_rows,
+      *source_parent);
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

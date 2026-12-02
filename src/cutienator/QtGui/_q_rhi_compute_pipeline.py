@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -444,11 +444,13 @@ class QRhiComputePipeline(QRhiResource):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def create(self) -> bool:
     """
-    Calls Qt's 'bool QRhiComputePipeline::create()'.
+    Qt's 'bool QRhiComputePipeline::create()', an abstract method: a class
+    built on QRhiComputePipeline writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhicomputepipeline.html#create
     """
-    #  bool QRhiComputePipeline::create()
-    return self.uglySide.call('ritual_ZN19QRhiComputePipeline6createEv')

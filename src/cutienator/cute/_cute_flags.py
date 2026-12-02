@@ -46,9 +46,10 @@ class CuteFlags(metaclass=MetaCuteFlags):
     Qt names it, as 'NoModifier', both names hold it.
   - '|', '&' and '^' take two values of one class and give a value of
     that class; '~' gives the value of every other bit. A value or a
-    member of another class gives a plain number, as C++ does: 'Qt.
-    AlignCenter | Qt.TextWordWrap' is the 'int' a parameter of 'int'
-    takes. A bare number is refused.
+    member of another class gives a join, 'CuteJoin', where C++ gives a
+    plain number: 'Qt.AlignCenter | Qt.TextWordWrap' is what a parameter
+    of Qt's 'int' takes, its number taken only on the way to C++. A bare
+    number is refused.
   - 'AlignmentFlag.AlignTop in both' says whether every bit of the
     first is set in the second. A value is truthy unless it is 'NULL'.
   - Calling the class gives a value: of a number, of a name, or 'NULL'
@@ -340,32 +341,25 @@ class CuteFlags(metaclass=MetaCuteFlags):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def _findMixed(other: Any) -> Any:
-    """Gives the number of a value of another flags class or a member
-    of an enum, which C++ joins with a value as plain numbers; or None
-    for anything else."""
-    if isinstance(other, CuteFlags) or isinstance(type(other), KeeMeta):
-      return other.value
-    return None
-
   def __or__(self, other: Any) -> Any:
+    """Two values of the class: a value of it. A value of other flags,
+    a member of an enum or a join: a join, see 'CuteJoin'."""
     if type(other) is type(self):
       return type(self)(self.value | other.value)
-    number = self._findMixed(other)
-    return NotImplemented if number is None else self.value | number
+    from ._cute_join import CuteJoin
+    return CuteJoin.join(self, other, '|')
 
   def __and__(self, other: Any) -> Any:
     if type(other) is type(self):
       return type(self)(self.value & other.value)
-    number = self._findMixed(other)
-    return NotImplemented if number is None else self.value & number
+    from ._cute_join import CuteJoin
+    return CuteJoin.join(self, other, '&')
 
   def __xor__(self, other: Any) -> Any:
     if type(other) is type(self):
       return type(self)(self.value ^ other.value)
-    number = self._findMixed(other)
-    return NotImplemented if number is None else self.value ^ number
+    from ._cute_join import CuteJoin
+    return CuteJoin.join(self, other, '^')
 
   def __invert__(self) -> Any:
     return type(self)(~self.value)

@@ -29,9 +29,15 @@ class ManagedPins:
   processor when no Vulkan device is present; those of macOS use Metal.
 
   The models: 'MODELS', base models of Qwen2.5-Coder, which fill in the
-  middle, by their name, each with its label and its pin, and
-  'CONTEXTS', the tokens of context each is run with. All are
-  Apache 2.0; 3B is left out for its license, for research only.
+  middle, for the completion, and 'CHAT_MODELS', its instruct models,
+  which answer in a conversation, for the panel AI Chat, by their name,
+  each with its label, its repository on huggingface.co, the commit
+  pinned, its file, size and SHA-256; and 'CONTEXTS', the tokens of
+  context each is run with. All are Apache 2.0; 3B is left out for its
+  license, for research only. Most are ggml-org's, llama.cpp's own;
+  ggml-org has no 7B at Q4_K_M, so the base one is QuantFactory's and
+  the instruct one Qwen's own, the SHA-256 holding each to the file
+  pinned.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +103,13 @@ class ManagedPins:
     return (url, file, size, sha256), program
 
   @classmethod
+  def findAllModels(cls) -> Dict[str, Tuple[str, str, str, str, int, str]]:
+    """Gives the models of the completion and of the chat, by name."""
+    models = dict(cls.MODELS)
+    models.update(cls.CHAT_MODELS)
+    return models
+
+  @classmethod
   def findModel(cls, name: str) -> Tuple[str, Pin]:
     """
     Gives the label and the pin of a model by its name.
@@ -107,11 +120,12 @@ class ManagedPins:
     ValueError
       There is no model of the name.
     """
-    if name not in cls.MODELS:
+    models = cls.findAllModels()
+    if name not in models:
       raise ValueError("There is no model '%s' to download; there are "
-                       "%s." % (name, ', '.join(cls.MODELS)))
-    label, repository, revision, file, size, sha256 = cls.MODELS[name]
-    url = 'https://huggingface.co/ggml-org/%s/resolve/%s/%s' % (
+                       "%s." % (name, ', '.join(models)))
+    label, repository, revision, file, size, sha256 = models[name]
+    url = 'https://huggingface.co/%s/resolve/%s/%s' % (
         repository, revision, file)
     return label, (url, file, size, sha256)
 
@@ -150,24 +164,47 @@ class ManagedPins:
   MODELS = {
       'qwen2.5-coder-0.5b': (
           'Qwen2.5-Coder 0.5B, 0.5 GB, recommended without a GPU',
-          'Qwen2.5-Coder-0.5B-Q8_0-GGUF',
+          'ggml-org/Qwen2.5-Coder-0.5B-Q8_0-GGUF',
           '5788aee90e725673490be18f553d234feaa8303d',
           'qwen2.5-coder-0.5b-q8_0.gguf', 531068128,
           'd0f8cd6c49bab52a0abdbe47948518b1f4d9b1a8a2a6825099cea31cea10ac56',
       ),
       'qwen2.5-coder-1.5b': (
           'Qwen2.5-Coder 1.5B, 1.6 GB, for a GPU of 3 GB',
-          'Qwen2.5-Coder-1.5B-Q8_0-GGUF',
+          'ggml-org/Qwen2.5-Coder-1.5B-Q8_0-GGUF',
           '8be1b8a895a84beea772817caaa71eba6b6e0d07',
           'qwen2.5-coder-1.5b-q8_0.gguf', 1646573056,
           '29871c94d15727a6e243f79a37113d4ae625a6215b5e800bf41a23af2da32832',
       ),
+      'qwen2.5-coder-7b-q4': (
+          'Qwen2.5-Coder 7B Q4_K_M, 4.7 GB, for a GPU of 6 GB',
+          'QuantFactory/Qwen2.5-Coder-7B-GGUF',
+          '16ba6b11abac189c8f28fa0ddfa5619c4243a0db',
+          'Qwen2.5-Coder-7B.Q4_K_M.gguf', 4683073824,
+          '06464f568e707c24e1decee3827a0fae01071734f054892a1f3ec071099f1794',
+      ),
       'qwen2.5-coder-7b': (
           'Qwen2.5-Coder 7B, 8.1 GB, for a GPU of 10 GB',
-          'Qwen2.5-Coder-7B-Q8_0-GGUF',
+          'ggml-org/Qwen2.5-Coder-7B-Q8_0-GGUF',
           'bca77e0a8c88fc224882bcc404170c3ef17efacc',
           'qwen2.5-coder-7b-q8_0.gguf', 8098525600,
           '0ef48dc94a3c551a6736ac2601de38413dc9aa9318534b16e8baee08290a4aaf',
+      ),
+  }  # type: Dict[str, Tuple[str, str, str, str, int, str]]
+  CHAT_MODELS = {
+      'qwen2.5-coder-1.5b-instruct': (
+          'Qwen2.5-Coder 1.5B Instruct, 1.6 GB, for a GPU of 3 GB',
+          'ggml-org/Qwen2.5-Coder-1.5B-Instruct-Q8_0-GGUF',
+          '9a02a57656dad824ae12a0a2d625d85e9646cc84',
+          'qwen2.5-coder-1.5b-instruct-q8_0.gguf', 1646573120,
+          'f68863a5458c74a0d09ba3fef7c67fffcdc8b08d0acc65b06bcf2c9b61826979',
+      ),
+      'qwen2.5-coder-7b-instruct': (
+          'Qwen2.5-Coder 7B Instruct Q4_K_M, 4.7 GB, for a GPU of 6 GB',
+          'Qwen/Qwen2.5-Coder-7B-Instruct-GGUF',
+          '13fb94bfda8c8cf22497dc57b78f391a9acb426a',
+          'qwen2.5-coder-7b-instruct-q4_k_m.gguf', 4683073536,
+          '509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c',
       ),
   }  # type: Dict[str, Tuple[str, str, str, str, int, str]]
   #  The model recommended without a GPU: on 8 processors of gcloud,
@@ -179,7 +216,10 @@ class ManagedPins:
   CONTEXTS = {
       'qwen2.5-coder-0.5b': 32768,
       'qwen2.5-coder-1.5b': 32768,
+      'qwen2.5-coder-7b-q4': 16384,
       'qwen2.5-coder-7b': 16384,
+      'qwen2.5-coder-1.5b-instruct': 32768,
+      'qwen2.5-coder-7b-instruct': 16384,
   }  # type: Dict[str, int]
 
   #  Fallback Variables

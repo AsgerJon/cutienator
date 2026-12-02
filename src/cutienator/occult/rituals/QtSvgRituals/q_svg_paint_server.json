@@ -10,6 +10,7 @@
       "address", "address", "address", "address", "address"
     ],
     "ritual_ZNK15QSvgPaintServer4typeEv": ["signed char", "address"],
-    "ritual_take_QSvgPaintServer": ["bool", "address", "chars", "address"]
+    "ritual_take_QSvgPaintServer": ["bool", "address", "chars", "address"],
+    "ritual_ZN15QSvgPaintServerC1Ev": ["address"]
   }
 }

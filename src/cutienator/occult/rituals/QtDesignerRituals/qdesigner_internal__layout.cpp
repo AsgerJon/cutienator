@@ -16,6 +16,7 @@
 //  This one is, and makes them free for the rituals to call.
 struct Ownqdesigner_internal_Layout : qdesigner_internal::Layout {
   using qdesigner_internal::Layout::finishLayout;
+  using qdesigner_internal::Layout::prepareLayout;
 };
 
 //  A qdesigner_internal::Layout that Python can take functions over in. Every qdesigner_internal::Layout
@@ -27,31 +28,32 @@ typedef void (*Cuteqdesigner_internal_LayoutCall2)(const void *, int *);
 typedef void (*Cuteqdesigner_internal_LayoutCall3)(const void *, int *);
 typedef void (*Cuteqdesigner_internal_LayoutCall4)(const void *, int *);
 typedef void (*Cuteqdesigner_internal_LayoutCall5)(const void *, bool, QLayout *, int *);
+typedef bool (*Cuteqdesigner_internal_LayoutCall6)(const void *, bool *, bool *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*Cuteqdesigner_internal_LayoutCall6)(const void *, QEvent *, int *);
+typedef bool (*Cuteqdesigner_internal_LayoutCall7)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*Cuteqdesigner_internal_LayoutCall7)(const void *, QObject *, QEvent *, int *);
+typedef bool (*Cuteqdesigner_internal_LayoutCall8)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_LayoutCall8)(const void *, QTimerEvent *, int *);
+typedef void (*Cuteqdesigner_internal_LayoutCall9)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_LayoutCall9)(const void *, QChildEvent *, int *);
+typedef void (*Cuteqdesigner_internal_LayoutCall10)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_LayoutCall10)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_LayoutCall11)(const void *, const QMetaMethod *, int *);
+typedef void (*Cuteqdesigner_internal_LayoutCall11)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*Cuteqdesigner_internal_LayoutCall12)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*Cuteqdesigner_internal_LayoutCall13)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class Cuteqdesigner_internal_Layout : public qdesigner_internal::Layout {
 public:
   using qdesigner_internal::Layout::Layout;
-  void *taken[13] = {};
+  void *taken[14] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN18qdesigner_internal6Layout4sortEv")) {
@@ -78,45 +80,49 @@ public:
       taken[5] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN18qdesigner_internal6Layout13prepareLayoutERbS1_")) {
       taken[6] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[12] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -188,12 +194,24 @@ public:
     qdesigner_internal::Layout::finishLayout(needMove, layout);
   }
 
-#if !defined(QT_NO_QOBJECT)
-  //  bool QObject::event(QEvent *event)
-  bool event(QEvent *event) override {
+  //  bool qdesigner_internal::Layout::prepareLayout(bool &needMove, bool
+  //      &needReparent)
+  bool prepareLayout(bool &needMove, bool &needReparent) override {
     if (taken[6]) {
       int handled = 0;
       Cuteqdesigner_internal_LayoutCall6 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall6>(taken[6]);
+      bool given = call(this, &needMove, &needReparent, &handled);
+      if (handled) return given;
+    }
+    return qdesigner_internal::Layout::prepareLayout(needMove, needReparent);
+  }
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::event(QEvent *event)
+  bool event(QEvent *event) override {
+    if (taken[7]) {
+      int handled = 0;
+      Cuteqdesigner_internal_LayoutCall7 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall7>(taken[7]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -204,9 +222,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      Cuteqdesigner_internal_LayoutCall7 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall7>(taken[7]);
+      Cuteqdesigner_internal_LayoutCall8 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall8>(taken[8]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -217,9 +235,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      Cuteqdesigner_internal_LayoutCall8 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall8>(taken[8]);
+      Cuteqdesigner_internal_LayoutCall9 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall9>(taken[9]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -230,9 +248,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      Cuteqdesigner_internal_LayoutCall9 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall9>(taken[9]);
+      Cuteqdesigner_internal_LayoutCall10 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall10>(taken[10]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -243,9 +261,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      Cuteqdesigner_internal_LayoutCall10 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall10>(taken[10]);
+      Cuteqdesigner_internal_LayoutCall11 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -256,9 +274,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      Cuteqdesigner_internal_LayoutCall11 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall11>(taken[11]);
+      Cuteqdesigner_internal_LayoutCall12 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall12>(taken[12]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -269,9 +287,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      Cuteqdesigner_internal_LayoutCall12 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall12>(taken[12]);
+      Cuteqdesigner_internal_LayoutCall13 call = reinterpret_cast<Cuteqdesigner_internal_LayoutCall13>(taken[13]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -650,4 +668,20 @@ extern "C" Q_DECL_EXPORT
 bool ritual_get_18qdesigner_internal6Layout9m_isBreak(
     qdesigner_internal::Layout *self) {
   return self->m_isBreak;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool qdesigner_internal::Layout::prepareLayout(bool &needMove, bool
+//      &needReparent)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN18qdesigner_internal6Layout13prepareLayoutERbS1_(
+    qdesigner_internal::Layout *self,
+    bool *needMove,
+    bool *needReparent) {
+  return static_cast<Ownqdesigner_internal_Layout *>(self)->Ownqdesigner_internal_Layout::prepareLayout(
+      *needMove,
+      *needReparent);
 }

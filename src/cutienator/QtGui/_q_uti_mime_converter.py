@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
@@ -269,10 +269,13 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     return QList[QByteArray]._cuteOwning(address)
 
   @overload(str)
+  @abstract
   def utiForMime(self, mime: str) -> str:
     """
-    Calls Qt's 'QString QUtiMimeConverter::utiForMime(const QString &mime)
-    const'.
+    Qt's 'QString QUtiMimeConverter::utiForMime(const QString &mime) const',
+    an abstract method: a class built on QUtiMimeConverter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qutimimeconverter.html#utiForMime
 
@@ -288,16 +291,15 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QUtiMimeConverter::utiForMime(const QString &mime) const
-    return self.uglySide.call(
-        'ritual_ZNK17QUtiMimeConverter10utiForMimeERK7QString', mime,
-    )
 
   @overload(str)
+  @abstract
   def mimeForUti(self, uti: str) -> str:
     """
-    Calls Qt's 'QString QUtiMimeConverter::mimeForUti(const QString &uti)
-    const'.
+    Qt's 'QString QUtiMimeConverter::mimeForUti(const QString &uti) const',
+    an abstract method: a class built on QUtiMimeConverter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qutimimeconverter.html#mimeForUti
 
@@ -313,10 +315,6 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QUtiMimeConverter::mimeForUti(const QString &uti) const
-    return self.uglySide.call(
-        'ritual_ZNK17QUtiMimeConverter10mimeForUtiERK7QString', uti,
-    )
 
   @overload(str, QList[QByteArray], str)
   def convertToMime(

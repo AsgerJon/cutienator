@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QSSGRenderExtension
+from worktoy.dispatch import overload
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..occult import Rituals
+from . import QSSGRenderExtension
 
 
 class QSSGRenderTextureProviderExtension(QSSGRenderExtension):
@@ -29,9 +29,8 @@ class QSSGRenderTextureProviderExtension(QSSGRenderExtension):
   -----------
 
   Every function of Qt's QSSGRenderTextureProviderExtension that has a ritual
-  and that Python can call so far, 2 names in all: 'mode', 'stage'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 2 names in all: 'mode', 'stage'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -40,13 +39,6 @@ class QSSGRenderTextureProviderExtension(QSSGRenderExtension):
     'QSSGRenderTextureProviderExtension::~QSSGRenderTextureProviderExtension(
     )': the destructor: Python never removes a C++
     QSSGRenderTextureProviderExtension.
-
-  What has no ritual
-  ------------------
-
-  1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -59,9 +51,6 @@ class QSSGRenderTextureProviderExtension(QSSGRenderExtension):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderTextureProviderExtension.
-  - Each name of Qt's QSSGRenderTextureProviderExtension that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,20 +139,22 @@ class QSSGRenderTextureProviderExtension(QSSGRenderExtension):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QSSGRenderTextureProviderExtension::QSSGRenderTextureProviderExtension(
-    )': the class is abstract, so C++ cannot make one, and the C++ class of
-    ours does not fill in every function it leaves open.
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendertextureproviderextension.html
     """
-    raise NotImplementedError(
-        "'QSSGRenderTextureProviderExtension.__init__' has no cute function "
-        "yet. Qt's "
-        "'QSSGRenderTextureProviderExtension::QSSGRenderTextureProviderExten"
-        "sion()': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+    #  QSSGRenderTextureProviderExtension::
+    #      QSSGRenderTextureProviderExtension()
+    self._noteCreation(
+        QSSGRenderTextureProviderExtension, lambda: Rituals.call(
+            'ritual_ZN34QSSGRenderTextureProviderExtensionC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

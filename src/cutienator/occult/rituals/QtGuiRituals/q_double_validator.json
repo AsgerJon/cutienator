@@ -65,6 +65,12 @@
     "ritual_get_16QDoubleValidator1t": ["double", "address"],
     "ritual_set_16QDoubleValidator1t": ["nothing", "address", "double"],
     "ritual_get_16QDoubleValidator3dec": ["int", "address"],
-    "ritual_set_16QDoubleValidator3dec": ["nothing", "address", "int"]
+    "ritual_set_16QDoubleValidator3dec": ["nothing", "address", "int"],
+    "ritual_own_ZNK16QDoubleValidator8validateER7QStringRi": [
+      "int", "address", "address", "address"
+    ],
+    "ritual_own_ZNK16QDoubleValidator5fixupER7QString": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -210,14 +210,18 @@ class QEditorFormBuilder(qdesigner_internal.QSimpleResource):
 
   @overload(QIODevice, WAIT['qdesigner_internal.FormBuilderClipboard'])
   @overload(NoneType, WAIT['qdesigner_internal.FormBuilderClipboard'])
+  @abstract
   def copy(
       self,
       dev: Optional[QIODevice],
       selection: qdesigner_internal.FormBuilderClipboard,
   ) -> bool:
     """
-    Calls Qt's 'bool qdesigner_internal::QEditorFormBuilder::copy(QIODevice
-    *dev, const FormBuilderClipboard &selection)'.
+    Qt's 'bool qdesigner_internal::QEditorFormBuilder::copy(QIODevice *dev,
+    const FormBuilderClipboard &selection)', an abstract method: a class
+    built on QEditorFormBuilder writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qeditorformbuilder.html#copy
@@ -233,22 +237,18 @@ class QEditorFormBuilder(qdesigner_internal.QSimpleResource):
       Passed on as a value: Qt reads the C++
       qdesigner_internal::FormBuilderClipboard, which stays Python's own.
     """
-    #  bool qdesigner_internal::QEditorFormBuilder::copy(QIODevice *dev,
-    #      const FormBuilderClipboard &selection)
-    return self.uglySide.call(
-        'ritual_ZN18qdesigner_internal18QEditorFormBuilder4copyEP9QIODevice'
-        'RKNS_20FormBuilderClipboardE',
-        self._addressOf(dev), self._valueOf(selection),
-    )
 
   @overload(WAIT['qdesigner_internal.FormBuilderClipboard'])
+  @abstract
   def copy(
       self,
       selection: qdesigner_internal.FormBuilderClipboard,
   ) -> Optional[DomUI]:
     """
-    Calls Qt's 'DomUI *qdesigner_internal::QEditorFormBuilder::copy(const
-    FormBuilderClipboard &selection)'.
+    Qt's 'DomUI *qdesigner_internal::QEditorFormBuilder::copy(const
+    FormBuilderClipboard &selection)', an abstract method: a class built on
+    QEditorFormBuilder writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qeditorformbuilder.html#copy
@@ -267,20 +267,7 @@ class QEditorFormBuilder(qdesigner_internal.QSimpleResource):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  DomUI *qdesigner_internal::QEditorFormBuilder::copy(const
-    #      FormBuilderClipboard &selection)
-    address = self.uglySide.call(
-        'ritual_ZN18qdesigner_internal18QEditorFormBuilder4copyERKNS_20Form'
-        'BuilderClipboardE',
-        self._valueOf(selection),
-    )
-    from . import DomUI
-    return DomUI._cuteAt(address)
 
-  @overload(DomUI, QWidget)
-  @overload(DomUI, NoneType)
-  @overload(NoneType, QWidget)
-  @overload(NoneType, NoneType)
   @overload(DomUI, QWidget, QObject)
   @overload(DomUI, QWidget, NoneType)
   @overload(DomUI, NoneType, QObject)
@@ -289,16 +276,19 @@ class QEditorFormBuilder(qdesigner_internal.QSimpleResource):
   @overload(NoneType, QWidget, NoneType)
   @overload(NoneType, NoneType, QObject)
   @overload(NoneType, NoneType, NoneType)
+  @abstract
   def paste(
       self,
       ui: Optional[DomUI],
       widgetParent: Optional[QWidget],
-      actionParent: Optional[QObject] = None,
+      actionParent: Optional[QObject],
   ) -> qdesigner_internal.FormBuilderClipboard:
     """
-    Calls Qt's 'FormBuilderClipboard
+    Qt's 'FormBuilderClipboard
     qdesigner_internal::QEditorFormBuilder::paste(DomUI *ui, QWidget
-    *widgetParent, QObject *actionParent)'.
+    *widgetParent, QObject *actionParent)', an abstract method: a class built
+    on QEditorFormBuilder writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qeditorformbuilder.html#paste
@@ -316,7 +306,7 @@ class QEditorFormBuilder(qdesigner_internal.QSimpleResource):
 
     actionParent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     Returns
     -------
@@ -325,33 +315,24 @@ class QEditorFormBuilder(qdesigner_internal.QSimpleResource):
       A new cute qdesigner_internal::FormBuilderClipboard around the copy Qt
       gave back. Python owns it.
     """
-    #  FormBuilderClipboard
-    #      qdesigner_internal::QEditorFormBuilder::paste(DomUI *ui, QWidget
-    #      *widgetParent, QObject *actionParent)
-    address = self.uglySide.call(
-        'ritual_ZN18qdesigner_internal18QEditorFormBuilder5pasteEP5DomUIP7Q'
-        'WidgetP7QObject',
-        self._addressOf(ui), self._addressOf(widgetParent),
-        self._addressOf(actionParent, 'QObject'),
-    )
-    return qdesigner_internal.FormBuilderClipboard._cuteOwning(address)
 
-  @overload(QIODevice, QWidget)
-  @overload(QIODevice, NoneType)
   @overload(QIODevice, QWidget, QObject)
   @overload(QIODevice, QWidget, NoneType)
   @overload(QIODevice, NoneType, QObject)
   @overload(QIODevice, NoneType, NoneType)
+  @abstract
   def paste(
       self,
       dev: Optional[QIODevice],
       widgetParent: Optional[QWidget],
-      actionParent: Optional[QObject] = None,
+      actionParent: Optional[QObject],
   ) -> qdesigner_internal.FormBuilderClipboard:
     """
-    Calls Qt's 'FormBuilderClipboard
+    Qt's 'FormBuilderClipboard
     qdesigner_internal::QEditorFormBuilder::paste(QIODevice *dev, QWidget
-    *widgetParent, QObject *actionParent)'.
+    *widgetParent, QObject *actionParent)', an abstract method: a class built
+    on QEditorFormBuilder writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-qeditorformbuilder.html#paste
@@ -369,7 +350,7 @@ class QEditorFormBuilder(qdesigner_internal.QSimpleResource):
 
     actionParent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     Returns
     -------
@@ -378,13 +359,3 @@ class QEditorFormBuilder(qdesigner_internal.QSimpleResource):
       A new cute qdesigner_internal::FormBuilderClipboard around the copy Qt
       gave back. Python owns it.
     """
-    #  FormBuilderClipboard
-    #      qdesigner_internal::QEditorFormBuilder::paste(QIODevice *dev,
-    #      QWidget *widgetParent, QObject *actionParent)
-    address = self.uglySide.call(
-        'ritual_ZN18qdesigner_internal18QEditorFormBuilder5pasteEP9QIODevic'
-        'eP7QWidgetP7QObject',
-        self._addressOf(dev), self._addressOf(widgetParent),
-        self._addressOf(actionParent, 'QObject'),
-    )
-    return qdesigner_internal.FormBuilderClipboard._cuteOwning(address)

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -383,9 +383,13 @@ class QPlatformMenuItem(QObject):
     self.uglySide.call(ritual, tag)
 
   @overload(str)
+  @abstract
   def setText(self, text: str) -> None:
     """
-    Calls Qt's 'void QPlatformMenuItem::setText(const QString &text)'.
+    Qt's 'void QPlatformMenuItem::setText(const QString &text)', an abstract
+    method: a class built on QPlatformMenuItem writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenuitem.html#setText
 
@@ -395,15 +399,15 @@ class QPlatformMenuItem(QObject):
     text : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QPlatformMenuItem::setText(const QString &text)
-    self.uglySide.call(
-        'ritual_ZN17QPlatformMenuItem7setTextERK7QString', text,
-    )
 
   @overload(QIcon)
+  @abstract
   def setIcon(self, icon: QIcon) -> None:
     """
-    Calls Qt's 'void QPlatformMenuItem::setIcon(const QIcon &icon)'.
+    Qt's 'void QPlatformMenuItem::setIcon(const QIcon &icon)', an abstract
+    method: a class built on QPlatformMenuItem writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenuitem.html#setIcon
 
@@ -413,16 +417,16 @@ class QPlatformMenuItem(QObject):
     icon : QIcon
       Passed on as a value: Qt reads the C++ QIcon, which stays Python's own.
     """
-    #  void QPlatformMenuItem::setIcon(const QIcon &icon)
-    self.uglySide.call(
-        'ritual_ZN17QPlatformMenuItem7setIconERK5QIcon', self._valueOf(icon),
-    )
 
   @overload(QPlatformMenu)
   @overload(NoneType)
+  @abstract
   def setMenu(self, menu: Optional[QPlatformMenu]) -> None:
     """
-    Calls Qt's 'void QPlatformMenuItem::setMenu(QPlatformMenu *menu)'.
+    Qt's 'void QPlatformMenuItem::setMenu(QPlatformMenu *menu)', an abstract
+    method: a class built on QPlatformMenuItem writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenuitem.html#setMenu
 
@@ -433,16 +437,15 @@ class QPlatformMenuItem(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformMenuItem::setMenu(QPlatformMenu *menu)
-    self.uglySide.call(
-        'ritual_ZN17QPlatformMenuItem7setMenuEP13QPlatformMenu',
-        self._addressOf(menu),
-    )
 
   @overload(bool)
+  @abstract
   def setVisible(self, isVisible: bool) -> None:
     """
-    Calls Qt's 'void QPlatformMenuItem::setVisible(bool isVisible)'.
+    Qt's 'void QPlatformMenuItem::setVisible(bool isVisible)', an abstract
+    method: a class built on QPlatformMenuItem writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenuitem.html#setVisible
 
@@ -452,15 +455,15 @@ class QPlatformMenuItem(QObject):
     isVisible : bool
       Passed on as it is.
     """
-    #  void QPlatformMenuItem::setVisible(bool isVisible)
-    self.uglySide.call(
-        'ritual_ZN17QPlatformMenuItem10setVisibleEb', isVisible,
-    )
 
   @overload(bool)
+  @abstract
   def setIsSeparator(self, isSeparator: bool) -> None:
     """
-    Calls Qt's 'void QPlatformMenuItem::setIsSeparator(bool isSeparator)'.
+    Qt's 'void QPlatformMenuItem::setIsSeparator(bool isSeparator)', an
+    abstract method: a class built on QPlatformMenuItem writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmenuitem.html#setIsSeparator
@@ -471,15 +474,15 @@ class QPlatformMenuItem(QObject):
     isSeparator : bool
       Passed on as it is.
     """
-    #  void QPlatformMenuItem::setIsSeparator(bool isSeparator)
-    self.uglySide.call(
-        'ritual_ZN17QPlatformMenuItem14setIsSeparatorEb', isSeparator,
-    )
 
   @overload(QFont)
+  @abstract
   def setFont(self, font: QFont) -> None:
     """
-    Calls Qt's 'void QPlatformMenuItem::setFont(const QFont &font)'.
+    Qt's 'void QPlatformMenuItem::setFont(const QFont &font)', an abstract
+    method: a class built on QPlatformMenuItem writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenuitem.html#setFont
 
@@ -489,15 +492,15 @@ class QPlatformMenuItem(QObject):
     font : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
-    #  void QPlatformMenuItem::setFont(const QFont &font)
-    self.uglySide.call(
-        'ritual_ZN17QPlatformMenuItem7setFontERK5QFont', self._valueOf(font),
-    )
 
   @overload(MenuRole)
+  @abstract
   def setRole(self, role: MenuRole) -> None:
     """
-    Calls Qt's 'void QPlatformMenuItem::setRole(MenuRole role)'.
+    Qt's 'void QPlatformMenuItem::setRole(MenuRole role)', an abstract
+    method: a class built on QPlatformMenuItem writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenuitem.html#setRole
 
@@ -507,15 +510,15 @@ class QPlatformMenuItem(QObject):
     role : MenuRole
       Passed on as its number.
     """
-    #  void QPlatformMenuItem::setRole(MenuRole role)
-    self.uglySide.call(
-        'ritual_ZN17QPlatformMenuItem7setRoleENS_8MenuRoleE', role.value,
-    )
 
   @overload(bool)
+  @abstract
   def setCheckable(self, checkable: bool) -> None:
     """
-    Calls Qt's 'void QPlatformMenuItem::setCheckable(bool checkable)'.
+    Qt's 'void QPlatformMenuItem::setCheckable(bool checkable)', an abstract
+    method: a class built on QPlatformMenuItem writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmenuitem.html#setCheckable
@@ -526,15 +529,15 @@ class QPlatformMenuItem(QObject):
     checkable : bool
       Passed on as it is.
     """
-    #  void QPlatformMenuItem::setCheckable(bool checkable)
-    self.uglySide.call(
-        'ritual_ZN17QPlatformMenuItem12setCheckableEb', checkable,
-    )
 
   @overload(bool)
+  @abstract
   def setChecked(self, isChecked: bool) -> None:
     """
-    Calls Qt's 'void QPlatformMenuItem::setChecked(bool isChecked)'.
+    Qt's 'void QPlatformMenuItem::setChecked(bool isChecked)', an abstract
+    method: a class built on QPlatformMenuItem writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenuitem.html#setChecked
 
@@ -544,16 +547,15 @@ class QPlatformMenuItem(QObject):
     isChecked : bool
       Passed on as it is.
     """
-    #  void QPlatformMenuItem::setChecked(bool isChecked)
-    self.uglySide.call(
-        'ritual_ZN17QPlatformMenuItem10setCheckedEb', isChecked,
-    )
 
   @overload(QKeySequence)
+  @abstract
   def setShortcut(self, shortcut: QKeySequence) -> None:
     """
-    Calls Qt's 'void QPlatformMenuItem::setShortcut(const QKeySequence
-    &shortcut)'.
+    Qt's 'void QPlatformMenuItem::setShortcut(const QKeySequence &shortcut)',
+    an abstract method: a class built on QPlatformMenuItem writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenuitem.html#setShortcut
 
@@ -564,16 +566,15 @@ class QPlatformMenuItem(QObject):
       Passed on as a value: Qt reads the C++ QKeySequence, which stays
       Python's own.
     """
-    #  void QPlatformMenuItem::setShortcut(const QKeySequence &shortcut)
-    self.uglySide.call(
-        'ritual_ZN17QPlatformMenuItem11setShortcutERK12QKeySequence',
-        self._valueOf(shortcut),
-    )
 
   @overload(bool)
+  @abstract
   def setEnabled(self, enabled: bool) -> None:
     """
-    Calls Qt's 'void QPlatformMenuItem::setEnabled(bool enabled)'.
+    Qt's 'void QPlatformMenuItem::setEnabled(bool enabled)', an abstract
+    method: a class built on QPlatformMenuItem writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenuitem.html#setEnabled
 
@@ -583,13 +584,15 @@ class QPlatformMenuItem(QObject):
     enabled : bool
       Passed on as it is.
     """
-    #  void QPlatformMenuItem::setEnabled(bool enabled)
-    self.uglySide.call('ritual_ZN17QPlatformMenuItem10setEnabledEb', enabled)
 
   @overload(int)
+  @abstract
   def setIconSize(self, size: int) -> None:
     """
-    Calls Qt's 'void QPlatformMenuItem::setIconSize(int size)'.
+    Qt's 'void QPlatformMenuItem::setIconSize(int size)', an abstract method:
+    a class built on QPlatformMenuItem writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformmenuitem.html#setIconSize
 
@@ -599,8 +602,6 @@ class QPlatformMenuItem(QObject):
     size : int
       Passed on as it is.
     """
-    #  void QPlatformMenuItem::setIconSize(int size)
-    self.uglySide.call('ritual_ZN17QPlatformMenuItem11setIconSizeEi', size)
 
   @overload(int)
   def setNativeContents(self, item: int) -> None:

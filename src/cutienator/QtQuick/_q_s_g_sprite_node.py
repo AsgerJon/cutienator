@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -177,9 +177,13 @@ class QSGSpriteNode(QSGVisitableNode):
 
   @overload(QSGTexture)
   @overload(NoneType)
+  @abstract
   def setTexture(self, texture: Optional[QSGTexture]) -> None:
     """
-    Calls Qt's 'void QSGSpriteNode::setTexture(QSGTexture *texture)'.
+    Qt's 'void QSGSpriteNode::setTexture(QSGTexture *texture)', an abstract
+    method: a class built on QSGSpriteNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgspritenode.html#setTexture
 
@@ -190,16 +194,15 @@ class QSGSpriteNode(QSGVisitableNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGSpriteNode::setTexture(QSGTexture *texture)
-    self.uglySide.call(
-        'ritual_ZN13QSGSpriteNode10setTextureEP10QSGTexture',
-        self._addressOf(texture),
-    )
 
   @overload(float)
+  @abstract
   def setTime(self, time: float) -> None:
     """
-    Calls Qt's 'void QSGSpriteNode::setTime(float time)'.
+    Qt's 'void QSGSpriteNode::setTime(float time)', an abstract method: a
+    class built on QSGSpriteNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgspritenode.html#setTime
 
@@ -209,13 +212,15 @@ class QSGSpriteNode(QSGVisitableNode):
     time : float
       Passed on as it is.
     """
-    #  void QSGSpriteNode::setTime(float time)
-    self.uglySide.call('ritual_ZN13QSGSpriteNode7setTimeEf', time)
 
   @overload(QPoint)
+  @abstract
   def setSourceA(self, source: QPoint) -> None:
     """
-    Calls Qt's 'void QSGSpriteNode::setSourceA(const QPoint &source)'.
+    Qt's 'void QSGSpriteNode::setSourceA(const QPoint &source)', an abstract
+    method: a class built on QSGSpriteNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgspritenode.html#setSourceA
 
@@ -226,16 +231,15 @@ class QSGSpriteNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
-    #  void QSGSpriteNode::setSourceA(const QPoint &source)
-    self.uglySide.call(
-        'ritual_ZN13QSGSpriteNode10setSourceAERK6QPoint',
-        self._valueOf(source),
-    )
 
   @overload(QPoint)
+  @abstract
   def setSourceB(self, source: QPoint) -> None:
     """
-    Calls Qt's 'void QSGSpriteNode::setSourceB(const QPoint &source)'.
+    Qt's 'void QSGSpriteNode::setSourceB(const QPoint &source)', an abstract
+    method: a class built on QSGSpriteNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgspritenode.html#setSourceB
 
@@ -246,16 +250,15 @@ class QSGSpriteNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
-    #  void QSGSpriteNode::setSourceB(const QPoint &source)
-    self.uglySide.call(
-        'ritual_ZN13QSGSpriteNode10setSourceBERK6QPoint',
-        self._valueOf(source),
-    )
 
   @overload(QSize)
+  @abstract
   def setSpriteSize(self, size: QSize) -> None:
     """
-    Calls Qt's 'void QSGSpriteNode::setSpriteSize(const QSize &size)'.
+    Qt's 'void QSGSpriteNode::setSpriteSize(const QSize &size)', an abstract
+    method: a class built on QSGSpriteNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgspritenode.html#setSpriteSize
 
@@ -265,16 +268,15 @@ class QSGSpriteNode(QSGVisitableNode):
     size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
-    #  void QSGSpriteNode::setSpriteSize(const QSize &size)
-    self.uglySide.call(
-        'ritual_ZN13QSGSpriteNode13setSpriteSizeERK5QSize',
-        self._valueOf(size),
-    )
 
   @overload(QSize)
+  @abstract
   def setSheetSize(self, size: QSize) -> None:
     """
-    Calls Qt's 'void QSGSpriteNode::setSheetSize(const QSize &size)'.
+    Qt's 'void QSGSpriteNode::setSheetSize(const QSize &size)', an abstract
+    method: a class built on QSGSpriteNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgspritenode.html#setSheetSize
 
@@ -284,16 +286,15 @@ class QSGSpriteNode(QSGVisitableNode):
     size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
-    #  void QSGSpriteNode::setSheetSize(const QSize &size)
-    self.uglySide.call(
-        'ritual_ZN13QSGSpriteNode12setSheetSizeERK5QSize',
-        self._valueOf(size),
-    )
 
   @overload(QSizeF)
+  @abstract
   def setSize(self, size: QSizeF) -> None:
     """
-    Calls Qt's 'void QSGSpriteNode::setSize(const QSizeF &size)'.
+    Qt's 'void QSGSpriteNode::setSize(const QSizeF &size)', an abstract
+    method: a class built on QSGSpriteNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgspritenode.html#setSize
 
@@ -304,16 +305,15 @@ class QSGSpriteNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QSizeF, which stays Python's
       own.
     """
-    #  void QSGSpriteNode::setSize(const QSizeF &size)
-    self.uglySide.call(
-        'ritual_ZN13QSGSpriteNode7setSizeERK6QSizeF', self._valueOf(size),
-    )
 
   @overload(QSGTexture.Filtering)
+  @abstract
   def setFiltering(self, filtering: QSGTexture.Filtering) -> None:
     """
-    Calls Qt's 'void QSGSpriteNode::setFiltering(QSGTexture::Filtering
-    filtering)'.
+    Qt's 'void QSGSpriteNode::setFiltering(QSGTexture::Filtering filtering)',
+    an abstract method: a class built on QSGSpriteNode writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgspritenode.html#setFiltering
 
@@ -323,11 +323,6 @@ class QSGSpriteNode(QSGVisitableNode):
     filtering : QSGTexture.Filtering
       Passed on as its number.
     """
-    #  void QSGSpriteNode::setFiltering(QSGTexture::Filtering filtering)
-    self.uglySide.call(
-        'ritual_ZN13QSGSpriteNode12setFilteringEN10QSGTexture9FilteringE',
-        filtering.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -374,14 +369,15 @@ class QSGSpriteNode(QSGVisitableNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def update(self) -> None:
     """
-    Calls Qt's 'void QSGSpriteNode::update()'.
+    Qt's 'void QSGSpriteNode::update()', an abstract method: a class built on
+    QSGSpriteNode writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgspritenode.html#update
     """
-    #  void QSGSpriteNode::update()
-    self.uglySide.call('ritual_ZN13QSGSpriteNode6updateEv')
 
   @overload(QSGNodeVisitorEx)
   @overload(NoneType)

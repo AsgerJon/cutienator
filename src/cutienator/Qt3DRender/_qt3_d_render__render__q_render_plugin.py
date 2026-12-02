@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -187,15 +187,18 @@ class QRenderPlugin(CuteMixin, metaclass=MetaCute):
   @overload(WAIT['Qt3DRender.QRenderAspect'], NoneType)
   @overload(NoneType, WAIT['Qt3DRender.Render.AbstractRenderer'])
   @overload(NoneType, NoneType)
+  @abstract
   def registerBackendTypes(
       self,
       aspect: Optional[Qt3DRender.QRenderAspect],
       renderer: Optional[Qt3DRender.Render.AbstractRenderer],
   ) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     Qt3DRender::Render::QRenderPlugin::registerBackendTypes(QRenderAspect
-    *aspect, AbstractRenderer *renderer)'.
+    *aspect, AbstractRenderer *renderer)', an abstract method: a class built
+    on QRenderPlugin writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-qrenderplugin.html
@@ -211,24 +214,20 @@ class QRenderPlugin(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool Qt3DRender::Render::QRenderPlugin::registerBackendTypes(
-    #      QRenderAspect *aspect, AbstractRenderer *renderer)
-    return self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render13QRenderPlugin20registerBackendTypesE'
-        'PNS_13QRenderAspectEPNS0_16AbstractRendererE',
-        self._addressOf(aspect), self._addressOf(renderer),
-    )
 
   @overload(WAIT['Qt3DRender.QRenderAspect'])
   @overload(NoneType)
+  @abstract
   def unregisterBackendTypes(
       self,
       aspect: Optional[Qt3DRender.QRenderAspect],
   ) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     Qt3DRender::Render::QRenderPlugin::unregisterBackendTypes(QRenderAspect
-    *aspect)'.
+    *aspect)', an abstract method: a class built on QRenderPlugin writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-qrenderplugin.html
@@ -240,13 +239,6 @@ class QRenderPlugin(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  bool Qt3DRender::Render::QRenderPlugin::unregisterBackendTypes(
-    #      QRenderAspect *aspect)
-    return self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render13QRenderPlugin22unregisterBackendType'
-        'sEPNS_13QRenderAspectE',
-        self._addressOf(aspect),
-    )
 
   @overload(WAIT['Qt3DRender.QRenderAspect'], QMetaObject)
   @overload(NoneType, QMetaObject)

@@ -10,6 +10,12 @@
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
+//  Only a class built on QOAuth2AuthorizationCodeFlow may call these functions of it.
+//  This one is, and makes them free for the rituals to call.
+struct OwnQOAuth2AuthorizationCodeFlow : QOAuth2AuthorizationCodeFlow {
+  using QOAuth2AuthorizationCodeFlow::resourceOwnerAuthorization;
+};
+
 //  A QOAuth2AuthorizationCodeFlow that Python can take functions over in. Every QOAuth2AuthorizationCodeFlow
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
@@ -17,45 +23,48 @@
 typedef void (*CuteQOAuth2AuthorizationCodeFlowCall0)(const void *, int *);
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-typedef void * (*CuteQOAuth2AuthorizationCodeFlowCall1)(const void *, const QUrl *, const QByteArray *, int *);
+typedef void (*CuteQOAuth2AuthorizationCodeFlowCall1)(const void *, const QUrl *, const QMultiMap<QString, QVariant> *, int *);
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-typedef void * (*CuteQOAuth2AuthorizationCodeFlowCall2)(const void *, const QUrl *, QHttpMultiPart *, int *);
+typedef void * (*CuteQOAuth2AuthorizationCodeFlowCall2)(const void *, const QUrl *, const QByteArray *, int *);
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-typedef void * (*CuteQOAuth2AuthorizationCodeFlowCall3)(const void *, const QUrl *, const QByteArray *, int *);
+typedef void * (*CuteQOAuth2AuthorizationCodeFlowCall3)(const void *, const QUrl *, QHttpMultiPart *, int *);
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-typedef void * (*CuteQOAuth2AuthorizationCodeFlowCall4)(const void *, const QUrl *, QHttpMultiPart *, int *);
+typedef void * (*CuteQOAuth2AuthorizationCodeFlowCall4)(const void *, const QUrl *, const QByteArray *, int *);
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-typedef void (*CuteQOAuth2AuthorizationCodeFlowCall5)(const void *, QNetworkRequest *, const QByteArray *, const QByteArray *, int *);
+typedef void * (*CuteQOAuth2AuthorizationCodeFlowCall5)(const void *, const QUrl *, QHttpMultiPart *, int *);
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+typedef void (*CuteQOAuth2AuthorizationCodeFlowCall6)(const void *, QNetworkRequest *, const QByteArray *, const QByteArray *, int *);
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQOAuth2AuthorizationCodeFlowCall6)(const void *, QEvent *, int *);
+typedef bool (*CuteQOAuth2AuthorizationCodeFlowCall7)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQOAuth2AuthorizationCodeFlowCall7)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQOAuth2AuthorizationCodeFlowCall8)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2AuthorizationCodeFlowCall8)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQOAuth2AuthorizationCodeFlowCall9)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2AuthorizationCodeFlowCall9)(const void *, QChildEvent *, int *);
+typedef void (*CuteQOAuth2AuthorizationCodeFlowCall10)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2AuthorizationCodeFlowCall10)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2AuthorizationCodeFlowCall11)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQOAuth2AuthorizationCodeFlowCall11)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQOAuth2AuthorizationCodeFlowCall12)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQOAuth2AuthorizationCodeFlowCall13)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQOAuth2AuthorizationCodeFlow : public QOAuth2AuthorizationCodeFlow {
 public:
   using QOAuth2AuthorizationCodeFlow::QOAuth2AuthorizationCodeFlow;
-  void *taken[13] = {};
+  void *taken[14] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_HTTP)
@@ -65,74 +74,80 @@ public:
     }
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-    if (!std::strcmp(key, "_ZN15QAbstractOAuth24postERK4QUrlRK10QByteArray")) {
+    if (!std::strcmp(key, "_ZN14QAbstractOAuth26resourceOwnerAuthorizationERK4QUrlRK9QMultiMapI7QString8QVariantE")) {
       taken[1] = call;
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-    if (!std::strcmp(key, "_ZN15QAbstractOAuth24postERK4QUrlP14QHttpMultiPart")) {
+    if (!std::strcmp(key, "_ZN15QAbstractOAuth24postERK4QUrlRK10QByteArray")) {
       taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-    if (!std::strcmp(key, "_ZN15QAbstractOAuth23putERK4QUrlRK10QByteArray")) {
+    if (!std::strcmp(key, "_ZN15QAbstractOAuth24postERK4QUrlP14QHttpMultiPart")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-    if (!std::strcmp(key, "_ZN15QAbstractOAuth23putERK4QUrlP14QHttpMultiPart")) {
+    if (!std::strcmp(key, "_ZN15QAbstractOAuth23putERK4QUrlRK10QByteArray")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-    if (!std::strcmp(key, "_ZN14QAbstractOAuth14prepareRequestEP15QNetworkRequestRK10QByteArrayS4_")) {
+    if (!std::strcmp(key, "_ZN15QAbstractOAuth23putERK4QUrlP14QHttpMultiPart")) {
       taken[5] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+    if (!std::strcmp(key, "_ZN14QAbstractOAuth14prepareRequestEP15QNetworkRequestRK10QByteArrayS4_")) {
+      taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[6] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[12] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -153,12 +168,28 @@ public:
 #endif  // !defined(QT_NO_HTTP)
 
 #if !defined(QT_NO_HTTP)
-  //  QNetworkReply *QAbstractOAuth2::post(const QUrl &url, const
-  //      QByteArray &data)
-  QNetworkReply *post(const QUrl &url, const QByteArray &data) override {
+  //  void QOAuth2AuthorizationCodeFlow::resourceOwnerAuthorization(const
+  //      QUrl &url, const QMultiMap<QString, QVariant> &parameters)
+  void resourceOwnerAuthorization(
+      const QUrl &url,
+      const QMultiMap<QString, QVariant> &parameters) override {
     if (taken[1]) {
       int handled = 0;
       CuteQOAuth2AuthorizationCodeFlowCall1 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall1>(taken[1]);
+      call(this, &url, &parameters, &handled);
+      if (handled) return;
+    }
+    QOAuth2AuthorizationCodeFlow::resourceOwnerAuthorization(url, parameters);
+  }
+#endif  // !defined(QT_NO_HTTP)
+
+#if !defined(QT_NO_HTTP)
+  //  QNetworkReply *QAbstractOAuth2::post(const QUrl &url, const
+  //      QByteArray &data)
+  QNetworkReply *post(const QUrl &url, const QByteArray &data) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQOAuth2AuthorizationCodeFlowCall2 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall2>(taken[2]);
       void * given = call(this, &url, &data, &handled);
       if (handled) return static_cast<QNetworkReply *>(given);
     }
@@ -170,9 +201,9 @@ public:
   //  QNetworkReply *QAbstractOAuth2::post(const QUrl &url, QHttpMultiPart
   //      *multiPart)
   QNetworkReply *post(const QUrl &url, QHttpMultiPart *multiPart) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQOAuth2AuthorizationCodeFlowCall2 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall2>(taken[2]);
+      CuteQOAuth2AuthorizationCodeFlowCall3 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall3>(taken[3]);
       void * given = call(this, &url, multiPart, &handled);
       if (handled) return static_cast<QNetworkReply *>(given);
     }
@@ -184,9 +215,9 @@ public:
   //  QNetworkReply *QAbstractOAuth2::put(const QUrl &url, const QByteArray
   //      &data)
   QNetworkReply *put(const QUrl &url, const QByteArray &data) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQOAuth2AuthorizationCodeFlowCall3 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall3>(taken[3]);
+      CuteQOAuth2AuthorizationCodeFlowCall4 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall4>(taken[4]);
       void * given = call(this, &url, &data, &handled);
       if (handled) return static_cast<QNetworkReply *>(given);
     }
@@ -198,9 +229,9 @@ public:
   //  QNetworkReply *QAbstractOAuth2::put(const QUrl &url, QHttpMultiPart
   //      *multiPart)
   QNetworkReply *put(const QUrl &url, QHttpMultiPart *multiPart) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQOAuth2AuthorizationCodeFlowCall4 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall4>(taken[4]);
+      CuteQOAuth2AuthorizationCodeFlowCall5 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall5>(taken[5]);
       void * given = call(this, &url, multiPart, &handled);
       if (handled) return static_cast<QNetworkReply *>(given);
     }
@@ -215,9 +246,9 @@ public:
       QNetworkRequest *request,
       const QByteArray &verb,
       const QByteArray &body) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQOAuth2AuthorizationCodeFlowCall5 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall5>(taken[5]);
+      CuteQOAuth2AuthorizationCodeFlowCall6 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall6>(taken[6]);
       call(this, request, &verb, &body, &handled);
       if (handled) return;
     }
@@ -228,9 +259,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQOAuth2AuthorizationCodeFlowCall6 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall6>(taken[6]);
+      CuteQOAuth2AuthorizationCodeFlowCall7 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall7>(taken[7]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -241,9 +272,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQOAuth2AuthorizationCodeFlowCall7 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall7>(taken[7]);
+      CuteQOAuth2AuthorizationCodeFlowCall8 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall8>(taken[8]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -254,9 +285,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQOAuth2AuthorizationCodeFlowCall8 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall8>(taken[8]);
+      CuteQOAuth2AuthorizationCodeFlowCall9 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall9>(taken[9]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -267,9 +298,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQOAuth2AuthorizationCodeFlowCall9 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall9>(taken[9]);
+      CuteQOAuth2AuthorizationCodeFlowCall10 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall10>(taken[10]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -280,9 +311,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQOAuth2AuthorizationCodeFlowCall10 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall10>(taken[10]);
+      CuteQOAuth2AuthorizationCodeFlowCall11 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -293,9 +324,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQOAuth2AuthorizationCodeFlowCall11 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall11>(taken[11]);
+      CuteQOAuth2AuthorizationCodeFlowCall12 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall12>(taken[12]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -306,9 +337,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQOAuth2AuthorizationCodeFlowCall12 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall12>(taken[12]);
+      CuteQOAuth2AuthorizationCodeFlowCall13 call = reinterpret_cast<CuteQOAuth2AuthorizationCodeFlowCall13>(taken[13]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -554,6 +585,26 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN28QOAuth2AuthorizationCodeFlow5grantEv(
     QOAuth2AuthorizationCodeFlow *self) {
   self->QOAuth2AuthorizationCodeFlow::grant();
+}
+
+#endif  // !defined(QT_NO_HTTP)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_HTTP)
+
+//  void QOAuth2AuthorizationCodeFlow::resourceOwnerAuthorization(const QUrl
+//      &url, const QMultiMap<QString, QVariant> &parameters)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN28QOAuth2AuthorizationCodeFlow26resourceOwnerAuthorizationERK4QUrlRK9QMultiMapI7QString8QVariantE(
+    QOAuth2AuthorizationCodeFlow *self,
+    const QUrl *url,
+    const QMultiMap<QString, QVariant> *parameters) {
+  static_cast<OwnQOAuth2AuthorizationCodeFlow *>(self)->OwnQOAuth2AuthorizationCodeFlow::resourceOwnerAuthorization(
+      *url,
+      *parameters);
 }
 
 #endif  // !defined(QT_NO_HTTP)

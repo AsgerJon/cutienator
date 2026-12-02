@@ -512,6 +512,11 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractOAuth2Private'
 
+  #  A C++ QAbstractOAuth2Private Python makes is of a C++ class of ours, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QAbstractOAuth2Private'
+
   #  Fallback Variables
 
   #  Private Variables

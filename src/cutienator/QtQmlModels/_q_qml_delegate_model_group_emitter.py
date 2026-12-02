@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -237,10 +237,14 @@ class QQmlDelegateModelGroupEmitter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlChangeSet, bool)
+  @abstract
   def emitModelUpdated(self, changeSet: QQmlChangeSet, reset: bool) -> None:
     """
-    Calls Qt's 'void QQmlDelegateModelGroupEmitter::emitModelUpdated(const
-    QQmlChangeSet &changeSet, bool reset)'.
+    Qt's 'void QQmlDelegateModelGroupEmitter::emitModelUpdated(const
+    QQmlChangeSet &changeSet, bool reset)', an abstract method: a class built
+    on QQmlDelegateModelGroupEmitter writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldelegatemodelgroupemitter.html
@@ -255,14 +259,6 @@ class QQmlDelegateModelGroupEmitter(CuteMixin, metaclass=MetaCute):
     reset : bool
       Passed on as it is.
     """
-    #  void QQmlDelegateModelGroupEmitter::emitModelUpdated(const
-    #      QQmlChangeSet &changeSet, bool reset)
-    self._callAs(
-        'QQmlDelegateModelGroupEmitter',
-        'ritual_ZN29QQmlDelegateModelGroupEmitter16emitModelUpdatedERK13QQm'
-        'lChangeSetb',
-        self._valueOf(changeSet), reset,
-    )
 
   @overload(int, QQuickPackage)
   @overload(int, NoneType)

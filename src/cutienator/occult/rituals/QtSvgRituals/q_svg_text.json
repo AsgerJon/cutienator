@@ -59,6 +59,18 @@
     "ritual_get_8QSvgText6m_type": ["int", "address"],
     "ritual_set_8QSvgText6m_type": ["nothing", "address", "int"],
     "ritual_get_8QSvgText6m_mode": ["int", "address"],
-    "ritual_set_8QSvgText6m_mode": ["nothing", "address", "int"]
+    "ritual_set_8QSvgText6m_mode": ["nothing", "address", "int"],
+    "ritual_own_ZN8QSvgText11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZNK8QSvgText14shouldDrawNodeEP8QPainterR15QSvgExtraStates": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZNK8QSvgText18internalFastBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK8QSvgText14internalBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
+    ]
   }
 }

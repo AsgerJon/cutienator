@@ -234,10 +234,10 @@ class QPixmapIconEngine(QIconEngine):
       change: the change is seen in the object.
     """
     #  bool QPixmapIconEngine::write(QDataStream &out) const
-    return self.uglySide.call(
-        'ritual_ZNK17QPixmapIconEngine5writeER11QDataStream',
-        self._addressOf(out),
-    )
+    ritual = 'ritual_ZNK17QPixmapIconEngine5writeER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QPixmapIconEngine5writeER11QDataStream'
+    return self.uglySide.call(ritual, self._addressOf(out))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -722,10 +722,10 @@ class QPixmapIconEngine(QIconEngine):
       change: the change is seen in the object.
     """
     #  bool QPixmapIconEngine::read(QDataStream &in)
-    return self.uglySide.call(
-        'ritual_ZN17QPixmapIconEngine4readER11QDataStream',
-        self._addressOf(in_),
-    )
+    ritual = 'ritual_ZN17QPixmapIconEngine4readER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN17QPixmapIconEngine4readER11QDataStream'
+    return self.uglySide.call(ritual, self._addressOf(in_))
 
   @overload(QPixmapIconEngineEntry)
   @overload(NoneType)

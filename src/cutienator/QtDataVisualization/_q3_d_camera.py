@@ -573,10 +573,10 @@ class Q3DCamera(Q3DObject):
       change: the change is seen in the object.
     """
     #  void Q3DCamera::copyValuesFrom(const Q3DObject &source)
-    self.uglySide.call(
-        'ritual_ZN9Q3DCamera14copyValuesFromERK9Q3DObject',
-        self._addressOf(source),
-    )
+    ritual = 'ritual_ZN9Q3DCamera14copyValuesFromERK9Q3DObject'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN9Q3DCamera14copyValuesFromERK9Q3DObject'
+    self.uglySide.call(ritual, self._addressOf(source))
 
   @overload(float)
   def xRotationChanged(self, rotation: float) -> None:

@@ -301,9 +301,15 @@ class QQuickShapeTextureFillRhiShader(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQuickShapeTextureFillRhiShader::updateUniformData(RenderState
     #      &state, QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN31QQuickShapeTextureFillRhiShader17updateUniformDataERN17'
-        'QSGMaterialShader11RenderStateEP11QSGMaterialS4_',
+        'QSGMaterialShader11RenderStateEP11QSGMaterialS4_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN31QQuickShapeTextureFillRhiShader17updateUniformDat'
+          'aERN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_')
+    return self.uglySide.call(
+        ritual,
         self._addressOf(state), self._addressOf(newMaterial),
         self._addressOf(oldMaterial),
     )

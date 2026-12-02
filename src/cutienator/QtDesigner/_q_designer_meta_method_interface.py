@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import abstract
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
@@ -173,9 +174,13 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def access(self) -> Access:
     """
-    Calls Qt's 'Access QDesignerMetaMethodInterface::access() const'.
+    Qt's 'Access QDesignerMetaMethodInterface::access() const', an abstract
+    method: a class built on QDesignerMetaMethodInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetamethodinterface.html#access
@@ -187,14 +192,14 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Access(number)' gives.
     """
-    #  Access QDesignerMetaMethodInterface::access() const
-    return QDesignerMetaMethodInterface.Access(self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaMethodInterface6accessEv',
-    ))
 
+  @abstract
   def methodType(self) -> MethodType:
     """
-    Calls Qt's 'MethodType QDesignerMetaMethodInterface::methodType() const'.
+    Qt's 'MethodType QDesignerMetaMethodInterface::methodType() const', an
+    abstract method: a class built on QDesignerMetaMethodInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetamethodinterface.html#methodType
@@ -207,10 +212,6 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'MethodType(number)'
       gives.
     """
-    #  MethodType QDesignerMetaMethodInterface::methodType() const
-    return QDesignerMetaMethodInterface.MethodType(self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaMethodInterface10methodTypeEv',
-    ))
 
   def parameterNames(self) -> QStringList:
     """
@@ -252,9 +253,13 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
     )
     return QStringList._cuteOwning(address)
 
+  @abstract
   def signature(self) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaMethodInterface::signature() const'.
+    Qt's 'QString QDesignerMetaMethodInterface::signature() const', an
+    abstract method: a class built on QDesignerMetaMethodInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetamethodinterface.html#signature
@@ -265,15 +270,14 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaMethodInterface::signature() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaMethodInterface9signatureEv',
-    )
 
+  @abstract
   def normalizedSignature(self) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaMethodInterface::normalizedSignature()
-    const'.
+    Qt's 'QString QDesignerMetaMethodInterface::normalizedSignature() const',
+    an abstract method: a class built on QDesignerMetaMethodInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetamethodinterface.html
@@ -284,14 +288,14 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaMethodInterface::normalizedSignature() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaMethodInterface19normalizedSignatureEv',
-    )
 
+  @abstract
   def tag(self) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaMethodInterface::tag() const'.
+    Qt's 'QString QDesignerMetaMethodInterface::tag() const', an abstract
+    method: a class built on QDesignerMetaMethodInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetamethodinterface.html#tag
@@ -302,14 +306,14 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaMethodInterface::tag() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaMethodInterface3tagEv',
-    )
 
+  @abstract
   def typeName(self) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaMethodInterface::typeName() const'.
+    Qt's 'QString QDesignerMetaMethodInterface::typeName() const', an
+    abstract method: a class built on QDesignerMetaMethodInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetamethodinterface.html#typeName
@@ -320,10 +324,6 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaMethodInterface::typeName() const
-    return self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaMethodInterface8typeNameEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

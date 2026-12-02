@@ -152,10 +152,13 @@ typedef void (*CuteQCoapReplyPrivateCall0)(const void *, const QHostAddress *, c
 typedef bool (*CuteQCoapReplyPrivateCall1)(const void *, char, int *);
 typedef qint64 (*CuteQCoapReplyPrivateCall2)(const void *, char *, qint64, int *);
 typedef const QByteArray * (*CuteQCoapReplyPrivateCall3)(const void *, qint64, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQCoapReplyPrivateCall4)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQCoapReplyPrivate : public QCoapReplyPrivate {
 public:
   using QCoapReplyPrivate::QCoapReplyPrivate;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN17QCoapReplyPrivate13_q_setContentERK12QHostAddressRK12QCoapMessageN6QtCoap12ResponseCodeE")) {
@@ -174,6 +177,12 @@ public:
       taken[3] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[4] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -224,6 +233,19 @@ public:
     }
     return QIODevicePrivate::peek(maxSize);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQCoapReplyPrivateCall4 call = reinterpret_cast<CuteQCoapReplyPrivateCall4>(taken[4]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QCoapReplyPrivate::QCoapReplyPrivate(const QCoapRequest &request)

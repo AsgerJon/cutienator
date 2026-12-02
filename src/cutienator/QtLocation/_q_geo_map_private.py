@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -929,9 +929,13 @@ class QGeoMapPrivate(QObjectPrivate):
     self.uglySide.call(ritual, self._addressOf(item))
 
   @overload(QSize)
+  @abstract
   def changeViewportSize(self, size: QSize) -> None:
     """
-    Calls Qt's 'void QGeoMapPrivate::changeViewportSize(const QSize &size)'.
+    Qt's 'void QGeoMapPrivate::changeViewportSize(const QSize &size)', an
+    abstract method: a class built on QGeoMapPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeomapprivate.html#changeViewportSize
@@ -942,17 +946,15 @@ class QGeoMapPrivate(QObjectPrivate):
     size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
-    #  void QGeoMapPrivate::changeViewportSize(const QSize &size)
-    self.uglySide.call(
-        'ritual_ZN14QGeoMapPrivate18changeViewportSizeERK5QSize',
-        self._valueOf(size),
-    )
 
   @overload(QGeoCameraData)
+  @abstract
   def changeCameraData(self, oldCameraData: QGeoCameraData) -> None:
     """
-    Calls Qt's 'void QGeoMapPrivate::changeCameraData(const QGeoCameraData
-    &oldCameraData)'.
+    Qt's 'void QGeoMapPrivate::changeCameraData(const QGeoCameraData
+    &oldCameraData)', an abstract method: a class built on QGeoMapPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeomapprivate.html#changeCameraData
@@ -964,18 +966,15 @@ class QGeoMapPrivate(QObjectPrivate):
       Passed on as a value: Qt reads the C++ QGeoCameraData, which stays
       Python's own.
     """
-    #  void QGeoMapPrivate::changeCameraData(const QGeoCameraData
-    #      &oldCameraData)
-    self.uglySide.call(
-        'ritual_ZN14QGeoMapPrivate16changeCameraDataERK14QGeoCameraData',
-        self._valueOf(oldCameraData),
-    )
 
   @overload(QGeoMapType)
+  @abstract
   def changeActiveMapType(self, mapType: QGeoMapType) -> None:
     """
-    Calls Qt's 'void QGeoMapPrivate::changeActiveMapType(const QGeoMapType
-    &mapType)'.
+    Qt's 'void QGeoMapPrivate::changeActiveMapType(const QGeoMapType
+    &mapType)', an abstract method: a class built on QGeoMapPrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeomapprivate.html#changeActiveMapType
@@ -987,11 +986,6 @@ class QGeoMapPrivate(QObjectPrivate):
       Passed on as a value: Qt reads the C++ QGeoMapType, which stays
       Python's own.
     """
-    #  void QGeoMapPrivate::changeActiveMapType(const QGeoMapType &mapType)
-    self.uglySide.call(
-        'ritual_ZN14QGeoMapPrivate19changeActiveMapTypeERK11QGeoMapType',
-        self._valueOf(mapType),
-    )
 
   @staticmethod
   def geoProjection(*__, **_) -> Never:

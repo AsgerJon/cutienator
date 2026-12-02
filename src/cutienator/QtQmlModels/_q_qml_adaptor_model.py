@@ -159,6 +159,11 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQmlAdaptorModel::Accessors'
 
+    #  A C++ QQmlAdaptorModel::Accessors Python makes is of a C++ class of
+    #  ours, in which Python can take functions over. This ritual hands one
+    #  over; see 'CuteMixin._takeOver'.
+    __take_ritual__ = 'ritual_take_QQmlAdaptorModel_Accessors'
+
     #  The functions Qt calls itself that QQmlAdaptorModel::Accessors is the
     #  first to declare and that cannot be handed to Python yet, each as Qt
     #  declares it. A class of a program that writes one of them anew is
@@ -172,10 +177,6 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
         'columnCount': (
             'int QQmlAdaptorModel::Accessors::columnCount(const '
             'QQmlAdaptorModel &) const',
-        ),
-        'cleanup': (
-            'void QQmlAdaptorModel::Accessors::cleanup(QQmlAdaptorModel &) '
-            'const',
         ),
         'value': (
             'QVariant QQmlAdaptorModel::Accessors::value(const '
@@ -210,9 +211,26 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
             'bool QQmlAdaptorModel::Accessors::canFetchMore(const '
             'QQmlAdaptorModel &) const',
         ),
+    }
+
+    #  The functions Qt calls itself that QQmlAdaptorModel::Accessors is the
+    #  first to declare. A class of a program built on it can write one anew,
+    #  and Qt then calls that. For each name: the key C++ knows the function
+    #  by, what it gives, and what it takes.
+    __virtual_functions__ = {
+        'cleanup': (
+            ('_ZNK16QQmlAdaptorModel9Accessors7cleanupERS_',
+             ('nothing', 'nothing', ''),
+             (
+                 ('address', 'address', 'QtQmlModels:QQmlAdaptorModel'),
+             )),
+        ),
         'fetchMore': (
-            'void QQmlAdaptorModel::Accessors::fetchMore(QQmlAdaptorModel '
-            '&) const',
+            ('_ZNK16QQmlAdaptorModel9Accessors9fetchMoreERS_',
+             ('nothing', 'nothing', ''),
+             (
+                 ('address', 'address', 'QtQmlModels:QQmlAdaptorModel'),
+             )),
         ),
     }
 
@@ -270,10 +288,11 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       """
       #  int QQmlAdaptorModel::Accessors::rowCount(const QQmlAdaptorModel
       #      &a0) const
+      ritual = 'ritual_ZNK16QQmlAdaptorModel9Accessors8rowCountERKS_'
+      if self.uglySide.isOurs():
+        ritual = 'ritual_own_ZNK16QQmlAdaptorModel9Accessors8rowCountERKS_'
       return self._callAs(
-          'QQmlAdaptorModel::Accessors',
-          'ritual_ZNK16QQmlAdaptorModel9Accessors8rowCountERKS_',
-          self._addressOf(parent),
+          'QQmlAdaptorModel::Accessors', ritual, self._addressOf(parent),
       )
 
     @overload(QQmlAdaptorModel)
@@ -294,10 +313,12 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       """
       #  int QQmlAdaptorModel::Accessors::columnCount(const QQmlAdaptorModel
       #      &a0) const
+      ritual = 'ritual_ZNK16QQmlAdaptorModel9Accessors11columnCountERKS_'
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZNK16QQmlAdaptorModel9Accessors11columnCountERKS_')
       return self._callAs(
-          'QQmlAdaptorModel::Accessors',
-          'ritual_ZNK16QQmlAdaptorModel9Accessors11columnCountERKS_',
-          self._addressOf(parent),
+          'QQmlAdaptorModel::Accessors', ritual, self._addressOf(parent),
       )
 
     @overload(QQmlAdaptorModel, int, str)
@@ -330,10 +351,13 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       """
       #  QVariant QQmlAdaptorModel::Accessors::value(const QQmlAdaptorModel
       #      &a0, int a1, const QString &a2) const
+      ritual = 'ritual_ZNK16QQmlAdaptorModel9Accessors5valueERKS_iRK7QString'
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZNK16QQmlAdaptorModel9Accessors5valueERKS_iRK7QStri'
+            'ng')
       address = self._callAs(
-          'QQmlAdaptorModel::Accessors',
-          'ritual_ZNK16QQmlAdaptorModel9Accessors5valueERKS_iRK7QString',
-          self._addressOf(a0), a1, a2,
+          'QQmlAdaptorModel::Accessors', ritual, self._addressOf(a0), a1, a2,
       )
       from ..QtCore import QVariant
       return QVariant._cuteOwning(address)
@@ -415,10 +439,14 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       """
       #  QVariant QQmlAdaptorModel::Accessors::parentModelIndex(const
       #      QQmlAdaptorModel &a0) const
+      ritual = (
+          'ritual_ZNK16QQmlAdaptorModel9Accessors16parentModelIndexERKS_')
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZNK16QQmlAdaptorModel9Accessors16parentModelIndexER'
+            'KS_')
       address = self._callAs(
-          'QQmlAdaptorModel::Accessors',
-          'ritual_ZNK16QQmlAdaptorModel9Accessors16parentModelIndexERKS_',
-          self._addressOf(a0),
+          'QQmlAdaptorModel::Accessors', ritual, self._addressOf(a0),
       )
       from ..QtCore import QVariant
       return QVariant._cuteOwning(address)
@@ -450,10 +478,12 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       """
       #  QVariant QQmlAdaptorModel::Accessors::modelIndex(const
       #      QQmlAdaptorModel &a0, int a1) const
+      ritual = 'ritual_ZNK16QQmlAdaptorModel9Accessors10modelIndexERKS_i'
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZNK16QQmlAdaptorModel9Accessors10modelIndexERKS_i')
       address = self._callAs(
-          'QQmlAdaptorModel::Accessors',
-          'ritual_ZNK16QQmlAdaptorModel9Accessors10modelIndexERKS_i',
-          self._addressOf(a0), a1,
+          'QQmlAdaptorModel::Accessors', ritual, self._addressOf(a0), a1,
       )
       from ..QtCore import QVariant
       return QVariant._cuteOwning(address)
@@ -476,10 +506,12 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       """
       #  bool QQmlAdaptorModel::Accessors::canFetchMore(const
       #      QQmlAdaptorModel &a0) const
+      ritual = 'ritual_ZNK16QQmlAdaptorModel9Accessors12canFetchMoreERKS_'
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZNK16QQmlAdaptorModel9Accessors12canFetchMoreERKS_')
       return self._callAs(
-          'QQmlAdaptorModel::Accessors',
-          'ritual_ZNK16QQmlAdaptorModel9Accessors12canFetchMoreERKS_',
-          self._addressOf(a0),
+          'QQmlAdaptorModel::Accessors', ritual, self._addressOf(a0),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,10 +601,11 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       """
       #  void QQmlAdaptorModel::Accessors::cleanup(QQmlAdaptorModel &a0)
       #      const
+      ritual = 'ritual_ZNK16QQmlAdaptorModel9Accessors7cleanupERS_'
+      if self.uglySide.isOurs():
+        ritual = 'ritual_own_ZNK16QQmlAdaptorModel9Accessors7cleanupERS_'
       self._callAs(
-          'QQmlAdaptorModel::Accessors',
-          'ritual_ZNK16QQmlAdaptorModel9Accessors7cleanupERS_',
-          self._addressOf(a0),
+          'QQmlAdaptorModel::Accessors', ritual, self._addressOf(a0),
       )
 
     @overload(QQmlAdaptorModel, QList[QByteArray], QList[QByteArray])
@@ -635,10 +668,11 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       """
       #  void QQmlAdaptorModel::Accessors::fetchMore(QQmlAdaptorModel &a0)
       #      const
+      ritual = 'ritual_ZNK16QQmlAdaptorModel9Accessors9fetchMoreERS_'
+      if self.uglySide.isOurs():
+        ritual = 'ritual_own_ZNK16QQmlAdaptorModel9Accessors9fetchMoreERS_'
       self._callAs(
-          'QQmlAdaptorModel::Accessors',
-          'ritual_ZNK16QQmlAdaptorModel9Accessors9fetchMoreERS_',
-          self._addressOf(a0),
+          'QQmlAdaptorModel::Accessors', ritual, self._addressOf(a0),
       )
 
     @staticmethod

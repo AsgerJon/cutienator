@@ -14,6 +14,17 @@
 #include <QtCanvasPainter/qcanvasimagepattern.h>
 #include <QtCanvasPainter/private/qcanvasimagepattern_p.h>
 #include <QtCanvasPainter/private/qcanvaspainter_p.h>
+#include <QtCanvasPainter/private/qcpainterengine_p.h>
+#include <QtCanvasPainter/private/qcpainterrhirenderer_p.h>
+#include <QtCanvasPainter/qcanvascustombrush.h>
+#include <QtCanvasPainter/private/qcanvascustombrush_p.h>
+#ifndef QCPAINTER_DISABLE_TEXT_SUPPORT
+#include <QtCanvasPainter/private/qctextlayout_p.h>
+#include <QtGui/private/qdistancefield_p.h>
+#endif
+#include <QtCore/qdebug.h>
+#include <float.h>
+#include <QtGui/private/qvectorpath_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -53,26 +64,73 @@ inline bool QCanvasImagePatternPrivate::equals(const QCanvasBrushPrivate &other)
 
     return true;
 }
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvasimagepattern.cpp, line 416, as _ZNK26QCanvasImagePatternPrivate11createPaintEP14QCanvasPainter
+inline QCPaint QCanvasImagePatternPrivate::createPaint(QCanvasPainter *painter) const
+{
+    auto *d = this;
+    auto *painterPriv = QCanvasPainterPrivate::get(painter);
+    if (d->changed) {
+        auto *e = painterPriv->engine();
+        if (d->image.isNull()) {
+            qWarning() << "No image set for pattern, please use setImage()";
+        } else {
+            DECONST(d)->paint = e->createImagePattern(float(d->x), float(d->y),
+                                             float(d->width), float(d->height),
+                                             d->image.id(), float(d->angle), d->tintColor);
+        }
+        DECONST(d)->changed = false;
+    }
+    painterPriv->markTextureIdUsed(d->image.id());
+    return d->paint;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterengine.cpp, line 400, as _ZN15QCPainterEngine18createImagePatternEffffif6QColor
+inline QCPaint QCPainterEngine::createImagePattern(float x, float y, float width, float height,
+                                            int imageId, float angle, QColor tintColor)
+{
+    QCPaint p;
+    p.brushType = BrushImage;
+    p.transform = p.transform.translate(x, y);
+    if (!qFuzzyIsNull(angle))
+        p.transform = p.transform.rotateRadians(angle);
+
+    p.extent[0] = width;
+    p.extent[1] = height;
+
+    p.imageId = imageId;
+
+    p.innerColor = { tintColor.redF(), tintColor.greenF(), tintColor.blueF(), tintColor.alphaF() };
+    // Not used currently
+    //p.outerColor = WHITE_COLOR;
+
+    return p;
+}
 //  -----------------------------------------------------------------------
 
 //  A QCanvasImagePatternPrivate that Python can take functions over in. Every QCanvasImagePatternPrivate
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQCanvasImagePatternPrivateCall0)(const void *, int *);
-typedef const QCPaint * (*CuteQCanvasImagePatternPrivateCall1)(const void *, QCanvasPainter *, int *);
+typedef bool (*CuteQCanvasImagePatternPrivateCall1)(const void *, const QCanvasBrushPrivate *, int *);
+typedef const QCPaint * (*CuteQCanvasImagePatternPrivateCall2)(const void *, QCanvasPainter *, int *);
 class CuteQCanvasImagePatternPrivate : public QCanvasImagePatternPrivate {
 public:
   using QCanvasImagePatternPrivate::QCanvasImagePatternPrivate;
   CuteQCanvasImagePatternPrivate(const QCanvasImagePatternPrivate & other) : QCanvasImagePatternPrivate(other) {}
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN19QCanvasBrushPrivate5cloneEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK19QCanvasBrushPrivate11createPaintEP14QCanvasPainter")) {
+    if (!std::strcmp(key, "_ZNK19QCanvasBrushPrivate6equalsERKS_")) {
       taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK19QCanvasBrushPrivate11createPaintEP14QCanvasPainter")) {
+      taken[2] = call;
       return true;
     }
     return false;
@@ -89,12 +147,24 @@ public:
     return QCanvasImagePatternPrivate::clone();
   }
 
-  //  QCPaint QCanvasImagePatternPrivate::createPaint(QCanvasPainter
-  //      *painter) const
-  QCPaint createPaint(QCanvasPainter *painter) const override {
+  //  bool QCanvasImagePatternPrivate::equals(const QCanvasBrushPrivate
+  //      &other) const
+  bool equals(const QCanvasBrushPrivate &other) const noexcept override {
     if (taken[1]) {
       int handled = 0;
       CuteQCanvasImagePatternPrivateCall1 call = reinterpret_cast<CuteQCanvasImagePatternPrivateCall1>(taken[1]);
+      bool given = call(this, &other, &handled);
+      if (handled) return given;
+    }
+    return QCanvasImagePatternPrivate::equals(other);
+  }
+
+  //  QCPaint QCanvasImagePatternPrivate::createPaint(QCanvasPainter
+  //      *painter) const
+  QCPaint createPaint(QCanvasPainter *painter) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQCanvasImagePatternPrivateCall2 call = reinterpret_cast<CuteQCanvasImagePatternPrivateCall2>(taken[2]);
       const QCPaint * given = call(this, painter, &handled);
       if (handled && given) return *given;
     }
@@ -339,4 +409,47 @@ void ritual_set_26QCanvasImagePatternPrivate12serialNumber(
     QCanvasImagePatternPrivate *self,
     uint value) {
   self->serialNumber = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QCanvasImagePatternPrivate::QCanvasImagePatternPrivate(const
+//      QCanvasImagePatternPrivate &a0)
+extern "C" Q_DECL_EXPORT
+QCanvasImagePatternPrivate *ritual_ZN26QCanvasImagePatternPrivateC1ERKS_(
+    const QCanvasImagePatternPrivate *a0) {
+  return new CuteQCanvasImagePatternPrivate(*a0);
+}
+
+//  QCanvasImagePatternPrivate::QCanvasImagePatternPrivate()
+extern "C" Q_DECL_EXPORT
+QCanvasImagePatternPrivate *ritual_ZN26QCanvasImagePatternPrivateC1Ev() {
+  return new CuteQCanvasImagePatternPrivate();
+}
+
+//  QCanvasBrushPrivate *QCanvasImagePatternPrivate::clone()
+extern "C" Q_DECL_EXPORT
+QCanvasBrushPrivate *ritual_own_ZN26QCanvasImagePatternPrivate5cloneEv(
+    QCanvasImagePatternPrivate *self) {
+  return self->QCanvasImagePatternPrivate::clone();
+}
+
+//  bool QCanvasImagePatternPrivate::equals(const QCanvasBrushPrivate &other)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK26QCanvasImagePatternPrivate6equalsERK19QCanvasBrushPrivate(
+    const QCanvasImagePatternPrivate *self,
+    const QCanvasBrushPrivate *other) {
+  return self->QCanvasImagePatternPrivate::equals(*other);
+}
+
+//  QCPaint QCanvasImagePatternPrivate::createPaint(QCanvasPainter *painter)
+//      const
+extern "C" Q_DECL_EXPORT
+QCPaint *ritual_own_ZNK26QCanvasImagePatternPrivate11createPaintEP14QCanvasPainter(
+    const QCanvasImagePatternPrivate *self,
+    QCanvasPainter *painter) {
+  return new QCPaint(self->QCanvasImagePatternPrivate::createPaint(painter));
 }

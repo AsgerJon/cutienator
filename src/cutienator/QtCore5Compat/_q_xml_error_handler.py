@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -116,9 +116,13 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def errorString(self) -> str:
     """
-    Calls Qt's 'QString QXmlErrorHandler::errorString() const'.
+    Qt's 'QString QXmlErrorHandler::errorString() const', an abstract method:
+    a class built on QXmlErrorHandler writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlerrorhandler.html#errorString
 
@@ -128,10 +132,6 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QXmlErrorHandler::errorString() const
-    return self._callAs(
-        'QXmlErrorHandler', 'ritual_ZNK16QXmlErrorHandler11errorStringEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,10 +184,13 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QXmlParseException)
+  @abstract
   def warning(self, exception: QXmlParseException) -> bool:
     """
-    Calls Qt's 'bool QXmlErrorHandler::warning(const QXmlParseException
-    &exception)'.
+    Qt's 'bool QXmlErrorHandler::warning(const QXmlParseException
+    &exception)', an abstract method: a class built on QXmlErrorHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlerrorhandler.html#warning
 
@@ -198,18 +201,15 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QXmlParseException, which stays
       Python's own.
     """
-    #  bool QXmlErrorHandler::warning(const QXmlParseException &exception)
-    return self._callAs(
-        'QXmlErrorHandler',
-        'ritual_ZN16QXmlErrorHandler7warningERK18QXmlParseException',
-        self._valueOf(exception),
-    )
 
   @overload(QXmlParseException)
+  @abstract
   def error(self, exception: QXmlParseException) -> bool:
     """
-    Calls Qt's 'bool QXmlErrorHandler::error(const QXmlParseException
-    &exception)'.
+    Qt's 'bool QXmlErrorHandler::error(const QXmlParseException &exception)',
+    an abstract method: a class built on QXmlErrorHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlerrorhandler.html#error
 
@@ -220,18 +220,15 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QXmlParseException, which stays
       Python's own.
     """
-    #  bool QXmlErrorHandler::error(const QXmlParseException &exception)
-    return self._callAs(
-        'QXmlErrorHandler',
-        'ritual_ZN16QXmlErrorHandler5errorERK18QXmlParseException',
-        self._valueOf(exception),
-    )
 
   @overload(QXmlParseException)
+  @abstract
   def fatalError(self, exception: QXmlParseException) -> bool:
     """
-    Calls Qt's 'bool QXmlErrorHandler::fatalError(const QXmlParseException
-    &exception)'.
+    Qt's 'bool QXmlErrorHandler::fatalError(const QXmlParseException
+    &exception)', an abstract method: a class built on QXmlErrorHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlerrorhandler.html#fatalError
 
@@ -242,9 +239,3 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QXmlParseException, which stays
       Python's own.
     """
-    #  bool QXmlErrorHandler::fatalError(const QXmlParseException &exception)
-    return self._callAs(
-        'QXmlErrorHandler',
-        'ritual_ZN16QXmlErrorHandler10fatalErrorERK18QXmlParseException',
-        self._valueOf(exception),
-    )

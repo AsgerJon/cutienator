@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -204,10 +204,14 @@ class QDeclarativeRectangleMapItemPrivate(CuteMixin, metaclass=MetaCute):
     return QDeclarativeRectangleMapItem._cuteAt(address)
 
   @overload(QPointF)
+  @abstract
   def contains(self, point: QPointF) -> bool:
     """
-    Calls Qt's 'bool QDeclarativeRectangleMapItemPrivate::contains(const
-    QPointF &point) const'.
+    Qt's 'bool QDeclarativeRectangleMapItemPrivate::contains(const QPointF
+    &point) const', an abstract method: a class built on
+    QDeclarativeRectangleMapItemPrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativerectanglemapitemprivate.html#contains
@@ -219,13 +223,6 @@ class QDeclarativeRectangleMapItemPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
     """
-    #  bool QDeclarativeRectangleMapItemPrivate::contains(const QPointF
-    #      &point) const
-    return self.uglySide.call(
-        'ritual_ZNK35QDeclarativeRectangleMapItemPrivate8containsERK7QPoint'
-        'F',
-        self._valueOf(point, 'QPointF'),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,113 +287,109 @@ class QDeclarativeRectangleMapItemPrivate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def onLinePropertiesChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativeRectangleMapItemPrivate::onLinePropertiesChanged()'.
+    Qt's 'void
+    QDeclarativeRectangleMapItemPrivate::onLinePropertiesChanged()', an
+    abstract method: a class built on QDeclarativeRectangleMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativerectanglemapitemprivate.html
     """
-    #  void QDeclarativeRectangleMapItemPrivate::onLinePropertiesChanged()
-    self.uglySide.call(
-        'ritual_ZN35QDeclarativeRectangleMapItemPrivate23onLinePropertiesCh'
-        'angedEv',
-    )
 
+  @abstract
   def markSourceDirtyAndUpdate(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativeRectangleMapItemPrivate::markSourceDirtyAndUpdate()'.
+    Qt's 'void
+    QDeclarativeRectangleMapItemPrivate::markSourceDirtyAndUpdate()', an
+    abstract method: a class built on QDeclarativeRectangleMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativerectanglemapitemprivate.html
     """
-    #  void QDeclarativeRectangleMapItemPrivate::markSourceDirtyAndUpdate()
-    self.uglySide.call(
-        'ritual_ZN35QDeclarativeRectangleMapItemPrivate24markSourceDirtyAnd'
-        'UpdateEv',
-    )
 
+  @abstract
   def onMapSet(self) -> None:
     """
-    Calls Qt's 'void QDeclarativeRectangleMapItemPrivate::onMapSet()'.
+    Qt's 'void QDeclarativeRectangleMapItemPrivate::onMapSet()', an abstract
+    method: a class built on QDeclarativeRectangleMapItemPrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativerectanglemapitemprivate.html#onMapSet
     """
-    #  void QDeclarativeRectangleMapItemPrivate::onMapSet()
-    self.uglySide.call(
-        'ritual_ZN35QDeclarativeRectangleMapItemPrivate8onMapSetEv',
-    )
 
+  @abstract
   def onGeoGeometryChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativeRectangleMapItemPrivate::onGeoGeometryChanged()'.
+    Qt's 'void QDeclarativeRectangleMapItemPrivate::onGeoGeometryChanged()',
+    an abstract method: a class built on QDeclarativeRectangleMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativerectanglemapitemprivate.html
     """
-    #  void QDeclarativeRectangleMapItemPrivate::onGeoGeometryChanged()
-    self.uglySide.call(
-        'ritual_ZN35QDeclarativeRectangleMapItemPrivate20onGeoGeometryChang'
-        'edEv',
-    )
 
+  @abstract
   def onItemGeometryChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativeRectangleMapItemPrivate::onItemGeometryChanged()'.
+    Qt's 'void QDeclarativeRectangleMapItemPrivate::onItemGeometryChanged()',
+    an abstract method: a class built on QDeclarativeRectangleMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativerectanglemapitemprivate.html
     """
-    #  void QDeclarativeRectangleMapItemPrivate::onItemGeometryChanged()
-    self.uglySide.call(
-        'ritual_ZN35QDeclarativeRectangleMapItemPrivate21onItemGeometryChan'
-        'gedEv',
-    )
 
+  @abstract
   def updatePolish(self) -> None:
     """
-    Calls Qt's 'void QDeclarativeRectangleMapItemPrivate::updatePolish()'.
+    Qt's 'void QDeclarativeRectangleMapItemPrivate::updatePolish()', an
+    abstract method: a class built on QDeclarativeRectangleMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativerectanglemapitemprivate.html
     """
-    #  void QDeclarativeRectangleMapItemPrivate::updatePolish()
-    self.uglySide.call(
-        'ritual_ZN35QDeclarativeRectangleMapItemPrivate12updatePolishEv',
-    )
 
+  @abstract
   def afterViewportChanged(self) -> None:
     """
-    Calls Qt's 'void
-    QDeclarativeRectangleMapItemPrivate::afterViewportChanged()'.
+    Qt's 'void QDeclarativeRectangleMapItemPrivate::afterViewportChanged()',
+    an abstract method: a class built on QDeclarativeRectangleMapItemPrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativerectanglemapitemprivate.html
     """
-    #  void QDeclarativeRectangleMapItemPrivate::afterViewportChanged()
-    self.uglySide.call(
-        'ritual_ZN35QDeclarativeRectangleMapItemPrivate20afterViewportChang'
-        'edEv',
-    )
 
   @overload(QSGNode, QQuickItem.UpdatePaintNodeData)
   @overload(QSGNode, NoneType)
   @overload(NoneType, QQuickItem.UpdatePaintNodeData)
   @overload(NoneType, NoneType)
+  @abstract
   def updateMapItemPaintNode(
       self,
       oldNode: Optional[QSGNode],
       data: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
-    Calls Qt's 'QSGNode
+    Qt's 'QSGNode
     *QDeclarativeRectangleMapItemPrivate::updateMapItemPaintNode(QSGNode
-    *oldNode, QQuickItem::UpdatePaintNodeData *data)'.
+    *oldNode, QQuickItem::UpdatePaintNodeData *data)', an abstract method: a
+    class built on QDeclarativeRectangleMapItemPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativerectanglemapitemprivate.html
@@ -419,12 +412,3 @@ class QDeclarativeRectangleMapItemPrivate(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGNode *QDeclarativeRectangleMapItemPrivate::updateMapItemPaintNode(
-    #      QSGNode *oldNode, QQuickItem::UpdatePaintNodeData *data)
-    address = self.uglySide.call(
-        'ritual_ZN35QDeclarativeRectangleMapItemPrivate22updateMapItemPaint'
-        'NodeEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE',
-        self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
-    )
-    from ..QtQuick import QSGNode
-    return QSGNode._cuteAt(address)

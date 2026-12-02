@@ -22,6 +22,20 @@
 #include <QtQml/qqmlcomponent.h>
 #include <QtQml/private/qv4qobjectwrapper_p.h>
 #include <QtQml/private/qqmlengine_p.h>
+#include <QtQuickTemplates2/private/qquickstackview_p_p.h>
+#include <QtQuickTemplates2/private/qquickstackelement_p_p.h>
+#if QT_CONFIG(quick_viewtransitions)
+#include <QtQuickTemplates2/private/qquickstacktransition_p_p.h>
+#endif
+#include <QtCore/qscopedvaluerollback.h>
+#include <QtQml/qqmlinfo.h>
+#include <QtQml/qqmllist.h>
+#include <QtQml/private/qv4qmlcontext_p.h>
+#include <QtQml/private/qv4qobjectwrapper_p.h>
+#include <QtQml/private/qv4variantobject_p.h>
+#include <QtQml/private/qv4urlobject_p.h>
+#include <QtQuick/private/qquickanimation_p.h>
+#include <QtQuick/private/qquicktransition_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -54,22 +68,43 @@ inline void QQuickStackViewAttachedPrivate::itemParentChanged(QQuickItem *item, 
     if (oldStatus != newStatus)
         emit q->statusChanged();
 }
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackview_p.cpp, line 155, as _ZNK22QQuickStackViewPrivate11findElementEP10QQuickItem
+inline QQuickStackElement *QQuickStackViewPrivate::findElement(QQuickItem *item) const
+{
+    if (item) {
+        for (QQuickStackElement *e : std::as_const(elements)) {
+            if (e->item == item)
+                return e;
+        }
+    }
+    return nullptr;
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickStackViewAttachedPrivate that Python can take functions over in. Every QQuickStackViewAttachedPrivate
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQQuickStackViewAttachedPrivateCall0)(const void *, QQuickItem *, QQuickItem *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickStackViewAttachedPrivateCall1)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickStackViewAttachedPrivate : public QQuickStackViewAttachedPrivate {
 public:
   using QQuickStackViewAttachedPrivate::QQuickStackViewAttachedPrivate;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN30QQuickStackViewAttachedPrivate17itemParentChangedEP10QQuickItemS1_")) {
       taken[0] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[1] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -84,6 +119,19 @@ public:
     }
     QQuickStackViewAttachedPrivate::itemParentChanged(item, parent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQQuickStackViewAttachedPrivateCall1 call = reinterpret_cast<CuteQQuickStackViewAttachedPrivateCall1>(taken[1]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickStackViewAttached *QQuickStackViewAttachedPrivate::q_func()
@@ -166,4 +214,24 @@ void ritual_set_30QQuickStackViewAttachedPrivate7element(
     QQuickStackViewAttachedPrivate *self,
     QQuickStackElement *value) {
   self->element = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuickStackViewAttachedPrivate::QQuickStackViewAttachedPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickStackViewAttachedPrivate *ritual_ZN30QQuickStackViewAttachedPrivateC1Ev() {
+  return new CuteQQuickStackViewAttachedPrivate();
+}
+
+//  void QQuickStackViewAttachedPrivate::itemParentChanged(QQuickItem *item,
+//      QQuickItem *parent)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN30QQuickStackViewAttachedPrivate17itemParentChangedEP10QQuickItemS1_(
+    QQuickStackViewAttachedPrivate *self,
+    QQuickItem *item,
+    QQuickItem *parent) {
+  self->QQuickStackViewAttachedPrivate::itemParentChanged(item, parent);
 }

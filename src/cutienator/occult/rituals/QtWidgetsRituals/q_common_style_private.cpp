@@ -25,10 +25,13 @@
 #if QT_CONFIG(tabbar)
 typedef void (*CuteQCommonStylePrivateCall0)(const void *, const QStyleOptionTab *, const QWidget *, QRect *, QRect *, int *);
 #endif  // QT_CONFIG(tabbar)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQCommonStylePrivateCall1)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQCommonStylePrivate : public QCommonStylePrivate {
 public:
   using QCommonStylePrivate::QCommonStylePrivate;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(tabbar)
@@ -37,6 +40,12 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(tabbar)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[1] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -57,6 +66,19 @@ public:
     QCommonStylePrivate::tabLayout(opt, widget, textRect, pixmapRect);
   }
 #endif  // QT_CONFIG(tabbar)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQCommonStylePrivateCall1 call = reinterpret_cast<CuteQCommonStylePrivateCall1>(taken[1]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QCommonStyle *QCommonStylePrivate::q_func()

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -200,18 +200,17 @@ class QMediaFrameInputPrivate(QObjectPrivate):
     from . import QMediaCaptureSession
     return QMediaCaptureSession._cuteAt(address)
 
+  @abstract
   def checkIfCanSendMediaFrame(self) -> bool:
     """
-    Calls Qt's 'bool QMediaFrameInputPrivate::checkIfCanSendMediaFrame()
-    const'.
+    Qt's 'bool QMediaFrameInputPrivate::checkIfCanSendMediaFrame() const', an
+    abstract method: a class built on QMediaFrameInputPrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmediaframeinputprivate.html
     """
-    #  bool QMediaFrameInputPrivate::checkIfCanSendMediaFrame() const
-    return self.uglySide.call(
-        'ritual_ZNK23QMediaFrameInputPrivate24checkIfCanSendMediaFrameEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,32 +364,34 @@ class QMediaFrameInputPrivate(QObjectPrivate):
         'ritual_ZN23QMediaFrameInputPrivate24postponeCheckReadyToSendEv',
     )
 
+  @abstract
   def emitReadyToSendMediaFrame(self) -> None:
     """
-    Calls Qt's 'void QMediaFrameInputPrivate::emitReadyToSendMediaFrame()'.
+    Qt's 'void QMediaFrameInputPrivate::emitReadyToSendMediaFrame()', an
+    abstract method: a class built on QMediaFrameInputPrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmediaframeinputprivate.html
     """
-    #  void QMediaFrameInputPrivate::emitReadyToSendMediaFrame()
-    self.uglySide.call(
-        'ritual_ZN23QMediaFrameInputPrivate25emitReadyToSendMediaFrameEv',
-    )
 
   @overload(QMediaCaptureSession, QMediaCaptureSession)
   @overload(QMediaCaptureSession, NoneType)
   @overload(NoneType, QMediaCaptureSession)
   @overload(NoneType, NoneType)
+  @abstract
   def updateCaptureSessionConnections(
       self,
       prevSession: Optional[QMediaCaptureSession],
       currentSession: Optional[QMediaCaptureSession],
   ) -> None:
     """
-    Calls Qt's 'void
-    QMediaFrameInputPrivate::updateCaptureSessionConnections(
+    Qt's 'void QMediaFrameInputPrivate::updateCaptureSessionConnections(
     QMediaCaptureSession *prevSession, QMediaCaptureSession
-    *currentSession)'.
+    *currentSession)', an abstract method: a class built on
+    QMediaFrameInputPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmediaframeinputprivate.html
@@ -406,14 +407,6 @@ class QMediaFrameInputPrivate(QObjectPrivate):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QMediaFrameInputPrivate::updateCaptureSessionConnections(
-    #      QMediaCaptureSession *prevSession, QMediaCaptureSession
-    #      *currentSession)
-    self.uglySide.call(
-        'ritual_ZN23QMediaFrameInputPrivate31updateCaptureSessionConnection'
-        'sEP20QMediaCaptureSessionS1_',
-        self._addressOf(prevSession), self._addressOf(currentSession),
-    )
 
   @staticmethod
   def addUpdateSignal(*__, **_) -> Never:

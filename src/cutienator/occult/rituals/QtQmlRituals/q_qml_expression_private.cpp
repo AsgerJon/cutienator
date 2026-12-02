@@ -134,12 +134,15 @@ inline QV4::ReturnedValue QQmlExpressionPrivate::v4value(bool *isUndefined)
 //  function handed over for it, and runs Qt's own without one.
 typedef QString * (*CuteQQmlExpressionPrivateCall0)(const void *, int *);
 typedef void (*CuteQQmlExpressionPrivateCall1)(const void *, int *);
-typedef const QQmlSourceLocation * (*CuteQQmlExpressionPrivateCall2)(const void *, int *);
-typedef void (*CuteQQmlExpressionPrivateCall3)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQmlExpressionPrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+typedef const QQmlSourceLocation * (*CuteQQmlExpressionPrivateCall3)(const void *, int *);
+typedef void (*CuteQQmlExpressionPrivateCall4)(const void *, int *);
 class CuteQQmlExpressionPrivate : public QQmlExpressionPrivate {
 public:
   using QQmlExpressionPrivate::QQmlExpressionPrivate;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK24QQmlJavaScriptExpression20expressionIdentifierEv")) {
@@ -150,12 +153,18 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK24QQmlJavaScriptExpression14sourceLocationEv")) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QQmlJavaScriptExpression7refreshEv")) {
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK24QQmlJavaScriptExpression14sourceLocationEv")) {
       taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN24QQmlJavaScriptExpression7refreshEv")) {
+      taken[4] = call;
       return true;
     }
     return false;
@@ -187,11 +196,24 @@ public:
     QQmlExpressionPrivate::expressionChanged();
   }
 
-  //  QQmlSourceLocation QQmlJavaScriptExpression::sourceLocation() const
-  QQmlSourceLocation sourceLocation() const override {
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
     if (taken[2]) {
       int handled = 0;
       CuteQQmlExpressionPrivateCall2 call = reinterpret_cast<CuteQQmlExpressionPrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+
+  //  QQmlSourceLocation QQmlJavaScriptExpression::sourceLocation() const
+  QQmlSourceLocation sourceLocation() const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQQmlExpressionPrivateCall3 call = reinterpret_cast<CuteQQmlExpressionPrivateCall3>(taken[3]);
       const QQmlSourceLocation * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -200,9 +222,9 @@ public:
 
   //  void QQmlJavaScriptExpression::refresh()
   void refresh() override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQQmlExpressionPrivateCall3 call = reinterpret_cast<CuteQQmlExpressionPrivateCall3>(taken[3]);
+      CuteQQmlExpressionPrivateCall4 call = reinterpret_cast<CuteQQmlExpressionPrivateCall4>(taken[4]);
       call(this, &handled);
       if (handled) return;
     }

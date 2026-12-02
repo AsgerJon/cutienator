@@ -63,6 +63,9 @@
     "ritual_get_25QCanvasCustomBrushPrivate4time": ["float", "address"],
     "ritual_set_25QCanvasCustomBrushPrivate4time": [
       "nothing", "address", "float"
+    ],
+    "ritual_own_ZNK25QCanvasCustomBrushPrivate6equalsERK19QCanvasBrushPrivate": [
+      "bool", "address", "address"
     ]
   }
 }

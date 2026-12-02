@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
@@ -187,9 +187,13 @@ class QQuickStateActionEvent(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def type(self) -> EventType:
     """
-    Calls Qt's 'EventType QQuickStateActionEvent::type() const'.
+    Qt's 'EventType QQuickStateActionEvent::type() const', an abstract
+    method: a class built on QQuickStateActionEvent writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickstateactionevent.html#type
 
@@ -200,11 +204,6 @@ class QQuickStateActionEvent(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'EventType(number)' gives.
     """
-    #  EventType QQuickStateActionEvent::type() const
-    return QQuickStateActionEvent.EventType(self._callAs(
-        'QQuickStateActionEvent',
-        'ritual_ZNK22QQuickStateActionEvent4typeEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

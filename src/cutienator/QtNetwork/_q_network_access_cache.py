@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -400,17 +400,17 @@ class QNetworkAccessCache(QObject):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @abstract
     def dispose(self) -> None:
       """
-      Calls Qt's 'void QNetworkAccessCache::CacheableObject::dispose()'.
+      Qt's 'void QNetworkAccessCache::CacheableObject::dispose()', an
+      abstract method: a class built on QNetworkAccessCache.CacheableObject
+      writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+      object of a class that leaves it unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qnetworkaccesscache-cacheableobject.html#dispose
       """
-      #  void QNetworkAccessCache::CacheableObject::dispose()
-      self.uglySide.call(
-          'ritual_ZN19QNetworkAccessCache15CacheableObject7disposeEv',
-      )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

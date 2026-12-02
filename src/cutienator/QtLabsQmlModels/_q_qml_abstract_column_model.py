@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -1187,9 +1187,13 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZNK23QQmlAbstractColumnModel5flagsERK11QModelIndex')
     return Qt.ItemFlags(self.uglySide.call(ritual, self._valueOf(index)))
 
+  @abstract
   def firstRow(self) -> QVariant:
     """
-    Calls Qt's 'QVariant QQmlAbstractColumnModel::firstRow() const'.
+    Qt's 'QVariant QQmlAbstractColumnModel::firstRow() const', an abstract
+    method: a class built on QQmlAbstractColumnModel writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlabstractcolumnmodel.html#firstRow
@@ -1200,18 +1204,16 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QQmlAbstractColumnModel::firstRow() const
-    address = self.uglySide.call(
-        'ritual_ZNK23QQmlAbstractColumnModel8firstRowEv',
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   @overload(QModelIndex, str)
+  @abstract
   def dataPrivate(self, index: QModelIndex, roleName: str) -> QVariant:
     """
-    Calls Qt's 'QVariant QQmlAbstractColumnModel::dataPrivate(const
-    QModelIndex &index, const QString &roleName) const'.
+    Qt's 'QVariant QQmlAbstractColumnModel::dataPrivate(const QModelIndex
+    &index, const QString &roleName) const', an abstract method: a class
+    built on QQmlAbstractColumnModel writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlabstractcolumnmodel.html#dataPrivate
@@ -1232,15 +1234,6 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QQmlAbstractColumnModel::dataPrivate(const QModelIndex
-    #      &index, const QString &roleName) const
-    address = self.uglySide.call(
-        'ritual_ZNK23QQmlAbstractColumnModel11dataPrivateERK11QModelIndexRK'
-        '7QString',
-        self._valueOf(index), roleName,
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   @overload(str, QQmlTableModelColumn, int)
   @overload(str, NoneType, int)
@@ -1529,19 +1522,20 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
         ritual, self._valueOf(index), self._valueOf(value), role,
     )
 
+  @abstract
   def setInitialRows(self) -> None:
     """
-    Calls Qt's 'void QQmlAbstractColumnModel::setInitialRows()'.
+    Qt's 'void QQmlAbstractColumnModel::setInitialRows()', an abstract
+    method: a class built on QQmlAbstractColumnModel writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlabstractcolumnmodel.html#setInitialRows
     """
-    #  void QQmlAbstractColumnModel::setInitialRows()
-    self.uglySide.call(
-        'ritual_ZN23QQmlAbstractColumnModel14setInitialRowsEv',
-    )
 
   @overload(QModelIndex, str, QVariant)
+  @abstract
   def setDataPrivate(
       self,
       index: QModelIndex,
@@ -1549,8 +1543,11 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
       value: QVariant,
   ) -> None:
     """
-    Calls Qt's 'void QQmlAbstractColumnModel::setDataPrivate(const
-    QModelIndex &index, const QString &roleName, QVariant value)'.
+    Qt's 'void QQmlAbstractColumnModel::setDataPrivate(const QModelIndex
+    &index, const QString &roleName, QVariant value)', an abstract method: a
+    class built on QQmlAbstractColumnModel writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlabstractcolumnmodel.html#setDataPrivate
@@ -1569,13 +1566,6 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QQmlAbstractColumnModel::setDataPrivate(const QModelIndex &index,
-    #      const QString &roleName, QVariant value)
-    self.uglySide.call(
-        'ritual_ZN23QQmlAbstractColumnModel14setDataPrivateERK11QModelIndex'
-        'RK7QString8QVariant',
-        self._valueOf(index), roleName, self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -542,9 +542,12 @@ class QmlSensor(QObject, QQmlParserStatus):
     #  int QmlSensor::bufferSize() const
     return self.uglySide.call('ritual_ZNK9QmlSensor10bufferSizeEv')
 
+  @abstract
   def sensor(self) -> Optional[QSensor]:
     """
-    Calls Qt's 'QSensor *QmlSensor::sensor() const'.
+    Qt's 'QSensor *QmlSensor::sensor() const', an abstract method: a class
+    built on QmlSensor writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmlsensor.html#sensor
 
@@ -555,14 +558,14 @@ class QmlSensor(QObject, QQmlParserStatus):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSensor *QmlSensor::sensor() const
-    address = self.uglySide.call('ritual_ZNK9QmlSensor6sensorEv')
-    from ..QtSensors import QSensor
-    return QSensor._cuteAt(address)
 
+  @abstract
   def createReading(self) -> Optional[QmlSensorReading]:
     """
-    Calls Qt's 'QmlSensorReading *QmlSensor::createReading() const'.
+    Qt's 'QmlSensorReading *QmlSensor::createReading() const', an abstract
+    method: a class built on QmlSensor writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qmlsensor.html#createReading
 
@@ -573,10 +576,6 @@ class QmlSensor(QObject, QQmlParserStatus):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QmlSensorReading *QmlSensor::createReading() const
-    address = self.uglySide.call('ritual_ZNK9QmlSensor13createReadingEv')
-    from . import QmlSensorReading
-    return QmlSensorReading._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

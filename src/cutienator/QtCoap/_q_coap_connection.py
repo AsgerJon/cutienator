@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
@@ -482,10 +482,13 @@ class QCoapConnection(QObject):
     self.uglySide.call('ritual_ZN15QCoapConnection18startToSendRequestEv')
 
   @overload(str, int)
+  @abstract
   def bind(self, host: str, port: int) -> None:
     """
-    Calls Qt's 'void QCoapConnection::bind(const QString &host, quint16
-    port)'.
+    Qt's 'void QCoapConnection::bind(const QString &host, quint16 port)', an
+    abstract method: a class built on QCoapConnection writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcoapconnection.html#bind
 
@@ -498,16 +501,15 @@ class QCoapConnection(QObject):
     port : int
       Passed on as it is.
     """
-    #  void QCoapConnection::bind(const QString &host, quint16 port)
-    self.uglySide.call(
-        'ritual_ZN15QCoapConnection4bindERK7QStringt', host, port,
-    )
 
   @overload(QByteArray, str, int)
+  @abstract
   def writeData(self, data: QByteArray, host: str, port: int) -> None:
     """
-    Calls Qt's 'void QCoapConnection::writeData(const QByteArray &data, const
-    QString &host, quint16 port)'.
+    Qt's 'void QCoapConnection::writeData(const QByteArray &data, const
+    QString &host, quint16 port)', an abstract method: a class built on
+    QCoapConnection writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcoapconnection.html#writeData
 
@@ -524,21 +526,16 @@ class QCoapConnection(QObject):
     port : int
       Passed on as it is.
     """
-    #  void QCoapConnection::writeData(const QByteArray &data, const QString
-    #      &host, quint16 port)
-    self.uglySide.call(
-        'ritual_ZN15QCoapConnection9writeDataERK10QByteArrayRK7QStringt',
-        self._valueOf(data), host, port,
-    )
 
+  @abstract
   def close(self) -> None:
     """
-    Calls Qt's 'void QCoapConnection::close()'.
+    Qt's 'void QCoapConnection::close()', an abstract method: a class built
+    on QCoapConnection writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcoapconnection.html#close
     """
-    #  void QCoapConnection::close()
-    self.uglySide.call('ritual_ZN15QCoapConnection5closeEv')
 
   def d_func(self) -> Optional[QCoapConnectionPrivate]:
     """

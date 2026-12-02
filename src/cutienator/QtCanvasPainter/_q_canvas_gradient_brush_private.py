@@ -467,11 +467,14 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
     """
     #  bool QCanvasGradientBrushPrivate::equals(const QCanvasBrushPrivate
     #      &other) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK27QCanvasGradientBrushPrivate6equalsERK19QCanvasBrushPri'
-        'vate',
-        self._addressOf(other),
-    )
+        'vate')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK27QCanvasGradientBrushPrivate6equalsERK19QCanvasBr'
+          'ushPrivate')
+    return self.uglySide.call(ritual, self._addressOf(other))
 
   def generateGradientKey(self) -> int:
     """

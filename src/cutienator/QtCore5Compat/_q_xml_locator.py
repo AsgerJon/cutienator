@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -92,23 +92,25 @@ class QXmlLocator(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def columnNumber(self) -> int:
     """
-    Calls Qt's 'int QXmlLocator::columnNumber() const'.
+    Qt's 'int QXmlLocator::columnNumber() const', an abstract method: a class
+    built on QXmlLocator writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllocator.html#columnNumber
     """
-    #  int QXmlLocator::columnNumber() const
-    return self.uglySide.call('ritual_ZNK11QXmlLocator12columnNumberEv')
 
+  @abstract
   def lineNumber(self) -> int:
     """
-    Calls Qt's 'int QXmlLocator::lineNumber() const'.
+    Qt's 'int QXmlLocator::lineNumber() const', an abstract method: a class
+    built on QXmlLocator writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllocator.html#lineNumber
     """
-    #  int QXmlLocator::lineNumber() const
-    return self.uglySide.call('ritual_ZNK11QXmlLocator10lineNumberEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

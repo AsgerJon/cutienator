@@ -124,5 +124,5 @@ class FlagsExpert(TypeExpert):
     if not giving['word']:
       return None
     enumName = giving['className'][len('QFlags<'):-1]
-    given = '%s::fromInt(given)' % giving['className']
+    given = '%s::fromInt(cuteGiven)' % giving['className']
     return 'int', ('int', 'flags', enumName), given

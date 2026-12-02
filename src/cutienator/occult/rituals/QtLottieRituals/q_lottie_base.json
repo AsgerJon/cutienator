@@ -106,6 +106,9 @@
     "ritual_get_11QLottieBase10m_children": ["address", "address"],
     "ritual_set_11QLottieBase10m_children": ["nothing", "address", "address"],
     "ritual_get_11QLottieBase9m_topRoot": ["address", "address"],
-    "ritual_set_11QLottieBase9m_topRoot": ["nothing", "address", "address"]
+    "ritual_set_11QLottieBase9m_topRoot": ["nothing", "address", "address"],
+    "ritual_own_ZNK11QLottieBase6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
+    ]
   }
 }

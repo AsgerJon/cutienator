@@ -16,7 +16,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -8723,15 +8723,19 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(ritual, self._addressOf(sender, 'QObject'))
 
   @overload(QAbstract3DAxis.AxisOrientation, bool)
+  @abstract
   def handleAxisAutoAdjustRangeChangedInOrientation(
       self,
       orientation: QAbstract3DAxis.AxisOrientation,
       autoAdjust: bool,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QQuickGraphsItem::handleAxisAutoAdjustRangeChangedInOrientation(
-    QAbstract3DAxis::AxisOrientation orientation, bool autoAdjust)'.
+    QAbstract3DAxis::AxisOrientation orientation, bool autoAdjust)', an
+    abstract method: a class built on QQuickGraphsItem writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickgraphsitem.html
@@ -8745,13 +8749,6 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     autoAdjust : bool
       Passed on as it is.
     """
-    #  void QQuickGraphsItem::handleAxisAutoAdjustRangeChangedInOrientation(
-    #      QAbstract3DAxis::AxisOrientation orientation, bool autoAdjust)
-    self.uglySide.call(
-        'ritual_ZN16QQuickGraphsItem45handleAxisAutoAdjustRangeChangedInOri'
-        'entationEN15QAbstract3DAxis15AxisOrientationEb',
-        orientation.value, autoAdjust,
-    )
 
   @overload(QObject)
   @overload(NoneType)
@@ -9101,27 +9098,29 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
           'SenderEP7QObject')
     self.uglySide.call(ritual, self._addressOf(sender, 'QObject'))
 
+  @abstract
   def handleLightingModeChanged(self) -> None:
     """
-    Calls Qt's 'void QQuickGraphsItem::handleLightingModeChanged()'.
+    Qt's 'void QQuickGraphsItem::handleLightingModeChanged()', an abstract
+    method: a class built on QQuickGraphsItem writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickgraphsitem.html#handleLightingModeChanged
     """
-    #  void QQuickGraphsItem::handleLightingModeChanged()
-    self.uglySide.call(
-        'ritual_ZN16QQuickGraphsItem25handleLightingModeChangedEv',
-    )
 
+  @abstract
   def adjustAxisRanges(self) -> None:
     """
-    Calls Qt's 'void QQuickGraphsItem::adjustAxisRanges()'.
+    Qt's 'void QQuickGraphsItem::adjustAxisRanges()', an abstract method: a
+    class built on QQuickGraphsItem writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickgraphsitem.html#adjustAxisRanges
     """
-    #  void QQuickGraphsItem::adjustAxisRanges()
-    self.uglySide.call('ritual_ZN16QQuickGraphsItem16adjustAxisRangesEv')
 
   @overload(QAbstract3DAxis)
   @overload(NoneType)
@@ -9442,15 +9441,17 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN16QQuickGraphsItem9hasSeriesEP17QAbstract3DSeries')
     return self.uglySide.call(ritual, self._addressOf(series))
 
+  @abstract
   def clearSelection(self) -> None:
     """
-    Calls Qt's 'void QQuickGraphsItem::clearSelection()'.
+    Qt's 'void QQuickGraphsItem::clearSelection()', an abstract method: a
+    class built on QQuickGraphsItem writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickgraphsitem.html#clearSelection
     """
-    #  void QQuickGraphsItem::clearSelection()
-    self.uglySide.call('ritual_ZN16QQuickGraphsItem14clearSelectionEv')
 
   def deleteCustomItems(self) -> None:
     """
@@ -10285,10 +10286,13 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
 
   @overload(QAbstract3DAxis)
   @overload(NoneType)
+  @abstract
   def handleAxisXChanged(self, axis: Optional[QAbstract3DAxis]) -> None:
     """
-    Calls Qt's 'void QQuickGraphsItem::handleAxisXChanged(QAbstract3DAxis
-    *axis)'.
+    Qt's 'void QQuickGraphsItem::handleAxisXChanged(QAbstract3DAxis *axis)',
+    an abstract method: a class built on QQuickGraphsItem writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickgraphsitem.html#handleAxisXChanged
@@ -10300,18 +10304,16 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickGraphsItem::handleAxisXChanged(QAbstract3DAxis *axis)
-    self.uglySide.call(
-        'ritual_ZN16QQuickGraphsItem18handleAxisXChangedEP15QAbstract3DAxis',
-        self._addressOf(axis),
-    )
 
   @overload(QAbstract3DAxis)
   @overload(NoneType)
+  @abstract
   def handleAxisYChanged(self, axis: Optional[QAbstract3DAxis]) -> None:
     """
-    Calls Qt's 'void QQuickGraphsItem::handleAxisYChanged(QAbstract3DAxis
-    *axis)'.
+    Qt's 'void QQuickGraphsItem::handleAxisYChanged(QAbstract3DAxis *axis)',
+    an abstract method: a class built on QQuickGraphsItem writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickgraphsitem.html#handleAxisYChanged
@@ -10323,18 +10325,16 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickGraphsItem::handleAxisYChanged(QAbstract3DAxis *axis)
-    self.uglySide.call(
-        'ritual_ZN16QQuickGraphsItem18handleAxisYChangedEP15QAbstract3DAxis',
-        self._addressOf(axis),
-    )
 
   @overload(QAbstract3DAxis)
   @overload(NoneType)
+  @abstract
   def handleAxisZChanged(self, axis: Optional[QAbstract3DAxis]) -> None:
     """
-    Calls Qt's 'void QQuickGraphsItem::handleAxisZChanged(QAbstract3DAxis
-    *axis)'.
+    Qt's 'void QQuickGraphsItem::handleAxisZChanged(QAbstract3DAxis *axis)',
+    an abstract method: a class built on QQuickGraphsItem writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickgraphsitem.html#handleAxisZChanged
@@ -10346,11 +10346,6 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickGraphsItem::handleAxisZChanged(QAbstract3DAxis *axis)
-    self.uglySide.call(
-        'ritual_ZN16QQuickGraphsItem18handleAxisZChangedEP15QAbstract3DAxis',
-        self._addressOf(axis),
-    )
 
   def handleFpsChanged(self) -> None:
     """
@@ -10772,15 +10767,17 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
 
   @overload(bool, QObject)
   @overload(bool, NoneType)
+  @abstract
   def handleItemLabelVisibleChangedBySender(
       self,
       visible: bool,
       sender: Optional[QObject],
   ) -> None:
     """
-    Calls Qt's 'void
-    QQuickGraphsItem::handleItemLabelVisibleChangedBySender(bool visible,
-    QObject *sender)'.
+    Qt's 'void QQuickGraphsItem::handleItemLabelVisibleChangedBySender(bool
+    visible, QObject *sender)', an abstract method: a class built on
+    QQuickGraphsItem writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickgraphsitem.html
@@ -10795,13 +10792,6 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQuickGraphsItem::handleItemLabelVisibleChangedBySender(bool
-    #      visible, QObject *sender)
-    self.uglySide.call(
-        'ritual_ZN16QQuickGraphsItem37handleItemLabelVisibleChangedBySender'
-        'EbP7QObject',
-        visible, self._addressOf(sender, 'QObject'),
-    )
 
   @overload(QGraphsTheme.ColorStyle)
   def handleThemeColorStyleChanged(
@@ -13040,17 +13030,17 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
         self._addressOf(axis), self._addressOf(label),
     )
 
+  @abstract
   def calculateSceneScalingFactors(self) -> None:
     """
-    Calls Qt's 'void QQuickGraphsItem::calculateSceneScalingFactors()'.
+    Qt's 'void QQuickGraphsItem::calculateSceneScalingFactors()', an abstract
+    method: a class built on QQuickGraphsItem writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickgraphsitem.html#calculateSceneScalingFactors
     """
-    #  void QQuickGraphsItem::calculateSceneScalingFactors()
-    self.uglySide.call(
-        'ritual_ZN16QQuickGraphsItem28calculateSceneScalingFactorsEv',
-    )
 
   @overload(QQuick3DNode, QVector3D, QVector3D)
   @overload(NoneType, QVector3D, QVector3D)
@@ -14082,15 +14072,19 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
 
   @overload(QAbstract3DSeries, QAbstract3DAxis.AxisOrientation)
   @overload(NoneType, QAbstract3DAxis.AxisOrientation)
+  @abstract
   def getSeriesMultiAxis(
       self,
       series: Optional[QAbstract3DSeries],
       orientation: QAbstract3DAxis.AxisOrientation,
   ) -> Optional[QAbstract3DAxis]:
     """
-    Calls Qt's 'QAbstract3DAxis
+    Qt's 'QAbstract3DAxis
     *QQuickGraphsItem::getSeriesMultiAxis(QAbstract3DSeries *series,
-    QAbstract3DAxis::AxisOrientation orientation)'.
+    QAbstract3DAxis::AxisOrientation orientation)', an abstract method: a
+    class built on QQuickGraphsItem writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickgraphsitem.html#getSeriesMultiAxis
@@ -14112,15 +14106,6 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAbstract3DAxis
-    #      *QQuickGraphsItem::getSeriesMultiAxis(QAbstract3DSeries *series,
-    #      QAbstract3DAxis::AxisOrientation orientation)
-    address = self.uglySide.call(
-        'ritual_ZN16QQuickGraphsItem18getSeriesMultiAxisEP17QAbstract3DSeri'
-        'esN15QAbstract3DAxis15AxisOrientationE',
-        self._addressOf(series), orientation.value,
-    )
-    return QAbstract3DAxis._cuteAt(address)
 
   def isGridUpdated(self) -> bool:
     """

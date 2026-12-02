@@ -297,9 +297,15 @@ class QQuickShapeConicalGradientRhiShader(CuteMixin, metaclass=MetaCute):
     #  bool
     #      QQuickShapeConicalGradientRhiShader::updateUniformData(RenderState
     #      &state, QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN35QQuickShapeConicalGradientRhiShader17updateUniformDataE'
-        'RN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_',
+        'RN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN35QQuickShapeConicalGradientRhiShader17updateUnifor'
+          'mDataERN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_')
+    return self.uglySide.call(
+        ritual,
         self._addressOf(state), self._addressOf(newMaterial),
         self._addressOf(oldMaterial),
     )

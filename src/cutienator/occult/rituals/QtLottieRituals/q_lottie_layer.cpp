@@ -30,16 +30,17 @@ typedef void * (*CuteQLottieLayerCall0)(const void *, int *);
 typedef bool (*CuteQLottieLayerCall1)(const void *, int, int *);
 typedef int (*CuteQLottieLayerCall2)(const void *, const QJsonObject *, int *);
 typedef void (*CuteQLottieLayerCall3)(const void *, int, int *);
-typedef void * (*CuteQLottieLayerCall4)(const void *, const QString *, int *);
-typedef const QSize * (*CuteQLottieLayerCall5)(const void *, int *);
-typedef void * (*CuteQLottieLayerCall6)(const void *, int *);
+typedef void (*CuteQLottieLayerCall4)(const void *, QLottieRenderer *, int *);
+typedef void * (*CuteQLottieLayerCall5)(const void *, const QString *, int *);
+typedef const QSize * (*CuteQLottieLayerCall6)(const void *, int *);
 typedef void * (*CuteQLottieLayerCall7)(const void *, int *);
-typedef bool (*CuteQLottieLayerCall8)(const void *, int, const QVariant *, int *);
+typedef void * (*CuteQLottieLayerCall8)(const void *, int *);
+typedef bool (*CuteQLottieLayerCall9)(const void *, int, const QVariant *, int *);
 class CuteQLottieLayer : public QLottieLayer {
 public:
   using QLottieLayer::QLottieLayer;
   CuteQLottieLayer(const QLottieLayer & other) : QLottieLayer(other) {}
-  void *taken[9] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QLottieBase5cloneEv")) {
@@ -58,24 +59,28 @@ public:
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6renderER15QLottieRenderer")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QLottieLayer18resolveLinkedLayerEv")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QLottieLayer11linkedLayerEv")) {
+    if (!std::strcmp(key, "_ZN12QLottieLayer18resolveLinkedLayerEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase11setPropertyEN14QLottieLiteral12PropertyTypeE8QVariant")) {
+    if (!std::strcmp(key, "_ZNK12QLottieLayer11linkedLayerEv")) {
       taken[8] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN11QLottieBase11setPropertyEN14QLottieLiteral12PropertyTypeE8QVariant")) {
+      taken[9] = call;
       return true;
     }
     return false;
@@ -125,11 +130,22 @@ public:
     QLottieLayer::updateProperties(frame);
   }
 
-  //  QLottieBase *QLottieLayer::findChild(const QString &childName)
-  QLottieBase *findChild(const QString &childName) override {
+  //  void QLottieLayer::render(QLottieRenderer &renderer) const
+  void render(QLottieRenderer &renderer) const override {
     if (taken[4]) {
       int handled = 0;
       CuteQLottieLayerCall4 call = reinterpret_cast<CuteQLottieLayerCall4>(taken[4]);
+      call(this, &renderer, &handled);
+      if (handled) return;
+    }
+    QLottieLayer::render(renderer);
+  }
+
+  //  QLottieBase *QLottieLayer::findChild(const QString &childName)
+  QLottieBase *findChild(const QString &childName) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQLottieLayerCall5 call = reinterpret_cast<CuteQLottieLayerCall5>(taken[5]);
       void * given = call(this, &childName, &handled);
       if (handled) return static_cast<QLottieBase *>(given);
     }
@@ -138,9 +154,9 @@ public:
 
   //  QSize QLottieLayer::layerSize() const
   QSize layerSize() const override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQLottieLayerCall5 call = reinterpret_cast<CuteQLottieLayerCall5>(taken[5]);
+      CuteQLottieLayerCall6 call = reinterpret_cast<CuteQLottieLayerCall6>(taken[6]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -149,9 +165,9 @@ public:
 
   //  QLottieLayer *QLottieLayer::resolveLinkedLayer()
   QLottieLayer *resolveLinkedLayer() override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQLottieLayerCall6 call = reinterpret_cast<CuteQLottieLayerCall6>(taken[6]);
+      CuteQLottieLayerCall7 call = reinterpret_cast<CuteQLottieLayerCall7>(taken[7]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QLottieLayer *>(given);
     }
@@ -160,9 +176,9 @@ public:
 
   //  QLottieLayer *QLottieLayer::linkedLayer() const
   QLottieLayer *linkedLayer() const override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQLottieLayerCall7 call = reinterpret_cast<CuteQLottieLayerCall7>(taken[7]);
+      CuteQLottieLayerCall8 call = reinterpret_cast<CuteQLottieLayerCall8>(taken[8]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QLottieLayer *>(given);
     }
@@ -174,9 +190,9 @@ public:
   bool setProperty(
       QLottieLiteral::PropertyType propertyType,
       QVariant value) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQLottieLayerCall8 call = reinterpret_cast<CuteQLottieLayerCall8>(taken[8]);
+      CuteQLottieLayerCall9 call = reinterpret_cast<CuteQLottieLayerCall9>(taken[9]);
       bool given = call(this, static_cast<int>(propertyType), &value, &handled);
       if (handled) return given;
     }
@@ -709,4 +725,16 @@ void ritual_set_12QLottieLayer13m_linkedLayer(
     QLottieLayer *self,
     QLottieLayer *value) {
   self->m_linkedLayer = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QLottieLayer::render(QLottieRenderer &renderer) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK12QLottieLayer6renderER15QLottieRenderer(
+    const QLottieLayer *self,
+    QLottieRenderer *renderer) {
+  self->QLottieLayer::render(*renderer);
 }

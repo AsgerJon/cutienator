@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -287,6 +287,7 @@ class QGLXIntegration(CuteMixin, metaclass=MetaCute):
   @overload(int, object, NoneType)
   @overload(NoneType, object, QOpenGLContext)
   @overload(NoneType, object, NoneType)
+  @abstract
   def createOpenGLContext(
       self,
       context: Optional[int],
@@ -294,10 +295,12 @@ class QGLXIntegration(CuteMixin, metaclass=MetaCute):
       shareContext: Optional[QOpenGLContext],
   ) -> Optional[QOpenGLContext]:
     """
-    Calls Qt's 'QOpenGLContext
+    Qt's 'QOpenGLContext
     *QNativeInterface::Private::QGLXIntegration::createOpenGLContext(
     GLXContext context, void *visualInfo, QOpenGLContext *shareContext)
-    const'.
+    const', an abstract method: a class built on QGLXIntegration writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qglxintegration.html
@@ -328,18 +331,6 @@ class QGLXIntegration(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QOpenGLContext
-    #      *QNativeInterface::Private::QGLXIntegration::createOpenGLContext(
-    #      GLXContext context, void *visualInfo, QOpenGLContext
-    #      *shareContext) const
-    visualInfo = self._memoryOf(visualInfo, None, True)
-    address = self.uglySide.call(
-        'ritual_ZNK16QNativeInterface7Private15QGLXIntegration19createOpenG'
-        'LContextEP15__GLXcontextRecPvP14QOpenGLContext',
-        context, visualInfo[0], self._addressOf(shareContext),
-    )
-    from . import QOpenGLContext
-    return QOpenGLContext._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

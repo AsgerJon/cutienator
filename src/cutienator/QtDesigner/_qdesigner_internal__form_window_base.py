@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -604,15 +604,17 @@ class FormWindowBase(QDesignerFormWindowInterface):
 
   @overload(QWidget, bool)
   @overload(NoneType, bool)
+  @abstract
   def findContainer(
       self,
       w: Optional[QWidget],
       excludeLayout: bool,
   ) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget
-    *qdesigner_internal::FormWindowBase::findContainer(QWidget *w, bool
-    excludeLayout) const'.
+    Qt's 'QWidget *qdesigner_internal::FormWindowBase::findContainer(QWidget
+    *w, bool excludeLayout) const', an abstract method: a class built on
+    FormWindowBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-formwindowbase.html
@@ -634,14 +636,6 @@ class FormWindowBase(QDesignerFormWindowInterface):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *qdesigner_internal::FormWindowBase::findContainer(QWidget *w,
-    #      bool excludeLayout) const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal14FormWindowBase13findContainerEP7QW'
-        'idgetb',
-        self._addressOf(w), excludeLayout,
-    )
-    return QWidget._cuteAt(address)
 
   def pixmapCache(self) -> Optional[qdesigner_internal.DesignerPixmapCache]:
     """
@@ -1315,10 +1309,13 @@ class FormWindowBase(QDesignerFormWindowInterface):
     return QWidget._cuteAt(address)
 
   @overload(QPoint)
+  @abstract
   def widgetAt(self, pos: QPoint) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *qdesigner_internal::FormWindowBase::widgetAt(const
-    QPoint &pos)'.
+    Qt's 'QWidget *qdesigner_internal::FormWindowBase::widgetAt(const QPoint
+    &pos)', an abstract method: a class built on FormWindowBase writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-formwindowbase.html#widgetAt
@@ -1337,13 +1334,6 @@ class FormWindowBase(QDesignerFormWindowInterface):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *qdesigner_internal::FormWindowBase::widgetAt(const QPoint
-    #      &pos)
-    address = self.uglySide.call(
-        'ritual_ZN18qdesigner_internal14FormWindowBase8widgetAtERK6QPoint',
-        self._valueOf(pos),
-    )
-    return QWidget._cuteAt(address)
 
   @overload(QList[QWidget])
   def deleteWidgetList(self, widget_list: QList[QWidget]) -> None:
@@ -1371,20 +1361,20 @@ class FormWindowBase(QDesignerFormWindowInterface):
         self._valueOf(widget_list),
     )
 
-  @overload(QWidget, QPoint)
-  @overload(NoneType, QPoint)
   @overload(QWidget, QPoint, HighlightMode)
   @overload(NoneType, QPoint, HighlightMode)
+  @abstract
   def highlightWidget(
       self,
       w: Optional[QWidget],
       pos: QPoint,
-      mode: HighlightMode = HighlightMode.Highlight,
+      mode: HighlightMode,
   ) -> None:
     """
-    Calls Qt's 'void
-    qdesigner_internal::FormWindowBase::highlightWidget(QWidget *w, const
-    QPoint &pos, HighlightMode mode)'.
+    Qt's 'void qdesigner_internal::FormWindowBase::highlightWidget(QWidget
+    *w, const QPoint &pos, HighlightMode mode)', an abstract method: a class
+    built on FormWindowBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-formwindowbase.html
@@ -1401,22 +1391,17 @@ class FormWindowBase(QDesignerFormWindowInterface):
       own.
 
     mode : HighlightMode
-      Passed on as its number. May be left out, as in Qt: it is then
-      HighlightMode.Highlight.
+      Passed on as its number.
     """
-    #  void qdesigner_internal::FormWindowBase::highlightWidget(QWidget *w,
-    #      const QPoint &pos, HighlightMode mode)
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal14FormWindowBase15highlightWidgetEP7Q'
-        'WidgetRK6QPointNS0_13HighlightModeE',
-        self._addressOf(w), self._valueOf(pos), mode.value,
-    )
 
   @overload(PasteMode)
+  @abstract
   def paste(self, pasteMode: PasteMode) -> None:
     """
-    Calls Qt's 'void qdesigner_internal::FormWindowBase::paste(PasteMode
-    pasteMode)'.
+    Qt's 'void qdesigner_internal::FormWindowBase::paste(PasteMode
+    pasteMode)', an abstract method: a class built on FormWindowBase writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-formwindowbase.html#paste
@@ -1427,19 +1412,17 @@ class FormWindowBase(QDesignerFormWindowInterface):
     pasteMode : PasteMode
       Passed on as its number.
     """
-    #  void qdesigner_internal::FormWindowBase::paste(PasteMode pasteMode)
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal14FormWindowBase5pasteENS0_9PasteMode'
-        'E',
-        pasteMode.value,
-    )
 
+  @abstract
   def createFormBuilder(
       self,
   ) -> Optional[qdesigner_internal.QEditorFormBuilder]:
     """
-    Calls Qt's 'QEditorFormBuilder
-    *qdesigner_internal::FormWindowBase::createFormBuilder()'.
+    Qt's 'QEditorFormBuilder
+    *qdesigner_internal::FormWindowBase::createFormBuilder()', an abstract
+    method: a class built on FormWindowBase writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-formwindowbase.html
@@ -1451,18 +1434,15 @@ class FormWindowBase(QDesignerFormWindowInterface):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QEditorFormBuilder
-    #      *qdesigner_internal::FormWindowBase::createFormBuilder()
-    address = self.uglySide.call(
-        'ritual_ZN18qdesigner_internal14FormWindowBase17createFormBuilderEv',
-    )
-    return qdesigner_internal.QEditorFormBuilder._cuteAt(address)
 
   @overload(bool)
+  @abstract
   def blockSelectionChanged(self, blocked: bool) -> bool:
     """
-    Calls Qt's 'bool
-    qdesigner_internal::FormWindowBase::blockSelectionChanged(bool blocked)'.
+    Qt's 'bool qdesigner_internal::FormWindowBase::blockSelectionChanged(bool
+    blocked)', an abstract method: a class built on FormWindowBase writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-formwindowbase.html
@@ -1473,13 +1453,6 @@ class FormWindowBase(QDesignerFormWindowInterface):
     blocked : bool
       Passed on as it is.
     """
-    #  bool qdesigner_internal::FormWindowBase::blockSelectionChanged(bool
-    #      blocked)
-    return self.uglySide.call(
-        'ritual_ZN18qdesigner_internal14FormWindowBase21blockSelectionChang'
-        'edEb',
-        blocked,
-    )
 
   @overload(QDesignerPropertySheet, int)
   @overload(NoneType, int)

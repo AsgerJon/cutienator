@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import abstract
+
 from ..cute import CuteMixin, MetaCute
 from ..QtCore import QList
 
@@ -143,18 +145,17 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def isSelected(self) -> bool:
     """
-    Calls Qt's 'bool QAccessibleTableCellInterface::isSelected() const'.
+    Qt's 'bool QAccessibleTableCellInterface::isSelected() const', an
+    abstract method: a class built on QAccessibleTableCellInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletablecellinterface.html#isSelected
     """
-    #  bool QAccessibleTableCellInterface::isSelected() const
-    return self._callAs(
-        'QAccessibleTableCellInterface',
-        'ritual_ZNK29QAccessibleTableCellInterface10isSelectedEv',
-    )
 
   def columnHeaderCells(self) -> QList[QAccessibleInterface]:
     """
@@ -202,62 +203,62 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
     from . import QAccessibleInterface
     return QList[QAccessibleInterface]._cuteOwning(address)
 
+  @abstract
   def columnIndex(self) -> int:
     """
-    Calls Qt's 'int QAccessibleTableCellInterface::columnIndex() const'.
+    Qt's 'int QAccessibleTableCellInterface::columnIndex() const', an
+    abstract method: a class built on QAccessibleTableCellInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletablecellinterface.html#columnIndex
     """
-    #  int QAccessibleTableCellInterface::columnIndex() const
-    return self._callAs(
-        'QAccessibleTableCellInterface',
-        'ritual_ZNK29QAccessibleTableCellInterface11columnIndexEv',
-    )
 
+  @abstract
   def rowIndex(self) -> int:
     """
-    Calls Qt's 'int QAccessibleTableCellInterface::rowIndex() const'.
+    Qt's 'int QAccessibleTableCellInterface::rowIndex() const', an abstract
+    method: a class built on QAccessibleTableCellInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletablecellinterface.html#rowIndex
     """
-    #  int QAccessibleTableCellInterface::rowIndex() const
-    return self._callAs(
-        'QAccessibleTableCellInterface',
-        'ritual_ZNK29QAccessibleTableCellInterface8rowIndexEv',
-    )
 
+  @abstract
   def columnExtent(self) -> int:
     """
-    Calls Qt's 'int QAccessibleTableCellInterface::columnExtent() const'.
+    Qt's 'int QAccessibleTableCellInterface::columnExtent() const', an
+    abstract method: a class built on QAccessibleTableCellInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletablecellinterface.html#columnExtent
     """
-    #  int QAccessibleTableCellInterface::columnExtent() const
-    return self._callAs(
-        'QAccessibleTableCellInterface',
-        'ritual_ZNK29QAccessibleTableCellInterface12columnExtentEv',
-    )
 
+  @abstract
   def rowExtent(self) -> int:
     """
-    Calls Qt's 'int QAccessibleTableCellInterface::rowExtent() const'.
+    Qt's 'int QAccessibleTableCellInterface::rowExtent() const', an abstract
+    method: a class built on QAccessibleTableCellInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletablecellinterface.html#rowExtent
     """
-    #  int QAccessibleTableCellInterface::rowExtent() const
-    return self._callAs(
-        'QAccessibleTableCellInterface',
-        'ritual_ZNK29QAccessibleTableCellInterface9rowExtentEv',
-    )
 
+  @abstract
   def table(self) -> Optional[QAccessibleInterface]:
     """
-    Calls Qt's 'QAccessibleInterface *QAccessibleTableCellInterface::table()
-    const'.
+    Qt's 'QAccessibleInterface *QAccessibleTableCellInterface::table()
+    const', an abstract method: a class built on
+    QAccessibleTableCellInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletablecellinterface.html#table
@@ -269,13 +270,6 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAccessibleInterface *QAccessibleTableCellInterface::table() const
-    address = self._callAs(
-        'QAccessibleTableCellInterface',
-        'ritual_ZNK29QAccessibleTableCellInterface5tableEv',
-    )
-    from . import QAccessibleInterface
-    return QAccessibleInterface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

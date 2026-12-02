@@ -422,6 +422,57 @@ inline const QXYSeries *DeclarativeOpenGLRenderNode::findSeriesAtEvent(const QMo
 
     return series;
 }
+
+//  from ../qtcharts/src/chartsqml2/declarativeopenglrendernode.cpp, line 198, as _ZN27DeclarativeOpenGLRenderNode13setSeriesDataEbRK5QHashIPK9QXYSeriesP14GLXYSeriesDataE
+inline void DeclarativeOpenGLRenderNode::setSeriesData(bool mapDirty, const GLXYDataMap &dataMap)
+{
+    bool dirty = false;
+    if (mapDirty) {
+        // Series have changed, recreate map, but utilize old data where feasible
+        GLXYDataMap oldMap = m_xyDataMap;
+        m_xyDataMap.clear();
+
+        for (auto i = dataMap.begin(), end = dataMap.end(); i != end; ++i) {
+            GLXYSeriesData *data = oldMap.take(i.key());
+            const GLXYSeriesData *newData = i.value();
+            if (!data || newData->dirty) {
+                if (!data)
+                    data = new GLXYSeriesData;
+                *data = *newData;
+            }
+            m_xyDataMap.insert(i.key(), data);
+        }
+        // Delete remaining old data
+        for (auto i = oldMap.begin(), end = oldMap.end(); i != end; ++i) {
+            delete i.value();
+            cleanXYSeriesResources(i.key());
+        }
+        dirty = true;
+    } else {
+        // Series have not changed, so just copy dirty data over
+        for (auto i = dataMap.begin(), end = dataMap.end(); i != end; ++i) {
+            const GLXYSeriesData *newData = i.value();
+            if (i.value()->dirty) {
+                dirty = true;
+                GLXYSeriesData *data = m_xyDataMap.value(i.key());
+                if (data)
+                    *data = *newData;
+            }
+        }
+    }
+    if (dirty) {
+        markDirty(DirtyMaterial);
+        m_renderNeeded = true;
+        m_selectionRenderNeeded = true;
+    }
+}
+
+//  from ../qtcharts/src/chartsqml2/declarativeopenglrendernode.cpp, line 266, as _ZN27DeclarativeOpenGLRenderNode23takeMouseEventResponsesER5QListI18MouseEventResponseE
+inline void DeclarativeOpenGLRenderNode::takeMouseEventResponses(QList<MouseEventResponse> &responses)
+{
+    responses.append(m_mouseEventResponses);
+    m_mouseEventResponses.clear();
+}
 //  -----------------------------------------------------------------------
 
 //  A DeclarativeOpenGLRenderNode that Python can take functions over in. Every DeclarativeOpenGLRenderNode
@@ -429,35 +480,37 @@ inline const QXYSeries *DeclarativeOpenGLRenderNode::findSeriesAtEvent(const QMo
 //  function handed over for it, and runs Qt's own without one.
 typedef const QSize * (*CuteDeclarativeOpenGLRenderNodeCall0)(const void *, int *);
 typedef void (*CuteDeclarativeOpenGLRenderNodeCall1)(const void *, const QSize *, int *);
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall2)(const void *, const QRectF *, int *);
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall3)(const void *, bool, int *);
-typedef bool (*CuteDeclarativeOpenGLRenderNodeCall4)(const void *, int *);
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall5)(const void *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall2)(const void *, bool, const GLXYDataMap *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall3)(const void *, const QRectF *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall4)(const void *, bool, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall5)(const void *, QList<MouseEventResponse> *, int *);
+typedef bool (*CuteDeclarativeOpenGLRenderNodeCall6)(const void *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall7)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteDeclarativeOpenGLRenderNodeCall6)(const void *, QEvent *, int *);
+typedef bool (*CuteDeclarativeOpenGLRenderNodeCall8)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteDeclarativeOpenGLRenderNodeCall7)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteDeclarativeOpenGLRenderNodeCall9)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall8)(const void *, QTimerEvent *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall10)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall9)(const void *, QChildEvent *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall11)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall10)(const void *, QEvent *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall12)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall11)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall13)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall12)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall14)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteDeclarativeOpenGLRenderNode : public DeclarativeOpenGLRenderNode {
 public:
   using DeclarativeOpenGLRenderNode::DeclarativeOpenGLRenderNode;
-  void *taken[13] = {};
+  void *taken[15] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK29DeclarativeAbstractRenderNode11textureSizeEv")) {
@@ -468,61 +521,69 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode7setRectERK6QRectF")) {
+    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode13setSeriesDataEbRK5QHashIPK9QXYSeriesP14GLXYSeriesDataE")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode15setAntialiasingEb")) {
+    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode7setRectERK6QRectF")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
+    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode15setAntialiasingEb")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QSGNode10preprocessEv")) {
+    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode23takeMouseEventResponsesER5QListI18MouseEventResponseE")) {
       taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QSGNode10preprocessEv")) {
+      taken[7] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[6] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[7] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[12] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[13] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -551,11 +612,23 @@ public:
     DeclarativeOpenGLRenderNode::setTextureSize(size);
   }
 
-  //  void DeclarativeOpenGLRenderNode::setRect(const QRectF &rect)
-  void setRect(const QRectF &rect) override {
+  //  void DeclarativeOpenGLRenderNode::setSeriesData(bool mapDirty, const
+  //      GLXYDataMap &dataMap)
+  void setSeriesData(bool mapDirty, const GLXYDataMap &dataMap) override {
     if (taken[2]) {
       int handled = 0;
       CuteDeclarativeOpenGLRenderNodeCall2 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall2>(taken[2]);
+      call(this, mapDirty, &dataMap, &handled);
+      if (handled) return;
+    }
+    DeclarativeOpenGLRenderNode::setSeriesData(mapDirty, dataMap);
+  }
+
+  //  void DeclarativeOpenGLRenderNode::setRect(const QRectF &rect)
+  void setRect(const QRectF &rect) override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall3 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall3>(taken[3]);
       call(this, &rect, &handled);
       if (handled) return;
     }
@@ -564,20 +637,33 @@ public:
 
   //  void DeclarativeOpenGLRenderNode::setAntialiasing(bool enable)
   void setAntialiasing(bool enable) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall3 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall3>(taken[3]);
+      CuteDeclarativeOpenGLRenderNodeCall4 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall4>(taken[4]);
       call(this, enable, &handled);
       if (handled) return;
     }
     DeclarativeOpenGLRenderNode::setAntialiasing(enable);
   }
 
+  //  void DeclarativeOpenGLRenderNode::takeMouseEventResponses(QList<Mouse
+  //      EventResponse> &responses)
+  void takeMouseEventResponses(
+      QList<MouseEventResponse> &responses) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall5 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall5>(taken[5]);
+      call(this, &responses, &handled);
+      if (handled) return;
+    }
+    DeclarativeOpenGLRenderNode::takeMouseEventResponses(responses);
+  }
+
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
-    if (taken[4]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall4 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall4>(taken[4]);
+      CuteDeclarativeOpenGLRenderNodeCall6 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall6>(taken[6]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -586,9 +672,9 @@ public:
 
   //  void QSGNode::preprocess()
   void preprocess() override {
-    if (taken[5]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall5 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall5>(taken[5]);
+      CuteDeclarativeOpenGLRenderNodeCall7 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall7>(taken[7]);
       call(this, &handled);
       if (handled) return;
     }
@@ -598,9 +684,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[6]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall6 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall6>(taken[6]);
+      CuteDeclarativeOpenGLRenderNodeCall8 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall8>(taken[8]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -611,9 +697,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[7]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall7 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall7>(taken[7]);
+      CuteDeclarativeOpenGLRenderNodeCall9 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall9>(taken[9]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -624,9 +710,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[8]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall8 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall8>(taken[8]);
+      CuteDeclarativeOpenGLRenderNodeCall10 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall10>(taken[10]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -637,9 +723,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[9]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall9 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall9>(taken[9]);
+      CuteDeclarativeOpenGLRenderNodeCall11 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -650,9 +736,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[10]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall10 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall10>(taken[10]);
+      CuteDeclarativeOpenGLRenderNodeCall12 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -663,9 +749,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[11]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall11 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall11>(taken[11]);
+      CuteDeclarativeOpenGLRenderNodeCall13 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall13>(taken[13]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -676,9 +762,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall12 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall12>(taken[12]);
+      CuteDeclarativeOpenGLRenderNodeCall14 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall14>(taken[14]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1348,6 +1434,33 @@ void ritual_set_27DeclarativeOpenGLRenderNode17m_lastHoverSeries(
     DeclarativeOpenGLRenderNode *self,
     const QXYSeries *value) {
   self->m_lastHoverSeries = value;
+}
+
+#endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(opengl)
+
+//  void DeclarativeOpenGLRenderNode::setSeriesData(bool mapDirty, const
+//      GLXYDataMap &dataMap)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN27DeclarativeOpenGLRenderNode13setSeriesDataEbRK5QHashIPK9QXYSeriesP14GLXYSeriesDataE(
+    DeclarativeOpenGLRenderNode *self,
+    bool mapDirty,
+    const GLXYDataMap *dataMap) {
+  self->DeclarativeOpenGLRenderNode::setSeriesData(mapDirty, *dataMap);
+}
+
+//  void DeclarativeOpenGLRenderNode::takeMouseEventResponses(QList<MouseEven
+//      tResponse> &responses)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN27DeclarativeOpenGLRenderNode23takeMouseEventResponsesER5QListI18MouseEventResponseE(
+    DeclarativeOpenGLRenderNode *self,
+    QList<MouseEventResponse> *responses) {
+  self->DeclarativeOpenGLRenderNode::takeMouseEventResponses(*responses);
 }
 
 #endif  // QT_CONFIG(opengl)

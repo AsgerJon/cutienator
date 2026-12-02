@@ -336,9 +336,15 @@ class QSvgTransformStyle(QSvgStyleProperty):
     """
     #  void QSvgTransformStyle::apply(QPainter *p, const QSvgNode *node,
     #      QSvgExtraStates &states)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18QSvgTransformStyle5applyEP8QPainterPK8QSvgNodeR15QSvgEx'
-        'traStates',
+        'traStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QSvgTransformStyle5applyEP8QPainterPK8QSvgNodeR15'
+          'QSvgExtraStates')
+    self.uglySide.call(
+        ritual,
         self._addressOf(p), self._addressOf(node), self._addressOf(states),
     )
 
@@ -363,7 +369,10 @@ class QSvgTransformStyle(QSvgStyleProperty):
       change: the change is seen in the object.
     """
     #  void QSvgTransformStyle::revert(QPainter *p, QSvgExtraStates &states)
-    self.uglySide.call(
-        'ritual_ZN18QSvgTransformStyle6revertEP8QPainterR15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
-    )
+    ritual = (
+        'ritual_ZN18QSvgTransformStyle6revertEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QSvgTransformStyle6revertEP8QPainterR15QSvgExtraS'
+          'tates')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))

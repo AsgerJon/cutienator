@@ -213,8 +213,11 @@ class QQuickStyleItemDelayButton(QQuickStyleItemButton):
     """
     #  void QQuickStyleItemDelayButton::initStyleOption(QStyleOptionButton
     #      &styleOption) const
-    self.uglySide.call(
+    ritual = (
         'ritual_ZNK26QQuickStyleItemDelayButton15initStyleOptionERN4QQC218Q'
-        'StyleOptionButtonE',
-        self._addressOf(styleOption),
-    )
+        'StyleOptionButtonE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QQuickStyleItemDelayButton15initStyleOptionERN4Q'
+          'QC218QStyleOptionButtonE')
+    self.uglySide.call(ritual, self._addressOf(styleOption))

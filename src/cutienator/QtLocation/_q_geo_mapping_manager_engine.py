@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -544,9 +544,13 @@ class QGeoMappingManagerEngine(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def createMap(self) -> Optional[QGeoMap]:
     """
-    Calls Qt's 'QGeoMap *QGeoMappingManagerEngine::createMap()'.
+    Qt's 'QGeoMap *QGeoMappingManagerEngine::createMap()', an abstract
+    method: a class built on QGeoMappingManagerEngine writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeomappingmanagerengine.html#createMap
@@ -558,12 +562,6 @@ class QGeoMappingManagerEngine(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QGeoMap *QGeoMappingManagerEngine::createMap()
-    address = self.uglySide.call(
-        'ritual_ZN24QGeoMappingManagerEngine9createMapEv',
-    )
-    from . import QGeoMap
-    return QGeoMap._cuteAt(address)
 
   def initialized(self) -> None:
     """

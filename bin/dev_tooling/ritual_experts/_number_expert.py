@@ -172,4 +172,4 @@ class NumberExpert(TypeExpert):
   def handBack(self, written: str, giving: Record) -> Optional[HandedBack]:
     """The number Python gives is what goes back."""
     given = self._findOwnType(written, giving)
-    return given, (giving['word'], 'number', ''), 'given'
+    return given, (giving['word'], 'number', ''), 'cuteGiven'

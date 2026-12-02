@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -369,9 +369,13 @@ class QSGRenderLoop(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def animationDriver(self) -> Optional[QAnimationDriver]:
     """
-    Calls Qt's 'QAnimationDriver *QSGRenderLoop::animationDriver() const'.
+    Qt's 'QAnimationDriver *QSGRenderLoop::animationDriver() const', an
+    abstract method: a class built on QSGRenderLoop writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrenderloop.html#animationDriver
 
@@ -382,16 +386,14 @@ class QSGRenderLoop(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAnimationDriver *QSGRenderLoop::animationDriver() const
-    address = self.uglySide.call(
-        'ritual_ZNK13QSGRenderLoop15animationDriverEv',
-    )
-    from ..QtCore import QAnimationDriver
-    return QAnimationDriver._cuteAt(address)
 
+  @abstract
   def sceneGraphContext(self) -> Optional[QSGContext]:
     """
-    Calls Qt's 'QSGContext *QSGRenderLoop::sceneGraphContext() const'.
+    Qt's 'QSGContext *QSGRenderLoop::sceneGraphContext() const', an abstract
+    method: a class built on QSGRenderLoop writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrenderloop.html#sceneGraphContext
@@ -403,22 +405,19 @@ class QSGRenderLoop(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGContext *QSGRenderLoop::sceneGraphContext() const
-    address = self.uglySide.call(
-        'ritual_ZNK13QSGRenderLoop17sceneGraphContextEv',
-    )
-    from . import QSGContext
-    return QSGContext._cuteAt(address)
 
   @overload(QSGContext)
   @overload(NoneType)
+  @abstract
   def createRenderContext(
       self,
       sg: Optional[QSGContext],
   ) -> Optional[QSGRenderContext]:
     """
-    Calls Qt's 'QSGRenderContext
-    *QSGRenderLoop::createRenderContext(QSGContext *a0) const'.
+    Qt's 'QSGRenderContext *QSGRenderLoop::createRenderContext(QSGContext
+    *a0) const', an abstract method: a class built on QSGRenderLoop writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrenderloop.html#createRenderContext
@@ -437,14 +436,6 @@ class QSGRenderLoop(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGRenderContext *QSGRenderLoop::createRenderContext(QSGContext *a0)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK13QSGRenderLoop19createRenderContextEP10QSGContext',
-        self._addressOf(sg),
-    )
-    from . import QSGRenderContext
-    return QSGRenderContext._cuteAt(address)
 
   def windowSurfaceType(self) -> QSurface.SurfaceType:
     """
@@ -544,9 +535,13 @@ class QSGRenderLoop(QObject):
 
   @overload(QQuickWindow)
   @overload(NoneType)
+  @abstract
   def show(self, window: Optional[QQuickWindow]) -> None:
     """
-    Calls Qt's 'void QSGRenderLoop::show(QQuickWindow *window)'.
+    Qt's 'void QSGRenderLoop::show(QQuickWindow *window)', an abstract
+    method: a class built on QSGRenderLoop writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrenderloop.html#show
 
@@ -557,17 +552,16 @@ class QSGRenderLoop(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGRenderLoop::show(QQuickWindow *window)
-    self.uglySide.call(
-        'ritual_ZN13QSGRenderLoop4showEP12QQuickWindow',
-        self._addressOf(window),
-    )
 
   @overload(QQuickWindow)
   @overload(NoneType)
+  @abstract
   def hide(self, window: Optional[QQuickWindow]) -> None:
     """
-    Calls Qt's 'void QSGRenderLoop::hide(QQuickWindow *window)'.
+    Qt's 'void QSGRenderLoop::hide(QQuickWindow *window)', an abstract
+    method: a class built on QSGRenderLoop writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrenderloop.html#hide
 
@@ -578,11 +572,6 @@ class QSGRenderLoop(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGRenderLoop::hide(QQuickWindow *window)
-    self.uglySide.call(
-        'ritual_ZN13QSGRenderLoop4hideEP12QQuickWindow',
-        self._addressOf(window),
-    )
 
   @overload(QQuickWindow)
   @overload(NoneType)
@@ -607,9 +596,13 @@ class QSGRenderLoop(QObject):
 
   @overload(QQuickWindow)
   @overload(NoneType)
+  @abstract
   def windowDestroyed(self, window: Optional[QQuickWindow]) -> None:
     """
-    Calls Qt's 'void QSGRenderLoop::windowDestroyed(QQuickWindow *window)'.
+    Qt's 'void QSGRenderLoop::windowDestroyed(QQuickWindow *window)', an
+    abstract method: a class built on QSGRenderLoop writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrenderloop.html#windowDestroyed
 
@@ -620,17 +613,16 @@ class QSGRenderLoop(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGRenderLoop::windowDestroyed(QQuickWindow *window)
-    self.uglySide.call(
-        'ritual_ZN13QSGRenderLoop15windowDestroyedEP12QQuickWindow',
-        self._addressOf(window),
-    )
 
   @overload(QQuickWindow)
   @overload(NoneType)
+  @abstract
   def exposureChanged(self, window: Optional[QQuickWindow]) -> None:
     """
-    Calls Qt's 'void QSGRenderLoop::exposureChanged(QQuickWindow *window)'.
+    Qt's 'void QSGRenderLoop::exposureChanged(QQuickWindow *window)', an
+    abstract method: a class built on QSGRenderLoop writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrenderloop.html#exposureChanged
 
@@ -641,17 +633,16 @@ class QSGRenderLoop(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGRenderLoop::exposureChanged(QQuickWindow *window)
-    self.uglySide.call(
-        'ritual_ZN13QSGRenderLoop15exposureChangedEP12QQuickWindow',
-        self._addressOf(window),
-    )
 
   @overload(QQuickWindow)
   @overload(NoneType)
+  @abstract
   def grab(self, window: Optional[QQuickWindow]) -> QImage:
     """
-    Calls Qt's 'QImage QSGRenderLoop::grab(QQuickWindow *window)'.
+    Qt's 'QImage QSGRenderLoop::grab(QQuickWindow *window)', an abstract
+    method: a class built on QSGRenderLoop writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrenderloop.html#grab
 
@@ -668,19 +659,16 @@ class QSGRenderLoop(QObject):
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
     """
-    #  QImage QSGRenderLoop::grab(QQuickWindow *window)
-    address = self.uglySide.call(
-        'ritual_ZN13QSGRenderLoop4grabEP12QQuickWindow',
-        self._addressOf(window),
-    )
-    from ..QtGui import QImage
-    return QImage._cuteOwning(address)
 
   @overload(QQuickWindow)
   @overload(NoneType)
+  @abstract
   def update(self, window: Optional[QQuickWindow]) -> None:
     """
-    Calls Qt's 'void QSGRenderLoop::update(QQuickWindow *window)'.
+    Qt's 'void QSGRenderLoop::update(QQuickWindow *window)', an abstract
+    method: a class built on QSGRenderLoop writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrenderloop.html#update
 
@@ -691,17 +679,16 @@ class QSGRenderLoop(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGRenderLoop::update(QQuickWindow *window)
-    self.uglySide.call(
-        'ritual_ZN13QSGRenderLoop6updateEP12QQuickWindow',
-        self._addressOf(window),
-    )
 
   @overload(QQuickWindow)
   @overload(NoneType)
+  @abstract
   def maybeUpdate(self, window: Optional[QQuickWindow]) -> None:
     """
-    Calls Qt's 'void QSGRenderLoop::maybeUpdate(QQuickWindow *window)'.
+    Qt's 'void QSGRenderLoop::maybeUpdate(QQuickWindow *window)', an abstract
+    method: a class built on QSGRenderLoop writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrenderloop.html#maybeUpdate
 
@@ -712,11 +699,6 @@ class QSGRenderLoop(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGRenderLoop::maybeUpdate(QQuickWindow *window)
-    self.uglySide.call(
-        'ritual_ZN13QSGRenderLoop11maybeUpdateEP12QQuickWindow',
-        self._addressOf(window),
-    )
 
   @overload(QQuickWindow)
   @overload(NoneType)
@@ -744,9 +726,13 @@ class QSGRenderLoop(QObject):
 
   @overload(QQuickWindow)
   @overload(NoneType)
+  @abstract
   def releaseResources(self, window: Optional[QQuickWindow]) -> None:
     """
-    Calls Qt's 'void QSGRenderLoop::releaseResources(QQuickWindow *window)'.
+    Qt's 'void QSGRenderLoop::releaseResources(QQuickWindow *window)', an
+    abstract method: a class built on QSGRenderLoop writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrenderloop.html#releaseResources
@@ -758,11 +744,6 @@ class QSGRenderLoop(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGRenderLoop::releaseResources(QQuickWindow *window)
-    self.uglySide.call(
-        'ritual_ZN13QSGRenderLoop16releaseResourcesEP12QQuickWindow',
-        self._addressOf(window),
-    )
 
   @overload(QQuickWindow, QRunnable)
   @overload(QQuickWindow, NoneType)

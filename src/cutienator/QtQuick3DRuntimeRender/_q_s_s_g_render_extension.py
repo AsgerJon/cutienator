@@ -10,16 +10,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QSSGFrameData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -42,21 +41,14 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
 
   Every function of Qt's QSSGRenderExtension that has a ritual and that
   Python can call so far, 6 names in all: 'prepareData', 'prepareRender',
-  'render', 'resetForFrame', 'mode', 'stage'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'render', 'resetForFrame', 'mode', 'stage'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderExtension::~QSSGRenderExtension()': the destructor:
     Python never removes a C++ QSSGRenderExtension.
-
-  What has no ritual
-  ------------------
-
-  2 of the 9 functions Qt declares: 2 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -69,9 +61,6 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderExtension.
-  - Each name of Qt's QSSGRenderExtension that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRenderExtension, each a class in here as
@@ -115,26 +104,34 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
   __take_ritual__ = 'ritual_take_QSSGRenderExtension'
 
   #  The functions Qt calls itself that QSSGRenderExtension is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'prepareData': (
-          'bool QSSGRenderExtension::prepareData(QSSGFrameData &)',
-      ),
-      'prepareRender': (
-          'void QSSGRenderExtension::prepareRender(QSSGFrameData &)',
-      ),
-      'render': (
-          'void QSSGRenderExtension::render(QSSGFrameData &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QSSGRenderExtension is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'prepareData': (
+          ('_ZN19QSSGRenderExtension11prepareDataER13QSSGFrameData',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address',
+                'QtQuick3DRuntimeRender:QSSGFrameData'),
+           )),
+      ),
+      'prepareRender': (
+          ('_ZN19QSSGRenderExtension13prepareRenderER13QSSGFrameData',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address',
+                'QtQuick3DRuntimeRender:QSSGFrameData'),
+           )),
+      ),
+      'render': (
+          ('_ZN19QSSGRenderExtension6renderER13QSSGFrameData',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address',
+                'QtQuick3DRuntimeRender:QSSGFrameData'),
+           )),
+      ),
       'resetForFrame': (
           ('_ZN19QSSGRenderExtension13resetForFrameEv',
            ('nothing', 'nothing', ''),
@@ -166,9 +163,13 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def mode(self) -> RenderMode:
     """
-    Calls Qt's 'RenderMode QSSGRenderExtension::mode() const'.
+    Qt's 'RenderMode QSSGRenderExtension::mode() const', an abstract method:
+    a class built on QSSGRenderExtension writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qssgrenderextension.html#mode
 
@@ -180,14 +181,14 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
       no name it is the member without a name that 'RenderMode(number)'
       gives.
     """
-    #  RenderMode QSSGRenderExtension::mode() const
-    return QSSGRenderExtension.RenderMode(self.uglySide.call(
-        'ritual_ZNK19QSSGRenderExtension4modeEv',
-    ))
 
+  @abstract
   def stage(self) -> RenderStage:
     """
-    Calls Qt's 'RenderStage QSSGRenderExtension::stage() const'.
+    Qt's 'RenderStage QSSGRenderExtension::stage() const', an abstract
+    method: a class built on QSSGRenderExtension writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qssgrenderextension.html#stage
 
@@ -199,10 +200,6 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
       no name it is the member without a name that 'RenderStage(number)'
       gives.
     """
-    #  RenderStage QSSGRenderExtension::stage() const
-    return QSSGRenderExtension.RenderStage(self.uglySide.call(
-        'ritual_ZNK19QSSGRenderExtension5stageEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,24 +217,49 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    - Qt's 'QSSGRenderExtension::QSSGRenderExtension()': the class is
-      abstract, so C++ cannot make one, and the C++ class of ours does not
-      fill in every function it leaves open.
-    - Qt's 'QSSGRenderExtension::QSSGRenderExtension(Type inType, FlagT
-      inFlags)': the class is abstract, so C++ cannot make one, and the C++
-      class of ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QSSGRenderExtension::QSSGRenderExtension()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderextension.html#QSSGRenderExtension
     """
-    raise NotImplementedError(
-        "'QSSGRenderExtension.__init__' has no cute function yet. Qt's "
-        "'QSSGRenderExtension::QSSGRenderExtension()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open. Qt's "
-        "'QSSGRenderExtension::QSSGRenderExtension(Type inType, FlagT "
-        "inFlags)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+    #  QSSGRenderExtension::QSSGRenderExtension()
+    self._noteCreation(QSSGRenderExtension, lambda: Rituals.call(
+        'ritual_ZN19QSSGRenderExtensionC1Ev',
+    ))
+
+  @overload(QSSGRenderGraphObject.Type, int)
+  def __init__(
+      self,
+      inType: QSSGRenderGraphObject.Type,
+      inFlags: int,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderExtension::QSSGRenderExtension(Type inType, FlagT inFlags)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderextension.html#QSSGRenderExtension
+
+    Parameters
+    ----------
+
+    inType : QSSGRenderGraphObject.Type
+      Passed on as its number.
+
+    inFlags : int
+      Passed on as it is.
+    """
+    #  QSSGRenderExtension::QSSGRenderExtension(Type inType, FlagT inFlags)
+    self._noteCreation(QSSGRenderExtension, lambda: Rituals.call(
+        'ritual_ZN19QSSGRenderExtensionC1EN21QSSGRenderGraphObject4TypeEj',
+        inType.value, inFlags,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,9 +282,13 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QSSGFrameData)
+  @abstract
   def prepareData(self, data: QSSGFrameData) -> bool:
     """
-    Calls Qt's 'bool QSSGRenderExtension::prepareData(QSSGFrameData &data)'.
+    Qt's 'bool QSSGRenderExtension::prepareData(QSSGFrameData &data)', an
+    abstract method: a class built on QSSGRenderExtension writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgrenderextension.html#prepareData
@@ -274,17 +300,15 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  bool QSSGRenderExtension::prepareData(QSSGFrameData &data)
-    return self.uglySide.call(
-        'ritual_ZN19QSSGRenderExtension11prepareDataER13QSSGFrameData',
-        self._addressOf(data),
-    )
 
   @overload(QSSGFrameData)
+  @abstract
   def prepareRender(self, data: QSSGFrameData) -> None:
     """
-    Calls Qt's 'void QSSGRenderExtension::prepareRender(QSSGFrameData
-    &data)'.
+    Qt's 'void QSSGRenderExtension::prepareRender(QSSGFrameData &data)', an
+    abstract method: a class built on QSSGRenderExtension writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgrenderextension.html#prepareRender
@@ -296,16 +320,15 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QSSGRenderExtension::prepareRender(QSSGFrameData &data)
-    self.uglySide.call(
-        'ritual_ZN19QSSGRenderExtension13prepareRenderER13QSSGFrameData',
-        self._addressOf(data),
-    )
 
   @overload(QSSGFrameData)
+  @abstract
   def render(self, data: QSSGFrameData) -> None:
     """
-    Calls Qt's 'void QSSGRenderExtension::render(QSSGFrameData &data)'.
+    Qt's 'void QSSGRenderExtension::render(QSSGFrameData &data)', an abstract
+    method: a class built on QSSGRenderExtension writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qssgrenderextension.html#render
 
@@ -316,21 +339,18 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  void QSSGRenderExtension::render(QSSGFrameData &data)
-    self.uglySide.call(
-        'ritual_ZN19QSSGRenderExtension6renderER13QSSGFrameData',
-        self._addressOf(data),
-    )
 
+  @abstract
   def resetForFrame(self) -> None:
     """
-    Calls Qt's 'void QSSGRenderExtension::resetForFrame()'.
+    Qt's 'void QSSGRenderExtension::resetForFrame()', an abstract method: a
+    class built on QSSGRenderExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgrenderextension.html#resetForFrame
     """
-    #  void QSSGRenderExtension::resetForFrame()
-    self.uglySide.call('ritual_ZN19QSSGRenderExtension13resetForFrameEv')
 
 
 #  Qt's 'QList<QSSGRenderExtension *>': the list of QSSGRenderExtension,

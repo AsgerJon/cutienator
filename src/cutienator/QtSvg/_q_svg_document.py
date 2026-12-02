@@ -960,10 +960,13 @@ class QSvgDocument(QSvgStructureNode):
       change: the change is seen in the object.
     """
     #  void QSvgDocument::drawCommand(QPainter *a0, QSvgExtraStates &a1)
-    self.uglySide.call(
-        'ritual_ZN12QSvgDocument11drawCommandEP8QPainterR15QSvgExtraStates',
-        self._addressOf(a0), self._addressOf(a1),
-    )
+    ritual = (
+        'ritual_ZN12QSvgDocument11drawCommandEP8QPainterR15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN12QSvgDocument11drawCommandEP8QPainterR15QSvgExtraS'
+          'tates')
+    self.uglySide.call(ritual, self._addressOf(a0), self._addressOf(a1))
 
   @overload(QPainter)
   @overload(NoneType)

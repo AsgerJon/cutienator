@@ -57,6 +57,9 @@
     "ritual_get_15QLottiePolyStar13m_polygonMode": ["bool", "address"],
     "ritual_set_15QLottiePolyStar13m_polygonMode": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZNK15QLottiePolyStar6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

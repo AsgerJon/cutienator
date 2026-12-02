@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -232,13 +232,17 @@ class QDesignerObjectInspectorInterface(QWidget):
 
   @overload(QDesignerFormWindowInterface)
   @overload(NoneType)
+  @abstract
   def setFormWindow(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
   ) -> None:
     """
-    Calls Qt's 'void QDesignerObjectInspectorInterface::setFormWindow(
-    QDesignerFormWindowInterface *formWindow)'.
+    Qt's 'void QDesignerObjectInspectorInterface::setFormWindow(
+    QDesignerFormWindowInterface *formWindow)', an abstract method: a class
+    built on QDesignerObjectInspectorInterface writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerobjectinspectorinterface.html
@@ -250,13 +254,6 @@ class QDesignerObjectInspectorInterface(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerObjectInspectorInterface::setFormWindow(
-    #      QDesignerFormWindowInterface *formWindow)
-    self.uglySide.call(
-        'ritual_ZN33QDesignerObjectInspectorInterface13setFormWindowEP28QDe'
-        'signerFormWindowInterface',
-        self._addressOf(formWindow),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

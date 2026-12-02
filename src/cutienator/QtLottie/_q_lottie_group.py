@@ -273,10 +273,10 @@ class QLottieGroup(QLottieShape):
       change: the change is seen in the object.
     """
     #  void QLottieGroup::render(QLottieRenderer &renderer) const
-    self.uglySide.call(
-        'ritual_ZNK12QLottieGroup6renderER15QLottieRenderer',
-        self._addressOf(renderer),
-    )
+    ritual = 'ritual_ZNK12QLottieGroup6renderER15QLottieRenderer'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK12QLottieGroup6renderER15QLottieRenderer'
+    self.uglySide.call(ritual, self._addressOf(renderer))
 
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:

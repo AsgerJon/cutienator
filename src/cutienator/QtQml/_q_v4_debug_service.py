@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -249,9 +249,13 @@ class QV4DebugService(QQmlDebugService):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def signalEmitted(self, signal: str) -> None:
     """
-    Calls Qt's 'void QV4DebugService::signalEmitted(const QString &signal)'.
+    Qt's 'void QV4DebugService::signalEmitted(const QString &signal)', an
+    abstract method: a class built on QV4DebugService writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qv4debugservice.html#signalEmitted
 
@@ -261,7 +265,3 @@ class QV4DebugService(QQmlDebugService):
     signal : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QV4DebugService::signalEmitted(const QString &signal)
-    self.uglySide.call(
-        'ritual_ZN15QV4DebugService13signalEmittedERK7QString', signal,
-    )

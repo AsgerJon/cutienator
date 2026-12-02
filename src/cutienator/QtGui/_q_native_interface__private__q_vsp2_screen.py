@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -342,11 +342,13 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, int)
+  @abstract
   def setLayerBuffer(self, id: int, dmabufFd: int) -> None:
     """
-    Calls Qt's 'void
-    QNativeInterface::Private::QVsp2Screen::setLayerBuffer(int id, int
-    dmabufFd)'.
+    Qt's 'void QNativeInterface::Private::QVsp2Screen::setLayerBuffer(int id,
+    int dmabufFd)', an abstract method: a class built on QVsp2Screen writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qvsp2screen.html
@@ -360,20 +362,15 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
     dmabufFd : int
       Passed on as it is.
     """
-    #  void QNativeInterface::Private::QVsp2Screen::setLayerBuffer(int id,
-    #      int dmabufFd)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private11QVsp2Screen14setLayerBufferEi'
-        'i',
-        id, dmabufFd,
-    )
 
   @overload(int, QPoint)
+  @abstract
   def setLayerPosition(self, id: int, position: QPoint) -> None:
     """
-    Calls Qt's 'void
-    QNativeInterface::Private::QVsp2Screen::setLayerPosition(int id, const
-    QPoint &position)'.
+    Qt's 'void QNativeInterface::Private::QVsp2Screen::setLayerPosition(int
+    id, const QPoint &position)', an abstract method: a class built on
+    QVsp2Screen writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qvsp2screen.html
@@ -388,20 +385,15 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
-    #  void QNativeInterface::Private::QVsp2Screen::setLayerPosition(int id,
-    #      const QPoint &position)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private11QVsp2Screen16setLayerPosition'
-        'EiRK6QPoint',
-        id, self._valueOf(position),
-    )
 
   @overload(int, float)
+  @abstract
   def setLayerAlpha(self, id: int, alpha: float) -> None:
     """
-    Calls Qt's 'void
-    QNativeInterface::Private::QVsp2Screen::setLayerAlpha(int id, qreal
-    alpha)'.
+    Qt's 'void QNativeInterface::Private::QVsp2Screen::setLayerAlpha(int id,
+    qreal alpha)', an abstract method: a class built on QVsp2Screen writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qvsp2screen.html
@@ -415,12 +407,6 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
     alpha : float
       Passed on as it is.
     """
-    #  void QNativeInterface::Private::QVsp2Screen::setLayerAlpha(int id,
-    #      qreal alpha)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private11QVsp2Screen13setLayerAlphaEid',
-        id, alpha,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -469,6 +455,7 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, QSize, QPoint, int, int)
+  @abstract
   def addLayer(
       self,
       dmabufFd: int,
@@ -478,9 +465,11 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
       bytesPerLine: int,
   ) -> int:
     """
-    Calls Qt's 'int QNativeInterface::Private::QVsp2Screen::addLayer(int
-    dmabufFd, const QSize &size, const QPoint &position, uint drmPixelFormat,
-    uint bytesPerLine)'.
+    Qt's 'int QNativeInterface::Private::QVsp2Screen::addLayer(int dmabufFd,
+    const QSize &size, const QPoint &position, uint drmPixelFormat, uint
+    bytesPerLine)', an abstract method: a class built on QVsp2Screen writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qvsp2screen.html#addLayer
@@ -504,21 +493,15 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
     bytesPerLine : int
       Passed on as it is.
     """
-    #  int QNativeInterface::Private::QVsp2Screen::addLayer(int dmabufFd,
-    #      const QSize &size, const QPoint &position, uint drmPixelFormat,
-    #      uint bytesPerLine)
-    return self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private11QVsp2Screen8addLayerEiRK5QSiz'
-        'eRK6QPointjj',
-        dmabufFd, self._valueOf(size), self._valueOf(position),
-        drmPixelFormat, bytesPerLine,
-    )
 
   @overload(int)
+  @abstract
   def removeLayer(self, id: int) -> bool:
     """
-    Calls Qt's 'bool QNativeInterface::Private::QVsp2Screen::removeLayer(int
-    id)'.
+    Qt's 'bool QNativeInterface::Private::QVsp2Screen::removeLayer(int id)',
+    an abstract method: a class built on QVsp2Screen writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qvsp2screen.html
@@ -529,11 +512,6 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
     id : int
       Passed on as it is.
     """
-    #  bool QNativeInterface::Private::QVsp2Screen::removeLayer(int id)
-    return self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private11QVsp2Screen11removeLayerEi',
-        id,
-    )
 
   @overload(int)
   @overload(NoneType)

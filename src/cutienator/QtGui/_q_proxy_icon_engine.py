@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -165,14 +165,18 @@ class QProxyIconEngine(QIconEngine):
       change: the change is seen in the object.
     """
     #  bool QProxyIconEngine::write(QDataStream &out) const
-    return self.uglySide.call(
-        'ritual_ZNK16QProxyIconEngine5writeER11QDataStream',
-        self._addressOf(out),
-    )
+    ritual = 'ritual_ZNK16QProxyIconEngine5writeER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QProxyIconEngine5writeER11QDataStream'
+    return self.uglySide.call(ritual, self._addressOf(out))
 
+  @abstract
   def proxiedEngine(self) -> Optional[QIconEngine]:
     """
-    Calls Qt's 'QIconEngine *QProxyIconEngine::proxiedEngine() const'.
+    Qt's 'QIconEngine *QProxyIconEngine::proxiedEngine() const', an abstract
+    method: a class built on QProxyIconEngine writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qproxyiconengine.html#proxiedEngine
@@ -184,11 +188,6 @@ class QProxyIconEngine(QIconEngine):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QIconEngine *QProxyIconEngine::proxiedEngine() const
-    address = self.uglySide.call(
-        'ritual_ZNK16QProxyIconEngine13proxiedEngineEv',
-    )
-    return QIconEngine._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,10 +473,10 @@ class QProxyIconEngine(QIconEngine):
       change: the change is seen in the object.
     """
     #  bool QProxyIconEngine::read(QDataStream &in)
-    return self.uglySide.call(
-        'ritual_ZN16QProxyIconEngine4readER11QDataStream',
-        self._addressOf(in_),
-    )
+    ritual = 'ritual_ZN16QProxyIconEngine4readER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16QProxyIconEngine4readER11QDataStream'
+    return self.uglySide.call(ritual, self._addressOf(in_))
 
   @overload()
   @overload(QIcon.Mode)

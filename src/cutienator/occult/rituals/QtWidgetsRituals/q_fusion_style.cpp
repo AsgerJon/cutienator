@@ -79,38 +79,41 @@ typedef void (*CuteQFusionStyleCall16)(const void *, QWidget *, int *);
 typedef void (*CuteQFusionStyleCall17)(const void *, QApplication *, int *);
 #endif  // QT_CONFIG(style_fusion)
 #if QT_CONFIG(style_fusion)
-typedef void (*CuteQFusionStyleCall18)(const void *, QWidget *, int *);
+typedef void (*CuteQFusionStyleCall18)(const void *, QPalette *, int *);
 #endif  // QT_CONFIG(style_fusion)
 #if QT_CONFIG(style_fusion)
-typedef void (*CuteQFusionStyleCall19)(const void *, QApplication *, int *);
+typedef void (*CuteQFusionStyleCall19)(const void *, QWidget *, int *);
 #endif  // QT_CONFIG(style_fusion)
-typedef int (*CuteQFusionStyleCall20)(const void *, int, int, int, const QStyleOption *, const QWidget *, int *);
-typedef const QRect * (*CuteQFusionStyleCall21)(const void *, const QFontMetrics *, const QRect *, int, bool, const QString *, int *);
+#if QT_CONFIG(style_fusion)
+typedef void (*CuteQFusionStyleCall20)(const void *, QApplication *, int *);
+#endif  // QT_CONFIG(style_fusion)
+typedef int (*CuteQFusionStyleCall21)(const void *, int, int, int, const QStyleOption *, const QWidget *, int *);
+typedef const QRect * (*CuteQFusionStyleCall22)(const void *, const QFontMetrics *, const QRect *, int, bool, const QString *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQFusionStyleCall22)(const void *, QEvent *, int *);
+typedef bool (*CuteQFusionStyleCall23)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQFusionStyleCall23)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQFusionStyleCall24)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQFusionStyleCall24)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQFusionStyleCall25)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQFusionStyleCall25)(const void *, QChildEvent *, int *);
+typedef void (*CuteQFusionStyleCall26)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQFusionStyleCall26)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQFusionStyleCall27)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQFusionStyleCall27)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQFusionStyleCall28)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQFusionStyleCall29)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQFusionStyle : public QFusionStyle {
 public:
   using QFusionStyle::QFusionStyle;
-  void *taken[29] = {};
+  void *taken[30] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(style_fusion)
@@ -222,64 +225,70 @@ public:
     }
 #endif  // QT_CONFIG(style_fusion)
 #if QT_CONFIG(style_fusion)
-    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP7QWidget")) {
+    if (!std::strcmp(key, "_ZN6QStyle6polishER8QPalette")) {
       taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(style_fusion)
 #if QT_CONFIG(style_fusion)
-    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP12QApplication")) {
+    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP7QWidget")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(style_fusion)
-    if (!std::strcmp(key, "_ZNK6QStyle13layoutSpacingEN11QSizePolicy11ControlTypeES1_N2Qt11OrientationEPK12QStyleOptionPK7QWidget")) {
+#if QT_CONFIG(style_fusion)
+    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP12QApplication")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK6QStyle12itemTextRectERK12QFontMetricsRK5QRectibRK7QString")) {
+#endif  // QT_CONFIG(style_fusion)
+    if (!std::strcmp(key, "_ZNK6QStyle13layoutSpacingEN11QSizePolicy11ControlTypeES1_N2Qt11OrientationEPK12QStyleOptionPK7QWidget")) {
       taken[21] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle12itemTextRectERK12QFontMetricsRK5QRectibRK7QString")) {
+      taken[22] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[22] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[24] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[25] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[26] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[28] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[29] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -600,11 +609,24 @@ public:
 #endif  // QT_CONFIG(style_fusion)
 
 #if QT_CONFIG(style_fusion)
-  //  void QFusionStyle::unpolish(QWidget *widget)
-  void unpolish(QWidget *widget) override {
+  //  void QFusionStyle::polish(QPalette &pal)
+  void polish(QPalette &pal) override {
     if (taken[18]) {
       int handled = 0;
       CuteQFusionStyleCall18 call = reinterpret_cast<CuteQFusionStyleCall18>(taken[18]);
+      call(this, &pal, &handled);
+      if (handled) return;
+    }
+    QFusionStyle::polish(pal);
+  }
+#endif  // QT_CONFIG(style_fusion)
+
+#if QT_CONFIG(style_fusion)
+  //  void QFusionStyle::unpolish(QWidget *widget)
+  void unpolish(QWidget *widget) override {
+    if (taken[19]) {
+      int handled = 0;
+      CuteQFusionStyleCall19 call = reinterpret_cast<CuteQFusionStyleCall19>(taken[19]);
       call(this, widget, &handled);
       if (handled) return;
     }
@@ -615,9 +637,9 @@ public:
 #if QT_CONFIG(style_fusion)
   //  void QFusionStyle::unpolish(QApplication *app)
   void unpolish(QApplication *app) override {
-    if (taken[19]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQFusionStyleCall19 call = reinterpret_cast<CuteQFusionStyleCall19>(taken[19]);
+      CuteQFusionStyleCall20 call = reinterpret_cast<CuteQFusionStyleCall20>(taken[20]);
       call(this, app, &handled);
       if (handled) return;
     }
@@ -634,9 +656,9 @@ public:
       Qt::Orientation orientation,
       const QStyleOption *option,
       const QWidget *widget) const override {
-    if (taken[20]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQFusionStyleCall20 call = reinterpret_cast<CuteQFusionStyleCall20>(taken[20]);
+      CuteQFusionStyleCall21 call = reinterpret_cast<CuteQFusionStyleCall21>(taken[21]);
       int given = call(this, static_cast<int>(control1), static_cast<int>(control2), static_cast<int>(orientation), option, widget, &handled);
       if (handled) return given;
     }
@@ -651,9 +673,9 @@ public:
       int flags,
       bool enabled,
       const QString &text) const override {
-    if (taken[21]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQFusionStyleCall21 call = reinterpret_cast<CuteQFusionStyleCall21>(taken[21]);
+      CuteQFusionStyleCall22 call = reinterpret_cast<CuteQFusionStyleCall22>(taken[22]);
       const QRect * given = call(this, &fm, &r, flags, enabled, &text, &handled);
       if (handled && given) return *given;
     }
@@ -663,9 +685,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[22]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQFusionStyleCall22 call = reinterpret_cast<CuteQFusionStyleCall22>(taken[22]);
+      CuteQFusionStyleCall23 call = reinterpret_cast<CuteQFusionStyleCall23>(taken[23]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -676,9 +698,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[23]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQFusionStyleCall23 call = reinterpret_cast<CuteQFusionStyleCall23>(taken[23]);
+      CuteQFusionStyleCall24 call = reinterpret_cast<CuteQFusionStyleCall24>(taken[24]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -689,9 +711,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[24]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQFusionStyleCall24 call = reinterpret_cast<CuteQFusionStyleCall24>(taken[24]);
+      CuteQFusionStyleCall25 call = reinterpret_cast<CuteQFusionStyleCall25>(taken[25]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -702,9 +724,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[25]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQFusionStyleCall25 call = reinterpret_cast<CuteQFusionStyleCall25>(taken[25]);
+      CuteQFusionStyleCall26 call = reinterpret_cast<CuteQFusionStyleCall26>(taken[26]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -715,9 +737,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[26]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQFusionStyleCall26 call = reinterpret_cast<CuteQFusionStyleCall26>(taken[26]);
+      CuteQFusionStyleCall27 call = reinterpret_cast<CuteQFusionStyleCall27>(taken[27]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -728,9 +750,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[27]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQFusionStyleCall27 call = reinterpret_cast<CuteQFusionStyleCall27>(taken[27]);
+      CuteQFusionStyleCall28 call = reinterpret_cast<CuteQFusionStyleCall28>(taken[28]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -741,9 +763,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[28]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQFusionStyleCall28 call = reinterpret_cast<CuteQFusionStyleCall28>(taken[28]);
+      CuteQFusionStyleCall29 call = reinterpret_cast<CuteQFusionStyleCall29>(taken[29]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1315,6 +1337,24 @@ void ritual_own_ZN12QFusionStyle8unpolishEP12QApplication(
     QFusionStyle *self,
     QApplication *app) {
   self->QFusionStyle::unpolish(app);
+}
+
+#endif  // QT_CONFIG(style_fusion)
+#endif  // QT_CONFIG(style_fusion)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(style_fusion)
+#if QT_CONFIG(style_fusion)
+
+//  void QFusionStyle::polish(QPalette &pal)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN12QFusionStyle6polishER8QPalette(
+    QFusionStyle *self,
+    QPalette *pal) {
+  self->QFusionStyle::polish(*pal);
 }
 
 #endif  // QT_CONFIG(style_fusion)

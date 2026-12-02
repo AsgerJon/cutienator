@@ -236,6 +236,9 @@
     ],
     "ritual_set_29QSGBasicInternalRectangleNode24m_isBottomRightRadiusSet": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_own_ZN29QSGBasicInternalRectangleNode16setGradientStopsERK5QListISt4pairId6QColorEE": [
+      "nothing", "address", "address"
     ]
   }
 }

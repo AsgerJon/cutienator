@@ -182,6 +182,9 @@
     ],
     "ritual_own_ZN12QPixmapStyle11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZN12QPixmapStyle6polishER8QPalette": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -117,6 +117,9 @@
     ],
     "ritual_own_ZN18QQuickWheelHandler10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN18QQuickWheelHandler16handleEventPointEP13QPointerEventR11QEventPoint": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

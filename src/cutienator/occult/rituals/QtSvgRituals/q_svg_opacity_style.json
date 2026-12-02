@@ -27,6 +27,12 @@
     "ritual_get_16QSvgOpacityStyle12m_oldOpacity": ["double", "address"],
     "ritual_set_16QSvgOpacityStyle12m_oldOpacity": [
       "nothing", "address", "double"
+    ],
+    "ritual_own_ZN16QSvgOpacityStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN16QSvgOpacityStyle6revertEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

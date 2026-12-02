@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -199,9 +199,12 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
         'QLayoutItem', 'ritual_get_11QLayoutItem5align',
     ))
 
+  @abstract
   def sizeHint(self) -> QSize:
     """
-    Calls Qt's 'QSize QLayoutItem::sizeHint() const'.
+    Qt's 'QSize QLayoutItem::sizeHint() const', an abstract method: a class
+    built on QLayoutItem writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayoutitem.html#sizeHint
 
@@ -211,16 +214,14 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize QLayoutItem::sizeHint() const
-    address = self._callAs(
-        'QLayoutItem', 'ritual_ZNK11QLayoutItem8sizeHintEv',
-    )
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
+  @abstract
   def minimumSize(self) -> QSize:
     """
-    Calls Qt's 'QSize QLayoutItem::minimumSize() const'.
+    Qt's 'QSize QLayoutItem::minimumSize() const', an abstract method: a
+    class built on QLayoutItem writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayoutitem.html#minimumSize
 
@@ -230,16 +231,14 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize QLayoutItem::minimumSize() const
-    address = self._callAs(
-        'QLayoutItem', 'ritual_ZNK11QLayoutItem11minimumSizeEv',
-    )
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
+  @abstract
   def maximumSize(self) -> QSize:
     """
-    Calls Qt's 'QSize QLayoutItem::maximumSize() const'.
+    Qt's 'QSize QLayoutItem::maximumSize() const', an abstract method: a
+    class built on QLayoutItem writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayoutitem.html#maximumSize
 
@@ -249,16 +248,14 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize QLayoutItem::maximumSize() const
-    address = self._callAs(
-        'QLayoutItem', 'ritual_ZNK11QLayoutItem11maximumSizeEv',
-    )
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
+  @abstract
   def expandingDirections(self) -> Qt.Orientations:
     """
-    Calls Qt's 'Qt::Orientations QLayoutItem::expandingDirections() const'.
+    Qt's 'Qt::Orientations QLayoutItem::expandingDirections() const', an
+    abstract method: a class built on QLayoutItem writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlayoutitem.html#expandingDirections
@@ -269,14 +266,13 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     Qt.Orientations
       The value standing for the combination Qt gave back.
     """
-    #  Qt::Orientations QLayoutItem::expandingDirections() const
-    return Qt.Orientations(self._callAs(
-        'QLayoutItem', 'ritual_ZNK11QLayoutItem19expandingDirectionsEv',
-    ))
 
+  @abstract
   def geometry(self) -> QRect:
     """
-    Calls Qt's 'QRect QLayoutItem::geometry() const'.
+    Qt's 'QRect QLayoutItem::geometry() const', an abstract method: a class
+    built on QLayoutItem writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayoutitem.html#geometry
 
@@ -286,21 +282,16 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect QLayoutItem::geometry() const
-    address = self._callAs(
-        'QLayoutItem', 'ritual_ZNK11QLayoutItem8geometryEv',
-    )
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
+  @abstract
   def isEmpty(self) -> bool:
     """
-    Calls Qt's 'bool QLayoutItem::isEmpty() const'.
+    Qt's 'bool QLayoutItem::isEmpty() const', an abstract method: a class
+    built on QLayoutItem writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayoutitem.html#isEmpty
     """
-    #  bool QLayoutItem::isEmpty() const
-    return self._callAs('QLayoutItem', 'ritual_ZNK11QLayoutItem7isEmptyEv')
 
   def hasHeightForWidth(self) -> bool:
     """
@@ -427,9 +418,13 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRect)
+  @abstract
   def setGeometry(self, a0: QRect) -> None:
     """
-    Calls Qt's 'void QLayoutItem::setGeometry(const QRect &a0)'.
+    Qt's 'void QLayoutItem::setGeometry(const QRect &a0)', an abstract
+    method: a class built on QLayoutItem writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayoutitem.html#setGeometry
 
@@ -439,11 +434,6 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     a0 : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
-    #  void QLayoutItem::setGeometry(const QRect &a0)
-    self._callAs(
-        'QLayoutItem', 'ritual_ZN11QLayoutItem11setGeometryERK5QRect',
-        self._valueOf(a0),
-    )
 
   @overload(Qt.Alignment)
   def setAlignment(self, a: Qt.Alignment) -> None:

@@ -56,6 +56,12 @@
     "ritual_get_19QSvgFilterContainer11m_supported": ["bool", "address"],
     "ritual_set_19QSvgFilterContainer11m_supported": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN19QSvgFilterContainer11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZNK19QSvgFilterContainer14shouldDrawNodeEP8QPainterR15QSvgExtraStates": [
+      "bool", "address", "address", "address"
     ]
   }
 }

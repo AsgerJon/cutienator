@@ -18,45 +18,50 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQLottieImageCall0)(const void *, int *);
-typedef bool (*CuteQLottieImageCall1)(const void *, int, const QVariant *, int *);
-typedef int (*CuteQLottieImageCall2)(const void *, const QJsonObject *, int *);
-typedef bool (*CuteQLottieImageCall3)(const void *, int, int *);
-typedef void * (*CuteQLottieImageCall4)(const void *, const QString *, int *);
-typedef void (*CuteQLottieImageCall5)(const void *, int, int *);
-typedef const QSize * (*CuteQLottieImageCall6)(const void *, int *);
+typedef void (*CuteQLottieImageCall1)(const void *, QLottieRenderer *, int *);
+typedef bool (*CuteQLottieImageCall2)(const void *, int, const QVariant *, int *);
+typedef int (*CuteQLottieImageCall3)(const void *, const QJsonObject *, int *);
+typedef bool (*CuteQLottieImageCall4)(const void *, int, int *);
+typedef void * (*CuteQLottieImageCall5)(const void *, const QString *, int *);
+typedef void (*CuteQLottieImageCall6)(const void *, int, int *);
+typedef const QSize * (*CuteQLottieImageCall7)(const void *, int *);
 class CuteQLottieImage : public QLottieImage {
 public:
   using QLottieImage::QLottieImage;
   CuteQLottieImage(const QLottieImage & other) : QLottieImage(other) {}
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QLottieBase5cloneEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase11setPropertyEN14QLottieLiteral12PropertyTypeE8QVariant")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6renderER15QLottieRenderer")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase5parseERK11QJsonObject")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase11setPropertyEN14QLottieLiteral12PropertyTypeE8QVariant")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase6activeEi")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase5parseERK11QJsonObject")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6activeEi")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase16updatePropertiesEi")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase16updatePropertiesEi")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+      taken[7] = call;
       return true;
     }
     return false;
@@ -73,14 +78,25 @@ public:
     return QLottieImage::clone();
   }
 
+  //  void QLottieImage::render(QLottieRenderer &renderer) const
+  void render(QLottieRenderer &renderer) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQLottieImageCall1 call = reinterpret_cast<CuteQLottieImageCall1>(taken[1]);
+      call(this, &renderer, &handled);
+      if (handled) return;
+    }
+    QLottieImage::render(renderer);
+  }
+
   //  bool QLottieBase::setProperty(QLottieLiteral::PropertyType
   //      propertyType, QVariant value)
   bool setProperty(
       QLottieLiteral::PropertyType propertyType,
       QVariant value) override {
-    if (taken[1]) {
+    if (taken[2]) {
       int handled = 0;
-      CuteQLottieImageCall1 call = reinterpret_cast<CuteQLottieImageCall1>(taken[1]);
+      CuteQLottieImageCall2 call = reinterpret_cast<CuteQLottieImageCall2>(taken[2]);
       bool given = call(this, static_cast<int>(propertyType), &value, &handled);
       if (handled) return given;
     }
@@ -89,9 +105,9 @@ public:
 
   //  int QLottieBase::parse(const QJsonObject &definition)
   int parse(const QJsonObject &definition) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQLottieImageCall2 call = reinterpret_cast<CuteQLottieImageCall2>(taken[2]);
+      CuteQLottieImageCall3 call = reinterpret_cast<CuteQLottieImageCall3>(taken[3]);
       int given = call(this, &definition, &handled);
       if (handled) return given;
     }
@@ -100,9 +116,9 @@ public:
 
   //  bool QLottieBase::active(int frame) const
   bool active(int frame) const override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQLottieImageCall3 call = reinterpret_cast<CuteQLottieImageCall3>(taken[3]);
+      CuteQLottieImageCall4 call = reinterpret_cast<CuteQLottieImageCall4>(taken[4]);
       bool given = call(this, frame, &handled);
       if (handled) return given;
     }
@@ -111,9 +127,9 @@ public:
 
   //  QLottieBase *QLottieBase::findChild(const QString &childName)
   QLottieBase *findChild(const QString &childName) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQLottieImageCall4 call = reinterpret_cast<CuteQLottieImageCall4>(taken[4]);
+      CuteQLottieImageCall5 call = reinterpret_cast<CuteQLottieImageCall5>(taken[5]);
       void * given = call(this, &childName, &handled);
       if (handled) return static_cast<QLottieBase *>(given);
     }
@@ -122,9 +138,9 @@ public:
 
   //  void QLottieBase::updateProperties(int frame)
   void updateProperties(int frame) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQLottieImageCall5 call = reinterpret_cast<CuteQLottieImageCall5>(taken[5]);
+      CuteQLottieImageCall6 call = reinterpret_cast<CuteQLottieImageCall6>(taken[6]);
       call(this, frame, &handled);
       if (handled) return;
     }
@@ -133,9 +149,9 @@ public:
 
   //  QSize QLottieBase::layerSize() const
   QSize layerSize() const override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQLottieImageCall6 call = reinterpret_cast<CuteQLottieImageCall6>(taken[6]);
+      CuteQLottieImageCall7 call = reinterpret_cast<CuteQLottieImageCall7>(taken[7]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -259,4 +275,16 @@ void ritual_set_12QLottieImage7m_image(
     QLottieImage *self,
     const QImage *value) {
   self->m_image = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QLottieImage::render(QLottieRenderer &renderer) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK12QLottieImage6renderER15QLottieRenderer(
+    const QLottieImage *self,
+    QLottieRenderer *renderer) {
+  self->QLottieImage::render(*renderer);
 }

@@ -13,10 +13,9 @@ QBluetoothSocketBasePrivate binding of the Qt C++
 #  have.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -464,9 +463,13 @@ class QBluetoothSocketBasePrivate(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def localName(self) -> str:
     """
-    Calls Qt's 'QString QBluetoothSocketBasePrivate::localName() const'.
+    Qt's 'QString QBluetoothSocketBasePrivate::localName() const', an
+    abstract method: a class built on QBluetoothSocketBasePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#localName
@@ -477,15 +480,14 @@ class QBluetoothSocketBasePrivate(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QBluetoothSocketBasePrivate::localName() const
-    return self.uglySide.call(
-        'ritual_ZNK27QBluetoothSocketBasePrivate9localNameEv',
-    )
 
+  @abstract
   def localAddress(self) -> QBluetoothAddress:
     """
-    Calls Qt's 'QBluetoothAddress QBluetoothSocketBasePrivate::localAddress()
-    const'.
+    Qt's 'QBluetoothAddress QBluetoothSocketBasePrivate::localAddress()
+    const', an abstract method: a class built on QBluetoothSocketBasePrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#localAddress
@@ -497,28 +499,26 @@ class QBluetoothSocketBasePrivate(QObject):
       A new cute QBluetoothAddress around the copy Qt gave back. Python owns
       it.
     """
-    #  QBluetoothAddress QBluetoothSocketBasePrivate::localAddress() const
-    address = self.uglySide.call(
-        'ritual_ZNK27QBluetoothSocketBasePrivate12localAddressEv',
-    )
-    from . import QBluetoothAddress
-    return QBluetoothAddress._cuteOwning(address)
 
+  @abstract
   def localPort(self) -> int:
     """
-    Calls Qt's 'quint16 QBluetoothSocketBasePrivate::localPort() const'.
+    Qt's 'quint16 QBluetoothSocketBasePrivate::localPort() const', an
+    abstract method: a class built on QBluetoothSocketBasePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#localPort
     """
-    #  quint16 QBluetoothSocketBasePrivate::localPort() const
-    return self.uglySide.call(
-        'ritual_ZNK27QBluetoothSocketBasePrivate9localPortEv',
-    )
 
+  @abstract
   def peerName(self) -> str:
     """
-    Calls Qt's 'QString QBluetoothSocketBasePrivate::peerName() const'.
+    Qt's 'QString QBluetoothSocketBasePrivate::peerName() const', an abstract
+    method: a class built on QBluetoothSocketBasePrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#peerName
@@ -529,15 +529,14 @@ class QBluetoothSocketBasePrivate(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QBluetoothSocketBasePrivate::peerName() const
-    return self.uglySide.call(
-        'ritual_ZNK27QBluetoothSocketBasePrivate8peerNameEv',
-    )
 
+  @abstract
   def peerAddress(self) -> QBluetoothAddress:
     """
-    Calls Qt's 'QBluetoothAddress QBluetoothSocketBasePrivate::peerAddress()
-    const'.
+    Qt's 'QBluetoothAddress QBluetoothSocketBasePrivate::peerAddress()
+    const', an abstract method: a class built on QBluetoothSocketBasePrivate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#peerAddress
@@ -549,60 +548,54 @@ class QBluetoothSocketBasePrivate(QObject):
       A new cute QBluetoothAddress around the copy Qt gave back. Python owns
       it.
     """
-    #  QBluetoothAddress QBluetoothSocketBasePrivate::peerAddress() const
-    address = self.uglySide.call(
-        'ritual_ZNK27QBluetoothSocketBasePrivate11peerAddressEv',
-    )
-    from . import QBluetoothAddress
-    return QBluetoothAddress._cuteOwning(address)
 
+  @abstract
   def peerPort(self) -> int:
     """
-    Calls Qt's 'quint16 QBluetoothSocketBasePrivate::peerPort() const'.
+    Qt's 'quint16 QBluetoothSocketBasePrivate::peerPort() const', an abstract
+    method: a class built on QBluetoothSocketBasePrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#peerPort
     """
-    #  quint16 QBluetoothSocketBasePrivate::peerPort() const
-    return self.uglySide.call(
-        'ritual_ZNK27QBluetoothSocketBasePrivate8peerPortEv',
-    )
 
+  @abstract
   def bytesAvailable(self) -> int:
     """
-    Calls Qt's 'qint64 QBluetoothSocketBasePrivate::bytesAvailable() const'.
+    Qt's 'qint64 QBluetoothSocketBasePrivate::bytesAvailable() const', an
+    abstract method: a class built on QBluetoothSocketBasePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#bytesAvailable
     """
-    #  qint64 QBluetoothSocketBasePrivate::bytesAvailable() const
-    return self.uglySide.call(
-        'ritual_ZNK27QBluetoothSocketBasePrivate14bytesAvailableEv',
-    )
 
+  @abstract
   def canReadLine(self) -> bool:
     """
-    Calls Qt's 'bool QBluetoothSocketBasePrivate::canReadLine() const'.
+    Qt's 'bool QBluetoothSocketBasePrivate::canReadLine() const', an abstract
+    method: a class built on QBluetoothSocketBasePrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#canReadLine
     """
-    #  bool QBluetoothSocketBasePrivate::canReadLine() const
-    return self.uglySide.call(
-        'ritual_ZNK27QBluetoothSocketBasePrivate11canReadLineEv',
-    )
 
+  @abstract
   def bytesToWrite(self) -> int:
     """
-    Calls Qt's 'qint64 QBluetoothSocketBasePrivate::bytesToWrite() const'.
+    Qt's 'qint64 QBluetoothSocketBasePrivate::bytesToWrite() const', an
+    abstract method: a class built on QBluetoothSocketBasePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#bytesToWrite
     """
-    #  qint64 QBluetoothSocketBasePrivate::bytesToWrite() const
-    return self.uglySide.call(
-        'ritual_ZNK27QBluetoothSocketBasePrivate12bytesToWriteEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -813,27 +806,26 @@ class QBluetoothSocketBasePrivate(QObject):
         value,
     )
 
-  @overload(int, QBluetoothServiceInfo.Protocol)
-  @overload(
-      int, QBluetoothServiceInfo.Protocol, QBluetoothSocket.SocketState,
-  )
   @overload(
       int, QBluetoothServiceInfo.Protocol, QBluetoothSocket.SocketState,
       QIODeviceBase.OpenMode,
   )
+  @abstract
   def setSocketDescriptor(
       self,
       socketDescriptor: int,
       socketType: QBluetoothServiceInfo.Protocol,
-      socketState: QBluetoothSocket.SocketState = (
-          QBluetoothSocket.SocketState.ConnectedState),
-      openMode: QIODeviceBase.OpenMode = QIODeviceBase.OpenMode.ReadWrite,
+      socketState: QBluetoothSocket.SocketState,
+      openMode: QIODeviceBase.OpenMode,
   ) -> bool:
     """
-    Calls Qt's 'bool QBluetoothSocketBasePrivate::setSocketDescriptor(int
+    Qt's 'bool QBluetoothSocketBasePrivate::setSocketDescriptor(int
     socketDescriptor, QBluetoothServiceInfo::Protocol socketType,
     QBluetoothSocket::SocketState socketState, QBluetoothSocket::OpenMode
-    openMode)'.
+    openMode)', an abstract method: a class built on
+    QBluetoothSocketBasePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html
@@ -848,24 +840,11 @@ class QBluetoothSocketBasePrivate(QObject):
       Passed on as its number.
 
     socketState : QBluetoothSocket.SocketState
-      Passed on as its number. May be left out, as in Qt: it is then
-      QBluetoothSocket.SocketState.ConnectedState.
+      Passed on as its number.
 
     openMode : QIODeviceBase.OpenMode
-      Passed on as its number. May be left out, as in Qt: it is then
-      QIODeviceBase.OpenMode.ReadWrite.
+      Passed on as its number.
     """
-    #  bool QBluetoothSocketBasePrivate::setSocketDescriptor(int
-    #      socketDescriptor, QBluetoothServiceInfo::Protocol socketType,
-    #      QBluetoothSocket::SocketState socketState,
-    #      QBluetoothSocket::OpenMode openMode)
-    return self.uglySide.call(
-        'ritual_ZN27QBluetoothSocketBasePrivate19setSocketDescriptorEiN21QB'
-        'luetoothServiceInfo8ProtocolEN16QBluetoothSocket11SocketStateE6QFl'
-        'agsIN13QIODeviceBase12OpenModeFlagEE',
-        socketDescriptor, socketType.value, socketState.value,
-        openMode.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -914,11 +893,15 @@ class QBluetoothSocketBasePrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QBluetoothServiceInfo.Protocol)
+  @abstract
   def ensureNativeSocket(self, type: QBluetoothServiceInfo.Protocol) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     QBluetoothSocketBasePrivate::ensureNativeSocket(QBluetoothServiceInfo::
-    Protocol type)'.
+    Protocol type)', an abstract method: a class built on
+    QBluetoothSocketBasePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html
@@ -929,33 +912,30 @@ class QBluetoothSocketBasePrivate(QObject):
     type : QBluetoothServiceInfo.Protocol
       Passed on as its number.
     """
-    #  bool QBluetoothSocketBasePrivate::ensureNativeSocket(
-    #      QBluetoothServiceInfo::Protocol type)
-    return self.uglySide.call(
-        'ritual_ZN27QBluetoothSocketBasePrivate18ensureNativeSocketEN21QBlu'
-        'etoothServiceInfo8ProtocolE',
-        type.value,
-    )
 
+  @abstract
   def abort(self) -> None:
     """
-    Calls Qt's 'void QBluetoothSocketBasePrivate::abort()'.
+    Qt's 'void QBluetoothSocketBasePrivate::abort()', an abstract method: a
+    class built on QBluetoothSocketBasePrivate writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#abort
     """
-    #  void QBluetoothSocketBasePrivate::abort()
-    self.uglySide.call('ritual_ZN27QBluetoothSocketBasePrivate5abortEv')
 
+  @abstract
   def close(self) -> None:
     """
-    Calls Qt's 'void QBluetoothSocketBasePrivate::close()'.
+    Qt's 'void QBluetoothSocketBasePrivate::close()', an abstract method: a
+    class built on QBluetoothSocketBasePrivate writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#close
     """
-    #  void QBluetoothSocketBasePrivate::close()
-    self.uglySide.call('ritual_ZN27QBluetoothSocketBasePrivate5closeEv')
 
   @overload(bytes)
   def writeData(self, data: bytes) -> int:
@@ -981,10 +961,14 @@ class QBluetoothSocketBasePrivate(QObject):
     )
 
   @overload(object, int)
+  @abstract
   def readData(self, data: object, maxSize: int) -> int:
     """
-    Calls Qt's 'qint64 QBluetoothSocketBasePrivate::readData(char *data,
-    qint64 maxSize)'.
+    Qt's 'qint64 QBluetoothSocketBasePrivate::readData(char *data, qint64
+    maxSize)', an abstract method: a class built on
+    QBluetoothSocketBasePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#readData
@@ -1002,15 +986,9 @@ class QBluetoothSocketBasePrivate(QObject):
     maxSize : int
       Passed on as it is.
     """
-    #  qint64 QBluetoothSocketBasePrivate::readData(char *data, qint64
-    #      maxSize)
-    data = self._memoryOf(data, ctypes.c_char, True)
-    return self.uglySide.call(
-        'ritual_ZN27QBluetoothSocketBasePrivate8readDataEPcx',
-        data[0], maxSize,
-    )
 
   @overload(QBluetoothAddress, int, QIODeviceBase.OpenMode)
+  @abstract
   def connectToServiceHelper(
       self,
       address: QBluetoothAddress,
@@ -1018,9 +996,11 @@ class QBluetoothSocketBasePrivate(QObject):
       openMode: QIODeviceBase.OpenMode,
   ) -> None:
     """
-    Calls Qt's 'void
-    QBluetoothSocketBasePrivate::connectToServiceHelper(const
-    QBluetoothAddress &address, quint16 port, QIODevice::OpenMode openMode)'.
+    Qt's 'void QBluetoothSocketBasePrivate::connectToServiceHelper(const
+    QBluetoothAddress &address, quint16 port, QIODevice::OpenMode openMode)',
+    an abstract method: a class built on QBluetoothSocketBasePrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html
@@ -1038,24 +1018,20 @@ class QBluetoothSocketBasePrivate(QObject):
     openMode : QIODeviceBase.OpenMode
       Passed on as its number.
     """
-    #  void QBluetoothSocketBasePrivate::connectToServiceHelper(const
-    #      QBluetoothAddress &address, quint16 port, QIODevice::OpenMode
-    #      openMode)
-    self.uglySide.call(
-        'ritual_ZN27QBluetoothSocketBasePrivate22connectToServiceHelperERK1'
-        '7QBluetoothAddresst6QFlagsIN13QIODeviceBase12OpenModeFlagEE',
-        self._valueOf(address), port, openMode.value,
-    )
 
   @overload(QBluetoothServiceInfo, QIODeviceBase.OpenMode)
+  @abstract
   def connectToService(
       self,
       service: QBluetoothServiceInfo,
       openMode: QIODeviceBase.OpenMode,
   ) -> None:
     """
-    Calls Qt's 'void QBluetoothSocketBasePrivate::connectToService(const
-    QBluetoothServiceInfo &service, QIODevice::OpenMode openMode)'.
+    Qt's 'void QBluetoothSocketBasePrivate::connectToService(const
+    QBluetoothServiceInfo &service, QIODevice::OpenMode openMode)', an
+    abstract method: a class built on QBluetoothSocketBasePrivate writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#connectToService
@@ -1070,15 +1046,9 @@ class QBluetoothSocketBasePrivate(QObject):
     openMode : QIODeviceBase.OpenMode
       Passed on as its number.
     """
-    #  void QBluetoothSocketBasePrivate::connectToService(const
-    #      QBluetoothServiceInfo &service, QIODevice::OpenMode openMode)
-    self.uglySide.call(
-        'ritual_ZN27QBluetoothSocketBasePrivate16connectToServiceERK21QBlue'
-        'toothServiceInfo6QFlagsIN13QIODeviceBase12OpenModeFlagEE',
-        self._valueOf(service), openMode.value,
-    )
 
   @overload(QBluetoothAddress, QBluetoothUuid, QIODeviceBase.OpenMode)
+  @abstract
   def connectToService(
       self,
       address: QBluetoothAddress,
@@ -1086,9 +1056,12 @@ class QBluetoothSocketBasePrivate(QObject):
       openMode: QIODeviceBase.OpenMode,
   ) -> None:
     """
-    Calls Qt's 'void QBluetoothSocketBasePrivate::connectToService(const
+    Qt's 'void QBluetoothSocketBasePrivate::connectToService(const
     QBluetoothAddress &address, const QBluetoothUuid &uuid,
-    QIODevice::OpenMode openMode)'.
+    QIODevice::OpenMode openMode)', an abstract method: a class built on
+    QBluetoothSocketBasePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#connectToService
@@ -1107,17 +1080,9 @@ class QBluetoothSocketBasePrivate(QObject):
     openMode : QIODeviceBase.OpenMode
       Passed on as its number.
     """
-    #  void QBluetoothSocketBasePrivate::connectToService(const
-    #      QBluetoothAddress &address, const QBluetoothUuid &uuid,
-    #      QIODevice::OpenMode openMode)
-    self.uglySide.call(
-        'ritual_ZN27QBluetoothSocketBasePrivate16connectToServiceERK17QBlue'
-        'toothAddressRK14QBluetoothUuid6QFlagsIN13QIODeviceBase12OpenModeFl'
-        'agEE',
-        self._valueOf(address), self._valueOf(uuid), openMode.value,
-    )
 
   @overload(QBluetoothAddress, int, QIODeviceBase.OpenMode)
+  @abstract
   def connectToService(
       self,
       address: QBluetoothAddress,
@@ -1125,8 +1090,11 @@ class QBluetoothSocketBasePrivate(QObject):
       openMode: QIODeviceBase.OpenMode,
   ) -> None:
     """
-    Calls Qt's 'void QBluetoothSocketBasePrivate::connectToService(const
-    QBluetoothAddress &address, quint16 port, QIODevice::OpenMode openMode)'.
+    Qt's 'void QBluetoothSocketBasePrivate::connectToService(const
+    QBluetoothAddress &address, quint16 port, QIODevice::OpenMode openMode)',
+    an abstract method: a class built on QBluetoothSocketBasePrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#connectToService
@@ -1144,14 +1112,6 @@ class QBluetoothSocketBasePrivate(QObject):
     openMode : QIODeviceBase.OpenMode
       Passed on as its number.
     """
-    #  void QBluetoothSocketBasePrivate::connectToService(const
-    #      QBluetoothAddress &address, quint16 port, QIODevice::OpenMode
-    #      openMode)
-    self.uglySide.call(
-        'ritual_ZN27QBluetoothSocketBasePrivate16connectToServiceERK17QBlue'
-        'toothAddresst6QFlagsIN13QIODeviceBase12OpenModeFlagEE',
-        self._valueOf(address), port, openMode.value,
-    )
 
   def q_func(self) -> Optional[QBluetoothSocket]:
     """

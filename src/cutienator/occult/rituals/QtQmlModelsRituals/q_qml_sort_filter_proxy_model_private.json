@@ -283,6 +283,9 @@
     ],
     "ritual_set_31QQmlSortFilterProxyModelPrivate11m_sortOrder": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZNK31QQmlSortFilterProxyModelPrivate16sort_source_rowsER5QListIiERK11QModelIndex": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

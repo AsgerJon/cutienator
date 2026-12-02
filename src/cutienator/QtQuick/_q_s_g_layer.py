@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -302,9 +302,12 @@ class QSGLayer(QSGDynamicTexture):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def toImage(self) -> QImage:
     """
-    Calls Qt's 'QImage QSGLayer::toImage() const'.
+    Qt's 'QImage QSGLayer::toImage() const', an abstract method: a class
+    built on QSGLayer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#toImage
 
@@ -314,10 +317,6 @@ class QSGLayer(QSGDynamicTexture):
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
     """
-    #  QImage QSGLayer::toImage() const
-    address = self.uglySide.call('ritual_ZNK8QSGLayer7toImageEv')
-    from ..QtGui import QImage
-    return QImage._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,9 +324,12 @@ class QSGLayer(QSGDynamicTexture):
 
   @overload(QSGNode)
   @overload(NoneType)
+  @abstract
   def setItem(self, item: Optional[QSGNode]) -> None:
     """
-    Calls Qt's 'void QSGLayer::setItem(QSGNode *item)'.
+    Qt's 'void QSGLayer::setItem(QSGNode *item)', an abstract method: a class
+    built on QSGLayer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#setItem
 
@@ -338,16 +340,15 @@ class QSGLayer(QSGDynamicTexture):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGLayer::setItem(QSGNode *item)
-    self.uglySide.call(
-        'ritual_ZN8QSGLayer7setItemEP7QSGNode',
-        self._addressOf(item, 'QSGNode'),
-    )
 
   @overload(QRectF)
+  @abstract
   def setRect(self, logicalRect: QRectF) -> None:
     """
-    Calls Qt's 'void QSGLayer::setRect(const QRectF &logicalRect)'.
+    Qt's 'void QSGLayer::setRect(const QRectF &logicalRect)', an abstract
+    method: a class built on QSGLayer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#setRect
 
@@ -358,15 +359,15 @@ class QSGLayer(QSGDynamicTexture):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QSGLayer::setRect(const QRectF &logicalRect)
-    self.uglySide.call(
-        'ritual_ZN8QSGLayer7setRectERK6QRectF', self._valueOf(logicalRect),
-    )
 
   @overload(QSize)
+  @abstract
   def setSize(self, pixelSize: QSize) -> None:
     """
-    Calls Qt's 'void QSGLayer::setSize(const QSize &pixelSize)'.
+    Qt's 'void QSGLayer::setSize(const QSize &pixelSize)', an abstract
+    method: a class built on QSGLayer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#setSize
 
@@ -376,15 +377,14 @@ class QSGLayer(QSGDynamicTexture):
     pixelSize : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
-    #  void QSGLayer::setSize(const QSize &pixelSize)
-    self.uglySide.call(
-        'ritual_ZN8QSGLayer7setSizeERK5QSize', self._valueOf(pixelSize),
-    )
 
   @overload(bool)
+  @abstract
   def setLive(self, live: bool) -> None:
     """
-    Calls Qt's 'void QSGLayer::setLive(bool live)'.
+    Qt's 'void QSGLayer::setLive(bool live)', an abstract method: a class
+    built on QSGLayer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#setLive
 
@@ -394,13 +394,14 @@ class QSGLayer(QSGDynamicTexture):
     live : bool
       Passed on as it is.
     """
-    #  void QSGLayer::setLive(bool live)
-    self.uglySide.call('ritual_ZN8QSGLayer7setLiveEb', live)
 
   @overload(bool)
+  @abstract
   def setRecursive(self, recursive: bool) -> None:
     """
-    Calls Qt's 'void QSGLayer::setRecursive(bool recursive)'.
+    Qt's 'void QSGLayer::setRecursive(bool recursive)', an abstract method: a
+    class built on QSGLayer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#setRecursive
 
@@ -410,13 +411,14 @@ class QSGLayer(QSGDynamicTexture):
     recursive : bool
       Passed on as it is.
     """
-    #  void QSGLayer::setRecursive(bool recursive)
-    self.uglySide.call('ritual_ZN8QSGLayer12setRecursiveEb', recursive)
 
   @overload(Format)
+  @abstract
   def setFormat(self, format: Format) -> None:
     """
-    Calls Qt's 'void QSGLayer::setFormat(Format format)'.
+    Qt's 'void QSGLayer::setFormat(Format format)', an abstract method: a
+    class built on QSGLayer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#setFormat
 
@@ -426,15 +428,14 @@ class QSGLayer(QSGDynamicTexture):
     format : Format
       Passed on as its number.
     """
-    #  void QSGLayer::setFormat(Format format)
-    self.uglySide.call(
-        'ritual_ZN8QSGLayer9setFormatENS_6FormatE', format.value,
-    )
 
   @overload(bool)
+  @abstract
   def setHasMipmaps(self, mipmap: bool) -> None:
     """
-    Calls Qt's 'void QSGLayer::setHasMipmaps(bool mipmap)'.
+    Qt's 'void QSGLayer::setHasMipmaps(bool mipmap)', an abstract method: a
+    class built on QSGLayer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#setHasMipmaps
 
@@ -444,13 +445,15 @@ class QSGLayer(QSGDynamicTexture):
     mipmap : bool
       Passed on as it is.
     """
-    #  void QSGLayer::setHasMipmaps(bool mipmap)
-    self.uglySide.call('ritual_ZN8QSGLayer13setHasMipmapsEb', mipmap)
 
   @overload(float)
+  @abstract
   def setDevicePixelRatio(self, ratio: float) -> None:
     """
-    Calls Qt's 'void QSGLayer::setDevicePixelRatio(qreal ratio)'.
+    Qt's 'void QSGLayer::setDevicePixelRatio(qreal ratio)', an abstract
+    method: a class built on QSGLayer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#setDevicePixelRatio
 
@@ -460,13 +463,15 @@ class QSGLayer(QSGDynamicTexture):
     ratio : float
       Passed on as it is.
     """
-    #  void QSGLayer::setDevicePixelRatio(qreal ratio)
-    self.uglySide.call('ritual_ZN8QSGLayer19setDevicePixelRatioEd', ratio)
 
   @overload(bool)
+  @abstract
   def setMirrorHorizontal(self, mirror: bool) -> None:
     """
-    Calls Qt's 'void QSGLayer::setMirrorHorizontal(bool mirror)'.
+    Qt's 'void QSGLayer::setMirrorHorizontal(bool mirror)', an abstract
+    method: a class built on QSGLayer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#setMirrorHorizontal
 
@@ -476,13 +481,15 @@ class QSGLayer(QSGDynamicTexture):
     mirror : bool
       Passed on as it is.
     """
-    #  void QSGLayer::setMirrorHorizontal(bool mirror)
-    self.uglySide.call('ritual_ZN8QSGLayer19setMirrorHorizontalEb', mirror)
 
   @overload(bool)
+  @abstract
   def setMirrorVertical(self, mirror: bool) -> None:
     """
-    Calls Qt's 'void QSGLayer::setMirrorVertical(bool mirror)'.
+    Qt's 'void QSGLayer::setMirrorVertical(bool mirror)', an abstract method:
+    a class built on QSGLayer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#setMirrorVertical
 
@@ -492,13 +499,14 @@ class QSGLayer(QSGDynamicTexture):
     mirror : bool
       Passed on as it is.
     """
-    #  void QSGLayer::setMirrorVertical(bool mirror)
-    self.uglySide.call('ritual_ZN8QSGLayer17setMirrorVerticalEb', mirror)
 
   @overload(int)
+  @abstract
   def setSamples(self, samples: int) -> None:
     """
-    Calls Qt's 'void QSGLayer::setSamples(int samples)'.
+    Qt's 'void QSGLayer::setSamples(int samples)', an abstract method: a
+    class built on QSGLayer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#setSamples
 
@@ -508,8 +516,6 @@ class QSGLayer(QSGDynamicTexture):
     samples : int
       Passed on as it is.
     """
-    #  void QSGLayer::setSamples(int samples)
-    self.uglySide.call('ritual_ZN8QSGLayer10setSamplesEi', samples)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -563,32 +569,35 @@ class QSGLayer(QSGDynamicTexture):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def scheduleUpdate(self) -> None:
     """
-    Calls Qt's 'void QSGLayer::scheduleUpdate()'.
+    Qt's 'void QSGLayer::scheduleUpdate()', an abstract method: a class built
+    on QSGLayer writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#scheduleUpdate
     """
-    #  void QSGLayer::scheduleUpdate()
-    self.uglySide.call('ritual_ZN8QSGLayer14scheduleUpdateEv')
 
+  @abstract
   def markDirtyTexture(self) -> None:
     """
-    Calls Qt's 'void QSGLayer::markDirtyTexture()'.
+    Qt's 'void QSGLayer::markDirtyTexture()', an abstract method: a class
+    built on QSGLayer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#markDirtyTexture
     """
-    #  void QSGLayer::markDirtyTexture()
-    self.uglySide.call('ritual_ZN8QSGLayer16markDirtyTextureEv')
 
+  @abstract
   def invalidated(self) -> None:
     """
-    Calls Qt's 'void QSGLayer::invalidated()'.
+    Qt's 'void QSGLayer::invalidated()', an abstract method: a class built on
+    QSGLayer writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#invalidated
     """
-    #  void QSGLayer::invalidated()
-    self.uglySide.call('ritual_ZN8QSGLayer11invalidatedEv')
 
   def updateRequested(self) -> None:
     """

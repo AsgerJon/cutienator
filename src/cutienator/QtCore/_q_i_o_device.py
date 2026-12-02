@@ -10,7 +10,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -1203,9 +1203,13 @@ class QIODevice(QObject, QIODeviceBase):
     self.uglySide.call('ritual_ZN9QIODevice19readChannelFinishedEv')
 
   @overload(object, int)
+  @abstract
   def readData(self, data: object, maxlen: int) -> int:
     """
-    Calls Qt's 'qint64 QIODevice::readData(char *data, qint64 maxlen)'.
+    Qt's 'qint64 QIODevice::readData(char *data, qint64 maxlen)', an abstract
+    method: a class built on QIODevice writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qiodevice.html#readData
 
@@ -1222,11 +1226,6 @@ class QIODevice(QObject, QIODeviceBase):
     maxlen : int
       Passed on as it is.
     """
-    #  qint64 QIODevice::readData(char *data, qint64 maxlen)
-    data = self._memoryOf(data, ctypes.c_char, True)
-    return self.uglySide.call(
-        'ritual_ZN9QIODevice8readDataEPcx', data[0], maxlen,
-    )
 
   @overload(object, int)
   def readLineData(self, data: object, maxlen: int) -> int:

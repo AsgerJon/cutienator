@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -161,23 +161,26 @@ class QDesignerContainerExtension(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def count(self) -> int:
     """
-    Calls Qt's 'int QDesignerContainerExtension::count() const'.
+    Qt's 'int QDesignerContainerExtension::count() const', an abstract
+    method: a class built on QDesignerContainerExtension writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercontainerextension.html#count
     """
-    #  int QDesignerContainerExtension::count() const
-    return self.uglySide.call(
-        'ritual_ZNK27QDesignerContainerExtension5countEv',
-    )
 
   @overload(int)
+  @abstract
   def widget(self, index: int) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *QDesignerContainerExtension::widget(int index)
-    const'.
+    Qt's 'QWidget *QDesignerContainerExtension::widget(int index) const', an
+    abstract method: a class built on QDesignerContainerExtension writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercontainerextension.html#widget
@@ -195,42 +198,39 @@ class QDesignerContainerExtension(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QDesignerContainerExtension::widget(int index) const
-    address = self.uglySide.call(
-        'ritual_ZNK27QDesignerContainerExtension6widgetEi', index,
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
 
+  @abstract
   def currentIndex(self) -> int:
     """
-    Calls Qt's 'int QDesignerContainerExtension::currentIndex() const'.
+    Qt's 'int QDesignerContainerExtension::currentIndex() const', an abstract
+    method: a class built on QDesignerContainerExtension writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercontainerextension.html#currentIndex
     """
-    #  int QDesignerContainerExtension::currentIndex() const
-    return self.uglySide.call(
-        'ritual_ZNK27QDesignerContainerExtension12currentIndexEv',
-    )
 
+  @abstract
   def canAddWidget(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerContainerExtension::canAddWidget() const'.
+    Qt's 'bool QDesignerContainerExtension::canAddWidget() const', an
+    abstract method: a class built on QDesignerContainerExtension writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercontainerextension.html#canAddWidget
     """
-    #  bool QDesignerContainerExtension::canAddWidget() const
-    return self.uglySide.call(
-        'ritual_ZNK27QDesignerContainerExtension12canAddWidgetEv',
-    )
 
   @overload(int)
+  @abstract
   def canRemove(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QDesignerContainerExtension::canRemove(int index)
-    const'.
+    Qt's 'bool QDesignerContainerExtension::canRemove(int index) const', an
+    abstract method: a class built on QDesignerContainerExtension writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercontainerextension.html#canRemove
@@ -241,20 +241,19 @@ class QDesignerContainerExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerContainerExtension::canRemove(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK27QDesignerContainerExtension9canRemoveEi', index,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def setCurrentIndex(self, index: int) -> None:
     """
-    Calls Qt's 'void QDesignerContainerExtension::setCurrentIndex(int
-    index)'.
+    Qt's 'void QDesignerContainerExtension::setCurrentIndex(int index)', an
+    abstract method: a class built on QDesignerContainerExtension writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercontainerextension.html#setCurrentIndex
@@ -265,10 +264,6 @@ class QDesignerContainerExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QDesignerContainerExtension::setCurrentIndex(int index)
-    self.uglySide.call(
-        'ritual_ZN27QDesignerContainerExtension15setCurrentIndexEi', index,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,10 +314,13 @@ class QDesignerContainerExtension(CuteMixin, metaclass=MetaCute):
 
   @overload(QWidget)
   @overload(NoneType)
+  @abstract
   def addWidget(self, widget: Optional[QWidget]) -> None:
     """
-    Calls Qt's 'void QDesignerContainerExtension::addWidget(QWidget
-    *widget)'.
+    Qt's 'void QDesignerContainerExtension::addWidget(QWidget *widget)', an
+    abstract method: a class built on QDesignerContainerExtension writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercontainerextension.html#addWidget
@@ -334,18 +332,17 @@ class QDesignerContainerExtension(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerContainerExtension::addWidget(QWidget *widget)
-    self.uglySide.call(
-        'ritual_ZN27QDesignerContainerExtension9addWidgetEP7QWidget',
-        self._addressOf(widget),
-    )
 
   @overload(int, QWidget)
   @overload(int, NoneType)
+  @abstract
   def insertWidget(self, index: int, widget: Optional[QWidget]) -> None:
     """
-    Calls Qt's 'void QDesignerContainerExtension::insertWidget(int index,
-    QWidget *widget)'.
+    Qt's 'void QDesignerContainerExtension::insertWidget(int index, QWidget
+    *widget)', an abstract method: a class built on
+    QDesignerContainerExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercontainerextension.html#insertWidget
@@ -360,17 +357,15 @@ class QDesignerContainerExtension(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QDesignerContainerExtension::insertWidget(int index, QWidget
-    #      *widget)
-    self.uglySide.call(
-        'ritual_ZN27QDesignerContainerExtension12insertWidgetEiP7QWidget',
-        index, self._addressOf(widget),
-    )
 
   @overload(int)
+  @abstract
   def remove(self, index: int) -> None:
     """
-    Calls Qt's 'void QDesignerContainerExtension::remove(int index)'.
+    Qt's 'void QDesignerContainerExtension::remove(int index)', an abstract
+    method: a class built on QDesignerContainerExtension writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercontainerextension.html#remove
@@ -381,7 +376,3 @@ class QDesignerContainerExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QDesignerContainerExtension::remove(int index)
-    self.uglySide.call(
-        'ritual_ZN27QDesignerContainerExtension6removeEi', index,
-    )

@@ -154,10 +154,13 @@ typedef bool (*CuteQApplicationPrivateCall14)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQApplicationPrivateCall15)(const void *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQApplicationPrivateCall16)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQApplicationPrivate : public QApplicationPrivate {
 public:
   using QApplicationPrivate::QApplicationPrivate;
-  void *taken[16] = {};
+  void *taken[17] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN22QGuiApplicationPrivate27notifyLayoutDirectionChangeEv")) {
@@ -240,6 +243,12 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[16] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -438,6 +447,19 @@ public:
     QGuiApplicationPrivate::quit();
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[16]) {
+      int handled = 0;
+      CuteQApplicationPrivateCall16 call = reinterpret_cast<CuteQApplicationPrivateCall16>(taken[16]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QApplication *QApplicationPrivate::q_func()

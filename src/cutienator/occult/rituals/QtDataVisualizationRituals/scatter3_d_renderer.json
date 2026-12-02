@@ -338,6 +338,15 @@
     ],
     "ritual_set_17Scatter3DRenderer24m_haveGradientMeshSeries": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN17Scatter3DRenderer15fixCameraTargetER9QVector3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN17Scatter3DRenderer20getVisibleItemBoundsER9QVector3DS1_": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN17Scatter3DRenderer15fixMeshFileNameER7QStringN17QAbstract3DSeries4MeshE": [
+      "nothing", "address", "address", "int"
     ]
   }
 }

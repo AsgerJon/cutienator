@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..QtGui import QAccessible, QAccessibleEditableTextInterface
@@ -519,9 +519,13 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
+  @abstract
   def textCursor(self) -> QTextCursor:
     """
-    Calls Qt's 'QTextCursor QAccessibleTextWidget::textCursor() const'.
+    Qt's 'QTextCursor QAccessibleTextWidget::textCursor() const', an abstract
+    method: a class built on QAccessibleTextWidget writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextwidget.html#textCursor
@@ -532,16 +536,14 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
     QTextCursor
       A new cute QTextCursor around the copy Qt gave back. Python owns it.
     """
-    #  QTextCursor QAccessibleTextWidget::textCursor() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QAccessibleTextWidget10textCursorEv',
-    )
-    from ..QtGui import QTextCursor
-    return QTextCursor._cuteOwning(address)
 
+  @abstract
   def textDocument(self) -> Optional[QTextDocument]:
     """
-    Calls Qt's 'QTextDocument *QAccessibleTextWidget::textDocument() const'.
+    Qt's 'QTextDocument *QAccessibleTextWidget::textDocument() const', an
+    abstract method: a class built on QAccessibleTextWidget writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextwidget.html#textDocument
@@ -553,16 +555,14 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QTextDocument *QAccessibleTextWidget::textDocument() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QAccessibleTextWidget12textDocumentEv',
-    )
-    from ..QtGui import QTextDocument
-    return QTextDocument._cuteAt(address)
 
+  @abstract
   def viewport(self) -> Optional[QWidget]:
     """
-    Calls Qt's 'QWidget *QAccessibleTextWidget::viewport() const'.
+    Qt's 'QWidget *QAccessibleTextWidget::viewport() const', an abstract
+    method: a class built on QAccessibleTextWidget writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextwidget.html#viewport
@@ -574,12 +574,6 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QWidget *QAccessibleTextWidget::viewport() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QAccessibleTextWidget8viewportEv',
-    )
-    from . import QWidget
-    return QWidget._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -639,10 +633,13 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
     self.uglySide.call(ritual, position)
 
   @overload(QTextCursor)
+  @abstract
   def setTextCursor(self, a0: QTextCursor) -> None:
     """
-    Calls Qt's 'void QAccessibleTextWidget::setTextCursor(const QTextCursor
-    &a0)'.
+    Qt's 'void QAccessibleTextWidget::setTextCursor(const QTextCursor &a0)',
+    an abstract method: a class built on QAccessibleTextWidget writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextwidget.html#setTextCursor
@@ -654,11 +651,6 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
       Passed on as a value: Qt reads the C++ QTextCursor, which stays
       Python's own.
     """
-    #  void QAccessibleTextWidget::setTextCursor(const QTextCursor &a0)
-    self.uglySide.call(
-        'ritual_ZN21QAccessibleTextWidget13setTextCursorERK11QTextCursor',
-        self._valueOf(a0),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

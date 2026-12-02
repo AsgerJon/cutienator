@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -1186,9 +1186,12 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN10QSqlResult5clearEv')
 
   @overload(int)
+  @abstract
   def data(self, i: int) -> QVariant:
     """
-    Calls Qt's 'QVariant QSqlResult::data(int i)'.
+    Qt's 'QVariant QSqlResult::data(int i)', an abstract method: a class
+    built on QSqlResult writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#data
 
@@ -1204,15 +1207,14 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QSqlResult::data(int i)
-    address = self.uglySide.call('ritual_ZN10QSqlResult4dataEi', i)
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def isNull(self, i: int) -> bool:
     """
-    Calls Qt's 'bool QSqlResult::isNull(int i)'.
+    Qt's 'bool QSqlResult::isNull(int i)', an abstract method: a class built
+    on QSqlResult writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#isNull
 
@@ -1222,13 +1224,15 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     i : int
       Passed on as it is.
     """
-    #  bool QSqlResult::isNull(int i)
-    return self.uglySide.call('ritual_ZN10QSqlResult6isNullEi', i)
 
   @overload(str)
+  @abstract
   def reset(self, sqlquery: str) -> bool:
     """
-    Calls Qt's 'bool QSqlResult::reset(const QString &sqlquery)'.
+    Qt's 'bool QSqlResult::reset(const QString &sqlquery)', an abstract
+    method: a class built on QSqlResult writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#reset
 
@@ -1238,15 +1242,14 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     sqlquery : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QSqlResult::reset(const QString &sqlquery)
-    return self.uglySide.call(
-        'ritual_ZN10QSqlResult5resetERK7QString', sqlquery,
-    )
 
   @overload(int)
+  @abstract
   def fetch(self, i: int) -> bool:
     """
-    Calls Qt's 'bool QSqlResult::fetch(int i)'.
+    Qt's 'bool QSqlResult::fetch(int i)', an abstract method: a class built
+    on QSqlResult writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#fetch
 
@@ -1256,8 +1259,6 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     i : int
       Passed on as it is.
     """
-    #  bool QSqlResult::fetch(int i)
-    return self.uglySide.call('ritual_ZN10QSqlResult5fetchEi', i)
 
   def fetchNext(self) -> bool:
     """
@@ -1283,41 +1284,45 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN10QSqlResult13fetchPreviousEv'
     return self.uglySide.call(ritual)
 
+  @abstract
   def fetchFirst(self) -> bool:
     """
-    Calls Qt's 'bool QSqlResult::fetchFirst()'.
+    Qt's 'bool QSqlResult::fetchFirst()', an abstract method: a class built
+    on QSqlResult writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#fetchFirst
     """
-    #  bool QSqlResult::fetchFirst()
-    return self.uglySide.call('ritual_ZN10QSqlResult10fetchFirstEv')
 
+  @abstract
   def fetchLast(self) -> bool:
     """
-    Calls Qt's 'bool QSqlResult::fetchLast()'.
+    Qt's 'bool QSqlResult::fetchLast()', an abstract method: a class built on
+    QSqlResult writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#fetchLast
     """
-    #  bool QSqlResult::fetchLast()
-    return self.uglySide.call('ritual_ZN10QSqlResult9fetchLastEv')
 
+  @abstract
   def size(self) -> int:
     """
-    Calls Qt's 'int QSqlResult::size()'.
+    Qt's 'int QSqlResult::size()', an abstract method: a class built on
+    QSqlResult writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#size
     """
-    #  int QSqlResult::size()
-    return self.uglySide.call('ritual_ZN10QSqlResult4sizeEv')
 
+  @abstract
   def numRowsAffected(self) -> int:
     """
-    Calls Qt's 'int QSqlResult::numRowsAffected()'.
+    Qt's 'int QSqlResult::numRowsAffected()', an abstract method: a class
+    built on QSqlResult writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#numRowsAffected
     """
-    #  int QSqlResult::numRowsAffected()
-    return self.uglySide.call('ritual_ZN10QSqlResult15numRowsAffectedEv')
 
   @overload(int, object)
   def virtual_hook(self, id: int, data: object) -> None:

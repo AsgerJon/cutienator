@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -186,9 +186,13 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def errorString(self) -> str:
     """
-    Calls Qt's 'QString QXmlContentHandler::errorString() const'.
+    Qt's 'QString QXmlContentHandler::errorString() const', an abstract
+    method: a class built on QXmlContentHandler writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#errorString
@@ -199,10 +203,6 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QXmlContentHandler::errorString() const
-    return self.uglySide.call(
-        'ritual_ZNK18QXmlContentHandler11errorStringEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,10 +210,13 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
 
   @overload(QXmlLocator)
   @overload(NoneType)
+  @abstract
   def setDocumentLocator(self, locator: Optional[QXmlLocator]) -> None:
     """
-    Calls Qt's 'void QXmlContentHandler::setDocumentLocator(QXmlLocator
-    *locator)'.
+    Qt's 'void QXmlContentHandler::setDocumentLocator(QXmlLocator *locator)',
+    an abstract method: a class built on QXmlContentHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#setDocumentLocator
@@ -225,11 +228,6 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QXmlContentHandler::setDocumentLocator(QXmlLocator *locator)
-    self.uglySide.call(
-        'ritual_ZN18QXmlContentHandler18setDocumentLocatorEP11QXmlLocator',
-        self._addressOf(locator),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,33 +276,38 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def startDocument(self) -> bool:
     """
-    Calls Qt's 'bool QXmlContentHandler::startDocument()'.
+    Qt's 'bool QXmlContentHandler::startDocument()', an abstract method: a
+    class built on QXmlContentHandler writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#startDocument
     """
-    #  bool QXmlContentHandler::startDocument()
-    return self.uglySide.call(
-        'ritual_ZN18QXmlContentHandler13startDocumentEv',
-    )
 
+  @abstract
   def endDocument(self) -> bool:
     """
-    Calls Qt's 'bool QXmlContentHandler::endDocument()'.
+    Qt's 'bool QXmlContentHandler::endDocument()', an abstract method: a
+    class built on QXmlContentHandler writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#endDocument
     """
-    #  bool QXmlContentHandler::endDocument()
-    return self.uglySide.call('ritual_ZN18QXmlContentHandler11endDocumentEv')
 
   @overload(str, str)
+  @abstract
   def startPrefixMapping(self, prefix: str, uri: str) -> bool:
     """
-    Calls Qt's 'bool QXmlContentHandler::startPrefixMapping(const QString
-    &prefix, const QString &uri)'.
+    Qt's 'bool QXmlContentHandler::startPrefixMapping(const QString &prefix,
+    const QString &uri)', an abstract method: a class built on
+    QXmlContentHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#startPrefixMapping
@@ -318,18 +321,15 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     uri : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlContentHandler::startPrefixMapping(const QString &prefix,
-    #      const QString &uri)
-    return self.uglySide.call(
-        'ritual_ZN18QXmlContentHandler18startPrefixMappingERK7QStringS2_',
-        prefix, uri,
-    )
 
   @overload(str)
+  @abstract
   def endPrefixMapping(self, prefix: str) -> bool:
     """
-    Calls Qt's 'bool QXmlContentHandler::endPrefixMapping(const QString
-    &prefix)'.
+    Qt's 'bool QXmlContentHandler::endPrefixMapping(const QString &prefix)',
+    an abstract method: a class built on QXmlContentHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#endPrefixMapping
@@ -340,12 +340,9 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     prefix : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlContentHandler::endPrefixMapping(const QString &prefix)
-    return self.uglySide.call(
-        'ritual_ZN18QXmlContentHandler16endPrefixMappingERK7QString', prefix,
-    )
 
   @overload(str, str, str, QXmlAttributes)
+  @abstract
   def startElement(
       self,
       namespaceURI: str,
@@ -354,9 +351,11 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
       atts: QXmlAttributes,
   ) -> bool:
     """
-    Calls Qt's 'bool QXmlContentHandler::startElement(const QString
-    &namespaceURI, const QString &localName, const QString &qName, const
-    QXmlAttributes &atts)'.
+    Qt's 'bool QXmlContentHandler::startElement(const QString &namespaceURI,
+    const QString &localName, const QString &qName, const QXmlAttributes
+    &atts)', an abstract method: a class built on QXmlContentHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#startElement
@@ -377,16 +376,9 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QXmlAttributes, which stays
       Python's own.
     """
-    #  bool QXmlContentHandler::startElement(const QString &namespaceURI,
-    #      const QString &localName, const QString &qName, const
-    #      QXmlAttributes &atts)
-    return self.uglySide.call(
-        'ritual_ZN18QXmlContentHandler12startElementERK7QStringS2_S2_RK14QX'
-        'mlAttributes',
-        namespaceURI, localName, qName, self._valueOf(atts),
-    )
 
   @overload(str, str, str)
+  @abstract
   def endElement(
       self,
       namespaceURI: str,
@@ -394,8 +386,11 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
       qName: str,
   ) -> bool:
     """
-    Calls Qt's 'bool QXmlContentHandler::endElement(const QString
-    &namespaceURI, const QString &localName, const QString &qName)'.
+    Qt's 'bool QXmlContentHandler::endElement(const QString &namespaceURI,
+    const QString &localName, const QString &qName)', an abstract method: a
+    class built on QXmlContentHandler writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlcontenthandler.html#endElement
 
@@ -411,17 +406,15 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     qName : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlContentHandler::endElement(const QString &namespaceURI, const
-    #      QString &localName, const QString &qName)
-    return self.uglySide.call(
-        'ritual_ZN18QXmlContentHandler10endElementERK7QStringS2_S2_',
-        namespaceURI, localName, qName,
-    )
 
   @overload(str)
+  @abstract
   def characters(self, ch: str) -> bool:
     """
-    Calls Qt's 'bool QXmlContentHandler::characters(const QString &ch)'.
+    Qt's 'bool QXmlContentHandler::characters(const QString &ch)', an
+    abstract method: a class built on QXmlContentHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlcontenthandler.html#characters
 
@@ -431,16 +424,15 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     ch : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlContentHandler::characters(const QString &ch)
-    return self.uglySide.call(
-        'ritual_ZN18QXmlContentHandler10charactersERK7QString', ch,
-    )
 
   @overload(str)
+  @abstract
   def ignorableWhitespace(self, ch: str) -> bool:
     """
-    Calls Qt's 'bool QXmlContentHandler::ignorableWhitespace(const QString
-    &ch)'.
+    Qt's 'bool QXmlContentHandler::ignorableWhitespace(const QString &ch)',
+    an abstract method: a class built on QXmlContentHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#ignorableWhitespace
@@ -451,16 +443,15 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     ch : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlContentHandler::ignorableWhitespace(const QString &ch)
-    return self.uglySide.call(
-        'ritual_ZN18QXmlContentHandler19ignorableWhitespaceERK7QString', ch,
-    )
 
   @overload(str, str)
+  @abstract
   def processingInstruction(self, target: str, data: str) -> bool:
     """
-    Calls Qt's 'bool QXmlContentHandler::processingInstruction(const QString
-    &target, const QString &data)'.
+    Qt's 'bool QXmlContentHandler::processingInstruction(const QString
+    &target, const QString &data)', an abstract method: a class built on
+    QXmlContentHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#processingInstruction
@@ -474,17 +465,15 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     data : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlContentHandler::processingInstruction(const QString &target,
-    #      const QString &data)
-    return self.uglySide.call(
-        'ritual_ZN18QXmlContentHandler21processingInstructionERK7QStringS2_',
-        target, data,
-    )
 
   @overload(str)
+  @abstract
   def skippedEntity(self, name: str) -> bool:
     """
-    Calls Qt's 'bool QXmlContentHandler::skippedEntity(const QString &name)'.
+    Qt's 'bool QXmlContentHandler::skippedEntity(const QString &name)', an
+    abstract method: a class built on QXmlContentHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#skippedEntity
@@ -495,7 +484,3 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  bool QXmlContentHandler::skippedEntity(const QString &name)
-    return self.uglySide.call(
-        'ritual_ZN18QXmlContentHandler13skippedEntityERK7QString', name,
-    )

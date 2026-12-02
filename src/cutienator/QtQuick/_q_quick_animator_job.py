@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -647,23 +647,27 @@ class QQuickAnimatorJob(QAbstractAnimationJob):
           'ntroller')
     self.uglySide.call(ritual, self._addressOf(controller))
 
+  @abstract
   def invalidate(self) -> None:
     """
-    Calls Qt's 'void QQuickAnimatorJob::invalidate()'.
+    Qt's 'void QQuickAnimatorJob::invalidate()', an abstract method: a class
+    built on QQuickAnimatorJob writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickanimatorjob.html#invalidate
     """
-    #  void QQuickAnimatorJob::invalidate()
-    self.uglySide.call('ritual_ZN17QQuickAnimatorJob10invalidateEv')
 
+  @abstract
   def writeBack(self) -> None:
     """
-    Calls Qt's 'void QQuickAnimatorJob::writeBack()'.
+    Qt's 'void QQuickAnimatorJob::writeBack()', an abstract method: a class
+    built on QQuickAnimatorJob writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickanimatorjob.html#writeBack
     """
-    #  void QQuickAnimatorJob::writeBack()
-    self.uglySide.call('ritual_ZN17QQuickAnimatorJob9writeBackEv')
 
   def preSync(self) -> None:
     """

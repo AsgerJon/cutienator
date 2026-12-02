@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -361,10 +361,14 @@ class QQuick3DParticleAbstractShape(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def getPosition(self, particleIndex: int) -> QVector3D:
     """
-    Calls Qt's 'QVector3D QQuick3DParticleAbstractShape::getPosition(int
-    particleIndex)'.
+    Qt's 'QVector3D QQuick3DParticleAbstractShape::getPosition(int
+    particleIndex)', an abstract method: a class built on
+    QQuick3DParticleAbstractShape writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquick3dparticleabstractshape.html#getPosition
@@ -381,20 +385,16 @@ class QQuick3DParticleAbstractShape(QObject, QQmlParserStatus):
     QVector3D
       A new cute QVector3D around the copy Qt gave back. Python owns it.
     """
-    #  QVector3D QQuick3DParticleAbstractShape::getPosition(int
-    #      particleIndex)
-    address = self.uglySide.call(
-        'ritual_ZN29QQuick3DParticleAbstractShape11getPositionEi',
-        particleIndex,
-    )
-    from ..QtGui import QVector3D
-    return QVector3D._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def getSurfaceNormal(self, particleIndex: int) -> QVector3D:
     """
-    Calls Qt's 'QVector3D QQuick3DParticleAbstractShape::getSurfaceNormal(int
-    particleIndex)'.
+    Qt's 'QVector3D QQuick3DParticleAbstractShape::getSurfaceNormal(int
+    particleIndex)', an abstract method: a class built on
+    QQuick3DParticleAbstractShape writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquick3dparticleabstractshape.html
@@ -411,14 +411,6 @@ class QQuick3DParticleAbstractShape(QObject, QQmlParserStatus):
     QVector3D
       A new cute QVector3D around the copy Qt gave back. Python owns it.
     """
-    #  QVector3D QQuick3DParticleAbstractShape::getSurfaceNormal(int
-    #      particleIndex)
-    address = self.uglySide.call(
-        'ritual_ZN29QQuick3DParticleAbstractShape16getSurfaceNormalEi',
-        particleIndex,
-    )
-    from ..QtGui import QVector3D
-    return QVector3D._cuteOwning(address)
 
   def componentComplete(self) -> None:
     """

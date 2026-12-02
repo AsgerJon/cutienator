@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
@@ -283,9 +283,12 @@ class QSGImageNode(QSGGeometryNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def rect(self) -> QRectF:
     """
-    Calls Qt's 'QRectF QSGImageNode::rect() const'.
+    Qt's 'QRectF QSGImageNode::rect() const', an abstract method: a class
+    built on QSGImageNode writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#rect
 
@@ -295,14 +298,14 @@ class QSGImageNode(QSGGeometryNode):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
-    #  QRectF QSGImageNode::rect() const
-    address = self.uglySide.call('ritual_ZNK12QSGImageNode4rectEv')
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
 
+  @abstract
   def sourceRect(self) -> QRectF:
     """
-    Calls Qt's 'QRectF QSGImageNode::sourceRect() const'.
+    Qt's 'QRectF QSGImageNode::sourceRect() const', an abstract method: a
+    class built on QSGImageNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#sourceRect
 
@@ -312,14 +315,14 @@ class QSGImageNode(QSGGeometryNode):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
-    #  QRectF QSGImageNode::sourceRect() const
-    address = self.uglySide.call('ritual_ZNK12QSGImageNode10sourceRectEv')
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
 
+  @abstract
   def texture(self) -> Optional[QSGTexture]:
     """
-    Calls Qt's 'QSGTexture *QSGImageNode::texture() const'.
+    Qt's 'QSGTexture *QSGImageNode::texture() const', an abstract method: a
+    class built on QSGImageNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#texture
 
@@ -330,13 +333,14 @@ class QSGImageNode(QSGGeometryNode):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGTexture *QSGImageNode::texture() const
-    address = self.uglySide.call('ritual_ZNK12QSGImageNode7textureEv')
-    return QSGTexture._cuteAt(address)
 
+  @abstract
   def filtering(self) -> QSGTexture.Filtering:
     """
-    Calls Qt's 'QSGTexture::Filtering QSGImageNode::filtering() const'.
+    Qt's 'QSGTexture::Filtering QSGImageNode::filtering() const', an abstract
+    method: a class built on QSGImageNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#filtering
 
@@ -348,14 +352,14 @@ class QSGImageNode(QSGGeometryNode):
       no name it is the member without a name that
       'QSGTexture.Filtering(number)' gives.
     """
-    #  QSGTexture::Filtering QSGImageNode::filtering() const
-    return QSGTexture.Filtering(self.uglySide.call(
-        'ritual_ZNK12QSGImageNode9filteringEv',
-    ))
 
+  @abstract
   def mipmapFiltering(self) -> QSGTexture.Filtering:
     """
-    Calls Qt's 'QSGTexture::Filtering QSGImageNode::mipmapFiltering() const'.
+    Qt's 'QSGTexture::Filtering QSGImageNode::mipmapFiltering() const', an
+    abstract method: a class built on QSGImageNode writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#mipmapFiltering
 
@@ -367,15 +371,14 @@ class QSGImageNode(QSGGeometryNode):
       no name it is the member without a name that
       'QSGTexture.Filtering(number)' gives.
     """
-    #  QSGTexture::Filtering QSGImageNode::mipmapFiltering() const
-    return QSGTexture.Filtering(self.uglySide.call(
-        'ritual_ZNK12QSGImageNode15mipmapFilteringEv',
-    ))
 
+  @abstract
   def anisotropyLevel(self) -> QSGTexture.AnisotropyLevel:
     """
-    Calls Qt's 'QSGTexture::AnisotropyLevel QSGImageNode::anisotropyLevel()
-    const'.
+    Qt's 'QSGTexture::AnisotropyLevel QSGImageNode::anisotropyLevel() const',
+    an abstract method: a class built on QSGImageNode writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#anisotropyLevel
 
@@ -387,15 +390,15 @@ class QSGImageNode(QSGGeometryNode):
       no name it is the member without a name that
       'QSGTexture.AnisotropyLevel(number)' gives.
     """
-    #  QSGTexture::AnisotropyLevel QSGImageNode::anisotropyLevel() const
-    return QSGTexture.AnisotropyLevel(self.uglySide.call(
-        'ritual_ZNK12QSGImageNode15anisotropyLevelEv',
-    ))
 
+  @abstract
   def textureCoordinatesTransform(self) -> TextureCoordinatesTransformMode:
     """
-    Calls Qt's 'TextureCoordinatesTransformMode
-    QSGImageNode::textureCoordinatesTransform() const'.
+    Qt's 'TextureCoordinatesTransformMode
+    QSGImageNode::textureCoordinatesTransform() const', an abstract method: a
+    class built on QSGImageNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgimagenode.html#textureCoordinatesTransform
@@ -406,29 +409,30 @@ class QSGImageNode(QSGGeometryNode):
     TextureCoordinatesTransformMode
       The value standing for the combination Qt gave back.
     """
-    #  TextureCoordinatesTransformMode
-    #      QSGImageNode::textureCoordinatesTransform() const
-    return QSGImageNode.TextureCoordinatesTransformMode(self.uglySide.call(
-        'ritual_ZNK12QSGImageNode27textureCoordinatesTransformEv',
-    ))
 
+  @abstract
   def ownsTexture(self) -> bool:
     """
-    Calls Qt's 'bool QSGImageNode::ownsTexture() const'.
+    Qt's 'bool QSGImageNode::ownsTexture() const', an abstract method: a
+    class built on QSGImageNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#ownsTexture
     """
-    #  bool QSGImageNode::ownsTexture() const
-    return self.uglySide.call('ritual_ZNK12QSGImageNode11ownsTextureEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRectF)
+  @abstract
   def setRect(self, rect: QRectF) -> None:
     """
-    Calls Qt's 'void QSGImageNode::setRect(const QRectF &rect)'.
+    Qt's 'void QSGImageNode::setRect(const QRectF &rect)', an abstract
+    method: a class built on QSGImageNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#setRect
 
@@ -439,10 +443,6 @@ class QSGImageNode(QSGGeometryNode):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QSGImageNode::setRect(const QRectF &rect)
-    self.uglySide.call(
-        'ritual_ZN12QSGImageNode7setRectERK6QRectF', self._valueOf(rect),
-    )
 
   @overload(float, float, float, float)
   def setRect(self, x: float, y: float, w: float, h: float) -> None:
@@ -471,9 +471,13 @@ class QSGImageNode(QSGGeometryNode):
     self.uglySide.call('ritual_ZN12QSGImageNode7setRectEdddd', x, y, w, h)
 
   @overload(QRectF)
+  @abstract
   def setSourceRect(self, r: QRectF) -> None:
     """
-    Calls Qt's 'void QSGImageNode::setSourceRect(const QRectF &r)'.
+    Qt's 'void QSGImageNode::setSourceRect(const QRectF &r)', an abstract
+    method: a class built on QSGImageNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#setSourceRect
 
@@ -484,10 +488,6 @@ class QSGImageNode(QSGGeometryNode):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QSGImageNode::setSourceRect(const QRectF &r)
-    self.uglySide.call(
-        'ritual_ZN12QSGImageNode13setSourceRectERK6QRectF', self._valueOf(r),
-    )
 
   @overload(float, float, float, float)
   def setSourceRect(self, x: float, y: float, w: float, h: float) -> None:
@@ -519,9 +519,13 @@ class QSGImageNode(QSGGeometryNode):
 
   @overload(QSGTexture)
   @overload(NoneType)
+  @abstract
   def setTexture(self, texture: Optional[QSGTexture]) -> None:
     """
-    Calls Qt's 'void QSGImageNode::setTexture(QSGTexture *texture)'.
+    Qt's 'void QSGImageNode::setTexture(QSGTexture *texture)', an abstract
+    method: a class built on QSGImageNode writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#setTexture
 
@@ -532,17 +536,15 @@ class QSGImageNode(QSGGeometryNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGImageNode::setTexture(QSGTexture *texture)
-    self.uglySide.call(
-        'ritual_ZN12QSGImageNode10setTextureEP10QSGTexture',
-        self._addressOf(texture),
-    )
 
   @overload(QSGTexture.Filtering)
+  @abstract
   def setFiltering(self, filtering: QSGTexture.Filtering) -> None:
     """
-    Calls Qt's 'void QSGImageNode::setFiltering(QSGTexture::Filtering
-    filtering)'.
+    Qt's 'void QSGImageNode::setFiltering(QSGTexture::Filtering filtering)',
+    an abstract method: a class built on QSGImageNode writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#setFiltering
 
@@ -552,17 +554,15 @@ class QSGImageNode(QSGGeometryNode):
     filtering : QSGTexture.Filtering
       Passed on as its number.
     """
-    #  void QSGImageNode::setFiltering(QSGTexture::Filtering filtering)
-    self.uglySide.call(
-        'ritual_ZN12QSGImageNode12setFilteringEN10QSGTexture9FilteringE',
-        filtering.value,
-    )
 
   @overload(QSGTexture.Filtering)
+  @abstract
   def setMipmapFiltering(self, filtering: QSGTexture.Filtering) -> None:
     """
-    Calls Qt's 'void QSGImageNode::setMipmapFiltering(QSGTexture::Filtering
-    filtering)'.
+    Qt's 'void QSGImageNode::setMipmapFiltering(QSGTexture::Filtering
+    filtering)', an abstract method: a class built on QSGImageNode writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgimagenode.html#setMipmapFiltering
@@ -573,18 +573,15 @@ class QSGImageNode(QSGGeometryNode):
     filtering : QSGTexture.Filtering
       Passed on as its number.
     """
-    #  void QSGImageNode::setMipmapFiltering(QSGTexture::Filtering filtering)
-    self.uglySide.call(
-        'ritual_ZN12QSGImageNode18setMipmapFilteringEN10QSGTexture9Filterin'
-        'gE',
-        filtering.value,
-    )
 
   @overload(QSGTexture.AnisotropyLevel)
+  @abstract
   def setAnisotropyLevel(self, level: QSGTexture.AnisotropyLevel) -> None:
     """
-    Calls Qt's 'void
-    QSGImageNode::setAnisotropyLevel(QSGTexture::AnisotropyLevel level)'.
+    Qt's 'void QSGImageNode::setAnisotropyLevel(QSGTexture::AnisotropyLevel
+    level)', an abstract method: a class built on QSGImageNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgimagenode.html#setAnisotropyLevel
@@ -595,22 +592,18 @@ class QSGImageNode(QSGGeometryNode):
     level : QSGTexture.AnisotropyLevel
       Passed on as its number.
     """
-    #  void QSGImageNode::setAnisotropyLevel(QSGTexture::AnisotropyLevel
-    #      level)
-    self.uglySide.call(
-        'ritual_ZN12QSGImageNode18setAnisotropyLevelEN10QSGTexture15Anisotr'
-        'opyLevelE',
-        level.value,
-    )
 
   @overload(TextureCoordinatesTransformMode)
+  @abstract
   def setTextureCoordinatesTransform(
       self,
       mode: TextureCoordinatesTransformMode,
   ) -> None:
     """
-    Calls Qt's 'void QSGImageNode::setTextureCoordinatesTransform(
-    TextureCoordinatesTransformMode mode)'.
+    Qt's 'void QSGImageNode::setTextureCoordinatesTransform(
+    TextureCoordinatesTransformMode mode)', an abstract method: a class built
+    on QSGImageNode writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgimagenode.html#setTextureCoordinatesTransform
@@ -621,18 +614,15 @@ class QSGImageNode(QSGGeometryNode):
     mode : TextureCoordinatesTransformMode
       Passed on as its number.
     """
-    #  void QSGImageNode::setTextureCoordinatesTransform(
-    #      TextureCoordinatesTransformMode mode)
-    self.uglySide.call(
-        'ritual_ZN12QSGImageNode30setTextureCoordinatesTransformE6QFlagsINS'
-        '_31TextureCoordinatesTransformFlagEE',
-        mode.value,
-    )
 
   @overload(bool)
+  @abstract
   def setOwnsTexture(self, owns: bool) -> None:
     """
-    Calls Qt's 'void QSGImageNode::setOwnsTexture(bool owns)'.
+    Qt's 'void QSGImageNode::setOwnsTexture(bool owns)', an abstract method:
+    a class built on QSGImageNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#setOwnsTexture
 
@@ -642,8 +632,6 @@ class QSGImageNode(QSGGeometryNode):
     owns : bool
       Passed on as it is.
     """
-    #  void QSGImageNode::setOwnsTexture(bool owns)
-    self.uglySide.call('ritual_ZN12QSGImageNode14setOwnsTextureEb', owns)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -97,6 +97,9 @@
     "ritual_get_14LogXLogYDomain10m_logBaseY": ["double", "address"],
     "ritual_set_14LogXLogYDomain10m_logBaseY": [
       "nothing", "address", "double"
+    ],
+    "ritual_own_ZNK14LogXLogYDomain22calculateGeometryPointERK7QPointFRb": [
+      "address", "address", "address", "address"
     ]
   }
 }

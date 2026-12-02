@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -303,10 +303,13 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def display(self) -> Optional[int]:
     """
-    Calls Qt's 'wl_display *QNativeInterface::QWaylandApplication::display()
-    const'.
+    Qt's 'wl_display *QNativeInterface::QWaylandApplication::display()
+    const', an abstract method: a class built on QWaylandApplication writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#display
@@ -318,15 +321,14 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'wl_display *', as a number; None when Qt
       gave back no address.
     """
-    #  wl_display *QNativeInterface::QWaylandApplication::display() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface19QWaylandApplication7displayEv',
-    )
 
+  @abstract
   def compositor(self) -> Optional[int]:
     """
-    Calls Qt's 'wl_compositor
-    *QNativeInterface::QWaylandApplication::compositor() const'.
+    Qt's 'wl_compositor *QNativeInterface::QWaylandApplication::compositor()
+    const', an abstract method: a class built on QWaylandApplication writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html
@@ -338,16 +340,14 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'wl_compositor *', as a number; None when
       Qt gave back no address.
     """
-    #  wl_compositor *QNativeInterface::QWaylandApplication::compositor()
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface19QWaylandApplication10compositorEv',
-    )
 
+  @abstract
   def seat(self) -> Optional[int]:
     """
-    Calls Qt's 'wl_seat *QNativeInterface::QWaylandApplication::seat()
-    const'.
+    Qt's 'wl_seat *QNativeInterface::QWaylandApplication::seat() const', an
+    abstract method: a class built on QWaylandApplication writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#seat
@@ -359,15 +359,14 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'wl_seat *', as a number; None when Qt gave
       back no address.
     """
-    #  wl_seat *QNativeInterface::QWaylandApplication::seat() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface19QWaylandApplication4seatEv',
-    )
 
+  @abstract
   def keyboard(self) -> Optional[int]:
     """
-    Calls Qt's 'wl_keyboard
-    *QNativeInterface::QWaylandApplication::keyboard() const'.
+    Qt's 'wl_keyboard *QNativeInterface::QWaylandApplication::keyboard()
+    const', an abstract method: a class built on QWaylandApplication writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#keyboard
@@ -379,15 +378,14 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'wl_keyboard *', as a number; None when Qt
       gave back no address.
     """
-    #  wl_keyboard *QNativeInterface::QWaylandApplication::keyboard() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface19QWaylandApplication8keyboardEv',
-    )
 
+  @abstract
   def pointer(self) -> Optional[int]:
     """
-    Calls Qt's 'wl_pointer *QNativeInterface::QWaylandApplication::pointer()
-    const'.
+    Qt's 'wl_pointer *QNativeInterface::QWaylandApplication::pointer()
+    const', an abstract method: a class built on QWaylandApplication writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#pointer
@@ -399,15 +397,14 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'wl_pointer *', as a number; None when Qt
       gave back no address.
     """
-    #  wl_pointer *QNativeInterface::QWaylandApplication::pointer() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface19QWaylandApplication7pointerEv',
-    )
 
+  @abstract
   def touch(self) -> Optional[int]:
     """
-    Calls Qt's 'wl_touch *QNativeInterface::QWaylandApplication::touch()
-    const'.
+    Qt's 'wl_touch *QNativeInterface::QWaylandApplication::touch() const', an
+    abstract method: a class built on QWaylandApplication writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#touch
@@ -419,29 +416,26 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'wl_touch *', as a number; None when Qt
       gave back no address.
     """
-    #  wl_touch *QNativeInterface::QWaylandApplication::touch() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface19QWaylandApplication5touchEv',
-    )
 
+  @abstract
   def lastInputSerial(self) -> int:
     """
-    Calls Qt's 'uint QNativeInterface::QWaylandApplication::lastInputSerial()
-    const'.
+    Qt's 'uint QNativeInterface::QWaylandApplication::lastInputSerial()
+    const', an abstract method: a class built on QWaylandApplication writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html
     """
-    #  uint QNativeInterface::QWaylandApplication::lastInputSerial() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface19QWaylandApplication15lastInputSerial'
-        'Ev',
-    )
 
+  @abstract
   def lastInputSeat(self) -> Optional[int]:
     """
-    Calls Qt's 'wl_seat
-    *QNativeInterface::QWaylandApplication::lastInputSeat() const'.
+    Qt's 'wl_seat *QNativeInterface::QWaylandApplication::lastInputSeat()
+    const', an abstract method: a class built on QWaylandApplication writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html
@@ -453,15 +447,14 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'wl_seat *', as a number; None when Qt gave
       back no address.
     """
-    #  wl_seat *QNativeInterface::QWaylandApplication::lastInputSeat() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface19QWaylandApplication13lastInputSeatEv',
-    )
 
+  @abstract
   def xkbContext(self) -> Optional[int]:
     """
-    Calls Qt's 'xkb_context
-    *QNativeInterface::QWaylandApplication::xkbContext() const'.
+    Qt's 'xkb_context *QNativeInterface::QWaylandApplication::xkbContext()
+    const', an abstract method: a class built on QWaylandApplication writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html
@@ -473,10 +466,6 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'xkb_context *', as a number; None when Qt
       gave back no address.
     """
-    #  xkb_context *QNativeInterface::QWaylandApplication::xkbContext() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface19QWaylandApplication10xkbContextEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

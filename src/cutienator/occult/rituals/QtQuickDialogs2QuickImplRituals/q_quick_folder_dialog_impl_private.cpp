@@ -190,10 +190,13 @@ typedef void * (*CuteQQuickFolderDialogImplPrivateCall19)(const void *, int *);
 typedef void (*CuteQQuickFolderDialogImplPrivateCall20)(const void *, QQuickItem *, int *);
 typedef const QPalette * (*CuteQQuickFolderDialogImplPrivateCall21)(const void *, int *);
 typedef void (*CuteQQuickFolderDialogImplPrivateCall22)(const void *, const QPalette *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickFolderDialogImplPrivateCall23)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickFolderDialogImplPrivate : public QQuickFolderDialogImplPrivate {
 public:
   using QQuickFolderDialogImplPrivate::QQuickFolderDialogImplPrivate;
-  void *taken[23] = {};
+  void *taken[24] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN19QQuickDialogPrivate12handleAcceptEv")) {
@@ -290,6 +293,12 @@ public:
       taken[22] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[23] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -564,6 +573,19 @@ public:
     }
     QQuickPopupPrivate::updateChildrenPalettes(parentPalette);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[23]) {
+      int handled = 0;
+      CuteQQuickFolderDialogImplPrivateCall23 call = reinterpret_cast<CuteQQuickFolderDialogImplPrivateCall23>(taken[23]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickFolderDialogImpl *QQuickFolderDialogImplPrivate::q_func()

@@ -15,13 +15,14 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQLottieGStrokeCall0)(const void *, int *);
 typedef void (*CuteQLottieGStrokeCall1)(const void *, int, int *);
-typedef int (*CuteQLottieGStrokeCall2)(const void *, const QJsonObject *, int *);
-typedef const QPen * (*CuteQLottieGStrokeCall3)(const void *, int *);
+typedef void (*CuteQLottieGStrokeCall2)(const void *, QLottieRenderer *, int *);
+typedef int (*CuteQLottieGStrokeCall3)(const void *, const QJsonObject *, int *);
+typedef const QPen * (*CuteQLottieGStrokeCall4)(const void *, int *);
 class CuteQLottieGStroke : public QLottieGStroke {
 public:
   using QLottieGStroke::QLottieGStroke;
   CuteQLottieGStroke(const QLottieGStroke & other) : QLottieGStroke(other) {}
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK14QLottieGStroke5cloneEv")) {
@@ -32,12 +33,16 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QLottieGStroke5parseERK11QJsonObject")) {
+    if (!std::strcmp(key, "_ZNK14QLottieGStroke6renderER15QLottieRenderer")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK14QLottieGStroke3penEv")) {
+    if (!std::strcmp(key, "_ZN14QLottieGStroke5parseERK11QJsonObject")) {
       taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK14QLottieGStroke3penEv")) {
+      taken[4] = call;
       return true;
     }
     return false;
@@ -65,11 +70,22 @@ public:
     QLottieGStroke::updateProperties(frame);
   }
 
-  //  int QLottieGStroke::parse(const QJsonObject &definition)
-  int parse(const QJsonObject &definition) override {
+  //  void QLottieGStroke::render(QLottieRenderer &renderer) const
+  void render(QLottieRenderer &renderer) const override {
     if (taken[2]) {
       int handled = 0;
       CuteQLottieGStrokeCall2 call = reinterpret_cast<CuteQLottieGStrokeCall2>(taken[2]);
+      call(this, &renderer, &handled);
+      if (handled) return;
+    }
+    QLottieGStroke::render(renderer);
+  }
+
+  //  int QLottieGStroke::parse(const QJsonObject &definition)
+  int parse(const QJsonObject &definition) override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQLottieGStrokeCall3 call = reinterpret_cast<CuteQLottieGStrokeCall3>(taken[3]);
       int given = call(this, &definition, &handled);
       if (handled) return given;
     }
@@ -78,9 +94,9 @@ public:
 
   //  QPen QLottieGStroke::pen() const
   QPen pen() const override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQLottieGStrokeCall3 call = reinterpret_cast<CuteQLottieGStrokeCall3>(taken[3]);
+      CuteQLottieGStrokeCall4 call = reinterpret_cast<CuteQLottieGStrokeCall4>(taken[4]);
       const QPen * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -181,4 +197,16 @@ int ritual_own_ZN14QLottieGStroke5parseERK11QJsonObject(
 extern "C" Q_DECL_EXPORT
 QPen *ritual_own_ZNK14QLottieGStroke3penEv(const QLottieGStroke *self) {
   return new QPen(self->QLottieGStroke::pen());
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QLottieGStroke::render(QLottieRenderer &renderer) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK14QLottieGStroke6renderER15QLottieRenderer(
+    const QLottieGStroke *self,
+    QLottieRenderer *renderer) {
+  self->QLottieGStroke::render(*renderer);
 }

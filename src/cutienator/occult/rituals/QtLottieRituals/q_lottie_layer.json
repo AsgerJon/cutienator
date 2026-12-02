@@ -124,6 +124,9 @@
     "ritual_get_12QLottieLayer13m_linkedLayer": ["address", "address"],
     "ritual_set_12QLottieLayer13m_linkedLayer": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK12QLottieLayer6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

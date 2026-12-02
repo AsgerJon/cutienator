@@ -16,97 +16,103 @@
 //  This one is, and makes them free for the rituals to call.
 struct OwnQQuickParallelAnimation : QQuickParallelAnimation {
   using QQuickParallelAnimation::threadingModel;
+  using QQuickParallelAnimation::transition;
 };
 
 //  A QQuickParallelAnimation that Python can take functions over in. Every QQuickParallelAnimation
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef int (*CuteQQuickParallelAnimationCall0)(const void *, int *);
-typedef void (*CuteQQuickParallelAnimationCall1)(const void *, int *);
+typedef void * (*CuteQQuickParallelAnimationCall1)(const void *, QQuickStateActions *, QQmlProperties *, int, QObject *, int *);
 typedef void (*CuteQQuickParallelAnimationCall2)(const void *, int *);
-typedef void (*CuteQQuickParallelAnimationCall3)(const void *, const QQmlProperty *, int *);
+typedef void (*CuteQQuickParallelAnimationCall3)(const void *, int *);
+typedef void (*CuteQQuickParallelAnimationCall4)(const void *, const QQmlProperty *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickParallelAnimationCall4)(const void *, QEvent *, int *);
+typedef bool (*CuteQQuickParallelAnimationCall5)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickParallelAnimationCall5)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQuickParallelAnimationCall6)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickParallelAnimationCall6)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQuickParallelAnimationCall7)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickParallelAnimationCall7)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQuickParallelAnimationCall8)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickParallelAnimationCall8)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickParallelAnimationCall9)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickParallelAnimationCall9)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQuickParallelAnimationCall10)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickParallelAnimationCall11)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQuickParallelAnimation : public QQuickParallelAnimation {
 public:
   using QQuickParallelAnimation::QQuickParallelAnimation;
-  void *taken[11] = {};
+  void *taken[12] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK23QQuickAbstractAnimation14threadingModelEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQmlParserStatus10classBeginEv")) {
+    if (!std::strcmp(key, "_ZN23QQuickAbstractAnimation10transitionER5QListI17QQuickStateActionERS0_I12QQmlPropertyENS_19TransitionDirectionEP7QObject")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQmlParserStatus17componentCompleteEv")) {
+    if (!std::strcmp(key, "_ZN16QQmlParserStatus10classBeginEv")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN23QQmlPropertyValueSource9setTargetERK12QQmlProperty")) {
+    if (!std::strcmp(key, "_ZN16QQmlParserStatus17componentCompleteEv")) {
       taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN23QQmlPropertyValueSource9setTargetERK12QQmlProperty")) {
+      taken[4] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[4] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[10] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -124,11 +130,29 @@ public:
     return QQuickParallelAnimation::threadingModel();
   }
 
-  //  void QQuickAbstractAnimation::classBegin()
-  void classBegin() override {
+  //  QAbstractAnimationJob
+  //      *QQuickParallelAnimation::transition(QQuickStateActions &actions,
+  //      QQmlProperties &modified, TransitionDirection direction, QObject
+  //      *defaultTarget)
+  QAbstractAnimationJob *transition(
+      QQuickStateActions &actions,
+      QQmlProperties &modified,
+      QQuickAbstractAnimation::TransitionDirection direction,
+      QObject *defaultTarget) override {
     if (taken[1]) {
       int handled = 0;
       CuteQQuickParallelAnimationCall1 call = reinterpret_cast<CuteQQuickParallelAnimationCall1>(taken[1]);
+      void * given = call(this, &actions, &modified, static_cast<int>(direction), defaultTarget, &handled);
+      if (handled) return static_cast<QAbstractAnimationJob *>(given);
+    }
+    return QQuickParallelAnimation::transition(actions, modified, direction, defaultTarget);
+  }
+
+  //  void QQuickAbstractAnimation::classBegin()
+  void classBegin() override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQQuickParallelAnimationCall2 call = reinterpret_cast<CuteQQuickParallelAnimationCall2>(taken[2]);
       call(this, &handled);
       if (handled) return;
     }
@@ -137,9 +161,9 @@ public:
 
   //  void QQuickAbstractAnimation::componentComplete()
   void componentComplete() override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQQuickParallelAnimationCall2 call = reinterpret_cast<CuteQQuickParallelAnimationCall2>(taken[2]);
+      CuteQQuickParallelAnimationCall3 call = reinterpret_cast<CuteQQuickParallelAnimationCall3>(taken[3]);
       call(this, &handled);
       if (handled) return;
     }
@@ -148,9 +172,9 @@ public:
 
   //  void QQuickAbstractAnimation::setTarget(const QQmlProperty &a0)
   void setTarget(const QQmlProperty &a0) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQQuickParallelAnimationCall3 call = reinterpret_cast<CuteQQuickParallelAnimationCall3>(taken[3]);
+      CuteQQuickParallelAnimationCall4 call = reinterpret_cast<CuteQQuickParallelAnimationCall4>(taken[4]);
       call(this, &a0, &handled);
       if (handled) return;
     }
@@ -160,9 +184,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQQuickParallelAnimationCall4 call = reinterpret_cast<CuteQQuickParallelAnimationCall4>(taken[4]);
+      CuteQQuickParallelAnimationCall5 call = reinterpret_cast<CuteQQuickParallelAnimationCall5>(taken[5]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -173,9 +197,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQQuickParallelAnimationCall5 call = reinterpret_cast<CuteQQuickParallelAnimationCall5>(taken[5]);
+      CuteQQuickParallelAnimationCall6 call = reinterpret_cast<CuteQQuickParallelAnimationCall6>(taken[6]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -186,9 +210,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQQuickParallelAnimationCall6 call = reinterpret_cast<CuteQQuickParallelAnimationCall6>(taken[6]);
+      CuteQQuickParallelAnimationCall7 call = reinterpret_cast<CuteQQuickParallelAnimationCall7>(taken[7]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -199,9 +223,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQQuickParallelAnimationCall7 call = reinterpret_cast<CuteQQuickParallelAnimationCall7>(taken[7]);
+      CuteQQuickParallelAnimationCall8 call = reinterpret_cast<CuteQQuickParallelAnimationCall8>(taken[8]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -212,9 +236,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQQuickParallelAnimationCall8 call = reinterpret_cast<CuteQQuickParallelAnimationCall8>(taken[8]);
+      CuteQQuickParallelAnimationCall9 call = reinterpret_cast<CuteQQuickParallelAnimationCall9>(taken[9]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -225,9 +249,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQQuickParallelAnimationCall9 call = reinterpret_cast<CuteQQuickParallelAnimationCall9>(taken[9]);
+      CuteQQuickParallelAnimationCall10 call = reinterpret_cast<CuteQQuickParallelAnimationCall10>(taken[10]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -238,9 +262,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQQuickParallelAnimationCall10 call = reinterpret_cast<CuteQQuickParallelAnimationCall10>(taken[10]);
+      CuteQQuickParallelAnimationCall11 call = reinterpret_cast<CuteQQuickParallelAnimationCall11>(taken[11]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -348,4 +372,26 @@ extern "C" Q_DECL_EXPORT
 QQuickAbstractAnimation::ThreadingModel ritual_own_ZNK23QQuickParallelAnimation14threadingModelEv(
     const QQuickParallelAnimation *self) {
   return static_cast<const OwnQQuickParallelAnimation *>(self)->OwnQQuickParallelAnimation::threadingModel();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QAbstractAnimationJob
+//      *QQuickParallelAnimation::transition(QQuickStateActions &actions,
+//      QQmlProperties &modified, TransitionDirection direction, QObject
+//      *defaultTarget)
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationJob *ritual_own_ZN23QQuickParallelAnimation10transitionER5QListI17QQuickStateActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19TransitionDirectionEP7QObject(
+    QQuickParallelAnimation *self,
+    QQuickStateActions *actions,
+    QQmlProperties *modified,
+    QQuickAbstractAnimation::TransitionDirection direction,
+    QObject *defaultTarget) {
+  return static_cast<OwnQQuickParallelAnimation *>(self)->OwnQQuickParallelAnimation::transition(
+      *actions,
+      *modified,
+      direction,
+      defaultTarget);
 }

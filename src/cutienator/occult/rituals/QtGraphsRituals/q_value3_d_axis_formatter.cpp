@@ -19,6 +19,7 @@ struct OwnQValue3DAxisFormatter : QValue3DAxisFormatter {
   using QValue3DAxisFormatter::stringForValue;
   using QValue3DAxisFormatter::positionAt;
   using QValue3DAxisFormatter::valueAt;
+  using QValue3DAxisFormatter::populateCopy;
 };
 
 //  A QValue3DAxisFormatter that Python can take functions over in. Every QValue3DAxisFormatter
@@ -29,31 +30,32 @@ typedef void (*CuteQValue3DAxisFormatterCall1)(const void *, int *);
 typedef QString * (*CuteQValue3DAxisFormatterCall2)(const void *, qreal, const QString *, int *);
 typedef float (*CuteQValue3DAxisFormatterCall3)(const void *, float, int *);
 typedef float (*CuteQValue3DAxisFormatterCall4)(const void *, float, int *);
+typedef void (*CuteQValue3DAxisFormatterCall5)(const void *, QValue3DAxisFormatter *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQValue3DAxisFormatterCall5)(const void *, QEvent *, int *);
+typedef bool (*CuteQValue3DAxisFormatterCall6)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQValue3DAxisFormatterCall6)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQValue3DAxisFormatterCall7)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQValue3DAxisFormatterCall7)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQValue3DAxisFormatterCall8)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQValue3DAxisFormatterCall8)(const void *, QChildEvent *, int *);
+typedef void (*CuteQValue3DAxisFormatterCall9)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQValue3DAxisFormatterCall9)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQValue3DAxisFormatterCall10)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQValue3DAxisFormatterCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQValue3DAxisFormatterCall11)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQValue3DAxisFormatterCall12)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQValue3DAxisFormatter : public QValue3DAxisFormatter {
 public:
   using QValue3DAxisFormatter::QValue3DAxisFormatter;
-  void *taken[12] = {};
+  void *taken[13] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK21QValue3DAxisFormatter17createNewInstanceEv")) {
@@ -76,45 +78,49 @@ public:
       taken[4] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN21QValue3DAxisFormatter12populateCopyERS_")) {
       taken[5] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[11] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -182,12 +188,23 @@ public:
     return QValue3DAxisFormatter::valueAt(position);
   }
 
-#if !defined(QT_NO_QOBJECT)
-  //  bool QObject::event(QEvent *event)
-  bool event(QEvent *event) override {
+  //  void QValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter &copy)
+  void populateCopy(QValue3DAxisFormatter &copy) override {
     if (taken[5]) {
       int handled = 0;
       CuteQValue3DAxisFormatterCall5 call = reinterpret_cast<CuteQValue3DAxisFormatterCall5>(taken[5]);
+      call(this, &copy, &handled);
+      if (handled) return;
+    }
+    QValue3DAxisFormatter::populateCopy(copy);
+  }
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::event(QEvent *event)
+  bool event(QEvent *event) override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQValue3DAxisFormatterCall6 call = reinterpret_cast<CuteQValue3DAxisFormatterCall6>(taken[6]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -198,9 +215,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQValue3DAxisFormatterCall6 call = reinterpret_cast<CuteQValue3DAxisFormatterCall6>(taken[6]);
+      CuteQValue3DAxisFormatterCall7 call = reinterpret_cast<CuteQValue3DAxisFormatterCall7>(taken[7]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -211,9 +228,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQValue3DAxisFormatterCall7 call = reinterpret_cast<CuteQValue3DAxisFormatterCall7>(taken[7]);
+      CuteQValue3DAxisFormatterCall8 call = reinterpret_cast<CuteQValue3DAxisFormatterCall8>(taken[8]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -224,9 +241,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQValue3DAxisFormatterCall8 call = reinterpret_cast<CuteQValue3DAxisFormatterCall8>(taken[8]);
+      CuteQValue3DAxisFormatterCall9 call = reinterpret_cast<CuteQValue3DAxisFormatterCall9>(taken[9]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -237,9 +254,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQValue3DAxisFormatterCall9 call = reinterpret_cast<CuteQValue3DAxisFormatterCall9>(taken[9]);
+      CuteQValue3DAxisFormatterCall10 call = reinterpret_cast<CuteQValue3DAxisFormatterCall10>(taken[10]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -250,9 +267,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQValue3DAxisFormatterCall10 call = reinterpret_cast<CuteQValue3DAxisFormatterCall10>(taken[10]);
+      CuteQValue3DAxisFormatterCall11 call = reinterpret_cast<CuteQValue3DAxisFormatterCall11>(taken[11]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -263,9 +280,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQValue3DAxisFormatterCall11 call = reinterpret_cast<CuteQValue3DAxisFormatterCall11>(taken[11]);
+      CuteQValue3DAxisFormatterCall12 call = reinterpret_cast<CuteQValue3DAxisFormatterCall12>(taken[12]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -583,6 +600,23 @@ float ritual_own_ZNK21QValue3DAxisFormatter7valueAtEf(
     float position) {
   return static_cast<const OwnQValue3DAxisFormatter *>(self)->OwnQValue3DAxisFormatter::valueAt(
       position);
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  void QValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter &copy)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN21QValue3DAxisFormatter12populateCopyERS_(
+    QValue3DAxisFormatter *self,
+    QValue3DAxisFormatter *copy) {
+  static_cast<OwnQValue3DAxisFormatter *>(self)->OwnQValue3DAxisFormatter::populateCopy(
+      *copy);
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

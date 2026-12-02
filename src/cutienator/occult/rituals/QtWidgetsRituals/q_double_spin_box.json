@@ -76,6 +76,12 @@
     ],
     "ritual_own_ZNK14QDoubleSpinBox13textFromValueEd": [
       "text", "address", "double"
+    ],
+    "ritual_own_ZNK14QDoubleSpinBox8validateER7QStringRi": [
+      "int", "address", "address", "address"
+    ],
+    "ritual_own_ZNK14QDoubleSpinBox5fixupER7QString": [
+      "nothing", "address", "address"
     ]
   }
 }

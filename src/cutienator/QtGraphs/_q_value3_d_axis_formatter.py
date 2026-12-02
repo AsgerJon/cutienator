@@ -153,17 +153,6 @@ class QValue3DAxisFormatter(QObject):
   __take_ritual__ = 'ritual_take_QValue3DAxisFormatter'
 
   #  The functions Qt calls itself that QValue3DAxisFormatter is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'populateCopy': (
-          'void QValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter '
-          '&)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QValue3DAxisFormatter is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -198,6 +187,13 @@ class QValue3DAxisFormatter(QObject):
            ('float', 'number', ''),
            (
                ('float', 'number', ''),
+           )),
+      ),
+      'populateCopy': (
+          ('_ZN21QValue3DAxisFormatter12populateCopyERS_',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGraphs:QValue3DAxisFormatter'),
            )),
       ),
   }
@@ -781,10 +777,10 @@ class QValue3DAxisFormatter(QObject):
       change: the change is seen in the object.
     """
     #  void QValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter &copy)
-    self.uglySide.call(
-        'ritual_ZN21QValue3DAxisFormatter12populateCopyERS_',
-        self._addressOf(copy),
-    )
+    ritual = 'ritual_ZN21QValue3DAxisFormatter12populateCopyERS_'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN21QValue3DAxisFormatter12populateCopyERS_'
+    self.uglySide.call(ritual, self._addressOf(copy))
 
   @overload()
   @overload(bool)

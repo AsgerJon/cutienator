@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..QtCore import QList, QMap, QSharedData
@@ -310,9 +310,13 @@ class QPlacePrivate(QSharedData):
     from . import QPlaceCategory
     return QList[QPlaceCategory]._cuteOwning(address)
 
+  @abstract
   def location(self) -> QGeoLocation:
     """
-    Calls Qt's 'QGeoLocation QPlacePrivate::location() const'.
+    Qt's 'QGeoLocation QPlacePrivate::location() const', an abstract method:
+    a class built on QPlacePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#location
 
@@ -322,14 +326,14 @@ class QPlacePrivate(QSharedData):
     QGeoLocation
       A new cute QGeoLocation around the copy Qt gave back. Python owns it.
     """
-    #  QGeoLocation QPlacePrivate::location() const
-    address = self.uglySide.call('ritual_ZNK13QPlacePrivate8locationEv')
-    from ..QtPositioning import QGeoLocation
-    return QGeoLocation._cuteOwning(address)
 
+  @abstract
   def ratings(self) -> QPlaceRatings:
     """
-    Calls Qt's 'QPlaceRatings QPlacePrivate::ratings() const'.
+    Qt's 'QPlaceRatings QPlacePrivate::ratings() const', an abstract method:
+    a class built on QPlacePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#ratings
 
@@ -339,14 +343,14 @@ class QPlacePrivate(QSharedData):
     QPlaceRatings
       A new cute QPlaceRatings around the copy Qt gave back. Python owns it.
     """
-    #  QPlaceRatings QPlacePrivate::ratings() const
-    address = self.uglySide.call('ritual_ZNK13QPlacePrivate7ratingsEv')
-    from . import QPlaceRatings
-    return QPlaceRatings._cuteOwning(address)
 
+  @abstract
   def supplier(self) -> QPlaceSupplier:
     """
-    Calls Qt's 'QPlaceSupplier QPlacePrivate::supplier() const'.
+    Qt's 'QPlaceSupplier QPlacePrivate::supplier() const', an abstract
+    method: a class built on QPlacePrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#supplier
 
@@ -356,14 +360,13 @@ class QPlacePrivate(QSharedData):
     QPlaceSupplier
       A new cute QPlaceSupplier around the copy Qt gave back. Python owns it.
     """
-    #  QPlaceSupplier QPlacePrivate::supplier() const
-    address = self.uglySide.call('ritual_ZNK13QPlacePrivate8supplierEv')
-    from . import QPlaceSupplier
-    return QPlaceSupplier._cuteOwning(address)
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QPlacePrivate::name() const'.
+    Qt's 'QString QPlacePrivate::name() const', an abstract method: a class
+    built on QPlacePrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#name
 
@@ -373,12 +376,14 @@ class QPlacePrivate(QSharedData):
     str
       The text Qt gave back.
     """
-    #  QString QPlacePrivate::name() const
-    return self.uglySide.call('ritual_ZNK13QPlacePrivate4nameEv')
 
+  @abstract
   def placeId(self) -> str:
     """
-    Calls Qt's 'QString QPlacePrivate::placeId() const'.
+    Qt's 'QString QPlacePrivate::placeId() const', an abstract method: a
+    class built on QPlacePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#placeId
 
@@ -388,12 +393,14 @@ class QPlacePrivate(QSharedData):
     str
       The text Qt gave back.
     """
-    #  QString QPlacePrivate::placeId() const
-    return self.uglySide.call('ritual_ZNK13QPlacePrivate7placeIdEv')
 
+  @abstract
   def attribution(self) -> str:
     """
-    Calls Qt's 'QString QPlacePrivate::attribution() const'.
+    Qt's 'QString QPlacePrivate::attribution() const', an abstract method: a
+    class built on QPlacePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#attribution
 
@@ -403,12 +410,14 @@ class QPlacePrivate(QSharedData):
     str
       The text Qt gave back.
     """
-    #  QString QPlacePrivate::attribution() const
-    return self.uglySide.call('ritual_ZNK13QPlacePrivate11attributionEv')
 
+  @abstract
   def visibility(self) -> QLocation.Visibility:
     """
-    Calls Qt's 'QLocation::Visibility QPlacePrivate::visibility() const'.
+    Qt's 'QLocation::Visibility QPlacePrivate::visibility() const', an
+    abstract method: a class built on QPlacePrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#visibility
 
@@ -420,14 +429,14 @@ class QPlacePrivate(QSharedData):
       no name it is the member without a name that
       'QLocation.Visibility(number)' gives.
     """
-    #  QLocation::Visibility QPlacePrivate::visibility() const
-    return QLocation.Visibility(self.uglySide.call(
-        'ritual_ZNK13QPlacePrivate10visibilityEv',
-    ))
 
+  @abstract
   def icon(self) -> QPlaceIcon:
     """
-    Calls Qt's 'QPlaceIcon QPlacePrivate::icon() const'.
+    Qt's 'QPlaceIcon QPlacePrivate::icon() const', an abstract method: a
+    class built on QPlacePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#icon
 
@@ -437,19 +446,17 @@ class QPlacePrivate(QSharedData):
     QPlaceIcon
       A new cute QPlaceIcon around the copy Qt gave back. Python owns it.
     """
-    #  QPlaceIcon QPlacePrivate::icon() const
-    address = self.uglySide.call('ritual_ZNK13QPlacePrivate4iconEv')
-    from . import QPlaceIcon
-    return QPlaceIcon._cuteOwning(address)
 
+  @abstract
   def detailsFetched(self) -> bool:
     """
-    Calls Qt's 'bool QPlacePrivate::detailsFetched() const'.
+    Qt's 'bool QPlacePrivate::detailsFetched() const', an abstract method: a
+    class built on QPlacePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#detailsFetched
     """
-    #  bool QPlacePrivate::detailsFetched() const
-    return self.uglySide.call('ritual_ZNK13QPlacePrivate14detailsFetchedEv')
 
   def extendedAttributes(self) -> QMap[str, QPlaceAttribute]:
     """
@@ -532,10 +539,13 @@ class QPlacePrivate(QSharedData):
     )
 
   @overload(QGeoLocation)
+  @abstract
   def setLocation(self, location: QGeoLocation) -> None:
     """
-    Calls Qt's 'void QPlacePrivate::setLocation(const QGeoLocation
-    &location)'.
+    Qt's 'void QPlacePrivate::setLocation(const QGeoLocation &location)', an
+    abstract method: a class built on QPlacePrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#setLocation
 
@@ -546,17 +556,15 @@ class QPlacePrivate(QSharedData):
       Passed on as a value: Qt reads the C++ QGeoLocation, which stays
       Python's own.
     """
-    #  void QPlacePrivate::setLocation(const QGeoLocation &location)
-    self.uglySide.call(
-        'ritual_ZN13QPlacePrivate11setLocationERK12QGeoLocation',
-        self._valueOf(location),
-    )
 
   @overload(QPlaceRatings)
+  @abstract
   def setRatings(self, ratings: QPlaceRatings) -> None:
     """
-    Calls Qt's 'void QPlacePrivate::setRatings(const QPlaceRatings
-    &ratings)'.
+    Qt's 'void QPlacePrivate::setRatings(const QPlaceRatings &ratings)', an
+    abstract method: a class built on QPlacePrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#setRatings
 
@@ -567,17 +575,15 @@ class QPlacePrivate(QSharedData):
       Passed on as a value: Qt reads the C++ QPlaceRatings, which stays
       Python's own.
     """
-    #  void QPlacePrivate::setRatings(const QPlaceRatings &ratings)
-    self.uglySide.call(
-        'ritual_ZN13QPlacePrivate10setRatingsERK13QPlaceRatings',
-        self._valueOf(ratings),
-    )
 
   @overload(QPlaceSupplier)
+  @abstract
   def setSupplier(self, supplier: QPlaceSupplier) -> None:
     """
-    Calls Qt's 'void QPlacePrivate::setSupplier(const QPlaceSupplier
-    &supplier)'.
+    Qt's 'void QPlacePrivate::setSupplier(const QPlaceSupplier &supplier)',
+    an abstract method: a class built on QPlacePrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#setSupplier
 
@@ -588,16 +594,15 @@ class QPlacePrivate(QSharedData):
       Passed on as a value: Qt reads the C++ QPlaceSupplier, which stays
       Python's own.
     """
-    #  void QPlacePrivate::setSupplier(const QPlaceSupplier &supplier)
-    self.uglySide.call(
-        'ritual_ZN13QPlacePrivate11setSupplierERK14QPlaceSupplier',
-        self._valueOf(supplier),
-    )
 
   @overload(str)
+  @abstract
   def setName(self, name: str) -> None:
     """
-    Calls Qt's 'void QPlacePrivate::setName(const QString &name)'.
+    Qt's 'void QPlacePrivate::setName(const QString &name)', an abstract
+    method: a class built on QPlacePrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#setName
 
@@ -607,14 +612,15 @@ class QPlacePrivate(QSharedData):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QPlacePrivate::setName(const QString &name)
-    self.uglySide.call('ritual_ZN13QPlacePrivate7setNameERK7QString', name)
 
   @overload(str)
+  @abstract
   def setPlaceId(self, placeIdentifier: str) -> None:
     """
-    Calls Qt's 'void QPlacePrivate::setPlaceId(const QString
-    &placeIdentifier)'.
+    Qt's 'void QPlacePrivate::setPlaceId(const QString &placeIdentifier)', an
+    abstract method: a class built on QPlacePrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#setPlaceId
 
@@ -624,16 +630,15 @@ class QPlacePrivate(QSharedData):
     placeIdentifier : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QPlacePrivate::setPlaceId(const QString &placeIdentifier)
-    self.uglySide.call(
-        'ritual_ZN13QPlacePrivate10setPlaceIdERK7QString', placeIdentifier,
-    )
 
   @overload(str)
+  @abstract
   def setAttribution(self, attribution: str) -> None:
     """
-    Calls Qt's 'void QPlacePrivate::setAttribution(const QString
-    &attribution)'.
+    Qt's 'void QPlacePrivate::setAttribution(const QString &attribution)', an
+    abstract method: a class built on QPlacePrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#setAttribution
 
@@ -643,16 +648,15 @@ class QPlacePrivate(QSharedData):
     attribution : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QPlacePrivate::setAttribution(const QString &attribution)
-    self.uglySide.call(
-        'ritual_ZN13QPlacePrivate14setAttributionERK7QString', attribution,
-    )
 
   @overload(QLocation.Visibility)
+  @abstract
   def setVisibility(self, visibility: QLocation.Visibility) -> None:
     """
-    Calls Qt's 'void QPlacePrivate::setVisibility(QLocation::Visibility
-    visibility)'.
+    Qt's 'void QPlacePrivate::setVisibility(QLocation::Visibility
+    visibility)', an abstract method: a class built on QPlacePrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#setVisibility
 
@@ -662,16 +666,15 @@ class QPlacePrivate(QSharedData):
     visibility : QLocation.Visibility
       Passed on as its number.
     """
-    #  void QPlacePrivate::setVisibility(QLocation::Visibility visibility)
-    self.uglySide.call(
-        'ritual_ZN13QPlacePrivate13setVisibilityEN9QLocation10VisibilityE',
-        visibility.value,
-    )
 
   @overload(QPlaceIcon)
+  @abstract
   def setIcon(self, icon: QPlaceIcon) -> None:
     """
-    Calls Qt's 'void QPlacePrivate::setIcon(const QPlaceIcon &icon)'.
+    Qt's 'void QPlacePrivate::setIcon(const QPlaceIcon &icon)', an abstract
+    method: a class built on QPlacePrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#setIcon
 
@@ -682,16 +685,15 @@ class QPlacePrivate(QSharedData):
       Passed on as a value: Qt reads the C++ QPlaceIcon, which stays Python's
       own.
     """
-    #  void QPlacePrivate::setIcon(const QPlaceIcon &icon)
-    self.uglySide.call(
-        'ritual_ZN13QPlacePrivate7setIconERK10QPlaceIcon',
-        self._valueOf(icon),
-    )
 
   @overload(bool)
+  @abstract
   def setDetailsFetched(self, fetched: bool) -> None:
     """
-    Calls Qt's 'void QPlacePrivate::setDetailsFetched(bool fetched)'.
+    Qt's 'void QPlacePrivate::setDetailsFetched(bool fetched)', an abstract
+    method: a class built on QPlacePrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplaceprivate.html#setDetailsFetched
@@ -702,10 +704,6 @@ class QPlacePrivate(QSharedData):
     fetched : bool
       Passed on as it is.
     """
-    #  void QPlacePrivate::setDetailsFetched(bool fetched)
-    self.uglySide.call(
-        'ritual_ZN13QPlacePrivate17setDetailsFetchedEb', fetched,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -787,9 +785,12 @@ class QPlacePrivate(QSharedData):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def clone(self) -> Optional[QPlacePrivate]:
     """
-    Calls Qt's 'QPlacePrivate *QPlacePrivate::clone()'.
+    Qt's 'QPlacePrivate *QPlacePrivate::clone()', an abstract method: a class
+    built on QPlacePrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#clone
 
@@ -800,9 +801,6 @@ class QPlacePrivate(QSharedData):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlacePrivate *QPlacePrivate::clone()
-    address = self.uglySide.call('ritual_ZN13QPlacePrivate5cloneEv')
-    return QPlacePrivate._cuteAt(address)
 
   @staticmethod
   def contacts(*__, **_) -> Never:

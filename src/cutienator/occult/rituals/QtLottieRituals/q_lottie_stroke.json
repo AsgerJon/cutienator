@@ -64,6 +64,9 @@
     ],
     "ritual_set_13QLottieStroke23m_isDashPatternAnimated": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZNK13QLottieStroke6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

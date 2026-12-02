@@ -321,7 +321,7 @@ class QDomCommentPrivate(QDomCharacterDataPrivate):
       Passed on as it is.
     """
     #  void QDomCommentPrivate::save(QTextStream &s, int a1, int a2) const
-    self.uglySide.call(
-        'ritual_ZNK18QDomCommentPrivate4saveER11QTextStreamii',
-        self._addressOf(s), depth, indent,
-    )
+    ritual = 'ritual_ZNK18QDomCommentPrivate4saveER11QTextStreamii'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18QDomCommentPrivate4saveER11QTextStreamii'
+    self.uglySide.call(ritual, self._addressOf(s), depth, indent)

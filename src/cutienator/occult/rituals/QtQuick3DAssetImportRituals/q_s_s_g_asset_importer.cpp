@@ -23,31 +23,32 @@ typedef QString * (*CuteQSSGAssetImporterCall2)(const void *, int *);
 typedef const QJsonObject * (*CuteQSSGAssetImporterCall3)(const void *, int *);
 typedef QString * (*CuteQSSGAssetImporterCall4)(const void *, int *);
 typedef QString * (*CuteQSSGAssetImporterCall5)(const void *, const QString *, const QDir *, const QJsonObject *, QStringList *, int *);
+typedef QString * (*CuteQSSGAssetImporterCall6)(const void *, const QUrl *, const QJsonObject *, QSSGSceneDesc::Scene *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSSGAssetImporterCall6)(const void *, QEvent *, int *);
+typedef bool (*CuteQSSGAssetImporterCall7)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSSGAssetImporterCall7)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQSSGAssetImporterCall8)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSSGAssetImporterCall8)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQSSGAssetImporterCall9)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSSGAssetImporterCall9)(const void *, QChildEvent *, int *);
+typedef void (*CuteQSSGAssetImporterCall10)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSSGAssetImporterCall10)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSSGAssetImporterCall11)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQSSGAssetImporterCall11)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQSSGAssetImporterCall12)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQSSGAssetImporterCall13)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQSSGAssetImporter : public QSSGAssetImporter {
 public:
   using QSSGAssetImporter::QSSGAssetImporter;
-  void *taken[13] = {};
+  void *taken[14] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK17QSSGAssetImporter4nameEv")) {
@@ -74,45 +75,49 @@ public:
       taken[5] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN17QSSGAssetImporter6importERK4QUrlRK11QJsonObjectRN13QSSGSceneDesc5SceneE")) {
       taken[6] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[12] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -131,7 +136,7 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QString QSSGAssetImporter::outputExtension() const
@@ -146,7 +151,7 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QString QSSGAssetImporter::type() const
@@ -161,7 +166,7 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QJsonObject QSSGAssetImporter::importOptions() const
@@ -172,7 +177,7 @@ public:
       const QJsonObject * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QJsonObject();
   }
 
   //  QString QSSGAssetImporter::typeDescription() const
@@ -187,7 +192,7 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QString QSSGAssetImporter::import(const QString &sourceFile, const
@@ -208,15 +213,34 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
+  }
+
+  //  QString QSSGAssetImporter::import(const QUrl &url, const QJsonObject
+  //      &options, QSSGSceneDesc::Scene &scene)
+  QString import(
+      const QUrl &url,
+      const QJsonObject &options,
+      QSSGSceneDesc::Scene &scene) override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQSSGAssetImporterCall6 call = reinterpret_cast<CuteQSSGAssetImporterCall6>(taken[6]);
+      QString * given = call(this, &url, &options, &scene, &handled);
+      if (handled && given) {
+        QString back(*given);
+        delete given;
+        return back;
+      }
+    }
+    return QString();
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQSSGAssetImporterCall6 call = reinterpret_cast<CuteQSSGAssetImporterCall6>(taken[6]);
+      CuteQSSGAssetImporterCall7 call = reinterpret_cast<CuteQSSGAssetImporterCall7>(taken[7]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -227,9 +251,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQSSGAssetImporterCall7 call = reinterpret_cast<CuteQSSGAssetImporterCall7>(taken[7]);
+      CuteQSSGAssetImporterCall8 call = reinterpret_cast<CuteQSSGAssetImporterCall8>(taken[8]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -240,9 +264,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQSSGAssetImporterCall8 call = reinterpret_cast<CuteQSSGAssetImporterCall8>(taken[8]);
+      CuteQSSGAssetImporterCall9 call = reinterpret_cast<CuteQSSGAssetImporterCall9>(taken[9]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -253,9 +277,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQSSGAssetImporterCall9 call = reinterpret_cast<CuteQSSGAssetImporterCall9>(taken[9]);
+      CuteQSSGAssetImporterCall10 call = reinterpret_cast<CuteQSSGAssetImporterCall10>(taken[10]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -266,9 +290,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQSSGAssetImporterCall10 call = reinterpret_cast<CuteQSSGAssetImporterCall10>(taken[10]);
+      CuteQSSGAssetImporterCall11 call = reinterpret_cast<CuteQSSGAssetImporterCall11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -279,9 +303,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQSSGAssetImporterCall11 call = reinterpret_cast<CuteQSSGAssetImporterCall11>(taken[11]);
+      CuteQSSGAssetImporterCall12 call = reinterpret_cast<CuteQSSGAssetImporterCall12>(taken[12]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -292,9 +316,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQSSGAssetImporterCall12 call = reinterpret_cast<CuteQSSGAssetImporterCall12>(taken[12]);
+      CuteQSSGAssetImporterCall13 call = reinterpret_cast<CuteQSSGAssetImporterCall13>(taken[13]);
       call(this, &signal, &handled);
       if (handled) return;
     }

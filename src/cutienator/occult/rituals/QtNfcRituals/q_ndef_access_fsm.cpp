@@ -15,62 +15,94 @@
 //  A QNdefAccessFsm that Python can take functions over in. Every QNdefAccessFsm
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef int (*CuteQNdefAccessFsmCall0)(const void *, const QByteArray *, int *);
-typedef int (*CuteQNdefAccessFsmCall1)(const void *, int *);
-typedef int (*CuteQNdefAccessFsmCall2)(const void *, int *);
+typedef const QByteArray * (*CuteQNdefAccessFsmCall0)(const void *, QNdefAccessFsm::Action *, int *);
+typedef int (*CuteQNdefAccessFsmCall1)(const void *, const QByteArray *, int *);
+typedef const QNdefMessage * (*CuteQNdefAccessFsmCall2)(const void *, QNdefAccessFsm::Action *, int *);
+typedef int (*CuteQNdefAccessFsmCall3)(const void *, int *);
+typedef int (*CuteQNdefAccessFsmCall4)(const void *, int *);
 class CuteQNdefAccessFsm : public QNdefAccessFsm {
 public:
   using QNdefAccessFsm::QNdefAccessFsm;
-  void *taken[3] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN14QNdefAccessFsm15provideResponseERK10QByteArray")) {
+    if (!std::strcmp(key, "_ZN14QNdefAccessFsm10getCommandERNS_6ActionE")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QNdefAccessFsm17detectNdefSupportEv")) {
+    if (!std::strcmp(key, "_ZN14QNdefAccessFsm15provideResponseERK10QByteArray")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QNdefAccessFsm12readMessagesEv")) {
+    if (!std::strcmp(key, "_ZN14QNdefAccessFsm10getMessageERNS_6ActionE")) {
       taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN14QNdefAccessFsm17detectNdefSupportEv")) {
+      taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN14QNdefAccessFsm12readMessagesEv")) {
+      taken[4] = call;
       return true;
     }
     return false;
   }
 
-  //  Action QNdefAccessFsm::provideResponse(const QByteArray &response)
-  QNdefAccessFsm::Action provideResponse(
-      const QByteArray &response) override {
+  //  QByteArray QNdefAccessFsm::getCommand(Action &nextAction)
+  QByteArray getCommand(QNdefAccessFsm::Action &nextAction) override {
     if (taken[0]) {
       int handled = 0;
       CuteQNdefAccessFsmCall0 call = reinterpret_cast<CuteQNdefAccessFsmCall0>(taken[0]);
+      const QByteArray * given = call(this, &nextAction, &handled);
+      if (handled && given) return *given;
+    }
+    return QByteArray();
+  }
+
+  //  Action QNdefAccessFsm::provideResponse(const QByteArray &response)
+  QNdefAccessFsm::Action provideResponse(
+      const QByteArray &response) override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQNdefAccessFsmCall1 call = reinterpret_cast<CuteQNdefAccessFsmCall1>(taken[1]);
       int given = call(this, &response, &handled);
       if (handled) return static_cast<QNdefAccessFsm::Action>(given);
     }
-    return {};
+    return QNdefAccessFsm::Action();
+  }
+
+  //  QNdefMessage QNdefAccessFsm::getMessage(Action &nextAction)
+  QNdefMessage getMessage(QNdefAccessFsm::Action &nextAction) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQNdefAccessFsmCall2 call = reinterpret_cast<CuteQNdefAccessFsmCall2>(taken[2]);
+      const QNdefMessage * given = call(this, &nextAction, &handled);
+      if (handled && given) return *given;
+    }
+    return QNdefMessage();
   }
 
   //  Action QNdefAccessFsm::detectNdefSupport()
   QNdefAccessFsm::Action detectNdefSupport() override {
-    if (taken[1]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQNdefAccessFsmCall1 call = reinterpret_cast<CuteQNdefAccessFsmCall1>(taken[1]);
+      CuteQNdefAccessFsmCall3 call = reinterpret_cast<CuteQNdefAccessFsmCall3>(taken[3]);
       int given = call(this, &handled);
       if (handled) return static_cast<QNdefAccessFsm::Action>(given);
     }
-    return {};
+    return QNdefAccessFsm::Action();
   }
 
   //  Action QNdefAccessFsm::readMessages()
   QNdefAccessFsm::Action readMessages() override {
-    if (taken[2]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQNdefAccessFsmCall2 call = reinterpret_cast<CuteQNdefAccessFsmCall2>(taken[2]);
+      CuteQNdefAccessFsmCall4 call = reinterpret_cast<CuteQNdefAccessFsmCall4>(taken[4]);
       int given = call(this, &handled);
       if (handled) return static_cast<QNdefAccessFsm::Action>(given);
     }
-    return {};
+    return QNdefAccessFsm::Action();
   }
 };
 

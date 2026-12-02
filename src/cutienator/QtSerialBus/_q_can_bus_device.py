@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -1125,9 +1125,13 @@ class QCanBusDevice(QObject):
     return QCanBusDevicePrivate._cuteAt(address)
 
   @overload(QCanBusFrame)
+  @abstract
   def writeFrame(self, frame: QCanBusFrame) -> bool:
     """
-    Calls Qt's 'bool QCanBusDevice::writeFrame(const QCanBusFrame &frame)'.
+    Qt's 'bool QCanBusDevice::writeFrame(const QCanBusFrame &frame)', an
+    abstract method: a class built on QCanBusDevice writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanbusdevice.html#writeFrame
 
@@ -1138,11 +1142,6 @@ class QCanBusDevice(QObject):
       Passed on as a value: Qt reads the C++ QCanBusFrame, which stays
       Python's own.
     """
-    #  bool QCanBusDevice::writeFrame(const QCanBusFrame &frame)
-    return self.uglySide.call(
-        'ritual_ZN13QCanBusDevice10writeFrameERK12QCanBusFrame',
-        self._valueOf(frame),
-    )
 
   def readFrame(self) -> QCanBusFrame:
     """
@@ -1291,10 +1290,13 @@ class QCanBusDevice(QObject):
     self.uglySide.call('ritual_ZN13QCanBusDevice16disconnectDeviceEv')
 
   @overload(QCanBusFrame)
+  @abstract
   def interpretErrorFrame(self, errorFrame: QCanBusFrame) -> str:
     """
-    Calls Qt's 'QString QCanBusDevice::interpretErrorFrame(const QCanBusFrame
-    &errorFrame)'.
+    Qt's 'QString QCanBusDevice::interpretErrorFrame(const QCanBusFrame
+    &errorFrame)', an abstract method: a class built on QCanBusDevice writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanbusdevice.html#interpretErrorFrame
@@ -1312,12 +1314,6 @@ class QCanBusDevice(QObject):
     str
       The text Qt gave back.
     """
-    #  QString QCanBusDevice::interpretErrorFrame(const QCanBusFrame
-    #      &errorFrame)
-    return self.uglySide.call(
-        'ritual_ZN13QCanBusDevice19interpretErrorFrameERK12QCanBusFrame',
-        self._valueOf(errorFrame),
-    )
 
   @overload(CanBusError)
   def errorOccurred(self, a0: CanBusError) -> None:
@@ -1463,20 +1459,22 @@ class QCanBusDevice(QObject):
     from . import QCanBusFrame
     return QCanBusFrame._cuteOwning(address)
 
+  @abstract
   def open(self) -> bool:
     """
-    Calls Qt's 'bool QCanBusDevice::open()'.
+    Qt's 'bool QCanBusDevice::open()', an abstract method: a class built on
+    QCanBusDevice writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanbusdevice.html#open
     """
-    #  bool QCanBusDevice::open()
-    return self.uglySide.call('ritual_ZN13QCanBusDevice4openEv')
 
+  @abstract
   def close(self) -> None:
     """
-    Calls Qt's 'void QCanBusDevice::close()'.
+    Qt's 'void QCanBusDevice::close()', an abstract method: a class built on
+    QCanBusDevice writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanbusdevice.html#close
     """
-    #  void QCanBusDevice::close()
-    self.uglySide.call('ritual_ZN13QCanBusDevice5closeEv')

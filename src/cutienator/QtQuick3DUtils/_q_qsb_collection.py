@@ -16,7 +16,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -694,9 +694,6 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
       'availableEntries': (
           'EntryMap QQsbCollection::availableEntries() const',
       ),
-      'extractEntry': (
-          'bool QQsbCollection::extractEntry(Entry, EntryDesc &)',
-      ),
   }
 
   #  The functions Qt calls itself that QQsbCollection is the first to
@@ -710,6 +707,15 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
            (
                ('address', 'value', 'QtCore:QByteArray'),
                ('address', 'value',
+                'QtQuick3DUtils:QQsbCollection.EntryDesc'),
+           )),
+      ),
+      'extractEntry': (
+          ('_ZN14QQsbCollection12extractEntryENS_5EntryERNS_9EntryDescE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtQuick3DUtils:QQsbCollection.Entry'),
+               ('address', 'address',
                 'QtQuick3DUtils:QQsbCollection.EntryDesc'),
            )),
       ),
@@ -777,10 +783,13 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QByteArray, EntryDesc)
+  @abstract
   def addEntry(self, key: QByteArray, entryDesc: EntryDesc) -> Entry:
     """
-    Calls Qt's 'Entry QQsbCollection::addEntry(const QByteArray &key, const
-    EntryDesc &entryDesc)'.
+    Qt's 'Entry QQsbCollection::addEntry(const QByteArray &key, const
+    EntryDesc &entryDesc)', an abstract method: a class built on
+    QQsbCollection writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqsbcollection.html#addEntry
 
@@ -802,19 +811,15 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
       A new cute QQsbCollection::Entry around the copy Qt gave back. Python
       owns it.
     """
-    #  Entry QQsbCollection::addEntry(const QByteArray &key, const EntryDesc
-    #      &entryDesc)
-    address = self.uglySide.call(
-        'ritual_ZN14QQsbCollection8addEntryERK10QByteArrayRKNS_9EntryDescE',
-        self._valueOf(key), self._valueOf(entryDesc),
-    )
-    return QQsbCollection.Entry._cuteOwning(address)
 
   @overload(Entry, EntryDesc)
+  @abstract
   def extractEntry(self, entry: Entry, entryDesc: EntryDesc) -> bool:
     """
-    Calls Qt's 'bool QQsbCollection::extractEntry(Entry entry, EntryDesc
-    &entryDesc)'.
+    Qt's 'bool QQsbCollection::extractEntry(Entry entry, EntryDesc
+    &entryDesc)', an abstract method: a class built on QQsbCollection writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqsbcollection.html#extractEntry
 
@@ -829,11 +834,6 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-    #  bool QQsbCollection::extractEntry(Entry entry, EntryDesc &entryDesc)
-    return self.uglySide.call(
-        'ritual_ZN14QQsbCollection12extractEntryENS_5EntryERNS_9EntryDescE',
-        self._valueOf(entry), self._addressOf(entryDesc),
-    )
 
   @overload(QDataStream)
   def readEndHeader(self, ds: QDataStream) -> Tuple[bool, int, int]:

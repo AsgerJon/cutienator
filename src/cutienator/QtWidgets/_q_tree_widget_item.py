@@ -142,19 +142,6 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QTreeWidgetItem'
 
   #  The functions Qt calls itself that QTreeWidgetItem is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'read': (
-          'void QTreeWidgetItem::read(QDataStream &)',
-      ),
-      'write': (
-          'void QTreeWidgetItem::write(QDataStream &) const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QTreeWidgetItem is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -179,6 +166,20 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
                ('int', 'number', ''),
                ('int', 'number', ''),
                ('address', 'value', 'QtCore:QVariant'),
+           )),
+      ),
+      'read': (
+          ('_ZN15QTreeWidgetItem4readER11QDataStream',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QDataStream'),
+           )),
+      ),
+      'write': (
+          ('_ZNK15QTreeWidgetItem5writeER11QDataStream',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QDataStream'),
            )),
       ),
   }
@@ -1716,10 +1717,10 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QTreeWidgetItem::read(QDataStream &in)
-    self.uglySide.call(
-        'ritual_ZN15QTreeWidgetItem4readER11QDataStream',
-        self._addressOf(in_),
-    )
+    ritual = 'ritual_ZN15QTreeWidgetItem4readER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN15QTreeWidgetItem4readER11QDataStream'
+    self.uglySide.call(ritual, self._addressOf(in_))
 
   @overload(QDataStream)
   def write(self, out: QDataStream) -> None:
@@ -1736,10 +1737,10 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QTreeWidgetItem::write(QDataStream &out) const
-    self.uglySide.call(
-        'ritual_ZNK15QTreeWidgetItem5writeER11QDataStream',
-        self._addressOf(out),
-    )
+    ritual = 'ritual_ZNK15QTreeWidgetItem5writeER11QDataStream'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QTreeWidgetItem5writeER11QDataStream'
+    self.uglySide.call(ritual, self._addressOf(out))
 
   @overload(THIS)
   @overload(NoneType)

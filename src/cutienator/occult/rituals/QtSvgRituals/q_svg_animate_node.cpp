@@ -17,14 +17,20 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef int (*CuteQSvgAnimateNodeCall0)(const void *, int *);
 typedef bool (*CuteQSvgAnimateNodeCall1)(const void *, int *);
-typedef bool (*CuteQSvgAnimateNodeCall2)(const void *, const QPainter *, const QSvgExtraStates *, int *);
-typedef int (*CuteQSvgAnimateNodeCall3)(const void *, int *);
-typedef bool (*CuteQSvgAnimateNodeCall4)(const void *, int *);
-typedef void (*CuteQSvgAnimateNodeCall5)(const void *, QSvgAbstractAnimatedProperty *, int *);
+typedef void (*CuteQSvgAnimateNodeCall2)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgAnimateNodeCall3)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgAnimateNodeCall4)(const void *, const QPainter *, const QSvgExtraStates *, int *);
+typedef int (*CuteQSvgAnimateNodeCall5)(const void *, int *);
+typedef const QRectF * (*CuteQSvgAnimateNodeCall6)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgAnimateNodeCall7)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgAnimateNodeCall8)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgAnimateNodeCall9)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgAnimateNodeCall10)(const void *, int *);
+typedef void (*CuteQSvgAnimateNodeCall11)(const void *, QSvgAbstractAnimatedProperty *, int *);
 class CuteQSvgAnimateNode : public QSvgAnimateNode {
 public:
   using QSvgAnimateNode::QSvgAnimateNode;
-  void *taken[6] = {};
+  void *taken[12] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK21QSvgAbstractAnimation13animationTypeEv")) {
@@ -35,20 +41,44 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
+    if (!std::strcmp(key, "_ZN8QSvgNode11drawCommandEP8QPainterR15QSvgExtraStates")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN21QSvgAbstractAnimation14appendPropertyEP28QSvgAbstractAnimatedProperty")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
       taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[8] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates")) {
+      taken[9] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+      taken[10] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN21QSvgAbstractAnimation14appendPropertyEP28QSvgAbstractAnimatedProperty")) {
+      taken[11] = call;
       return true;
     }
     return false;
@@ -76,14 +106,38 @@ public:
     return QSvgAnimateNode::isActive();
   }
 
+  //  void QSvgAnimateNode::drawCommand(QPainter *p, QSvgExtraStates
+  //      &states)
+  void drawCommand(QPainter *p, QSvgExtraStates &states) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQSvgAnimateNodeCall2 call = reinterpret_cast<CuteQSvgAnimateNodeCall2>(taken[2]);
+      call(this, p, &states, &handled);
+      if (handled) return;
+    }
+    QSvgAnimateNode::drawCommand(p, states);
+  }
+
+  //  bool QSvgAnimateNode::shouldDrawNode(QPainter *p, QSvgExtraStates
+  //      &states) const
+  bool shouldDrawNode(QPainter *p, QSvgExtraStates &states) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQSvgAnimateNodeCall3 call = reinterpret_cast<CuteQSvgAnimateNodeCall3>(taken[3]);
+      bool given = call(this, p, &states, &handled);
+      if (handled) return given;
+    }
+    return QSvgAnimateNode::shouldDrawNode(p, states);
+  }
+
   //  bool QSvgNode::separateFillStroke(const QPainter *a0, const
   //      QSvgExtraStates &a1) const
   bool separateFillStroke(
       const QPainter *a0,
       const QSvgExtraStates &a1) const override {
-    if (taken[2]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQSvgAnimateNodeCall2 call = reinterpret_cast<CuteQSvgAnimateNodeCall2>(taken[2]);
+      CuteQSvgAnimateNodeCall4 call = reinterpret_cast<CuteQSvgAnimateNodeCall4>(taken[4]);
       bool given = call(this, a0, &a1, &handled);
       if (handled) return given;
     }
@@ -92,20 +146,76 @@ public:
 
   //  Type QSvgNode::type() const
   QSvgNode::Type type() const override {
-    if (taken[3]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQSvgAnimateNodeCall3 call = reinterpret_cast<CuteQSvgAnimateNodeCall3>(taken[3]);
+      CuteQSvgAnimateNodeCall5 call = reinterpret_cast<CuteQSvgAnimateNodeCall5>(taken[5]);
       int given = call(this, &handled);
       if (handled) return static_cast<QSvgNode::Type>(given);
     }
-    return {};
+    return QSvgNode::Type();
+  }
+
+  //  QRectF QSvgNode::internalFastBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF internalFastBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQSvgAnimateNodeCall6 call = reinterpret_cast<CuteQSvgAnimateNodeCall6>(taken[6]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgNode::internalFastBounds(p, states);
+  }
+
+  //  QRectF QSvgNode::internalBounds(QPainter *p, QSvgExtraStates &states)
+  //      const
+  QRectF internalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQSvgAnimateNodeCall7 call = reinterpret_cast<CuteQSvgAnimateNodeCall7>(taken[7]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgNode::internalBounds(p, states);
+  }
+
+  //  QRectF QSvgNode::decoratedInternalBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF decoratedInternalBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQSvgAnimateNodeCall8 call = reinterpret_cast<CuteQSvgAnimateNodeCall8>(taken[8]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgNode::decoratedInternalBounds(p, states);
+  }
+
+  //  QRectF QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates
+  //      &states) const
+  QRectF decoratedBounds(
+      QPainter *p,
+      QSvgExtraStates &states) const override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQSvgAnimateNodeCall9 call = reinterpret_cast<CuteQSvgAnimateNodeCall9>(taken[9]);
+      const QRectF * given = call(this, p, &states, &handled);
+      if (handled && given) return *given;
+    }
+    return QSvgNode::decoratedBounds(p, states);
   }
 
   //  bool QSvgNode::requiresGroupRendering() const
   bool requiresGroupRendering() const override {
-    if (taken[4]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQSvgAnimateNodeCall4 call = reinterpret_cast<CuteQSvgAnimateNodeCall4>(taken[4]);
+      CuteQSvgAnimateNodeCall10 call = reinterpret_cast<CuteQSvgAnimateNodeCall10>(taken[10]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -116,9 +226,9 @@ public:
   //      QSvgAbstractAnimation::appendProperty(QSvgAbstractAnimatedPropert
   //      y *property)
   void appendProperty(QSvgAbstractAnimatedProperty *property) override {
-    if (taken[5]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQSvgAnimateNodeCall5 call = reinterpret_cast<CuteQSvgAnimateNodeCall5>(taken[5]);
+      CuteQSvgAnimateNodeCall11 call = reinterpret_cast<CuteQSvgAnimateNodeCall11>(taken[11]);
       call(this, property, &handled);
       if (handled) return;
     }
@@ -329,4 +439,27 @@ void ritual_set_15QSvgAnimateNode8m_linkId(
     QSvgAnimateNode *self,
     const QString *value) {
   self->m_linkId = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QSvgAnimateNode::drawCommand(QPainter *p, QSvgExtraStates &states)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN15QSvgAnimateNode11drawCommandEP8QPainterR15QSvgExtraStates(
+    QSvgAnimateNode *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  self->QSvgAnimateNode::drawCommand(p, *states);
+}
+
+//  bool QSvgAnimateNode::shouldDrawNode(QPainter *p, QSvgExtraStates
+//      &states) const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK15QSvgAnimateNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates(
+    const QSvgAnimateNode *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  return self->QSvgAnimateNode::shouldDrawNode(p, *states);
 }

@@ -60,11 +60,11 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   'setService', 'startProfiling', 'stopProfiling', 'reportData',
   'stopWaiting', 'startWaiting', 'isRunning', 'features', 'synchronize',
   'profilingEnabled', 'profilingEnabledWhileWaiting', 'profilingDisabled',
-  'profilingDisabledWhileWaiting', 'dataRequested', 'referenceTimeKnown'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QQmlAbstractProfilerAdapter
-  that Python can read are attributes, 4 in all: 'service',
-  'featuresEnabled', 'waiting', 'running'; see the section 'NAMESPACE'.
+  'profilingDisabledWhileWaiting', 'dataRequested', 'referenceTimeKnown'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlAbstractProfilerAdapter that Python can read are attributes, 4 in all:
+  'service', 'featuresEnabled', 'waiting', 'running'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,9 +82,7 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   What has no ritual
   ------------------
 
-  3 of the 24 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 24 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -101,8 +99,8 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlAbstractProfilerAdapter that has no cute function
-    yet, '__init__', 'sendMessages', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'sendMessages', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +175,13 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
       'QQmlProfilerDefinitions':
           'ritual_cast_QQmlAbstractProfilerAdapter_QQmlProfilerDefinitions',
   }
+
+  #  What C++ makes a QQmlAbstractProfilerAdapter of, unasked, where a
+  #  QQmlAbstractProfilerAdapter is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQmlAbstractProfilerAdapter is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQmlAbstractProfilerAdapter Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -408,19 +413,31 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QQmlAbstractProfilerAdapter::QQmlAbstractProfilerAdapter(QObject
-    *parent)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QQmlAbstractProfilerAdapter::QQmlAbstractProfilerAdapter(QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractprofileradapter.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQmlAbstractProfilerAdapter.__init__' has no cute function yet. "
-        "Qt's "
-        "'QQmlAbstractProfilerAdapter::QQmlAbstractProfilerAdapter(QObject "
-        "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+    #  QQmlAbstractProfilerAdapter::QQmlAbstractProfilerAdapter(QObject
+    #      *parent)
+    self._noteCreation(QQmlAbstractProfilerAdapter, lambda: Rituals.call(
+        'ritual_ZN27QQmlAbstractProfilerAdapterC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

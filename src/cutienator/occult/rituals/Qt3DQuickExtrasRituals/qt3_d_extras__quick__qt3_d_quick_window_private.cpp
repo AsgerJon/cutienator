@@ -88,10 +88,13 @@ typedef const QRectF * (*CuteQt3DExtras_Quick_Qt3DQuickWindowPrivateCall5)(const
 typedef bool (*CuteQt3DExtras_Quick_Qt3DQuickWindowPrivateCall6)(const void *, int *);
 typedef bool (*CuteQt3DExtras_Quick_Qt3DQuickWindowPrivateCall7)(const void *, int *);
 typedef void (*CuteQt3DExtras_Quick_Qt3DQuickWindowPrivateCall8)(const void *, QMouseEvent *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQt3DExtras_Quick_Qt3DQuickWindowPrivateCall9)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQt3DExtras_Quick_Qt3DQuickWindowPrivate : public Qt3DExtras::Quick::Qt3DQuickWindowPrivate {
 public:
   using Qt3DExtras::Quick::Qt3DQuickWindowPrivate::Qt3DQuickWindowPrivate;
-  void *taken[9] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN14QWindowPrivate13eventReceiverEv")) {
@@ -130,6 +133,12 @@ public:
       taken[8] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[9] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -236,6 +245,19 @@ public:
     }
     QWindowPrivate::maybeSynthesizeContextMenuEvent(event);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQt3DExtras_Quick_Qt3DQuickWindowPrivateCall9 call = reinterpret_cast<CuteQt3DExtras_Quick_Qt3DQuickWindowPrivateCall9>(taken[9]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  Qt3DExtras::Quick::Qt3DQuickWindowPrivate::Qt3DQuickWindowPrivate()

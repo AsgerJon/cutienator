@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -351,6 +351,7 @@ class QQuickShaderEffectMesh(QObject):
 
   @overload(QSGGeometry, int, int, QRectF, QRectF)
   @overload(NoneType, int, int, QRectF, QRectF)
+  @abstract
   def updateGeometry(
       self,
       geometry: Optional[QSGGeometry],
@@ -360,9 +361,11 @@ class QQuickShaderEffectMesh(QObject):
       rect: QRectF,
   ) -> Optional[QSGGeometry]:
     """
-    Calls Qt's 'QSGGeometry
-    *QQuickShaderEffectMesh::updateGeometry(QSGGeometry *geometry, int
-    attrCount, int posIndex, const QRectF &srcRect, const QRectF &rect)'.
+    Qt's 'QSGGeometry *QQuickShaderEffectMesh::updateGeometry(QSGGeometry
+    *geometry, int attrCount, int posIndex, const QRectF &srcRect, const
+    QRectF &rect)', an abstract method: a class built on
+    QQuickShaderEffectMesh writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickshadereffectmesh.html#updateGeometry
@@ -395,17 +398,6 @@ class QQuickShaderEffectMesh(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSGGeometry *QQuickShaderEffectMesh::updateGeometry(QSGGeometry
-    #      *geometry, int attrCount, int posIndex, const QRectF &srcRect,
-    #      const QRectF &rect)
-    address = self.uglySide.call(
-        'ritual_ZN22QQuickShaderEffectMesh14updateGeometryEP11QSGGeometryii'
-        'RK6QRectFS4_',
-        self._addressOf(geometry), attrCount, posIndex,
-        self._valueOf(srcRect), self._valueOf(rect),
-    )
-    from . import QSGGeometry
-    return QSGGeometry._cuteAt(address)
 
   def geometryChanged(self) -> None:
     """

@@ -32,6 +32,8 @@
 #include <QtQuick/private/qquicktransition_p.h>
 #include <QtQuick/private/qquicktransitionmanager_p_p.h>
 #include <algorithm>
+#include <QtQuickTemplates2/private/qquickvelocitycalculator_p_p.h>
+#include <QtCore/qdebug.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -427,6 +429,356 @@ inline QQuickItem *QQuickSwipeDelegatePrivate::getPressedItem(QQuickItem *childI
 
     return item;
 }
+
+//  from ../qtdeclarative/src/quicktemplates/qquickswipedelegate.cpp, line 83, as local:qquickswipedelegate.cpp:attachedObject
+namespace {
+inline Attached *attachedObject(QQuickItem *item) {
+        return qobject_cast<Attached*>(qmlAttachedPropertiesObject<QQuickSwipeDelegate>(item, false));
+    }
+}  // namespace
+
+//  from ../qtdeclarative/src/quicktemplates/qquickswipedelegate.cpp, line 273, as local:qquickswipedelegate.cpp:QQuickSwipePrivate::reposition
+inline void QQuickSwipePrivate::reposition(PositionAnimation animationPolicy)
+{
+    QQuickItem *relevantItem = showRelevantItemForPosition(position);
+    const qreal relevantWidth = relevantItem ? relevantItem->width() : 0.0;
+    const qreal contentItemX = position * relevantWidth + control->leftPadding();
+
+    // "Behavior on x" relies on the property system to know when it should update,
+    // so we can prevent it from animating by setting the x position directly.
+    if (animationPolicy == AnimatePosition) {
+        if (QQuickItem *contentItem = control->contentItem())
+            contentItem->setProperty("x", contentItemX);
+        if (QQuickItem *background = control->background())
+            background->setProperty("x", position * relevantWidth);
+    } else {
+        if (QQuickItem *contentItem = control->contentItem())
+            contentItem->setX(contentItemX);
+        if (QQuickItem *background = control->background())
+            background->setX(position * relevantWidth);
+    }
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickswipedelegate.cpp, line 376, as local:qquickswipedelegate.cpp:QQuickSwipePrivate::beginTransition
+inline void QQuickSwipePrivate::beginTransition(qreal newPosition)
+{
+    if (waitForTransition)
+        return;
+    Q_Q(QQuickSwipe);
+    if (!transition) {
+        q->setPosition(newPosition);
+        finishTransition();
+        return;
+    }
+
+    if (!transitionManager)
+        transitionManager.reset(new QQuickSwipeTransitionManager(q));
+
+    transitionManager->transition(transition, newPosition);
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickswipedelegate.cpp, line 876, as local:qquickswipedelegate.cpp:exposeVelocityThreshold
+static const qreal exposeVelocityThreshold = 300.0;
+
+//  from ../qtdeclarative/src/quicktemplates/qquickswipedelegate.cpp, line 992, as _ZN26QQuickSwipeDelegatePrivate13resizeContentEv
+inline void QQuickSwipeDelegatePrivate::resizeContent()
+{
+    warnIfHorizontallyAnchored(background, QStringLiteral("background"));
+    warnIfHorizontallyAnchored(contentItem, QStringLiteral("contentItem"));
+
+    // If the background and contentItem are repositioned due to a swipe,
+    // we don't want to call QQuickControlPrivate's implementation of this function,
+    // as it repositions the contentItem to be visible.
+    // However, we still want to position the contentItem vertically
+    // and resize it (in case the control was resized while open).
+    QQuickSwipePrivate *swipePrivate = QQuickSwipePrivate::get(&swipe);
+    if (!swipePrivate->complete) {
+        QQuickItemDelegatePrivate::resizeContent();
+    } else if (contentItem) {
+        Q_Q(QQuickSwipeDelegate);
+        contentItem->setY(q->topPadding());
+        contentItem->setWidth(q->availableWidth());
+        contentItem->setHeight(q->availableHeight());
+    }
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickvelocitycalculator.cpp, line 29, as _ZN24QQuickVelocityCalculator14startMeasuringERK7QPointFx
+inline void QQuickVelocityCalculator::startMeasuring(const QPointF &point1, qint64 timestamp)
+{
+    m_point1 = point1;
+    m_point1Timestamp = timestamp;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickvelocitycalculator.cpp, line 35, as _ZN24QQuickVelocityCalculator13stopMeasuringERK7QPointFx
+inline void QQuickVelocityCalculator::stopMeasuring(const QPointF &point2, qint64 timestamp)
+{
+    if (timestamp == 0) {
+        qWarning() << "QQuickVelocityCalculator: a call to stopMeasuring() must be preceded by a call to startMeasuring()";
+        return;
+    }
+
+    m_point2 = point2;
+    m_point2Timestamp = timestamp;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickvelocitycalculator.cpp, line 46, as _ZNK24QQuickVelocityCalculator8velocityEv
+inline QPointF QQuickVelocityCalculator::velocity() const
+{
+    if (m_point2Timestamp == 0 || m_point1Timestamp == m_point2Timestamp)
+        return QPointF();
+
+    const qreal secondsElapsed = (m_point2Timestamp - m_point1Timestamp) / 1000.0;
+    const QPointF distance = m_point2 - m_point1;
+    return distance / secondsElapsed;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickswipedelegate.cpp, line 692, as _ZN26QQuickSwipeDelegatePrivateC1EP19QQuickSwipeDelegate
+inline QQuickSwipeDelegatePrivate::QQuickSwipeDelegatePrivate(QQuickSwipeDelegate *control)
+    : swipe(control)
+{
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickswipedelegate.cpp, line 720, as _ZN26QQuickSwipeDelegatePrivate21handleMousePressEventEP10QQuickItemP11QMouseEvent
+inline bool QQuickSwipeDelegatePrivate::handleMousePressEvent(QQuickItem *item, QMouseEvent *event)
+{
+    Q_Q(QQuickSwipeDelegate);
+    const auto posInItem = item->mapToItem(q, event->position().toPoint());
+    QQuickSwipePrivate *swipePrivate = QQuickSwipePrivate::get(&swipe);
+    // If the position is 0, we want to handle events ourselves - we don't want child items to steal them.
+    // This code will only get called when a child item has been created;
+    // events will go through the regular channels (mousePressEvent()) until then.
+    if (qFuzzyIsNull(swipePrivate->position)) {
+        q->mousePressEvent(event);
+        // The press point could be incorrect if the press happened over a child item,
+        // so we correct it after calling the base class' mousePressEvent(), rather
+        // than having to duplicate its code just so we can set the pressPoint.
+        setPressPoint(posInItem);
+        return true;
+    }
+
+    // If the delegate is swiped open, send the event to the exposed item,
+    // in case it's an interactive child (like a Button).
+    if (swipePrivate->complete)
+        forwardMouseEvent(event, item, posInItem);
+
+    // The position is non-zero, this press could be either for a delegate or the control itself
+    // (the control can be clicked to e.g. close the swipe). Either way, we must begin measuring
+    // mouse movement in case it turns into a swipe, in which case we grab the mouse.
+    swipePrivate->positionBeforePress = swipePrivate->position;
+    swipePrivate->velocityCalculator.startMeasuring(event->position().toPoint(), event->timestamp());
+    setPressPoint(item->mapToItem(q, event->position().toPoint()));
+
+    // When a delegate or any of its children uses the attached properties and signals,
+    // it declares that it wants mouse events.
+    const bool delivered = attachedObjectsSetPressed(item, event->scenePosition(), true);
+    if (delivered)
+        event->accept();
+    return delivered;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickswipedelegate.cpp, line 757, as _ZN26QQuickSwipeDelegatePrivate20handleMouseMoveEventEP10QQuickItemP11QMouseEvent
+inline bool QQuickSwipeDelegatePrivate::handleMouseMoveEvent(QQuickItem *item, QMouseEvent *event)
+{
+    Q_Q(QQuickSwipeDelegate);
+
+    if (holdTimer > 0) {
+        if (QLineF(pressPoint, event->position()).length() > QGuiApplication::styleHints()->startDragDistance())
+            stopPressAndHold();
+    }
+
+    // The delegate can still be pressed when swipe.enabled is false,
+    // but the mouse moving shouldn't have any effect on swipe.position.
+    QQuickSwipePrivate *swipePrivate = QQuickSwipePrivate::get(&swipe);
+    if (!swipePrivate->enabled)
+        return false;
+
+    // Protect against division by zero.
+    if (width == 0)
+        return false;
+
+    // Don't bother reacting to events if we don't have any delegates.
+    if (!swipePrivate->left && !swipePrivate->right && !swipePrivate->behind)
+        return false;
+
+    if (item != q && swipePrivate->complete) {
+        // If the delegate is swiped open, send the event to the exposed item,
+        // in case it's an interactive child (like a Button).
+        const auto posInItem = item->mapToItem(q, event->position().toPoint());
+        forwardMouseEvent(event, item, posInItem);
+    }
+
+    // Don't handle move events for the control if it wasn't pressed.
+    if (item == q && !pressed)
+        return false;
+
+    static constexpr QGuiApplicationPrivate::QLastCursorPosition uninitializedCursorPosition;
+    const qreal distance = (event->globalPosition() == uninitializedCursorPosition ? 0 :
+                              (item->mapFromGlobal(event->globalPosition()) -
+                               item->mapFromGlobal(event->points().first().globalPressPosition())).x());
+    if (!q->keepMouseGrab()) {
+        // We used to use the custom threshold that QQuickDrawerPrivate::grabMouse used,
+        // but since it's larger than what Flickable uses, it results in Flickable
+        // stealing events from us (QTBUG-50045), so now we use the default.
+        const bool overThreshold = QQuickDeliveryAgentPrivate::dragOverThreshold(distance,
+                                                                                 Qt::XAxis, event);
+        if (window && overThreshold) {
+            QQuickItem *grabber = q->window()->mouseGrabberItem();
+            if (!grabber || !grabber->keepMouseGrab()) {
+                q->grabMouse();
+                q->setKeepMouseGrab(true);
+                q->setPressed(true);
+                swipe.setComplete(false);
+
+                attachedObjectsSetPressed(item, event->scenePosition(), false, true);
+            }
+        }
+    }
+
+    if (q->keepMouseGrab()) {
+        // Ensure we don't try to calculate a position when the user tried to drag
+        // to the left when the left item is already exposed, and vice versa.
+        // The code below assumes that the drag is valid, so if we don't have this check,
+        // the wrong items are visible and the swiping wraps.
+        if (swipePrivate->behind
+            || ((swipePrivate->left || swipePrivate->right)
+                && (qFuzzyIsNull(swipePrivate->positionBeforePress)
+                    || (swipePrivate->positionBeforePress == -1.0 && distance >= 0.0)
+                    || (swipePrivate->positionBeforePress == 1.0 && distance <= 0.0)))) {
+
+            // We must instantiate the items here so that we can calculate the
+            // position against the width of the relevant item.
+            QQuickItem *relevantItem = swipePrivate->createRelevantItemForDistance(distance);
+            // If there isn't any relevant item, the user may have swiped back to the 0 position,
+            // or they swiped back to a position that is equal to positionBeforePress.
+            const qreal normalizedDistance = relevantItem ? distance / relevantItem->width() : 0.0;
+            qreal position = 0;
+
+            // If the control was exposed before the drag begun, the distance should be inverted.
+            // For example, if the control had been swiped to the right, the position would be 1.0.
+            // If the control was then swiped to the left by a distance of -20 pixels, the normalized
+            // distance might be -0.2, for example, which cannot be used as the position; the swipe
+            // started from the right, so we account for that by adding the position.
+            if (qFuzzyIsNull(normalizedDistance)) {
+                // There are two cases when the normalizedDistance can be 0,
+                // and we must distinguish between them:
+                //
+                // a) The swipe returns to the position that it was at before the press event.
+                // In this case, the distance will be 0.
+                // There would have been many position changes in the meantime, so we can't just
+                // ignore the move event; we have to set position to what it was before the press.
+                //
+                // b) If the position was at, 1.0, for example, and the control was then swiped
+                // to the left by the exact width of the left item, there won't be any relevant item
+                // (because the swipe's position would be at 0.0). In turn, the normalizedDistance
+                // would be 0 (because of the lack of a relevant item), but the distance will be non-zero.
+                position = qFuzzyIsNull(distance) ? swipePrivate->positionBeforePress : 0;
+            } else if (!swipePrivate->wasComplete) {
+                position = normalizedDistance;
+            } else {
+                position = distance > 0 ? normalizedDistance - 1.0 : normalizedDistance + 1.0;
+            }
+
+            if (swipePrivate->isTransitioning())
+                swipePrivate->transitionManager->cancel();
+            swipe.setPosition(position);
+        }
+    } else {
+        // The swipe wasn't initiated.
+        if (event->position().toPoint().y() < 0 || event->position().toPoint().y() > height) {
+            // The mouse went outside the vertical bounds of the control, so
+            // we should no longer consider it pressed.
+            q->setPressed(false);
+        }
+    }
+
+    event->accept();
+
+    return q->keepMouseGrab();
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickswipedelegate.cpp, line 878, as _ZN26QQuickSwipeDelegatePrivate23handleMouseReleaseEventEP10QQuickItemP11QMouseEvent
+inline bool QQuickSwipeDelegatePrivate::handleMouseReleaseEvent(QQuickItem *item, QMouseEvent *event)
+{
+    Q_Q(QQuickSwipeDelegate);
+    QQuickSwipePrivate *swipePrivate = QQuickSwipePrivate::get(&swipe);
+    swipePrivate->velocityCalculator.stopMeasuring(event->position().toPoint(), event->timestamp());
+
+    const bool hadGrabbedMouse = q->keepMouseGrab();
+    q->setKeepMouseGrab(false);
+
+    // QQuickSwipe::close() doesn't allow closing while pressed, but now we're releasing.
+    // So set the pressed state false if this release _could_ result in closing, so that check can be bypassed.
+    if (!qIsNull(swipePrivate->position))
+        q->setPressed(false);
+
+    // Animations for the background and contentItem delegates are typically
+    // only enabled when !control.down, so that the animations aren't running
+    // when the user is swiping. To ensure that the animations are enabled
+    // *before* the positions of these delegates change (via the swipe.setPosition() calls below),
+    // we must cancel the press. QQuickAbstractButton::mouseUngrabEvent() does this
+    // for us, but by then it's too late.
+    if (hadGrabbedMouse) {
+        // TODO: this is copied from QQuickAbstractButton::mouseUngrabEvent().
+        // Eventually it should be moved into a private helper so that we don't have to duplicate it.
+        q->setPressed(false);
+        stopPressRepeat();
+        stopPressAndHold();
+        emit q->canceled();
+    }
+
+    // Inform the given item that the mouse is released, in case it's an interactive child.
+    if (item != q && (swipePrivate->complete || swipePrivate->wasComplete))
+        forwardMouseEvent(event, item, item->mapFromScene(event->scenePosition()));
+
+    // The control can be exposed by either swiping past the halfway mark, or swiping fast enough.
+    const qreal swipeVelocity = swipePrivate->velocityCalculator.velocity().x();
+    if (swipePrivate->position > 0.5 ||
+        (swipePrivate->position > 0.0 && swipeVelocity > exposeVelocityThreshold)) {
+        swipePrivate->beginTransition(1.0);
+        swipePrivate->wasComplete = true;
+    } else if (swipePrivate->position < -0.5 ||
+        (swipePrivate->position < 0.0 && swipeVelocity < -exposeVelocityThreshold)) {
+        swipePrivate->beginTransition(-1.0);
+        swipePrivate->wasComplete = true;
+    } else if (!swipePrivate->isTransitioning()) {
+        // The position is either <= 0.5 or >= -0.5, so the position should go to 0.
+        // However, if the position was already 0 or close to it, we were just clicked,
+        // and we don't need to start a transition.
+        if (!qFuzzyIsNull(swipePrivate->position))
+            swipePrivate->beginTransition(0.0);
+        swipePrivate->wasComplete = false;
+    }
+
+    // Inform any QQuickSwipeDelegateAttached objects that the mouse is released.
+    attachedObjectsSetPressed(item, event->scenePosition(), false);
+
+    // Only consume child events if we had grabbed the mouse.
+    return hadGrabbedMouse;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickswipedelegate.cpp, line 956, as _ZN26QQuickSwipeDelegatePrivate25attachedObjectsSetPressedEP10QQuickItem7QPointFbb
+inline bool QQuickSwipeDelegatePrivate::attachedObjectsSetPressed(QQuickItem *item, QPointF scenePos, bool pressed, bool cancel)
+{
+    bool found = false;
+    QVarLengthArray<QQuickItem *, 16> itemAndChildren;
+    itemAndChildren.append(item);
+    for (int i = 0; i < itemAndChildren.size(); ++i) {
+        auto item = itemAndChildren.at(i);
+        auto posInItem = item->mapFromScene(scenePos);
+        if (item->contains(posInItem)) {
+            if (Attached *attached = attachedObject(item)) {
+                const bool wasPressed = attached->isPressed();
+                attached->setPressed(pressed);
+                if (wasPressed && !pressed && !cancel)
+                    emit attached->clicked();
+                found = true;
+            }
+        }
+        for (auto child : item->childItems())
+            itemAndChildren.append(child);
+    }
+    return found;
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickSwipeDelegatePrivate that Python can take functions over in. Every QQuickSwipeDelegatePrivate
@@ -483,10 +835,13 @@ typedef void (*CuteQQuickSwipeDelegatePrivateCall39)(const void *, bool, int *);
 typedef void * (*CuteQQuickSwipeDelegatePrivateCall40)(const void *, int *);
 typedef void (*CuteQQuickSwipeDelegatePrivateCall41)(const void *, int *);
 typedef void (*CuteQQuickSwipeDelegatePrivateCall42)(const void *, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickSwipeDelegatePrivateCall43)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickSwipeDelegatePrivate : public QQuickSwipeDelegatePrivate {
 public:
   using QQuickSwipeDelegatePrivate::QQuickSwipeDelegatePrivate;
-  void *taken[43] = {};
+  void *taken[44] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QQuickControlPrivate13resizeContentEv")) {
@@ -669,6 +1024,12 @@ public:
       taken[42] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[43] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -1171,6 +1532,19 @@ public:
     }
     QQuickItemPrivate::dumpItemTree(indent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[43]) {
+      int handled = 0;
+      CuteQQuickSwipeDelegatePrivateCall43 call = reinterpret_cast<CuteQQuickSwipeDelegatePrivateCall43>(taken[43]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickSwipeDelegate *QQuickSwipeDelegatePrivate::q_func()
@@ -1272,4 +1646,23 @@ void ritual_set_26QQuickSwipeDelegatePrivate11pressedItem(
     QQuickSwipeDelegatePrivate *self,
     QQuickItem *value) {
   self->pressedItem = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuickSwipeDelegatePrivate::QQuickSwipeDelegatePrivate(QQuickSwipeDelegat
+//      e *control)
+extern "C" Q_DECL_EXPORT
+QQuickSwipeDelegatePrivate *ritual_ZN26QQuickSwipeDelegatePrivateC1EP19QQuickSwipeDelegate(
+    QQuickSwipeDelegate *control) {
+  return new CuteQQuickSwipeDelegatePrivate(control);
+}
+
+//  void QQuickSwipeDelegatePrivate::resizeContent()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN26QQuickSwipeDelegatePrivate13resizeContentEv(
+    QQuickSwipeDelegatePrivate *self) {
+  self->QQuickSwipeDelegatePrivate::resizeContent();
 }

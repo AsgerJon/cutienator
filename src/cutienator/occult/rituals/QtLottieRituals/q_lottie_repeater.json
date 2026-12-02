@@ -29,6 +29,9 @@
     "ritual_own_ZN15QLottieRepeater16updatePropertiesEi": [
       "nothing", "address", "int"
     ],
-    "ritual_get_15QLottieRepeater11m_transform": ["address", "address"]
+    "ritual_get_15QLottieRepeater11m_transform": ["address", "address"],
+    "ritual_own_ZNK15QLottieRepeater6renderER15QLottieRenderer": [
+      "nothing", "address", "address"
+    ]
   }
 }

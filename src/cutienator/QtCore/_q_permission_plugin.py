@@ -14,9 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,8 +43,8 @@ class QPermissionPlugin(QObject):
   -----------
 
   Every function of Qt's QPermissionPlugin that has a ritual and that Python
-  can call so far, 1 name in all: 'checkPermission'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'checkPermission'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,13 +55,6 @@ class QPermissionPlugin(QObject):
     &permission, const QPermissions::Private::PermissionCallback &callback)':
     names 'QPermissions::Private::PermissionCallback', which has no cute
     class yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -77,8 +71,8 @@ class QPermissionPlugin(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPermissionPlugin that has no cute function yet,
-    '__init__', 'requestPermission', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'requestPermission', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,18 +145,19 @@ class QPermissionPlugin(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QPermissionPlugin::QPermissionPlugin()': the class is abstract, so
-    C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QPermissionPlugin::QPermissionPlugin()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpermissionplugin.html#QPermissionPlugin
     """
-    raise NotImplementedError(
-        "'QPermissionPlugin.__init__' has no cute function yet. Qt's "
-        "'QPermissionPlugin::QPermissionPlugin()': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  QPermissionPlugin::QPermissionPlugin()
+    self._noteCreation(QPermissionPlugin, lambda: Rituals.call(
+        'ritual_ZN17QPermissionPluginC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,10 +180,13 @@ class QPermissionPlugin(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPermission)
+  @abstract
   def checkPermission(self, permission: QPermission) -> Qt.PermissionStatus:
     """
-    Calls Qt's 'Qt::PermissionStatus QPermissionPlugin::checkPermission(const
-    QPermission &permission)'.
+    Qt's 'Qt::PermissionStatus QPermissionPlugin::checkPermission(const
+    QPermission &permission)', an abstract method: a class built on
+    QPermissionPlugin writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpermissionplugin.html#checkPermission
@@ -208,12 +206,6 @@ class QPermissionPlugin(QObject):
       no name it is the member without a name that
       'Qt.PermissionStatus(number)' gives.
     """
-    #  Qt::PermissionStatus QPermissionPlugin::checkPermission(const
-    #      QPermission &permission)
-    return Qt.PermissionStatus(self.uglySide.call(
-        'ritual_ZN17QPermissionPlugin15checkPermissionERK11QPermission',
-        self._valueOf(permission),
-    ))
 
   @staticmethod
   def requestPermission(*__, **_) -> Never:

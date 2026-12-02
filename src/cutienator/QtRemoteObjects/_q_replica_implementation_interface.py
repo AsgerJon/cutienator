@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList, QMetaObject
@@ -176,10 +176,14 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def getProperty(self, i: int) -> QVariant:
     """
-    Calls Qt's 'const QVariant
-    QReplicaImplementationInterface::getProperty(int i) const'.
+    Qt's 'const QVariant QReplicaImplementationInterface::getProperty(int i)
+    const', an abstract method: a class built on
+    QReplicaImplementationInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qreplicaimplementationinterface.html#getProperty
@@ -196,33 +200,27 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  const QVariant QReplicaImplementationInterface::getProperty(int i)
-    #      const
-    address = self._callAs(
-        'QReplicaImplementationInterface',
-        'ritual_ZNK31QReplicaImplementationInterface11getPropertyEi',
-        i,
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
+  @abstract
   def isInitialized(self) -> bool:
     """
-    Calls Qt's 'bool QReplicaImplementationInterface::isInitialized() const'.
+    Qt's 'bool QReplicaImplementationInterface::isInitialized() const', an
+    abstract method: a class built on QReplicaImplementationInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qreplicaimplementationinterface.html#isInitialized
     """
-    #  bool QReplicaImplementationInterface::isInitialized() const
-    return self._callAs(
-        'QReplicaImplementationInterface',
-        'ritual_ZNK31QReplicaImplementationInterface13isInitializedEv',
-    )
 
+  @abstract
   def state(self) -> QRemoteObjectReplica.State:
     """
-    Calls Qt's 'QRemoteObjectReplica::State
-    QReplicaImplementationInterface::state() const'.
+    Qt's 'QRemoteObjectReplica::State
+    QReplicaImplementationInterface::state() const', an abstract method: a
+    class built on QReplicaImplementationInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qreplicaimplementationinterface.html#state
@@ -235,17 +233,14 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QRemoteObjectReplica.State(number)' gives.
     """
-    #  QRemoteObjectReplica::State QReplicaImplementationInterface::state()
-    #      const
-    return QRemoteObjectReplica.State(self._callAs(
-        'QReplicaImplementationInterface',
-        'ritual_ZNK31QReplicaImplementationInterface5stateEv',
-    ))
 
+  @abstract
   def node(self) -> Optional[QRemoteObjectNode]:
     """
-    Calls Qt's 'QRemoteObjectNode *QReplicaImplementationInterface::node()
-    const'.
+    Qt's 'QRemoteObjectNode *QReplicaImplementationInterface::node() const',
+    an abstract method: a class built on QReplicaImplementationInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qreplicaimplementationinterface.html#node
@@ -257,23 +252,20 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QRemoteObjectNode *QReplicaImplementationInterface::node() const
-    address = self._callAs(
-        'QReplicaImplementationInterface',
-        'ritual_ZNK31QReplicaImplementationInterface4nodeEv',
-    )
-    from . import QRemoteObjectNode
-    return QRemoteObjectNode._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, QVariant)
+  @abstract
   def setProperty(self, i: int, a1: QVariant) -> None:
     """
-    Calls Qt's 'void QReplicaImplementationInterface::setProperty(int i,
-    const QVariant &a1)'.
+    Qt's 'void QReplicaImplementationInterface::setProperty(int i, const
+    QVariant &a1)', an abstract method: a class built on
+    QReplicaImplementationInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qreplicaimplementationinterface.html#setProperty
@@ -288,14 +280,6 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
-    #  void QReplicaImplementationInterface::setProperty(int i, const
-    #      QVariant &a1)
-    self._callAs(
-        'QReplicaImplementationInterface',
-        'ritual_ZN31QReplicaImplementationInterface11setPropertyEiRK8QVaria'
-        'nt',
-        i, self._valueOf(a1),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,9 +329,13 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def waitForSource(self, timeout: int) -> bool:
     """
-    Calls Qt's 'bool QReplicaImplementationInterface::waitForSource(int a0)'.
+    Qt's 'bool QReplicaImplementationInterface::waitForSource(int a0)', an
+    abstract method: a class built on QReplicaImplementationInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qreplicaimplementationinterface.html#waitForSource
@@ -358,12 +346,6 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
     timeout : int
       Passed on as it is.
     """
-    #  bool QReplicaImplementationInterface::waitForSource(int a0)
-    return self._callAs(
-        'QReplicaImplementationInterface',
-        'ritual_ZN31QReplicaImplementationInterface13waitForSourceEi',
-        timeout,
-    )
 
   @overload(QMetaObject.Call, int, QList[QVariant])
   def _q_send(

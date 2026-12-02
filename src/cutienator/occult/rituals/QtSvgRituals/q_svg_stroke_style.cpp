@@ -14,31 +14,67 @@
 //  A QSvgStrokeStyle that Python can take functions over in. Every QSvgStrokeStyle
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef int (*CuteQSvgStrokeStyleCall0)(const void *, int *);
-typedef bool (*CuteQSvgStrokeStyleCall1)(const void *, int *);
+typedef void (*CuteQSvgStrokeStyleCall0)(const void *, QPainter *, const QSvgNode *, QSvgExtraStates *, int *);
+typedef void (*CuteQSvgStrokeStyleCall1)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef int (*CuteQSvgStrokeStyleCall2)(const void *, int *);
+typedef bool (*CuteQSvgStrokeStyleCall3)(const void *, int *);
 class CuteQSvgStrokeStyle : public QSvgStrokeStyle {
 public:
   using QSvgStrokeStyle::QSvgStrokeStyle;
   CuteQSvgStrokeStyle(const QSvgStrokeStyle & other) : QSvgStrokeStyle(other) {}
-  void *taken[2] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK17QSvgStyleProperty4typeEv")) {
+    if (!std::strcmp(key, "_ZN17QSvgStyleProperty5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK17QSvgStyleProperty9isDefaultEv")) {
+    if (!std::strcmp(key, "_ZN17QSvgStyleProperty6revertEP8QPainterR15QSvgExtraStates")) {
       taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK17QSvgStyleProperty4typeEv")) {
+      taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK17QSvgStyleProperty9isDefaultEv")) {
+      taken[3] = call;
       return true;
     }
     return false;
   }
 
-  //  Type QSvgStrokeStyle::type() const
-  QSvgStyleProperty::Type type() const override {
+  //  void QSvgStrokeStyle::apply(QPainter *p, const QSvgNode *node,
+  //      QSvgExtraStates &states)
+  void apply(
+      QPainter *p,
+      const QSvgNode *node,
+      QSvgExtraStates &states) override {
     if (taken[0]) {
       int handled = 0;
       CuteQSvgStrokeStyleCall0 call = reinterpret_cast<CuteQSvgStrokeStyleCall0>(taken[0]);
+      call(this, p, node, &states, &handled);
+      if (handled) return;
+    }
+    QSvgStrokeStyle::apply(p, node, states);
+  }
+
+  //  void QSvgStrokeStyle::revert(QPainter *p, QSvgExtraStates &states)
+  void revert(QPainter *p, QSvgExtraStates &states) override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQSvgStrokeStyleCall1 call = reinterpret_cast<CuteQSvgStrokeStyleCall1>(taken[1]);
+      call(this, p, &states, &handled);
+      if (handled) return;
+    }
+    QSvgStrokeStyle::revert(p, states);
+  }
+
+  //  Type QSvgStrokeStyle::type() const
+  QSvgStyleProperty::Type type() const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQSvgStrokeStyleCall2 call = reinterpret_cast<CuteQSvgStrokeStyleCall2>(taken[2]);
       int given = call(this, &handled);
       if (handled) return static_cast<QSvgStyleProperty::Type>(given);
     }
@@ -47,9 +83,9 @@ public:
 
   //  bool QSvgStyleProperty::isDefault() const
   bool isDefault() const override {
-    if (taken[1]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQSvgStrokeStyleCall1 call = reinterpret_cast<CuteQSvgStrokeStyleCall1>(taken[1]);
+      CuteQSvgStrokeStyleCall3 call = reinterpret_cast<CuteQSvgStrokeStyleCall3>(taken[3]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -505,4 +541,28 @@ void ritual_set_15QSvgStrokeStyle17m_vectorEffectSet(
     QSvgStrokeStyle *self,
     uint value) {
   self->m_vectorEffectSet = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QSvgStrokeStyle::apply(QPainter *p, const QSvgNode *node,
+//      QSvgExtraStates &states)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN15QSvgStrokeStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraStates(
+    QSvgStrokeStyle *self,
+    QPainter *p,
+    const QSvgNode *node,
+    QSvgExtraStates *states) {
+  self->QSvgStrokeStyle::apply(p, node, *states);
+}
+
+//  void QSvgStrokeStyle::revert(QPainter *p, QSvgExtraStates &states)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN15QSvgStrokeStyle6revertEP8QPainterR15QSvgExtraStates(
+    QSvgStrokeStyle *self,
+    QPainter *p,
+    QSvgExtraStates *states) {
+  self->QSvgStrokeStyle::revert(p, *states);
 }

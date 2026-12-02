@@ -14,13 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QBrush, QPainter
   from . import QSvgExtraStates, QSvgNode
@@ -46,8 +47,8 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgPaintServer that has a ritual and that Python
-  can call so far, 2 names in all: 'brush', 'type'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 2 names in all: 'brush', 'type'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +59,7 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 8 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 8 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -73,9 +72,6 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgPaintServer.
-  - Each name of Qt's QSvgPaintServer that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QSvgPaintServer, each a class in here as in
@@ -110,21 +106,20 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QSvgPaintServer'
 
   #  The functions Qt calls itself that QSvgPaintServer is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'brush': (
-          'QBrush QSvgPaintServer::brush(QPainter *, const QSvgNode *, '
-          'QSvgExtraStates &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QSvgPaintServer is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'brush': (
+          ('_ZN15QSvgPaintServer5brushEP8QPainterPK8QSvgNodeR15QSvgExtraSta'
+           'tes',
+           ('address', 'value', 'QtGui:QBrush'),
+           (
+               ('address', 'address', 'QtGui:QPainter'),
+               ('address', 'address', 'QtSvg:QSvgNode'),
+               ('address', 'address', 'QtSvg:QSvgExtraStates'),
+           )),
+      ),
       'type': (
           ('_ZNK15QSvgPaintServer4typeEv',
            ('int', 'enum', 'QtSvg:QSvgPaintServer.Type'),
@@ -144,9 +139,12 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def type(self) -> Type:
     """
-    Calls Qt's 'Type QSvgPaintServer::type() const'.
+    Qt's 'Type QSvgPaintServer::type() const', an abstract method: a class
+    built on QSvgPaintServer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsvgpaintserver.html#type
 
@@ -157,10 +155,6 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Type(number)' gives.
     """
-    #  Type QSvgPaintServer::type() const
-    return QSvgPaintServer.Type(self.uglySide.call(
-        'ritual_ZNK15QSvgPaintServer4typeEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,18 +172,19 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QSvgPaintServer::QSvgPaintServer()': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QSvgPaintServer::QSvgPaintServer()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgpaintserver.html#QSvgPaintServer
     """
-    raise NotImplementedError(
-        "'QSvgPaintServer.__init__' has no cute function yet. Qt's "
-        "'QSvgPaintServer::QSvgPaintServer()': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  QSvgPaintServer::QSvgPaintServer()
+    self._noteCreation(QSvgPaintServer, lambda: Rituals.call(
+        'ritual_ZN15QSvgPaintServerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,6 +210,7 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
   @overload(QPainter, NoneType, QSvgExtraStates)
   @overload(NoneType, QSvgNode, QSvgExtraStates)
   @overload(NoneType, NoneType, QSvgExtraStates)
+  @abstract
   def brush(
       self,
       p: Optional[QPainter],
@@ -222,8 +218,10 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
       states: QSvgExtraStates,
   ) -> QBrush:
     """
-    Calls Qt's 'QBrush QSvgPaintServer::brush(QPainter *p, const QSvgNode
-    *node, QSvgExtraStates &states)'.
+    Qt's 'QBrush QSvgPaintServer::brush(QPainter *p, const QSvgNode *node,
+    QSvgExtraStates &states)', an abstract method: a class built on
+    QSvgPaintServer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsvgpaintserver.html#brush
 
@@ -248,12 +246,3 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
     QBrush
       A new cute QBrush around the copy Qt gave back. Python owns it.
     """
-    #  QBrush QSvgPaintServer::brush(QPainter *p, const QSvgNode *node,
-    #      QSvgExtraStates &states)
-    address = self.uglySide.call(
-        'ritual_ZN15QSvgPaintServer5brushEP8QPainterPK8QSvgNodeR15QSvgExtra'
-        'States',
-        self._addressOf(p), self._addressOf(node), self._addressOf(states),
-    )
-    from ..QtGui import QBrush
-    return QBrush._cuteOwning(address)

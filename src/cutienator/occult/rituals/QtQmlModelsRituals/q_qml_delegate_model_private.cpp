@@ -833,19 +833,22 @@ inline void QQmlDelegateModelPrivate::releaseIncubator(QQDMIncubationTask *incub
 #if QT_CONFIG(qml_delegate_model)
 typedef void (*CuteQQmlDelegateModelPrivateCall0)(const void *, const QQmlChangeSet *, bool, int *);
 #endif  // QT_CONFIG(qml_delegate_model)
-#if QT_CONFIG(qml_delegate_model)
-typedef void (*CuteQQmlDelegateModelPrivateCall1)(const void *, int, QQuickPackage *, int *);
-#endif  // QT_CONFIG(qml_delegate_model)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQmlDelegateModelPrivateCall1)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 #if QT_CONFIG(qml_delegate_model)
 typedef void (*CuteQQmlDelegateModelPrivateCall2)(const void *, int, QQuickPackage *, int *);
 #endif  // QT_CONFIG(qml_delegate_model)
 #if QT_CONFIG(qml_delegate_model)
-typedef void (*CuteQQmlDelegateModelPrivateCall3)(const void *, QQuickPackage *, int *);
+typedef void (*CuteQQmlDelegateModelPrivateCall3)(const void *, int, QQuickPackage *, int *);
+#endif  // QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+typedef void (*CuteQQmlDelegateModelPrivateCall4)(const void *, QQuickPackage *, int *);
 #endif  // QT_CONFIG(qml_delegate_model)
 class CuteQQmlDelegateModelPrivate : public QQmlDelegateModelPrivate {
 public:
   using QQmlDelegateModelPrivate::QQmlDelegateModelPrivate;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(qml_delegate_model)
@@ -854,21 +857,27 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(qml_delegate_model)
-#if QT_CONFIG(qml_delegate_model)
-    if (!std::strcmp(key, "_ZN29QQmlDelegateModelGroupEmitter14createdPackageEiP13QQuickPackage")) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
       taken[1] = call;
       return true;
     }
-#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 #if QT_CONFIG(qml_delegate_model)
-    if (!std::strcmp(key, "_ZN29QQmlDelegateModelGroupEmitter11initPackageEiP13QQuickPackage")) {
+    if (!std::strcmp(key, "_ZN29QQmlDelegateModelGroupEmitter14createdPackageEiP13QQuickPackage")) {
       taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_delegate_model)
 #if QT_CONFIG(qml_delegate_model)
-    if (!std::strcmp(key, "_ZN29QQmlDelegateModelGroupEmitter17destroyingPackageEP13QQuickPackage")) {
+    if (!std::strcmp(key, "_ZN29QQmlDelegateModelGroupEmitter11initPackageEiP13QQuickPackage")) {
       taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+    if (!std::strcmp(key, "_ZN29QQmlDelegateModelGroupEmitter17destroyingPackageEP13QQuickPackage")) {
+      taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_delegate_model)
@@ -891,13 +900,26 @@ public:
   }
 #endif  // QT_CONFIG(qml_delegate_model)
 
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQQmlDelegateModelPrivateCall1 call = reinterpret_cast<CuteQQmlDelegateModelPrivateCall1>(taken[1]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+
 #if QT_CONFIG(qml_delegate_model)
   //  void QQmlDelegateModelGroupEmitter::createdPackage(int a0,
   //      QQuickPackage *a1)
   void createdPackage(int a0, QQuickPackage *a1) override {
-    if (taken[1]) {
+    if (taken[2]) {
       int handled = 0;
-      CuteQQmlDelegateModelPrivateCall1 call = reinterpret_cast<CuteQQmlDelegateModelPrivateCall1>(taken[1]);
+      CuteQQmlDelegateModelPrivateCall2 call = reinterpret_cast<CuteQQmlDelegateModelPrivateCall2>(taken[2]);
       call(this, a0, a1, &handled);
       if (handled) return;
     }
@@ -909,9 +931,9 @@ public:
   //  void QQmlDelegateModelGroupEmitter::initPackage(int a0, QQuickPackage
   //      *a1)
   void initPackage(int a0, QQuickPackage *a1) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQQmlDelegateModelPrivateCall2 call = reinterpret_cast<CuteQQmlDelegateModelPrivateCall2>(taken[2]);
+      CuteQQmlDelegateModelPrivateCall3 call = reinterpret_cast<CuteQQmlDelegateModelPrivateCall3>(taken[3]);
       call(this, a0, a1, &handled);
       if (handled) return;
     }
@@ -923,9 +945,9 @@ public:
   //  void QQmlDelegateModelGroupEmitter::destroyingPackage(QQuickPackage
   //      *a0)
   void destroyingPackage(QQuickPackage *a0) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQQmlDelegateModelPrivateCall3 call = reinterpret_cast<CuteQQmlDelegateModelPrivateCall3>(taken[3]);
+      CuteQQmlDelegateModelPrivateCall4 call = reinterpret_cast<CuteQQmlDelegateModelPrivateCall4>(taken[4]);
       call(this, a0, &handled);
       if (handled) return;
     }

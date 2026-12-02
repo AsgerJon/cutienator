@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -686,18 +686,24 @@ class QAudioEnginePrivate(QObjectPrivate):
     from . import QAudioRoom
     return QAudioRoom._cuteAt(address)
 
+  @abstract
   def isPaused(self) -> bool:
     """
-    Calls Qt's 'bool QAudioEnginePrivate::isPaused() const'.
+    Qt's 'bool QAudioEnginePrivate::isPaused() const', an abstract method: a
+    class built on QAudioEnginePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudioengineprivate.html#isPaused
     """
-    #  bool QAudioEnginePrivate::isPaused() const
-    return self.uglySide.call('ritual_ZNK19QAudioEnginePrivate8isPausedEv')
 
+  @abstract
   def outputDevice(self) -> QAudioDevice:
     """
-    Calls Qt's 'QAudioDevice QAudioEnginePrivate::outputDevice() const'.
+    Qt's 'QAudioDevice QAudioEnginePrivate::outputDevice() const', an
+    abstract method: a class built on QAudioEnginePrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaudioengineprivate.html#outputDevice
@@ -708,12 +714,6 @@ class QAudioEnginePrivate(QObjectPrivate):
     QAudioDevice
       A new cute QAudioDevice around the copy Qt gave back. Python owns it.
     """
-    #  QAudioDevice QAudioEnginePrivate::outputDevice() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QAudioEnginePrivate12outputDeviceEv',
-    )
-    from ..QtMultimedia import QAudioDevice
-    return QAudioDevice._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -818,9 +818,13 @@ class QAudioEnginePrivate(QObjectPrivate):
     )
 
   @overload(bool)
+  @abstract
   def setPaused(self, paused: bool) -> None:
     """
-    Calls Qt's 'void QAudioEnginePrivate::setPaused(bool a0)'.
+    Qt's 'void QAudioEnginePrivate::setPaused(bool a0)', an abstract method:
+    a class built on QAudioEnginePrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudioengineprivate.html#setPaused
 
@@ -830,14 +834,15 @@ class QAudioEnginePrivate(QObjectPrivate):
     paused : bool
       Passed on as it is.
     """
-    #  void QAudioEnginePrivate::setPaused(bool a0)
-    self.uglySide.call('ritual_ZN19QAudioEnginePrivate9setPausedEb', paused)
 
   @overload(QAudioDevice)
+  @abstract
   def setOutputDevice(self, device: QAudioDevice) -> None:
     """
-    Calls Qt's 'void QAudioEnginePrivate::setOutputDevice(const QAudioDevice
-    &a0)'.
+    Qt's 'void QAudioEnginePrivate::setOutputDevice(const QAudioDevice &a0)',
+    an abstract method: a class built on QAudioEnginePrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaudioengineprivate.html#setOutputDevice
@@ -849,11 +854,6 @@ class QAudioEnginePrivate(QObjectPrivate):
       Passed on as a value: Qt reads the C++ QAudioDevice, which stays
       Python's own.
     """
-    #  void QAudioEnginePrivate::setOutputDevice(const QAudioDevice &a0)
-    self.uglySide.call(
-        'ritual_ZN19QAudioEnginePrivate15setOutputDeviceERK12QAudioDevice',
-        self._valueOf(device),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -960,40 +960,49 @@ class QAudioEnginePrivate(QObjectPrivate):
         self._addressOf(room),
     )
 
+  @abstract
   def updateRoomEffects(self) -> None:
     """
-    Calls Qt's 'void QAudioEnginePrivate::updateRoomEffects()'.
+    Qt's 'void QAudioEnginePrivate::updateRoomEffects()', an abstract method:
+    a class built on QAudioEnginePrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaudioengineprivate.html#updateRoomEffects
     """
-    #  void QAudioEnginePrivate::updateRoomEffects()
-    self.uglySide.call('ritual_ZN19QAudioEnginePrivate17updateRoomEffectsEv')
 
+  @abstract
   def start(self) -> None:
     """
-    Calls Qt's 'void QAudioEnginePrivate::start()'.
+    Qt's 'void QAudioEnginePrivate::start()', an abstract method: a class
+    built on QAudioEnginePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudioengineprivate.html#start
     """
-    #  void QAudioEnginePrivate::start()
-    self.uglySide.call('ritual_ZN19QAudioEnginePrivate5startEv')
 
+  @abstract
   def stop(self) -> None:
     """
-    Calls Qt's 'void QAudioEnginePrivate::stop()'.
+    Qt's 'void QAudioEnginePrivate::stop()', an abstract method: a class
+    built on QAudioEnginePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudioengineprivate.html#stop
     """
-    #  void QAudioEnginePrivate::stop()
-    self.uglySide.call('ritual_ZN19QAudioEnginePrivate4stopEv')
 
   @overload(QSpatialAudioSoundPrivate)
   @overload(NoneType)
+  @abstract
   def addSound(self, sound: Optional[QSpatialAudioSoundPrivate]) -> None:
     """
-    Calls Qt's 'void QAudioEnginePrivate::addSound(QSpatialAudioSoundPrivate
-    *a0)'.
+    Qt's 'void QAudioEnginePrivate::addSound(QSpatialAudioSoundPrivate *a0)',
+    an abstract method: a class built on QAudioEnginePrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudioengineprivate.html#addSound
 
@@ -1004,19 +1013,16 @@ class QAudioEnginePrivate(QObjectPrivate):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAudioEnginePrivate::addSound(QSpatialAudioSoundPrivate *a0)
-    self.uglySide.call(
-        'ritual_ZN19QAudioEnginePrivate8addSoundEP25QSpatialAudioSoundPriva'
-        'te',
-        self._addressOf(sound),
-    )
 
   @overload(QSpatialAudioSoundPrivate)
   @overload(NoneType)
+  @abstract
   def removeSound(self, sound: Optional[QSpatialAudioSoundPrivate]) -> None:
     """
-    Calls Qt's 'void
-    QAudioEnginePrivate::removeSound(QSpatialAudioSoundPrivate *a0)'.
+    Qt's 'void QAudioEnginePrivate::removeSound(QSpatialAudioSoundPrivate
+    *a0)', an abstract method: a class built on QAudioEnginePrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaudioengineprivate.html#removeSound
@@ -1028,12 +1034,6 @@ class QAudioEnginePrivate(QObjectPrivate):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAudioEnginePrivate::removeSound(QSpatialAudioSoundPrivate *a0)
-    self.uglySide.call(
-        'ritual_ZN19QAudioEnginePrivate11removeSoundEP25QSpatialAudioSoundP'
-        'rivate',
-        self._addressOf(sound),
-    )
 
   @staticmethod
   def findSmallestRoomForListener(*__, **_) -> Never:

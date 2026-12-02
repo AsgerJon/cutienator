@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -451,10 +451,13 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
     )
     return QGeoMap._cuteAt(address)
 
+  @abstract
   def geoShape(self) -> QGeoShape:
     """
-    Calls Qt's 'const QGeoShape &QDeclarativeGeoMapItemBase::geoShape()
-    const'.
+    Qt's 'const QGeoShape &QDeclarativeGeoMapItemBase::geoShape() const', an
+    abstract method: a class built on QDeclarativeGeoMapItemBase writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativegeomapitembase.html#geoShape
@@ -465,12 +468,6 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
     QGeoShape
       A new cute QGeoShape around the copy Qt gave back. Python owns it.
     """
-    #  const QGeoShape &QDeclarativeGeoMapItemBase::geoShape() const
-    address = self.uglySide.call(
-        'ritual_ZNK26QDeclarativeGeoMapItemBase8geoShapeEv',
-    )
-    from ..QtPositioning import QGeoShape
-    return QGeoShape._cuteOwning(address)
 
   def autoFadeIn(self) -> bool:
     """
@@ -806,10 +803,13 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
     )
 
   @overload(QGeoShape)
+  @abstract
   def setGeoShape(self, shape: QGeoShape) -> None:
     """
-    Calls Qt's 'void QDeclarativeGeoMapItemBase::setGeoShape(const QGeoShape
-    &shape)'.
+    Qt's 'void QDeclarativeGeoMapItemBase::setGeoShape(const QGeoShape
+    &shape)', an abstract method: a class built on QDeclarativeGeoMapItemBase
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativegeomapitembase.html#setGeoShape
@@ -821,11 +821,6 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
       Passed on as a value: Qt reads the C++ QGeoShape, which stays Python's
       own.
     """
-    #  void QDeclarativeGeoMapItemBase::setGeoShape(const QGeoShape &shape)
-    self.uglySide.call(
-        'ritual_ZN26QDeclarativeGeoMapItemBase11setGeoShapeERK9QGeoShape',
-        self._valueOf(shape),
-    )
 
   @overload(bool)
   def setAutoFadeIn(self, fadeIn: bool) -> None:
@@ -1184,10 +1179,14 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
     self.uglySide.call(ritual)
 
   @overload(QGeoMapViewportChangeEvent)
+  @abstract
   def afterViewportChanged(self, event: QGeoMapViewportChangeEvent) -> None:
     """
-    Calls Qt's 'void QDeclarativeGeoMapItemBase::afterViewportChanged(const
-    QGeoMapViewportChangeEvent &event)'.
+    Qt's 'void QDeclarativeGeoMapItemBase::afterViewportChanged(const
+    QGeoMapViewportChangeEvent &event)', an abstract method: a class built on
+    QDeclarativeGeoMapItemBase writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdeclarativegeomapitembase.html
@@ -1199,13 +1198,6 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
       Passed on as a value: Qt reads the C++ QGeoMapViewportChangeEvent,
       which stays Python's own.
     """
-    #  void QDeclarativeGeoMapItemBase::afterViewportChanged(const
-    #      QGeoMapViewportChangeEvent &event)
-    self.uglySide.call(
-        'ritual_ZN26QDeclarativeGeoMapItemBase20afterViewportChangedERK26QG'
-        'eoMapViewportChangeEvent',
-        self._valueOf(event),
-    )
 
   def polishAndUpdate(self) -> None:
     """

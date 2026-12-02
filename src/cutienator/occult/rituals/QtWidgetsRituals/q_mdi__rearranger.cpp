@@ -17,17 +17,26 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if QT_CONFIG(mdiarea)
-typedef int (*CuteQMdi_RearrangerCall0)(const void *, int *);
+typedef void (*CuteQMdi_RearrangerCall0)(const void *, QList<QWidget *> *, const QRect *, int *);
+#endif  // QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+typedef int (*CuteQMdi_RearrangerCall1)(const void *, int *);
 #endif  // QT_CONFIG(mdiarea)
 class CuteQMdi_Rearranger : public QMdi::Rearranger {
 public:
   using QMdi::Rearranger::Rearranger;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(mdiarea)
-    if (!std::strcmp(key, "_ZNK4QMdi10Rearranger4typeEv")) {
+    if (!std::strcmp(key, "_ZNK4QMdi10Rearranger9rearrangeER5QListIP7QWidgetERK5QRect")) {
       taken[0] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+    if (!std::strcmp(key, "_ZNK4QMdi10Rearranger4typeEv")) {
+      taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(mdiarea)
@@ -35,15 +44,30 @@ public:
   }
 
 #if QT_CONFIG(mdiarea)
-  //  Type QMdi::Rearranger::type() const
-  QMdi::Rearranger::Type type() const override {
+  //  void QMdi::Rearranger::rearrange(QList<QWidget *> &widgets, const
+  //      QRect &domain) const
+  void rearrange(
+      QList<QWidget *> &widgets,
+      const QRect &domain) const override {
     if (taken[0]) {
       int handled = 0;
       CuteQMdi_RearrangerCall0 call = reinterpret_cast<CuteQMdi_RearrangerCall0>(taken[0]);
+      call(this, &widgets, &domain, &handled);
+      if (handled) return;
+    }
+  }
+#endif  // QT_CONFIG(mdiarea)
+
+#if QT_CONFIG(mdiarea)
+  //  Type QMdi::Rearranger::type() const
+  QMdi::Rearranger::Type type() const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQMdi_RearrangerCall1 call = reinterpret_cast<CuteQMdi_RearrangerCall1>(taken[1]);
       int given = call(this, &handled);
       if (handled) return static_cast<QMdi::Rearranger::Type>(given);
     }
-    return {};
+    return QMdi::Rearranger::Type();
   }
 #endif  // QT_CONFIG(mdiarea)
 };
@@ -126,6 +150,22 @@ QMdi::Rearranger *ritual_list_at_QMdi__Rearranger_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QMdi__Rearranger_ptr(QList<QMdi::Rearranger *> *self) {
   delete self;
+}
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+
+//  QMdi::Rearranger::Rearranger()
+extern "C" Q_DECL_EXPORT
+QMdi::Rearranger *ritual_ZN4QMdi10RearrangerC1Ev() {
+  return new CuteQMdi_Rearranger();
 }
 
 #endif  // QT_CONFIG(mdiarea)

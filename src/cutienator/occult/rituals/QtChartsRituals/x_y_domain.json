@@ -47,6 +47,9 @@
     ],
     "ritual_own_ZNK8XYDomain20calculateDomainPointERK7QPointF": [
       "address", "address", "address"
+    ],
+    "ritual_own_ZNK8XYDomain22calculateGeometryPointERK7QPointFRb": [
+      "address", "address", "address", "address"
     ]
   }
 }

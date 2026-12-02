@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import abstract
+
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -177,31 +179,29 @@ class QAspectJobProviderInterface(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def jobsDone(self) -> None:
     """
-    Calls Qt's 'void Qt3DCore::QAspectJobProviderInterface::jobsDone()'.
+    Qt's 'void Qt3DCore::QAspectJobProviderInterface::jobsDone()', an
+    abstract method: a class built on QAspectJobProviderInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qaspectjobproviderinterface.html#jobsDone
     """
-    #  void Qt3DCore::QAspectJobProviderInterface::jobsDone()
-    self._callAs(
-        'Qt3DCore::QAspectJobProviderInterface',
-        'ritual_ZN8Qt3DCore27QAspectJobProviderInterface8jobsDoneEv',
-    )
 
+  @abstract
   def frameDone(self) -> None:
     """
-    Calls Qt's 'void Qt3DCore::QAspectJobProviderInterface::frameDone()'.
+    Qt's 'void Qt3DCore::QAspectJobProviderInterface::frameDone()', an
+    abstract method: a class built on QAspectJobProviderInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qaspectjobproviderinterface.html
     """
-    #  void Qt3DCore::QAspectJobProviderInterface::frameDone()
-    self._callAs(
-        'Qt3DCore::QAspectJobProviderInterface',
-        'ritual_ZN8Qt3DCore27QAspectJobProviderInterface9frameDoneEv',
-    )
 
   @staticmethod
   def jobsToExecute(*__, **_) -> Never:

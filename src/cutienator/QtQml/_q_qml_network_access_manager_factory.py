@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -160,13 +160,17 @@ class QQmlNetworkAccessManagerFactory(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def create(
       self,
       parent: Optional[QObject],
   ) -> Optional[QNetworkAccessManager]:
     """
-    Calls Qt's 'QNetworkAccessManager
-    *QQmlNetworkAccessManagerFactory::create(QObject *parent)'.
+    Qt's 'QNetworkAccessManager
+    *QQmlNetworkAccessManagerFactory::create(QObject *parent)', an abstract
+    method: a class built on QQmlNetworkAccessManagerFactory writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlnetworkaccessmanagerfactory.html#create
@@ -185,11 +189,3 @@ class QQmlNetworkAccessManagerFactory(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QNetworkAccessManager *QQmlNetworkAccessManagerFactory::create(QObject
-    #      *parent)
-    address = self.uglySide.call(
-        'ritual_ZN31QQmlNetworkAccessManagerFactory6createEP7QObject',
-        self._addressOf(parent, 'QObject'),
-    )
-    from ..QtNetwork import QNetworkAccessManager
-    return QNetworkAccessManager._cuteAt(address)

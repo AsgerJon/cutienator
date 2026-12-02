@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -358,52 +358,60 @@ class QQuickItemViewFxItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK20QQuickItemViewFxItem16isPendingRemovalEv',
     )
 
+  @abstract
   def position(self) -> float:
     """
-    Calls Qt's 'qreal QQuickItemViewFxItem::position() const'.
+    Qt's 'qreal QQuickItemViewFxItem::position() const', an abstract method:
+    a class built on QQuickItemViewFxItem writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickitemviewfxitem.html#position
     """
-    #  qreal QQuickItemViewFxItem::position() const
-    return self.uglySide.call('ritual_ZNK20QQuickItemViewFxItem8positionEv')
 
+  @abstract
   def endPosition(self) -> float:
     """
-    Calls Qt's 'qreal QQuickItemViewFxItem::endPosition() const'.
+    Qt's 'qreal QQuickItemViewFxItem::endPosition() const', an abstract
+    method: a class built on QQuickItemViewFxItem writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewfxitem.html#endPosition
     """
-    #  qreal QQuickItemViewFxItem::endPosition() const
-    return self.uglySide.call(
-        'ritual_ZNK20QQuickItemViewFxItem11endPositionEv',
-    )
 
+  @abstract
   def size(self) -> float:
     """
-    Calls Qt's 'qreal QQuickItemViewFxItem::size() const'.
+    Qt's 'qreal QQuickItemViewFxItem::size() const', an abstract method: a
+    class built on QQuickItemViewFxItem writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickitemviewfxitem.html#size
     """
-    #  qreal QQuickItemViewFxItem::size() const
-    return self.uglySide.call('ritual_ZNK20QQuickItemViewFxItem4sizeEv')
 
+  @abstract
   def sectionSize(self) -> float:
     """
-    Calls Qt's 'qreal QQuickItemViewFxItem::sectionSize() const'.
+    Qt's 'qreal QQuickItemViewFxItem::sectionSize() const', an abstract
+    method: a class built on QQuickItemViewFxItem writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewfxitem.html#sectionSize
     """
-    #  qreal QQuickItemViewFxItem::sectionSize() const
-    return self.uglySide.call(
-        'ritual_ZNK20QQuickItemViewFxItem11sectionSizeEv',
-    )
 
   @overload(float, float)
+  @abstract
   def contains(self, x: float, y: float) -> bool:
     """
-    Calls Qt's 'bool QQuickItemViewFxItem::contains(qreal x, qreal y) const'.
+    Qt's 'bool QQuickItemViewFxItem::contains(qreal x, qreal y) const', an
+    abstract method: a class built on QQuickItemViewFxItem writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickitemviewfxitem.html#contains
 
@@ -416,10 +424,6 @@ class QQuickItemViewFxItem(CuteMixin, metaclass=MetaCute):
     y : float
       Passed on as it is.
     """
-    #  bool QQuickItemViewFxItem::contains(qreal x, qreal y) const
-    return self.uglySide.call(
-        'ritual_ZNK20QQuickItemViewFxItem8containsEdd', x, y,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -290,6 +290,8 @@ class IdeWindow(QMainWindow):
   __parameter_info__ = None
   #  The window of Type Hierarchy and Call Hierarchy.
   __hierarchy_dialog__ = None
+  #  What runs the server of the model of the chat, when one is chosen.
+  __chat_runtime__ = None
   #  The file the profiler writes to while a run under it goes, and its
   #  title; the window of what it measured.
   __profile_output__ = None
@@ -752,6 +754,10 @@ class IdeWindow(QMainWindow):
     the session keeps them."""
     self.getSession().setSettings(settings)
     self._applyAiSettings(settings)
+    runtime = self.__chat_runtime__
+    if runtime is not None and not settings.get('aiChatModel'):
+      runtime.cancelDownload()
+      runtime.stop()
     self._applyKeymap(settings)
     self._applyLook(settings)
     for editor in self.__window_tabs__.getViews():
@@ -2650,6 +2656,9 @@ class IdeWindow(QMainWindow):
     self.__console_panel__.stop()
     self.__terminal_panel__.stop()
     self.__chat_panel__.stop()
+    if self.__chat_runtime__ is not None:
+      self.__chat_runtime__.cancelDownload()
+      self.__chat_runtime__.stop()
     if self.__ai_runtime__ is not None:
       self.__ai_runtime__.cancelDownload()
       self.__ai_runtime__.stop()
@@ -4697,13 +4706,48 @@ class IdeWindow(QMainWindow):
     self.__run_panel__.stop()
     self.__debug_panel__.stop()
 
-  def _findChatServer(self) -> Optional[Tuple[str, str, str]]:
-    """Gives the server of the language model the completion found,
-    its model and its key, or None while none is ready."""
-    ai = self.getAi()
-    if not ai.isReady():
-      return None
-    return ai.getServer(), ai.getModel(), ai.getKey()
+  def getChatRuntime(self) -> AiRuntime:
+    """Gives what runs the server of the model of the chat, when one is
+    chosen, beside the completion's, sharing its downloads; see
+    'AiRuntime'."""
+    if self.__chat_runtime__ is None:
+      runtime = AiRuntime()
+      runtime.setInstall(self.getAiRuntime().getInstall())
+      runtime.setLogName('chat-server.log')
+      self.__chat_runtime__ = runtime
+    return self.__chat_runtime__
+
+  def _findChatServer(self) -> Tuple[str, Any]:
+    """Gives the panel AI Chat its server, see 'AiChatPanel': that of
+    the completion, where no model of the chat is chosen; else the
+    chat's own, downloaded at the first question and started."""
+    settings = self.getSettings()
+    chosen = settings.get('aiChatModel')
+    if not chosen:
+      ai = self.getAi()
+      if not ai.isReady():
+        return 'failed', ('No model is ready: turn AI completion on in '
+                          'the settings, Ctrl+Alt+S, choose a model for '
+                          'AI Chat there, or name a server of your own.')
+      return 'ready', (ai.getServer(), ai.getModel(), ai.getKey())
+    runtime = self.getChatRuntime()
+    runtime.setChoice(chosen, settings.get('aiGpu'))
+    state, detail = runtime.poll()
+    if state == 'ready':
+      return 'ready', (runtime.getServer(), runtime.getModel(),
+                       runtime.getApiKey())
+    if state == 'missing':
+      if self.getAiRuntime().isDownloading():
+        return 'waiting', 'The model of the completion downloads first'
+      try:
+        runtime.download()
+      except (RuntimeError, ValueError) as refusal:
+        return 'failed', 'The model of the chat was not downloaded: %s' % (
+            refusal,)
+      return 'waiting', 'Downloading %s, %s' % (chosen, detail)
+    if state in ('downloading', 'starting'):
+      return 'waiting', '%s: %s' % (state.capitalize(), detail)
+    return 'failed', 'The model of the chat failed: %s' % detail
 
   def _findChatContext(self) -> Tuple[str, str, str]:
     """Gives the path of the file shown, its text and the text

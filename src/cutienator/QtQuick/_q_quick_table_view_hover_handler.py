@@ -290,8 +290,13 @@ class QQuickTableViewHoverHandler(QQuickHoverHandler):
     """
     #  void QQuickTableViewHoverHandler::handleEventPoint(QPointerEvent
     #      *event, QEventPoint &point)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN27QQuickTableViewHoverHandler16handleEventPointEP13QPoint'
-        'erEventR11QEventPoint',
-        self._addressOf(event), self._addressOf(point),
+        'erEventR11QEventPoint')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN27QQuickTableViewHoverHandler16handleEventPointEP13'
+          'QPointerEventR11QEventPoint')
+    self.uglySide.call(
+        ritual, self._addressOf(event), self._addressOf(point),
     )

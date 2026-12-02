@@ -16,7 +16,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -278,17 +278,6 @@ class Layout(QObject):
   __take_ritual__ = 'ritual_take_qdesigner_internal_Layout'
 
   #  The functions Qt calls itself that qdesigner_internal::Layout is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'prepareLayout': (
-          'bool qdesigner_internal::Layout::prepareLayout(bool &, bool &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that qdesigner_internal::Layout is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
@@ -324,6 +313,14 @@ class Layout(QObject):
            (
                ('bool', 'number', ''),
                ('address', 'address', 'QtWidgets:QLayout'),
+           )),
+      ),
+      'prepareLayout': (
+          ('_ZN18qdesigner_internal6Layout13prepareLayoutERbS1_',
+           ('bool', 'number', ''),
+           (
+               ('address', 'number reference', 'bool'),
+               ('address', 'number reference', 'bool'),
            )),
       ),
   }
@@ -856,25 +853,27 @@ class Layout(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def sort(self) -> None:
     """
-    Calls Qt's 'void qdesigner_internal::Layout::sort()'.
+    Qt's 'void qdesigner_internal::Layout::sort()', an abstract method: a
+    class built on Layout writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-layout.html#sort
     """
-    #  void qdesigner_internal::Layout::sort()
-    self.uglySide.call('ritual_ZN18qdesigner_internal6Layout4sortEv')
 
+  @abstract
   def doLayout(self) -> None:
     """
-    Calls Qt's 'void qdesigner_internal::Layout::doLayout()'.
+    Qt's 'void qdesigner_internal::Layout::doLayout()', an abstract method: a
+    class built on Layout writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-layout.html#doLayout
     """
-    #  void qdesigner_internal::Layout::doLayout()
-    self.uglySide.call('ritual_ZN18qdesigner_internal6Layout8doLayoutEv')
 
   def setup(self) -> None:
     """
@@ -983,9 +982,12 @@ class Layout(QObject):
     #      &needReparent)
     needMove = ctypes.c_bool(needMove)
     needReparent = ctypes.c_bool(needReparent)
+    ritual = 'ritual_ZN18qdesigner_internal6Layout13prepareLayoutERbS1_'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18qdesigner_internal6Layout13prepareLayoutERbS1_')
     given = self.uglySide.call(
-        'ritual_ZN18qdesigner_internal6Layout13prepareLayoutERbS1_',
-        ctypes.addressof(needMove), ctypes.addressof(needReparent),
+        ritual, ctypes.addressof(needMove), ctypes.addressof(needReparent),
     )
     return given, needMove.value, needReparent.value
 

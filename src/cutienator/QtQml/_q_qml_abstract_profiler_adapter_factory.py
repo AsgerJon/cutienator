@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -243,10 +243,14 @@ class QQmlAbstractProfilerAdapterFactory(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def create(self, key: str) -> Optional[QQmlAbstractProfilerAdapter]:
     """
-    Calls Qt's 'QQmlAbstractProfilerAdapter
-    *QQmlAbstractProfilerAdapterFactory::create(const QString &key)'.
+    Qt's 'QQmlAbstractProfilerAdapter
+    *QQmlAbstractProfilerAdapterFactory::create(const QString &key)', an
+    abstract method: a class built on QQmlAbstractProfilerAdapterFactory
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlabstractprofileradapterfactory.html#create
@@ -264,11 +268,3 @@ class QQmlAbstractProfilerAdapterFactory(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QQmlAbstractProfilerAdapter
-    #      *QQmlAbstractProfilerAdapterFactory::create(const QString &key)
-    address = self.uglySide.call(
-        'ritual_ZN34QQmlAbstractProfilerAdapterFactory6createERK7QString',
-        key,
-    )
-    from . import QQmlAbstractProfilerAdapter
-    return QQmlAbstractProfilerAdapter._cuteAt(address)

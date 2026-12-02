@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -202,10 +202,13 @@ class QSGInternalImageNode(QSGVisitableNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRectF)
+  @abstract
   def setTargetRect(self, rect: QRectF) -> None:
     """
-    Calls Qt's 'void QSGInternalImageNode::setTargetRect(const QRectF
-    &rect)'.
+    Qt's 'void QSGInternalImageNode::setTargetRect(const QRectF &rect)', an
+    abstract method: a class built on QSGInternalImageNode writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalimagenode.html#setTargetRect
@@ -217,17 +220,15 @@ class QSGInternalImageNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QSGInternalImageNode::setTargetRect(const QRectF &rect)
-    self.uglySide.call(
-        'ritual_ZN20QSGInternalImageNode13setTargetRectERK6QRectF',
-        self._valueOf(rect),
-    )
 
   @overload(QRectF)
+  @abstract
   def setInnerTargetRect(self, rect: QRectF) -> None:
     """
-    Calls Qt's 'void QSGInternalImageNode::setInnerTargetRect(const QRectF
-    &rect)'.
+    Qt's 'void QSGInternalImageNode::setInnerTargetRect(const QRectF &rect)',
+    an abstract method: a class built on QSGInternalImageNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalimagenode.html#setInnerTargetRect
@@ -239,17 +240,15 @@ class QSGInternalImageNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QSGInternalImageNode::setInnerTargetRect(const QRectF &rect)
-    self.uglySide.call(
-        'ritual_ZN20QSGInternalImageNode18setInnerTargetRectERK6QRectF',
-        self._valueOf(rect),
-    )
 
   @overload(QRectF)
+  @abstract
   def setInnerSourceRect(self, rect: QRectF) -> None:
     """
-    Calls Qt's 'void QSGInternalImageNode::setInnerSourceRect(const QRectF
-    &rect)'.
+    Qt's 'void QSGInternalImageNode::setInnerSourceRect(const QRectF &rect)',
+    an abstract method: a class built on QSGInternalImageNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalimagenode.html#setInnerSourceRect
@@ -261,17 +260,15 @@ class QSGInternalImageNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QSGInternalImageNode::setInnerSourceRect(const QRectF &rect)
-    self.uglySide.call(
-        'ritual_ZN20QSGInternalImageNode18setInnerSourceRectERK6QRectF',
-        self._valueOf(rect),
-    )
 
   @overload(QRectF)
+  @abstract
   def setSubSourceRect(self, rect: QRectF) -> None:
     """
-    Calls Qt's 'void QSGInternalImageNode::setSubSourceRect(const QRectF
-    &rect)'.
+    Qt's 'void QSGInternalImageNode::setSubSourceRect(const QRectF &rect)',
+    an abstract method: a class built on QSGInternalImageNode writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalimagenode.html#setSubSourceRect
@@ -283,17 +280,16 @@ class QSGInternalImageNode(QSGVisitableNode):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void QSGInternalImageNode::setSubSourceRect(const QRectF &rect)
-    self.uglySide.call(
-        'ritual_ZN20QSGInternalImageNode16setSubSourceRectERK6QRectF',
-        self._valueOf(rect),
-    )
 
   @overload(QSGTexture)
   @overload(NoneType)
+  @abstract
   def setTexture(self, texture: Optional[QSGTexture]) -> None:
     """
-    Calls Qt's 'void QSGInternalImageNode::setTexture(QSGTexture *texture)'.
+    Qt's 'void QSGInternalImageNode::setTexture(QSGTexture *texture)', an
+    abstract method: a class built on QSGInternalImageNode writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalimagenode.html#setTexture
@@ -305,11 +301,6 @@ class QSGInternalImageNode(QSGVisitableNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QSGInternalImageNode::setTexture(QSGTexture *texture)
-    self.uglySide.call(
-        'ritual_ZN20QSGInternalImageNode10setTextureEP10QSGTexture',
-        self._addressOf(texture),
-    )
 
   @overload(bool)
   def setAntialiasing(self, antialiasing: bool) -> None:
@@ -333,10 +324,13 @@ class QSGInternalImageNode(QSGVisitableNode):
     self.uglySide.call(ritual, antialiasing)
 
   @overload(bool, bool)
+  @abstract
   def setMirror(self, horizontally: bool, vertically: bool) -> None:
     """
-    Calls Qt's 'void QSGInternalImageNode::setMirror(bool horizontally, bool
-    vertically)'.
+    Qt's 'void QSGInternalImageNode::setMirror(bool horizontally, bool
+    vertically)', an abstract method: a class built on QSGInternalImageNode
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalimagenode.html#setMirror
@@ -350,19 +344,15 @@ class QSGInternalImageNode(QSGVisitableNode):
     vertically : bool
       Passed on as it is.
     """
-    #  void QSGInternalImageNode::setMirror(bool horizontally, bool
-    #      vertically)
-    self.uglySide.call(
-        'ritual_ZN20QSGInternalImageNode9setMirrorEbb',
-        horizontally, vertically,
-    )
 
   @overload(QSGTexture.Filtering)
+  @abstract
   def setMipmapFiltering(self, filtering: QSGTexture.Filtering) -> None:
     """
-    Calls Qt's 'void
-    QSGInternalImageNode::setMipmapFiltering(QSGTexture::Filtering
-    filtering)'.
+    Qt's 'void QSGInternalImageNode::setMipmapFiltering(QSGTexture::Filtering
+    filtering)', an abstract method: a class built on QSGInternalImageNode
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalimagenode.html#setMipmapFiltering
@@ -373,19 +363,15 @@ class QSGInternalImageNode(QSGVisitableNode):
     filtering : QSGTexture.Filtering
       Passed on as its number.
     """
-    #  void QSGInternalImageNode::setMipmapFiltering(QSGTexture::Filtering
-    #      filtering)
-    self.uglySide.call(
-        'ritual_ZN20QSGInternalImageNode18setMipmapFilteringEN10QSGTexture9'
-        'FilteringE',
-        filtering.value,
-    )
 
   @overload(QSGTexture.Filtering)
+  @abstract
   def setFiltering(self, filtering: QSGTexture.Filtering) -> None:
     """
-    Calls Qt's 'void QSGInternalImageNode::setFiltering(QSGTexture::Filtering
-    filtering)'.
+    Qt's 'void QSGInternalImageNode::setFiltering(QSGTexture::Filtering
+    filtering)', an abstract method: a class built on QSGInternalImageNode
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalimagenode.html#setFiltering
@@ -396,20 +382,16 @@ class QSGInternalImageNode(QSGVisitableNode):
     filtering : QSGTexture.Filtering
       Passed on as its number.
     """
-    #  void QSGInternalImageNode::setFiltering(QSGTexture::Filtering
-    #      filtering)
-    self.uglySide.call(
-        'ritual_ZN20QSGInternalImageNode12setFilteringEN10QSGTexture9Filter'
-        'ingE',
-        filtering.value,
-    )
 
   @overload(QSGTexture.WrapMode)
+  @abstract
   def setHorizontalWrapMode(self, wrapMode: QSGTexture.WrapMode) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QSGInternalImageNode::setHorizontalWrapMode(QSGTexture::WrapMode
-    wrapMode)'.
+    wrapMode)', an abstract method: a class built on QSGInternalImageNode
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalimagenode.html#setHorizontalWrapMode
@@ -420,20 +402,15 @@ class QSGInternalImageNode(QSGVisitableNode):
     wrapMode : QSGTexture.WrapMode
       Passed on as its number.
     """
-    #  void QSGInternalImageNode::setHorizontalWrapMode(QSGTexture::WrapMode
-    #      wrapMode)
-    self.uglySide.call(
-        'ritual_ZN20QSGInternalImageNode21setHorizontalWrapModeEN10QSGTextu'
-        're8WrapModeE',
-        wrapMode.value,
-    )
 
   @overload(QSGTexture.WrapMode)
+  @abstract
   def setVerticalWrapMode(self, wrapMode: QSGTexture.WrapMode) -> None:
     """
-    Calls Qt's 'void
-    QSGInternalImageNode::setVerticalWrapMode(QSGTexture::WrapMode
-    wrapMode)'.
+    Qt's 'void QSGInternalImageNode::setVerticalWrapMode(QSGTexture::WrapMode
+    wrapMode)', an abstract method: a class built on QSGInternalImageNode
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsginternalimagenode.html#setVerticalWrapMode
@@ -444,13 +421,6 @@ class QSGInternalImageNode(QSGVisitableNode):
     wrapMode : QSGTexture.WrapMode
       Passed on as its number.
     """
-    #  void QSGInternalImageNode::setVerticalWrapMode(QSGTexture::WrapMode
-    #      wrapMode)
-    self.uglySide.call(
-        'ritual_ZN20QSGInternalImageNode19setVerticalWrapModeEN10QSGTexture'
-        '8WrapModeE',
-        wrapMode.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -499,14 +469,16 @@ class QSGInternalImageNode(QSGVisitableNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def update(self) -> None:
     """
-    Calls Qt's 'void QSGInternalImageNode::update()'.
+    Qt's 'void QSGInternalImageNode::update()', an abstract method: a class
+    built on QSGInternalImageNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsginternalimagenode.html#update
     """
-    #  void QSGInternalImageNode::update()
-    self.uglySide.call('ritual_ZN20QSGInternalImageNode6updateEv')
 
   @overload(QSGNodeVisitorEx)
   @overload(NoneType)

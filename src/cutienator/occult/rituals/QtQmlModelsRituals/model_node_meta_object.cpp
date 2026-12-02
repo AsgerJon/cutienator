@@ -288,12 +288,13 @@ typedef const QVariant * (*CuteModelNodeMetaObjectCall2)(const void *, int, int 
 typedef void (*CuteModelNodeMetaObjectCall3)(const void *, int, int *);
 typedef void (*CuteModelNodeMetaObjectCall4)(const void *, int, int *);
 typedef const QVariant * (*CuteModelNodeMetaObjectCall5)(const void *, int, const QVariant *, int *);
-typedef void (*CuteModelNodeMetaObjectCall6)(const void *, QObject *, int *);
+typedef void (*CuteModelNodeMetaObjectCall6)(const void *, int, QMetaPropertyBuilder *, int *);
+typedef void (*CuteModelNodeMetaObjectCall7)(const void *, QObject *, int *);
 class CuteModelNodeMetaObject : public ModelNodeMetaObject {
 public:
   using ModelNodeMetaObject::ModelNodeMetaObject;
   CuteModelNodeMetaObject(const ModelNodeMetaObject & other) : ModelNodeMetaObject(other) {}
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
@@ -326,8 +327,12 @@ public:
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject")) {
+    if (!std::strcmp(key, "_ZN18QQmlOpenMetaObject15propertyCreatedEiR20QMetaPropertyBuilder")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject")) {
+      taken[7] = call;
       return true;
     }
     return false;
@@ -407,11 +412,23 @@ public:
     return QQmlOpenMetaObject::propertyWriteValue(a0, a1);
   }
 
-  //  void QDynamicMetaObjectData::objectDestroyed(QObject *a0)
-  void objectDestroyed(QObject *a0) override {
+  //  void QQmlOpenMetaObject::propertyCreated(int a0, QMetaPropertyBuilder
+  //      &a1)
+  void propertyCreated(int a0, QMetaPropertyBuilder &a1) override {
     if (taken[6]) {
       int handled = 0;
       CuteModelNodeMetaObjectCall6 call = reinterpret_cast<CuteModelNodeMetaObjectCall6>(taken[6]);
+      call(this, a0, &a1, &handled);
+      if (handled) return;
+    }
+    QQmlOpenMetaObject::propertyCreated(a0, a1);
+  }
+
+  //  void QDynamicMetaObjectData::objectDestroyed(QObject *a0)
+  void objectDestroyed(QObject *a0) override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteModelNodeMetaObjectCall7 call = reinterpret_cast<CuteModelNodeMetaObjectCall7>(taken[7]);
       call(this, a0, &handled);
       if (handled) return;
     }

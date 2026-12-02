@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 
@@ -504,9 +504,13 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def paintDevice(self) -> Optional[QPaintDevice]:
     """
-    Calls Qt's 'QPaintDevice *QPlatformBackingStore::paintDevice()'.
+    Qt's 'QPaintDevice *QPlatformBackingStore::paintDevice()', an abstract
+    method: a class built on QPlatformBackingStore writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformbackingstore.html#paintDevice
@@ -518,12 +522,6 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPaintDevice *QPlatformBackingStore::paintDevice()
-    address = self.uglySide.call(
-        'ritual_ZN21QPlatformBackingStore11paintDeviceEv',
-    )
-    from . import QPaintDevice
-    return QPaintDevice._cuteAt(address)
 
   @overload(QWindow, QRegion, QPoint)
   @overload(NoneType, QRegion, QPoint)
@@ -656,10 +654,13 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QSize, QRegion)
+  @abstract
   def resize(self, size: QSize, staticContents: QRegion) -> None:
     """
-    Calls Qt's 'void QPlatformBackingStore::resize(const QSize &size, const
-    QRegion &staticContents)'.
+    Qt's 'void QPlatformBackingStore::resize(const QSize &size, const QRegion
+    &staticContents)', an abstract method: a class built on
+    QPlatformBackingStore writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformbackingstore.html#resize
 
@@ -673,12 +674,6 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QRegion, which stays Python's
       own.
     """
-    #  void QPlatformBackingStore::resize(const QSize &size, const QRegion
-    #      &staticContents)
-    self.uglySide.call(
-        'ritual_ZN21QPlatformBackingStore6resizeERK5QSizeRK7QRegion',
-        self._valueOf(size), self._valueOf(staticContents),
-    )
 
   @overload(QRegion, int, int)
   def scroll(self, area: QRegion, dx: int, dy: int) -> bool:

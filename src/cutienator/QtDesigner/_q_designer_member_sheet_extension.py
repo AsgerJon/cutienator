@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..QtCore import QList
@@ -200,24 +200,27 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def count(self) -> int:
     """
-    Calls Qt's 'int QDesignerMemberSheetExtension::count() const'.
+    Qt's 'int QDesignerMemberSheetExtension::count() const', an abstract
+    method: a class built on QDesignerMemberSheetExtension writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#count
     """
-    #  int QDesignerMemberSheetExtension::count() const
-    return self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZNK29QDesignerMemberSheetExtension5countEv',
-    )
 
   @overload(str)
+  @abstract
   def indexOf(self, name: str) -> int:
     """
-    Calls Qt's 'int QDesignerMemberSheetExtension::indexOf(const QString
-    &name) const'.
+    Qt's 'int QDesignerMemberSheetExtension::indexOf(const QString &name)
+    const', an abstract method: a class built on
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#indexOf
@@ -228,18 +231,16 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  int QDesignerMemberSheetExtension::indexOf(const QString &name) const
-    return self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZNK29QDesignerMemberSheetExtension7indexOfERK7QString',
-        name,
-    )
 
   @overload(int)
+  @abstract
   def memberName(self, index: int) -> str:
     """
-    Calls Qt's 'QString QDesignerMemberSheetExtension::memberName(int index)
-    const'.
+    Qt's 'QString QDesignerMemberSheetExtension::memberName(int index)
+    const', an abstract method: a class built on
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#memberName
@@ -256,18 +257,16 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMemberSheetExtension::memberName(int index) const
-    return self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZNK29QDesignerMemberSheetExtension10memberNameEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def memberGroup(self, index: int) -> str:
     """
-    Calls Qt's 'QString QDesignerMemberSheetExtension::memberGroup(int index)
-    const'.
+    Qt's 'QString QDesignerMemberSheetExtension::memberGroup(int index)
+    const', an abstract method: a class built on
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#memberGroup
@@ -284,18 +283,15 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMemberSheetExtension::memberGroup(int index) const
-    return self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZNK29QDesignerMemberSheetExtension11memberGroupEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def isVisible(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QDesignerMemberSheetExtension::isVisible(int index)
-    const'.
+    Qt's 'bool QDesignerMemberSheetExtension::isVisible(int index) const', an
+    abstract method: a class built on QDesignerMemberSheetExtension writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#isVisible
@@ -306,18 +302,15 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerMemberSheetExtension::isVisible(int index) const
-    return self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZNK29QDesignerMemberSheetExtension9isVisibleEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def isSignal(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QDesignerMemberSheetExtension::isSignal(int index)
-    const'.
+    Qt's 'bool QDesignerMemberSheetExtension::isSignal(int index) const', an
+    abstract method: a class built on QDesignerMemberSheetExtension writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#isSignal
@@ -328,17 +321,15 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerMemberSheetExtension::isSignal(int index) const
-    return self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZNK29QDesignerMemberSheetExtension8isSignalEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def isSlot(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QDesignerMemberSheetExtension::isSlot(int index) const'.
+    Qt's 'bool QDesignerMemberSheetExtension::isSlot(int index) const', an
+    abstract method: a class built on QDesignerMemberSheetExtension writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#isSlot
@@ -349,18 +340,16 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerMemberSheetExtension::isSlot(int index) const
-    return self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZNK29QDesignerMemberSheetExtension6isSlotEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def inheritedFromWidget(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QDesignerMemberSheetExtension::inheritedFromWidget(int
-    index) const'.
+    Qt's 'bool QDesignerMemberSheetExtension::inheritedFromWidget(int index)
+    const', an abstract method: a class built on
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html
@@ -371,19 +360,16 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  bool QDesignerMemberSheetExtension::inheritedFromWidget(int index)
-    #      const
-    return self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZNK29QDesignerMemberSheetExtension19inheritedFromWidgetEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def declaredInClass(self, index: int) -> str:
     """
-    Calls Qt's 'QString QDesignerMemberSheetExtension::declaredInClass(int
-    index) const'.
+    Qt's 'QString QDesignerMemberSheetExtension::declaredInClass(int index)
+    const', an abstract method: a class built on
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#declaredInClass
@@ -400,19 +386,15 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMemberSheetExtension::declaredInClass(int index)
-    #      const
-    return self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZNK29QDesignerMemberSheetExtension15declaredInClassEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def signature(self, index: int) -> str:
     """
-    Calls Qt's 'QString QDesignerMemberSheetExtension::signature(int index)
-    const'.
+    Qt's 'QString QDesignerMemberSheetExtension::signature(int index) const',
+    an abstract method: a class built on QDesignerMemberSheetExtension writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#signature
@@ -429,12 +411,6 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMemberSheetExtension::signature(int index) const
-    return self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZNK29QDesignerMemberSheetExtension9signatureEi',
-        index,
-    )
 
   @overload(int)
   def parameterTypes(self, index: int) -> QList[QByteArray]:
@@ -503,10 +479,14 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, str)
+  @abstract
   def setMemberGroup(self, index: int, group: str) -> None:
     """
-    Calls Qt's 'void QDesignerMemberSheetExtension::setMemberGroup(int index,
-    const QString &group)'.
+    Qt's 'void QDesignerMemberSheetExtension::setMemberGroup(int index, const
+    QString &group)', an abstract method: a class built on
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#setMemberGroup
@@ -520,20 +500,15 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     group : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerMemberSheetExtension::setMemberGroup(int index, const
-    #      QString &group)
-    self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZN29QDesignerMemberSheetExtension14setMemberGroupEiRK7QStri'
-        'ng',
-        index, group,
-    )
 
   @overload(int, bool)
+  @abstract
   def setVisible(self, index: int, b: bool) -> None:
     """
-    Calls Qt's 'void QDesignerMemberSheetExtension::setVisible(int index,
-    bool b)'.
+    Qt's 'void QDesignerMemberSheetExtension::setVisible(int index, bool b)',
+    an abstract method: a class built on QDesignerMemberSheetExtension writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#setVisible
@@ -547,12 +522,6 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     b : bool
       Passed on as it is.
     """
-    #  void QDesignerMemberSheetExtension::setVisible(int index, bool b)
-    self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZN29QDesignerMemberSheetExtension10setVisibleEib',
-        index, b,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

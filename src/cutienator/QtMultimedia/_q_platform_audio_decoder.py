@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -351,9 +351,13 @@ class QPlatformAudioDecoder(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def source(self) -> QUrl:
     """
-    Calls Qt's 'QUrl QPlatformAudioDecoder::source() const'.
+    Qt's 'QUrl QPlatformAudioDecoder::source() const', an abstract method: a
+    class built on QPlatformAudioDecoder writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiodecoder.html#source
 
@@ -363,16 +367,14 @@ class QPlatformAudioDecoder(QObject):
     QUrl
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
-    #  QUrl QPlatformAudioDecoder::source() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QPlatformAudioDecoder6sourceEv',
-    )
-    from ..QtCore import QUrl
-    return QUrl._cuteOwning(address)
 
+  @abstract
   def sourceDevice(self) -> Optional[QIODevice]:
     """
-    Calls Qt's 'QIODevice *QPlatformAudioDecoder::sourceDevice() const'.
+    Qt's 'QIODevice *QPlatformAudioDecoder::sourceDevice() const', an
+    abstract method: a class built on QPlatformAudioDecoder writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformaudiodecoder.html#sourceDevice
@@ -384,16 +386,14 @@ class QPlatformAudioDecoder(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QIODevice *QPlatformAudioDecoder::sourceDevice() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QPlatformAudioDecoder12sourceDeviceEv',
-    )
-    from ..QtCore import QIODevice
-    return QIODevice._cuteAt(address)
 
+  @abstract
   def audioFormat(self) -> QAudioFormat:
     """
-    Calls Qt's 'QAudioFormat QPlatformAudioDecoder::audioFormat() const'.
+    Qt's 'QAudioFormat QPlatformAudioDecoder::audioFormat() const', an
+    abstract method: a class built on QPlatformAudioDecoder writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformaudiodecoder.html#audioFormat
@@ -404,12 +404,6 @@ class QPlatformAudioDecoder(QObject):
     QAudioFormat
       A new cute QAudioFormat around the copy Qt gave back. Python owns it.
     """
-    #  QAudioFormat QPlatformAudioDecoder::audioFormat() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QPlatformAudioDecoder11audioFormatEv',
-    )
-    from . import QAudioFormat
-    return QAudioFormat._cuteOwning(address)
 
   def bufferAvailable(self) -> bool:
     """
@@ -575,9 +569,13 @@ class QPlatformAudioDecoder(QObject):
     )
 
   @overload(QUrl)
+  @abstract
   def setSource(self, fileName: QUrl) -> None:
     """
-    Calls Qt's 'void QPlatformAudioDecoder::setSource(const QUrl &fileName)'.
+    Qt's 'void QPlatformAudioDecoder::setSource(const QUrl &fileName)', an
+    abstract method: a class built on QPlatformAudioDecoder writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformaudiodecoder.html#setSource
@@ -588,18 +586,16 @@ class QPlatformAudioDecoder(QObject):
     fileName : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
-    #  void QPlatformAudioDecoder::setSource(const QUrl &fileName)
-    self.uglySide.call(
-        'ritual_ZN21QPlatformAudioDecoder9setSourceERK4QUrl',
-        self._valueOf(fileName),
-    )
 
   @overload(QIODevice)
   @overload(NoneType)
+  @abstract
   def setSourceDevice(self, device: Optional[QIODevice]) -> None:
     """
-    Calls Qt's 'void QPlatformAudioDecoder::setSourceDevice(QIODevice
-    *device)'.
+    Qt's 'void QPlatformAudioDecoder::setSourceDevice(QIODevice *device)', an
+    abstract method: a class built on QPlatformAudioDecoder writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformaudiodecoder.html#setSourceDevice
@@ -611,17 +607,15 @@ class QPlatformAudioDecoder(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QPlatformAudioDecoder::setSourceDevice(QIODevice *device)
-    self.uglySide.call(
-        'ritual_ZN21QPlatformAudioDecoder15setSourceDeviceEP9QIODevice',
-        self._addressOf(device),
-    )
 
   @overload(QAudioFormat)
+  @abstract
   def setAudioFormat(self, format: QAudioFormat) -> None:
     """
-    Calls Qt's 'void QPlatformAudioDecoder::setAudioFormat(const QAudioFormat
-    &format)'.
+    Qt's 'void QPlatformAudioDecoder::setAudioFormat(const QAudioFormat
+    &format)', an abstract method: a class built on QPlatformAudioDecoder
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformaudiodecoder.html#setAudioFormat
@@ -633,11 +627,6 @@ class QPlatformAudioDecoder(QObject):
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
       Python's own.
     """
-    #  void QPlatformAudioDecoder::setAudioFormat(const QAudioFormat &format)
-    self.uglySide.call(
-        'ritual_ZN21QPlatformAudioDecoder14setAudioFormatERK12QAudioFormat',
-        self._valueOf(format),
-    )
 
   @overload()
   @overload(bool)
@@ -715,27 +704,35 @@ class QPlatformAudioDecoder(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def start(self) -> None:
     """
-    Calls Qt's 'void QPlatformAudioDecoder::start()'.
+    Qt's 'void QPlatformAudioDecoder::start()', an abstract method: a class
+    built on QPlatformAudioDecoder writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiodecoder.html#start
     """
-    #  void QPlatformAudioDecoder::start()
-    self.uglySide.call('ritual_ZN21QPlatformAudioDecoder5startEv')
 
+  @abstract
   def stop(self) -> None:
     """
-    Calls Qt's 'void QPlatformAudioDecoder::stop()'.
+    Qt's 'void QPlatformAudioDecoder::stop()', an abstract method: a class
+    built on QPlatformAudioDecoder writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiodecoder.html#stop
     """
-    #  void QPlatformAudioDecoder::stop()
-    self.uglySide.call('ritual_ZN21QPlatformAudioDecoder4stopEv')
 
+  @abstract
   def read(self) -> QAudioBuffer:
     """
-    Calls Qt's 'QAudioBuffer QPlatformAudioDecoder::read()'.
+    Qt's 'QAudioBuffer QPlatformAudioDecoder::read()', an abstract method: a
+    class built on QPlatformAudioDecoder writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformaudiodecoder.html#read
 
@@ -745,10 +742,6 @@ class QPlatformAudioDecoder(QObject):
     QAudioBuffer
       A new cute QAudioBuffer around the copy Qt gave back. Python owns it.
     """
-    #  QAudioBuffer QPlatformAudioDecoder::read()
-    address = self.uglySide.call('ritual_ZN21QPlatformAudioDecoder4readEv')
-    from . import QAudioBuffer
-    return QAudioBuffer._cuteOwning(address)
 
   @overload(QAudioFormat)
   def formatChanged(self, format: QAudioFormat) -> None:

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -163,14 +163,17 @@ class QBlittablePlatformPixmap(QPlatformPixmap):
     )
 
   @overload(QSize, bool)
+  @abstract
   def createBlittable(
       self,
       size: QSize,
       alpha: bool,
   ) -> Optional[QBlittable]:
     """
-    Calls Qt's 'QBlittable *QBlittablePlatformPixmap::createBlittable(const
-    QSize &size, bool alpha) const'.
+    Qt's 'QBlittable *QBlittablePlatformPixmap::createBlittable(const QSize
+    &size, bool alpha) const', an abstract method: a class built on
+    QBlittablePlatformPixmap writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qblittableplatformpixmap.html#createBlittable
@@ -191,14 +194,6 @@ class QBlittablePlatformPixmap(QPlatformPixmap):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QBlittable *QBlittablePlatformPixmap::createBlittable(const QSize
-    #      &size, bool alpha) const
-    address = self.uglySide.call(
-        'ritual_ZNK24QBlittablePlatformPixmap15createBlittableERK5QSizeb',
-        self._valueOf(size), alpha,
-    )
-    from . import QBlittable
-    return QBlittable._cuteAt(address)
 
   def blittable(self) -> Optional[QBlittable]:
     """

@@ -344,7 +344,7 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
       Passed on as it is.
     """
     #  void QDomTextPrivate::save(QTextStream &s, int a1, int a2) const
-    self.uglySide.call(
-        'ritual_ZNK15QDomTextPrivate4saveER11QTextStreamii',
-        self._addressOf(s), a1, a2,
-    )
+    ritual = 'ritual_ZNK15QDomTextPrivate4saveER11QTextStreamii'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QDomTextPrivate4saveER11QTextStreamii'
+    self.uglySide.call(ritual, self._addressOf(s), a1, a2)

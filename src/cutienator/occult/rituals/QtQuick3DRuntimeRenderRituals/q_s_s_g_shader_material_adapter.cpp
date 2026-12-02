@@ -69,11 +69,14 @@ typedef float (*CuteQSSGShaderMaterialAdapterCall52)(const void *, int *);
 typedef const QVector3D * (*CuteQSSGShaderMaterialAdapterCall53)(const void *, int *);
 typedef bool (*CuteQSSGShaderMaterialAdapterCall54)(const void *, int *);
 typedef bool (*CuteQSSGShaderMaterialAdapterCall55)(const void *, int, int *);
-typedef bool (*CuteQSSGShaderMaterialAdapterCall56)(const void *, int *);
+typedef const QByteArray * (*CuteQSSGShaderMaterialAdapterCall56)(const void *, int, QSSGShaderLibraryManager *, bool, int *);
+typedef bool (*CuteQSSGShaderMaterialAdapterCall57)(const void *, int, const QByteArray *, QSSGShaderLibraryManager *, int *);
+typedef void (*CuteQSSGShaderMaterialAdapterCall58)(const void *, char *, QSSGRhiShaderPipeline *, const QSSGRenderContextInterface *, int *);
+typedef bool (*CuteQSSGShaderMaterialAdapterCall59)(const void *, int *);
 class CuteQSSGShaderMaterialAdapter : public QSSGShaderMaterialAdapter {
 public:
   using QSSGShaderMaterialAdapter::QSSGShaderMaterialAdapter;
-  void *taken[57] = {};
+  void *taken[60] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN25QSSGShaderMaterialAdapter12isPrincipledEv")) {
@@ -300,8 +303,20 @@ public:
       taken[55] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN25QSSGShaderMaterialAdapter19usesSharedVariablesEv")) {
+    if (!std::strcmp(key, "_ZN25QSSGShaderMaterialAdapter19customShaderSnippetEN15QSSGShaderCache10ShaderTypeER24QSSGShaderLibraryManagerb")) {
       taken[56] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN25QSSGShaderMaterialAdapter23hasCustomShaderFunctionEN15QSSGShaderCache10ShaderTypeERK10QByteArrayR24QSSGShaderLibraryManager")) {
+      taken[57] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN25QSSGShaderMaterialAdapter25setCustomPropertyUniformsEPcR21QSSGRhiShaderPipelineRK26QSSGRenderContextInterface")) {
+      taken[58] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN25QSSGShaderMaterialAdapter19usesSharedVariablesEv")) {
+      taken[59] = call;
       return true;
     }
     return false;
@@ -315,7 +330,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::isSpecularGlossy()
@@ -326,7 +341,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::isMetalnessEnabled()
@@ -337,7 +352,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::isSpecularEnabled()
@@ -348,7 +363,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::isVertexColorsEnabled()
@@ -359,7 +374,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::isVertexColorsMaskEnabled()
@@ -370,7 +385,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::isInvertOpacityMapValue()
@@ -381,7 +396,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::isBaseColorSingleChannelEnabled()
@@ -392,7 +407,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool
@@ -404,7 +419,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::isEmissiveSingleChannelEnabled()
@@ -415,7 +430,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::isFresnelScaleBiasEnabled()
@@ -426,7 +441,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::isClearcoatFresnelScaleBiasEnabled()
@@ -437,7 +452,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::isClearcoatEnabled()
@@ -448,7 +463,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::isTransmissionEnabled()
@@ -459,7 +474,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::hasLighting()
@@ -470,7 +485,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::usesCustomSkinning()
@@ -481,7 +496,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSSGShaderMaterialAdapter::usesCustomMorphing()
@@ -492,7 +507,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  QSSGRenderDefaultMaterial::MaterialSpecularModel
@@ -504,7 +519,7 @@ public:
       int given = call(this, &handled);
       if (handled) return static_cast<QSSGRenderDefaultMaterial::MaterialSpecularModel>(given);
     }
-    return {};
+    return QSSGRenderDefaultMaterial::MaterialSpecularModel();
   }
 
   //  QSSGRenderDefaultMaterial::MaterialAlphaMode
@@ -516,7 +531,7 @@ public:
       int given = call(this, &handled);
       if (handled) return static_cast<QSSGRenderDefaultMaterial::MaterialAlphaMode>(given);
     }
-    return {};
+    return QSSGRenderDefaultMaterial::MaterialAlphaMode();
   }
 
   //  QSSGRenderDefaultMaterial::VertexColorMaskFlags
@@ -528,7 +543,7 @@ public:
       int given = call(this, &handled);
       if (handled) return QFlags<QSSGRenderDefaultMaterial::VertexColorMask>::fromInt(given);
     }
-    return {};
+    return QSSGRenderDefaultMaterial::VertexColorMaskFlags();
   }
 
   //  QSSGRenderDefaultMaterial::VertexColorMaskFlags
@@ -540,7 +555,7 @@ public:
       int given = call(this, &handled);
       if (handled) return QFlags<QSSGRenderDefaultMaterial::VertexColorMask>::fromInt(given);
     }
-    return {};
+    return QSSGRenderDefaultMaterial::VertexColorMaskFlags();
   }
 
   //  QSSGRenderDefaultMaterial::VertexColorMaskFlags
@@ -552,7 +567,7 @@ public:
       int given = call(this, &handled);
       if (handled) return QFlags<QSSGRenderDefaultMaterial::VertexColorMask>::fromInt(given);
     }
-    return {};
+    return QSSGRenderDefaultMaterial::VertexColorMaskFlags();
   }
 
   //  QSSGRenderDefaultMaterial::VertexColorMaskFlags
@@ -564,7 +579,7 @@ public:
       int given = call(this, &handled);
       if (handled) return QFlags<QSSGRenderDefaultMaterial::VertexColorMask>::fromInt(given);
     }
-    return {};
+    return QSSGRenderDefaultMaterial::VertexColorMaskFlags();
   }
 
   //  QSSGRenderImage *QSSGShaderMaterialAdapter::iblProbe()
@@ -575,7 +590,7 @@ public:
       void * given = call(this, &handled);
       if (handled) return static_cast<QSSGRenderImage *>(given);
     }
-    return {};
+    return nullptr;
   }
 
   //  QVector3D QSSGShaderMaterialAdapter::emissiveColor()
@@ -586,7 +601,7 @@ public:
       const QVector3D * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QVector3D();
   }
 
   //  QVector4D QSSGShaderMaterialAdapter::color()
@@ -597,7 +612,7 @@ public:
       const QVector4D * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QVector4D();
   }
 
   //  QVector3D QSSGShaderMaterialAdapter::specularTint()
@@ -608,7 +623,7 @@ public:
       const QVector3D * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QVector3D();
   }
 
   //  float QSSGShaderMaterialAdapter::ior()
@@ -619,7 +634,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::fresnelScale()
@@ -630,7 +645,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::fresnelBias()
@@ -641,7 +656,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::fresnelPower()
@@ -652,7 +667,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::clearcoatFresnelScale()
@@ -663,7 +678,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::clearcoatFresnelBias()
@@ -674,7 +689,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::clearcoatFresnelPower()
@@ -685,7 +700,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::metalnessAmount()
@@ -696,7 +711,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::specularAmount()
@@ -707,7 +722,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::specularRoughness()
@@ -718,7 +733,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::bumpAmount()
@@ -729,7 +744,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::translucentFallOff()
@@ -740,7 +755,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::diffuseLightWrap()
@@ -751,7 +766,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::occlusionAmount()
@@ -762,7 +777,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::alphaCutOff()
@@ -773,7 +788,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::pointSize()
@@ -784,7 +799,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::lineWidth()
@@ -795,7 +810,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::heightAmount()
@@ -806,7 +821,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::minHeightSamples()
@@ -817,7 +832,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::maxHeightSamples()
@@ -828,7 +843,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::clearcoatAmount()
@@ -839,7 +854,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::clearcoatRoughnessAmount()
@@ -850,7 +865,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::clearcoatNormalStrength()
@@ -861,7 +876,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::transmissionFactor()
@@ -872,7 +887,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::thicknessFactor()
@@ -883,7 +898,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  float QSSGShaderMaterialAdapter::attenuationDistance()
@@ -894,7 +909,7 @@ public:
       float given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return float();
   }
 
   //  QVector3D QSSGShaderMaterialAdapter::attenuationColor()
@@ -905,7 +920,7 @@ public:
       const QVector3D * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QVector3D();
   }
 
   //  bool QSSGShaderMaterialAdapter::isUnshaded()
@@ -931,11 +946,59 @@ public:
     return QSSGShaderMaterialAdapter::hasCustomShaderSnippet(type);
   }
 
-  //  bool QSSGShaderMaterialAdapter::usesSharedVariables()
-  bool usesSharedVariables() override {
+  //  QByteArray QSSGShaderMaterialAdapter::customShaderSnippet(QSSGShaderC
+  //      ache::ShaderType type, QSSGShaderLibraryManager
+  //      &shaderLibraryManager, bool multiViewCompatible)
+  QByteArray customShaderSnippet(
+      QSSGShaderCache::ShaderType type,
+      QSSGShaderLibraryManager &shaderLibraryManager,
+      bool multiViewCompatible) override {
     if (taken[56]) {
       int handled = 0;
       CuteQSSGShaderMaterialAdapterCall56 call = reinterpret_cast<CuteQSSGShaderMaterialAdapterCall56>(taken[56]);
+      const QByteArray * given = call(this, static_cast<int>(type), &shaderLibraryManager, multiViewCompatible, &handled);
+      if (handled && given) return *given;
+    }
+    return QSSGShaderMaterialAdapter::customShaderSnippet(type, shaderLibraryManager, multiViewCompatible);
+  }
+
+  //  bool QSSGShaderMaterialAdapter::hasCustomShaderFunction(QSSGShaderCac
+  //      he::ShaderType shaderType, const QByteArray &funcName,
+  //      QSSGShaderLibraryManager &shaderLibraryManager)
+  bool hasCustomShaderFunction(
+      QSSGShaderCache::ShaderType shaderType,
+      const QByteArray &funcName,
+      QSSGShaderLibraryManager &shaderLibraryManager) override {
+    if (taken[57]) {
+      int handled = 0;
+      CuteQSSGShaderMaterialAdapterCall57 call = reinterpret_cast<CuteQSSGShaderMaterialAdapterCall57>(taken[57]);
+      bool given = call(this, static_cast<int>(shaderType), &funcName, &shaderLibraryManager, &handled);
+      if (handled) return given;
+    }
+    return QSSGShaderMaterialAdapter::hasCustomShaderFunction(shaderType, funcName, shaderLibraryManager);
+  }
+
+  //  void QSSGShaderMaterialAdapter::setCustomPropertyUniforms(char
+  //      *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
+  //      QSSGRenderContextInterface &context)
+  void setCustomPropertyUniforms(
+      char *ubufData,
+      QSSGRhiShaderPipeline &shaderPipeline,
+      const QSSGRenderContextInterface &context) override {
+    if (taken[58]) {
+      int handled = 0;
+      CuteQSSGShaderMaterialAdapterCall58 call = reinterpret_cast<CuteQSSGShaderMaterialAdapterCall58>(taken[58]);
+      call(this, ubufData, &shaderPipeline, &context, &handled);
+      if (handled) return;
+    }
+    QSSGShaderMaterialAdapter::setCustomPropertyUniforms(ubufData, shaderPipeline, context);
+  }
+
+  //  bool QSSGShaderMaterialAdapter::usesSharedVariables()
+  bool usesSharedVariables() override {
+    if (taken[59]) {
+      int handled = 0;
+      CuteQSSGShaderMaterialAdapterCall59 call = reinterpret_cast<CuteQSSGShaderMaterialAdapterCall59>(taken[59]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -1449,4 +1512,54 @@ bool ritual_own_ZN25QSSGShaderMaterialAdapter19usesSharedVariablesEv(
 extern "C" Q_DECL_EXPORT
 QSSGShaderMaterialAdapter *ritual_ZN25QSSGShaderMaterialAdapterC1Ev() {
   return new CuteQSSGShaderMaterialAdapter();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QByteArray QSSGShaderMaterialAdapter::customShaderSnippet(QSSGShaderCache
+//      ::ShaderType type, QSSGShaderLibraryManager &shaderLibraryManager,
+//      bool multiViewCompatible)
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_own_ZN25QSSGShaderMaterialAdapter19customShaderSnippetEN15QSSGShaderCache10ShaderTypeER24QSSGShaderLibraryManagerb(
+    QSSGShaderMaterialAdapter *self,
+    QSSGShaderCache::ShaderType type,
+    QSSGShaderLibraryManager *shaderLibraryManager,
+    bool multiViewCompatible) {
+  return new QByteArray(
+      self->QSSGShaderMaterialAdapter::customShaderSnippet(
+          type,
+          *shaderLibraryManager,
+          multiViewCompatible));
+}
+
+//  bool QSSGShaderMaterialAdapter::hasCustomShaderFunction(QSSGShaderCache::
+//      ShaderType shaderType, const QByteArray &funcName,
+//      QSSGShaderLibraryManager &shaderLibraryManager)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN25QSSGShaderMaterialAdapter23hasCustomShaderFunctionEN15QSSGShaderCache10ShaderTypeERK10QByteArrayR24QSSGShaderLibraryManager(
+    QSSGShaderMaterialAdapter *self,
+    QSSGShaderCache::ShaderType shaderType,
+    const QByteArray *funcName,
+    QSSGShaderLibraryManager *shaderLibraryManager) {
+  return self->QSSGShaderMaterialAdapter::hasCustomShaderFunction(
+      shaderType,
+      *funcName,
+      *shaderLibraryManager);
+}
+
+//  void QSSGShaderMaterialAdapter::setCustomPropertyUniforms(char *ubufData,
+//      QSSGRhiShaderPipeline &shaderPipeline, const
+//      QSSGRenderContextInterface &context)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN25QSSGShaderMaterialAdapter25setCustomPropertyUniformsEPcR21QSSGRhiShaderPipelineRK26QSSGRenderContextInterface(
+    QSSGShaderMaterialAdapter *self,
+    char *ubufData,
+    QSSGRhiShaderPipeline *shaderPipeline,
+    const QSSGRenderContextInterface *context) {
+  self->QSSGShaderMaterialAdapter::setCustomPropertyUniforms(
+      ubufData,
+      *shaderPipeline,
+      *context);
 }

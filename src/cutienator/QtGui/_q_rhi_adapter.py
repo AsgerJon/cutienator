@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -91,9 +91,13 @@ class QRhiAdapter(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def info(self) -> QRhiDriverInfo:
     """
-    Calls Qt's 'QRhiDriverInfo QRhiAdapter::info() const'.
+    Qt's 'QRhiDriverInfo QRhiAdapter::info() const', an abstract method: a
+    class built on QRhiAdapter writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiadapter.html#info
 
@@ -103,10 +107,6 @@ class QRhiAdapter(CuteMixin, metaclass=MetaCute):
     QRhiDriverInfo
       A new cute QRhiDriverInfo around the copy Qt gave back. Python owns it.
     """
-    #  QRhiDriverInfo QRhiAdapter::info() const
-    address = self.uglySide.call('ritual_ZNK11QRhiAdapter4infoEv')
-    from . import QRhiDriverInfo
-    return QRhiDriverInfo._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

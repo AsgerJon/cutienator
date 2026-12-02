@@ -138,6 +138,9 @@ inline void QProtobufSerializerBase::serializeMessage(const QProtobufMessage *me
 
 //  from ../qtgrpc/src/protobuf/qprotobufserializerbase.cpp, line 19, as _ZN23QProtobufSerializerBaseD1Ev
 inline QProtobufSerializerBase::~QProtobufSerializerBase() = default;
+
+//  from ../qtgrpc/src/protobuf/qprotobufserializerbase.cpp, line 18, as _ZN23QProtobufSerializerBaseC1Ev
+inline QProtobufSerializerBase::QProtobufSerializerBase() = default;
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QProtobufSerializerBase may call these functions of it.
@@ -150,29 +153,34 @@ struct OwnQProtobufSerializerBase : QProtobufSerializerBase {
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQProtobufSerializerBaseCall0)(const void *, const QProtobufMessage *, const QtProtobufPrivate::QProtobufFieldInfo *, int *);
-typedef bool (*CuteQProtobufSerializerBaseCall1)(const void *, const QVariant *, const QtProtobufPrivate::QProtobufFieldInfo *, int *);
-typedef void (*CuteQProtobufSerializerBaseCall2)(const void *, int *);
-typedef void (*CuteQProtobufSerializerBaseCall3)(const void *, const QProtobufMessage *, const QtProtobufPrivate::QProtobufFieldInfo *, int *);
+typedef bool (*CuteQProtobufSerializerBaseCall1)(const void *, QVariant *, const QtProtobufPrivate::QProtobufFieldInfo *, int *);
+typedef bool (*CuteQProtobufSerializerBaseCall2)(const void *, const QVariant *, const QtProtobufPrivate::QProtobufFieldInfo *, int *);
+typedef void (*CuteQProtobufSerializerBaseCall3)(const void *, int *);
+typedef void (*CuteQProtobufSerializerBaseCall4)(const void *, const QProtobufMessage *, const QtProtobufPrivate::QProtobufFieldInfo *, int *);
 class CuteQProtobufSerializerBase : public QProtobufSerializerBase {
 public:
   using QProtobufSerializerBase::QProtobufSerializerBase;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN23QProtobufSerializerBase21serializeMessageFieldEPK16QProtobufMessageRKN17QtProtobufPrivate18QProtobufFieldInfoE")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN23QProtobufSerializerBase20serializeScalarFieldERK8QVariantRKN17QtProtobufPrivate18QProtobufFieldInfoE")) {
+    if (!std::strcmp(key, "_ZN23QProtobufSerializerBase13serializeEnumER8QVariantRKN17QtProtobufPrivate18QProtobufFieldInfoE")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN23QProtobufSerializerBase26serializeMessageFieldBeginEv")) {
+    if (!std::strcmp(key, "_ZN23QProtobufSerializerBase20serializeScalarFieldERK8QVariantRKN17QtProtobufPrivate18QProtobufFieldInfoE")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN23QProtobufSerializerBase24serializeMessageFieldEndEPK16QProtobufMessageRKN17QtProtobufPrivate18QProtobufFieldInfoE")) {
+    if (!std::strcmp(key, "_ZN23QProtobufSerializerBase26serializeMessageFieldBeginEv")) {
       taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN23QProtobufSerializerBase24serializeMessageFieldEndEPK16QProtobufMessageRKN17QtProtobufPrivate18QProtobufFieldInfoE")) {
+      taken[4] = call;
       return true;
     }
     return false;
@@ -193,10 +201,10 @@ public:
     QProtobufSerializerBase::serializeMessageField(message, fieldInfo);
   }
 
-  //  bool QProtobufSerializerBase::serializeScalarField(const QVariant
-  //      &value, const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
-  bool serializeScalarField(
-      const QVariant &value,
+  //  bool QProtobufSerializerBase::serializeEnum(QVariant &value, const
+  //      QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
+  bool serializeEnum(
+      QVariant &value,
       const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo) override {
     if (taken[1]) {
       int handled = 0;
@@ -204,14 +212,28 @@ public:
       bool given = call(this, &value, &fieldInfo, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
+  }
+
+  //  bool QProtobufSerializerBase::serializeScalarField(const QVariant
+  //      &value, const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
+  bool serializeScalarField(
+      const QVariant &value,
+      const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQProtobufSerializerBaseCall2 call = reinterpret_cast<CuteQProtobufSerializerBaseCall2>(taken[2]);
+      bool given = call(this, &value, &fieldInfo, &handled);
+      if (handled) return given;
+    }
+    return bool();
   }
 
   //  void QProtobufSerializerBase::serializeMessageFieldBegin()
   void serializeMessageFieldBegin() override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQProtobufSerializerBaseCall2 call = reinterpret_cast<CuteQProtobufSerializerBaseCall2>(taken[2]);
+      CuteQProtobufSerializerBaseCall3 call = reinterpret_cast<CuteQProtobufSerializerBaseCall3>(taken[3]);
       call(this, &handled);
       if (handled) return;
     }
@@ -223,9 +245,9 @@ public:
   void serializeMessageFieldEnd(
       const QProtobufMessage *a0,
       const QtProtobufPrivate::QProtobufFieldInfo &a1) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQProtobufSerializerBaseCall3 call = reinterpret_cast<CuteQProtobufSerializerBaseCall3>(taken[3]);
+      CuteQProtobufSerializerBaseCall4 call = reinterpret_cast<CuteQProtobufSerializerBaseCall4>(taken[4]);
       call(this, a0, &a1, &handled);
       if (handled) return;
     }
@@ -326,4 +348,14 @@ void ritual_own_ZN23QProtobufSerializerBase21serializeMessageFieldEPK16QProtobuf
   static_cast<OwnQProtobufSerializerBase *>(self)->OwnQProtobufSerializerBase::serializeMessageField(
       message,
       *fieldInfo);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QProtobufSerializerBase::QProtobufSerializerBase()
+extern "C" Q_DECL_EXPORT
+QProtobufSerializerBase *ritual_ZN23QProtobufSerializerBaseC1Ev() {
+  return new CuteQProtobufSerializerBase();
 }

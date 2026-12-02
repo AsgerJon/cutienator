@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -158,9 +158,13 @@ class QHttpNetworkHeader(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def url(self) -> QUrl:
     """
-    Calls Qt's 'QUrl QHttpNetworkHeader::url() const'.
+    Qt's 'QUrl QHttpNetworkHeader::url() const', an abstract method: a class
+    built on QHttpNetworkHeader writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qhttpnetworkheader.html#url
 
@@ -170,55 +174,50 @@ class QHttpNetworkHeader(CuteMixin, metaclass=MetaCute):
     QUrl
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
-    #  QUrl QHttpNetworkHeader::url() const
-    address = self._callAs(
-        'QHttpNetworkHeader', 'ritual_ZNK18QHttpNetworkHeader3urlEv',
-    )
-    from ..QtCore import QUrl
-    return QUrl._cuteOwning(address)
 
+  @abstract
   def majorVersion(self) -> int:
     """
-    Calls Qt's 'int QHttpNetworkHeader::majorVersion() const'.
+    Qt's 'int QHttpNetworkHeader::majorVersion() const', an abstract method:
+    a class built on QHttpNetworkHeader writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpnetworkheader.html#majorVersion
     """
-    #  int QHttpNetworkHeader::majorVersion() const
-    return self._callAs(
-        'QHttpNetworkHeader',
-        'ritual_ZNK18QHttpNetworkHeader12majorVersionEv',
-    )
 
+  @abstract
   def minorVersion(self) -> int:
     """
-    Calls Qt's 'int QHttpNetworkHeader::minorVersion() const'.
+    Qt's 'int QHttpNetworkHeader::minorVersion() const', an abstract method:
+    a class built on QHttpNetworkHeader writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpnetworkheader.html#minorVersion
     """
-    #  int QHttpNetworkHeader::minorVersion() const
-    return self._callAs(
-        'QHttpNetworkHeader',
-        'ritual_ZNK18QHttpNetworkHeader12minorVersionEv',
-    )
 
+  @abstract
   def contentLength(self) -> int:
     """
-    Calls Qt's 'qint64 QHttpNetworkHeader::contentLength() const'.
+    Qt's 'qint64 QHttpNetworkHeader::contentLength() const', an abstract
+    method: a class built on QHttpNetworkHeader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpnetworkheader.html#contentLength
     """
-    #  qint64 QHttpNetworkHeader::contentLength() const
-    return self._callAs(
-        'QHttpNetworkHeader',
-        'ritual_ZNK18QHttpNetworkHeader13contentLengthEv',
-    )
 
+  @abstract
   def header(self) -> QHttpHeaders:
     """
-    Calls Qt's 'QHttpHeaders QHttpNetworkHeader::header() const'.
+    Qt's 'QHttpHeaders QHttpNetworkHeader::header() const', an abstract
+    method: a class built on QHttpNetworkHeader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qhttpnetworkheader.html#header
 
@@ -228,23 +227,19 @@ class QHttpNetworkHeader(CuteMixin, metaclass=MetaCute):
     QHttpHeaders
       A new cute QHttpHeaders around the copy Qt gave back. Python owns it.
     """
-    #  QHttpHeaders QHttpNetworkHeader::header() const
-    address = self._callAs(
-        'QHttpNetworkHeader', 'ritual_ZNK18QHttpNetworkHeader6headerEv',
-    )
-    from . import QHttpHeaders
-    return QHttpHeaders._cuteOwning(address)
 
-  @overload(QByteArrayView)
   @overload(QByteArrayView, QByteArray)
+  @abstract
   def headerField(
       self,
       name: QByteArrayView,
-      defaultValue: Optional[QByteArray] = None,
+      defaultValue: QByteArray,
   ) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QHttpNetworkHeader::headerField(QByteArrayView
-    name, const QByteArray &defaultValue) const'.
+    Qt's 'QByteArray QHttpNetworkHeader::headerField(QByteArrayView name,
+    const QByteArray &defaultValue) const', an abstract method: a class built
+    on QHttpNetworkHeader writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpnetworkheader.html#headerField
@@ -256,9 +251,9 @@ class QHttpNetworkHeader(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QByteArrayView, which stays
       Python's own.
 
-    defaultValue : Optional[QByteArray]
+    defaultValue : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own. May be left out, as in Qt: a new 'QByteArray()' is then passed on.
+      own.
 
     Returns
     -------
@@ -266,28 +261,19 @@ class QHttpNetworkHeader(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QHttpNetworkHeader::headerField(QByteArrayView name, const
-    #      QByteArray &defaultValue) const
-    if defaultValue is None:
-      from ..QtCore import QByteArray
-      defaultValue = QByteArray()
-    address = self._callAs(
-        'QHttpNetworkHeader',
-        'ritual_ZNK18QHttpNetworkHeader11headerFieldE14QByteArrayViewRK10QB'
-        'yteArray',
-        self._valueOf(name), self._valueOf(defaultValue),
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl)
+  @abstract
   def setUrl(self, url: QUrl) -> None:
     """
-    Calls Qt's 'void QHttpNetworkHeader::setUrl(const QUrl &url)'.
+    Qt's 'void QHttpNetworkHeader::setUrl(const QUrl &url)', an abstract
+    method: a class built on QHttpNetworkHeader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qhttpnetworkheader.html#setUrl
 
@@ -297,16 +283,15 @@ class QHttpNetworkHeader(CuteMixin, metaclass=MetaCute):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
-    #  void QHttpNetworkHeader::setUrl(const QUrl &url)
-    self._callAs(
-        'QHttpNetworkHeader', 'ritual_ZN18QHttpNetworkHeader6setUrlERK4QUrl',
-        self._valueOf(url),
-    )
 
   @overload(int)
+  @abstract
   def setContentLength(self, length: int) -> None:
     """
-    Calls Qt's 'void QHttpNetworkHeader::setContentLength(qint64 length)'.
+    Qt's 'void QHttpNetworkHeader::setContentLength(qint64 length)', an
+    abstract method: a class built on QHttpNetworkHeader writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpnetworkheader.html#setContentLength
@@ -317,18 +302,15 @@ class QHttpNetworkHeader(CuteMixin, metaclass=MetaCute):
     length : int
       Passed on as it is.
     """
-    #  void QHttpNetworkHeader::setContentLength(qint64 length)
-    self._callAs(
-        'QHttpNetworkHeader',
-        'ritual_ZN18QHttpNetworkHeader16setContentLengthEx',
-        length,
-    )
 
   @overload(QByteArray, QByteArray)
+  @abstract
   def setHeaderField(self, name: QByteArray, data: QByteArray) -> None:
     """
-    Calls Qt's 'void QHttpNetworkHeader::setHeaderField(const QByteArray
-    &name, const QByteArray &data)'.
+    Qt's 'void QHttpNetworkHeader::setHeaderField(const QByteArray &name,
+    const QByteArray &data)', an abstract method: a class built on
+    QHttpNetworkHeader writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpnetworkheader.html#setHeaderField
@@ -344,13 +326,6 @@ class QHttpNetworkHeader(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
-    #  void QHttpNetworkHeader::setHeaderField(const QByteArray &name, const
-    #      QByteArray &data)
-    self._callAs(
-        'QHttpNetworkHeader',
-        'ritual_ZN18QHttpNetworkHeader14setHeaderFieldERK10QByteArrayS2_',
-        self._valueOf(name), self._valueOf(data),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
@@ -258,10 +258,13 @@ class QCandlestickModelMapper(QObject):
     from . import QCandlestickSeries
     return QCandlestickSeries._cuteAt(address)
 
+  @abstract
   def orientation(self) -> Qt.Orientation:
     """
-    Calls Qt's 'Qt::Orientation QCandlestickModelMapper::orientation()
-    const'.
+    Qt's 'Qt::Orientation QCandlestickModelMapper::orientation() const', an
+    abstract method: a class built on QCandlestickModelMapper writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcandlestickmodelmapper.html#orientation
@@ -274,10 +277,6 @@ class QCandlestickModelMapper(QObject):
       no name it is the member without a name that 'Qt.Orientation(number)'
       gives.
     """
-    #  Qt::Orientation QCandlestickModelMapper::orientation() const
-    return Qt.Orientation(self.uglySide.call(
-        'ritual_ZNK23QCandlestickModelMapper11orientationEv',
-    ))
 
   def timestamp(self) -> int:
     """

@@ -380,10 +380,13 @@ typedef void (*CuteQSettingsPrivateCall3)(const void *, int *);
 typedef void (*CuteQSettingsPrivateCall4)(const void *, int *);
 typedef bool (*CuteQSettingsPrivateCall5)(const void *, int *);
 typedef QString * (*CuteQSettingsPrivateCall6)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQSettingsPrivateCall7)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQSettingsPrivate : public QSettingsPrivate {
 public:
   using QSettingsPrivate::QSettingsPrivate;
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN16QSettingsPrivate6removeERK7QString")) {
@@ -414,6 +417,12 @@ public:
       taken[6] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[7] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -475,7 +484,7 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  QString QSettingsPrivate::fileName() const
@@ -490,8 +499,21 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQSettingsPrivateCall7 call = reinterpret_cast<CuteQSettingsPrivateCall7>(taken[7]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QSettings *QSettingsPrivate::q_func()

@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -257,9 +257,13 @@ class QWaylandScreen(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def output(self) -> Optional[int]:
     """
-    Calls Qt's 'wl_output *QNativeInterface::QWaylandScreen::output() const'.
+    Qt's 'wl_output *QNativeInterface::QWaylandScreen::output() const', an
+    abstract method: a class built on QWaylandScreen writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandscreen.html#output
@@ -271,10 +275,6 @@ class QWaylandScreen(CuteMixin, metaclass=MetaCute):
       The address Qt gave back, a 'wl_output *', as a number; None when Qt
       gave back no address.
     """
-    #  wl_output *QNativeInterface::QWaylandScreen::output() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface14QWaylandScreen6outputEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList
@@ -279,9 +279,13 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QDesignerWidgetDataBaseItemInterface::name() const'.
+    Qt's 'QString QDesignerWidgetDataBaseItemInterface::name() const', an
+    abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#name
@@ -292,14 +296,14 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerWidgetDataBaseItemInterface::name() const
-    return self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface4nameEv',
-    )
 
+  @abstract
   def group(self) -> str:
     """
-    Calls Qt's 'QString QDesignerWidgetDataBaseItemInterface::group() const'.
+    Qt's 'QString QDesignerWidgetDataBaseItemInterface::group() const', an
+    abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#group
@@ -310,15 +314,14 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerWidgetDataBaseItemInterface::group() const
-    return self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface5groupEv',
-    )
 
+  @abstract
   def toolTip(self) -> str:
     """
-    Calls Qt's 'QString QDesignerWidgetDataBaseItemInterface::toolTip()
-    const'.
+    Qt's 'QString QDesignerWidgetDataBaseItemInterface::toolTip() const', an
+    abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#toolTip
@@ -329,15 +332,14 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerWidgetDataBaseItemInterface::toolTip() const
-    return self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface7toolTipEv',
-    )
 
+  @abstract
   def whatsThis(self) -> str:
     """
-    Calls Qt's 'QString QDesignerWidgetDataBaseItemInterface::whatsThis()
-    const'.
+    Qt's 'QString QDesignerWidgetDataBaseItemInterface::whatsThis() const',
+    an abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -348,15 +350,14 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerWidgetDataBaseItemInterface::whatsThis() const
-    return self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface9whatsThisEv',
-    )
 
+  @abstract
   def includeFile(self) -> str:
     """
-    Calls Qt's 'QString QDesignerWidgetDataBaseItemInterface::includeFile()
-    const'.
+    Qt's 'QString QDesignerWidgetDataBaseItemInterface::includeFile() const',
+    an abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -367,14 +368,14 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerWidgetDataBaseItemInterface::includeFile() const
-    return self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface11includeFileEv',
-    )
 
+  @abstract
   def icon(self) -> QIcon:
     """
-    Calls Qt's 'QIcon QDesignerWidgetDataBaseItemInterface::icon() const'.
+    Qt's 'QIcon QDesignerWidgetDataBaseItemInterface::icon() const', an
+    abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#icon
@@ -385,54 +386,50 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     QIcon
       A new cute QIcon around the copy Qt gave back. Python owns it.
     """
-    #  QIcon QDesignerWidgetDataBaseItemInterface::icon() const
-    address = self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface4iconEv',
-    )
-    from ..QtGui import QIcon
-    return QIcon._cuteOwning(address)
 
+  @abstract
   def isCompat(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerWidgetDataBaseItemInterface::isCompat() const'.
+    Qt's 'bool QDesignerWidgetDataBaseItemInterface::isCompat() const', an
+    abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#isCompat
     """
-    #  bool QDesignerWidgetDataBaseItemInterface::isCompat() const
-    return self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface8isCompatEv',
-    )
 
+  @abstract
   def isContainer(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerWidgetDataBaseItemInterface::isContainer()
-    const'.
+    Qt's 'bool QDesignerWidgetDataBaseItemInterface::isContainer() const', an
+    abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
     """
-    #  bool QDesignerWidgetDataBaseItemInterface::isContainer() const
-    return self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface11isContainerEv',
-    )
 
+  @abstract
   def isCustom(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerWidgetDataBaseItemInterface::isCustom() const'.
+    Qt's 'bool QDesignerWidgetDataBaseItemInterface::isCustom() const', an
+    abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#isCustom
     """
-    #  bool QDesignerWidgetDataBaseItemInterface::isCustom() const
-    return self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface8isCustomEv',
-    )
 
+  @abstract
   def pluginPath(self) -> str:
     """
-    Calls Qt's 'QString QDesignerWidgetDataBaseItemInterface::pluginPath()
-    const'.
+    Qt's 'QString QDesignerWidgetDataBaseItemInterface::pluginPath() const',
+    an abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -443,28 +440,26 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerWidgetDataBaseItemInterface::pluginPath() const
-    return self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface10pluginPathEv',
-    )
 
+  @abstract
   def isPromoted(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerWidgetDataBaseItemInterface::isPromoted()
-    const'.
+    Qt's 'bool QDesignerWidgetDataBaseItemInterface::isPromoted() const', an
+    abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
     """
-    #  bool QDesignerWidgetDataBaseItemInterface::isPromoted() const
-    return self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface10isPromotedEv',
-    )
 
+  @abstract
   def extends(self) -> str:
     """
-    Calls Qt's 'QString QDesignerWidgetDataBaseItemInterface::extends()
-    const'.
+    Qt's 'QString QDesignerWidgetDataBaseItemInterface::extends() const', an
+    abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#extends
@@ -475,10 +470,6 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerWidgetDataBaseItemInterface::extends() const
-    return self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface7extendsEv',
-    )
 
   def defaultPropertyValues(self) -> QList[QVariant]:
     """
@@ -509,10 +500,14 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def setName(self, name: str) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetDataBaseItemInterface::setName(const
-    QString &name)'.
+    Qt's 'void QDesignerWidgetDataBaseItemInterface::setName(const QString
+    &name)', an abstract method: a class built on
+    QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#setName
@@ -523,18 +518,16 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setName(const QString
-    #      &name)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface7setNameERK7QString',
-        name,
-    )
 
   @overload(str)
+  @abstract
   def setGroup(self, group: str) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetDataBaseItemInterface::setGroup(const
-    QString &group)'.
+    Qt's 'void QDesignerWidgetDataBaseItemInterface::setGroup(const QString
+    &group)', an abstract method: a class built on
+    QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#setGroup
@@ -545,19 +538,16 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     group : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setGroup(const QString
-    #      &group)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface8setGroupERK7QStrin'
-        'g',
-        group,
-    )
 
   @overload(str)
+  @abstract
   def setToolTip(self, toolTip: str) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetDataBaseItemInterface::setToolTip(const
-    QString &toolTip)'.
+    Qt's 'void QDesignerWidgetDataBaseItemInterface::setToolTip(const QString
+    &toolTip)', an abstract method: a class built on
+    QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -568,19 +558,16 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     toolTip : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setToolTip(const QString
-    #      &toolTip)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface10setToolTipERK7QSt'
-        'ring',
-        toolTip,
-    )
 
   @overload(str)
+  @abstract
   def setWhatsThis(self, whatsThis: str) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetDataBaseItemInterface::setWhatsThis(const
-    QString &whatsThis)'.
+    Qt's 'void QDesignerWidgetDataBaseItemInterface::setWhatsThis(const
+    QString &whatsThis)', an abstract method: a class built on
+    QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -591,20 +578,16 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     whatsThis : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setWhatsThis(const QString
-    #      &whatsThis)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface12setWhatsThisERK7Q'
-        'String',
-        whatsThis,
-    )
 
   @overload(str)
+  @abstract
   def setIncludeFile(self, includeFile: str) -> None:
     """
-    Calls Qt's 'void
-    QDesignerWidgetDataBaseItemInterface::setIncludeFile(const QString
-    &includeFile)'.
+    Qt's 'void QDesignerWidgetDataBaseItemInterface::setIncludeFile(const
+    QString &includeFile)', an abstract method: a class built on
+    QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -615,19 +598,16 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     includeFile : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setIncludeFile(const
-    #      QString &includeFile)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface14setIncludeFileERK'
-        '7QString',
-        includeFile,
-    )
 
   @overload(QIcon)
+  @abstract
   def setIcon(self, icon: QIcon) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetDataBaseItemInterface::setIcon(const
-    QIcon &icon)'.
+    Qt's 'void QDesignerWidgetDataBaseItemInterface::setIcon(const QIcon
+    &icon)', an abstract method: a class built on
+    QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#setIcon
@@ -638,17 +618,15 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     icon : QIcon
       Passed on as a value: Qt reads the C++ QIcon, which stays Python's own.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setIcon(const QIcon &icon)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface7setIconERK5QIcon',
-        self._valueOf(icon),
-    )
 
   @overload(bool)
+  @abstract
   def setCompat(self, compat: bool) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetDataBaseItemInterface::setCompat(bool
-    compat)'.
+    Qt's 'void QDesignerWidgetDataBaseItemInterface::setCompat(bool compat)',
+    an abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -659,17 +637,16 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     compat : bool
       Passed on as it is.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setCompat(bool compat)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface9setCompatEb',
-        compat,
-    )
 
   @overload(bool)
+  @abstract
   def setContainer(self, container: bool) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetDataBaseItemInterface::setContainer(bool
-    container)'.
+    Qt's 'void QDesignerWidgetDataBaseItemInterface::setContainer(bool
+    container)', an abstract method: a class built on
+    QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -680,18 +657,15 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     container : bool
       Passed on as it is.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setContainer(bool
-    #      container)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface12setContainerEb',
-        container,
-    )
 
   @overload(bool)
+  @abstract
   def setCustom(self, custom: bool) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetDataBaseItemInterface::setCustom(bool
-    custom)'.
+    Qt's 'void QDesignerWidgetDataBaseItemInterface::setCustom(bool custom)',
+    an abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -702,18 +676,16 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     custom : bool
       Passed on as it is.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setCustom(bool custom)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface9setCustomEb',
-        custom,
-    )
 
   @overload(str)
+  @abstract
   def setPluginPath(self, path: str) -> None:
     """
-    Calls Qt's 'void
-    QDesignerWidgetDataBaseItemInterface::setPluginPath(const QString
-    &path)'.
+    Qt's 'void QDesignerWidgetDataBaseItemInterface::setPluginPath(const
+    QString &path)', an abstract method: a class built on
+    QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -724,19 +696,15 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     path : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setPluginPath(const QString
-    #      &path)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface13setPluginPathERK7'
-        'QString',
-        path,
-    )
 
   @overload(bool)
+  @abstract
   def setPromoted(self, b: bool) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetDataBaseItemInterface::setPromoted(bool
-    b)'.
+    Qt's 'void QDesignerWidgetDataBaseItemInterface::setPromoted(bool b)', an
+    abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -747,16 +715,16 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     b : bool
       Passed on as it is.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setPromoted(bool b)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface11setPromotedEb', b,
-    )
 
   @overload(str)
+  @abstract
   def setExtends(self, s: str) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetDataBaseItemInterface::setExtends(const
-    QString &s)'.
+    Qt's 'void QDesignerWidgetDataBaseItemInterface::setExtends(const QString
+    &s)', an abstract method: a class built on
+    QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -767,13 +735,6 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     s : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setExtends(const QString
-    #      &s)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface10setExtendsERK7QSt'
-        'ring',
-        s,
-    )
 
   @overload(QList[QVariant])
   def setDefaultPropertyValues(self, list: QList[QVariant]) -> None:

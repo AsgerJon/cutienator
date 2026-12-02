@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -296,14 +296,17 @@ class QQmlProfilerService(QQmlDebugService):
 
   @overload(QQmlAbstractProfilerAdapter)
   @overload(NoneType)
+  @abstract
   def addGlobalProfiler(
       self,
       profiler: Optional[QQmlAbstractProfilerAdapter],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QQmlProfilerService::addGlobalProfiler(QQmlAbstractProfilerAdapter
-    *profiler)'.
+    *profiler)', an abstract method: a class built on QQmlProfilerService
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlprofilerservice.html#addGlobalProfiler
@@ -315,25 +318,20 @@ class QQmlProfilerService(QQmlDebugService):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void
-    #      QQmlProfilerService::addGlobalProfiler(QQmlAbstractProfilerAdapter
-    #      *profiler)
-    self.uglySide.call(
-        'ritual_ZN19QQmlProfilerService17addGlobalProfilerEP27QQmlAbstractP'
-        'rofilerAdapter',
-        self._addressOf(profiler),
-    )
 
   @overload(QQmlAbstractProfilerAdapter)
   @overload(NoneType)
+  @abstract
   def removeGlobalProfiler(
       self,
       profiler: Optional[QQmlAbstractProfilerAdapter],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QQmlProfilerService::removeGlobalProfiler(QQmlAbstractProfilerAdapter
-    *profiler)'.
+    *profiler)', an abstract method: a class built on QQmlProfilerService
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlprofilerservice.html#removeGlobalProfiler
@@ -345,24 +343,20 @@ class QQmlProfilerService(QQmlDebugService):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlProfilerService::removeGlobalProfiler(
-    #      QQmlAbstractProfilerAdapter *profiler)
-    self.uglySide.call(
-        'ritual_ZN19QQmlProfilerService20removeGlobalProfilerEP27QQmlAbstra'
-        'ctProfilerAdapter',
-        self._addressOf(profiler),
-    )
 
   @overload(QJSEngine, int)
   @overload(NoneType, int)
+  @abstract
   def startProfiling(
       self,
       engine: Optional[QJSEngine],
       features: int,
   ) -> None:
     """
-    Calls Qt's 'void QQmlProfilerService::startProfiling(QJSEngine *engine,
-    quint64 features)'.
+    Qt's 'void QQmlProfilerService::startProfiling(QJSEngine *engine, quint64
+    features)', an abstract method: a class built on QQmlProfilerService
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlprofilerservice.html#startProfiling
@@ -377,18 +371,16 @@ class QQmlProfilerService(QQmlDebugService):
     features : int
       Passed on as it is.
     """
-    #  void QQmlProfilerService::startProfiling(QJSEngine *engine, quint64
-    #      features)
-    self.uglySide.call(
-        'ritual_ZN19QQmlProfilerService14startProfilingEP9QJSEnginey',
-        self._addressOf(engine), features,
-    )
 
   @overload(QJSEngine)
   @overload(NoneType)
+  @abstract
   def stopProfiling(self, engine: Optional[QJSEngine]) -> None:
     """
-    Calls Qt's 'void QQmlProfilerService::stopProfiling(QJSEngine *engine)'.
+    Qt's 'void QQmlProfilerService::stopProfiling(QJSEngine *engine)', an
+    abstract method: a class built on QQmlProfilerService writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlprofilerservice.html#stopProfiling
@@ -400,21 +392,19 @@ class QQmlProfilerService(QQmlDebugService):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlProfilerService::stopProfiling(QJSEngine *engine)
-    self.uglySide.call(
-        'ritual_ZN19QQmlProfilerService13stopProfilingEP9QJSEngine',
-        self._addressOf(engine),
-    )
 
   @overload(QQmlAbstractProfilerAdapter)
   @overload(NoneType)
+  @abstract
   def dataReady(
       self,
       profiler: Optional[QQmlAbstractProfilerAdapter],
   ) -> None:
     """
-    Calls Qt's 'void
-    QQmlProfilerService::dataReady(QQmlAbstractProfilerAdapter *profiler)'.
+    Qt's 'void QQmlProfilerService::dataReady(QQmlAbstractProfilerAdapter
+    *profiler)', an abstract method: a class built on QQmlProfilerService
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlprofilerservice.html#dataReady
 
@@ -425,10 +415,3 @@ class QQmlProfilerService(QQmlDebugService):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlProfilerService::dataReady(QQmlAbstractProfilerAdapter
-    #      *profiler)
-    self.uglySide.call(
-        'ritual_ZN19QQmlProfilerService9dataReadyEP27QQmlAbstractProfilerAd'
-        'apter',
-        self._addressOf(profiler),
-    )

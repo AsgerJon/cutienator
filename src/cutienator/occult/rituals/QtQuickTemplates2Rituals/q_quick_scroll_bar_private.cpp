@@ -369,10 +369,13 @@ typedef void (*CuteQQuickScrollBarPrivateCall36)(const void *, bool, int *);
 typedef void * (*CuteQQuickScrollBarPrivateCall37)(const void *, int *);
 typedef void (*CuteQQuickScrollBarPrivateCall38)(const void *, int *);
 typedef void (*CuteQQuickScrollBarPrivateCall39)(const void *, int, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickScrollBarPrivateCall40)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQQuickScrollBarPrivate : public QQuickScrollBarPrivate {
 public:
   using QQuickScrollBarPrivate::QQuickScrollBarPrivate;
-  void *taken[40] = {};
+  void *taken[41] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QQuickControlPrivate13resizeContentEv")) {
@@ -543,6 +546,12 @@ public:
       taken[39] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[40] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -1011,6 +1020,19 @@ public:
     }
     QQuickItemPrivate::dumpItemTree(indent);
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[40]) {
+      int handled = 0;
+      CuteQQuickScrollBarPrivateCall40 call = reinterpret_cast<CuteQQuickScrollBarPrivateCall40>(taken[40]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QQuickScrollBar *QQuickScrollBarPrivate::q_func()

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -868,6 +868,7 @@ class AbstractBarChartItem(ChartItem):
     )
 
   @overload(int, int, int, bool)
+  @abstract
   def initializeLayout(
       self,
       set: int,
@@ -876,8 +877,10 @@ class AbstractBarChartItem(ChartItem):
       resetAnimation: bool,
   ) -> None:
     """
-    Calls Qt's 'void AbstractBarChartItem::initializeLayout(int set, int
-    category, int layoutIndex, bool resetAnimation)'.
+    Qt's 'void AbstractBarChartItem::initializeLayout(int set, int category,
+    int layoutIndex, bool resetAnimation)', an abstract method: a class built
+    on AbstractBarChartItem writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstractbarchartitem.html#initializeLayout
@@ -897,12 +900,6 @@ class AbstractBarChartItem(ChartItem):
     resetAnimation : bool
       Passed on as it is.
     """
-    #  void AbstractBarChartItem::initializeLayout(int set, int category, int
-    #      layoutIndex, bool resetAnimation)
-    self.uglySide.call(
-        'ritual_ZN20AbstractBarChartItem16initializeLayoutEiiib',
-        set, category, layoutIndex, resetAnimation,
-    )
 
   @overload(QList[QRectF])
   def applyLayout(self, layout: QList[QRectF]) -> None:

@@ -294,10 +294,15 @@ class QSvgAnimateNode(QSvgNode, QSvgAbstractAnimation):
     """
     #  bool QSvgAnimateNode::shouldDrawNode(QPainter *p, QSvgExtraStates
     #      &states) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK15QSvgAnimateNode14shouldDrawNodeEP8QPainterR15QSvgExtra'
-        'States',
-        self._addressOf(p), self._addressOf(states),
+        'States')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK15QSvgAnimateNode14shouldDrawNodeEP8QPainterR15QSv'
+          'gExtraStates')
+    return self.uglySide.call(
+        ritual, self._addressOf(p), self._addressOf(states),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -559,8 +564,11 @@ class QSvgAnimateNode(QSvgNode, QSvgAbstractAnimation):
     """
     #  void QSvgAnimateNode::drawCommand(QPainter *p, QSvgExtraStates
     #      &states)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN15QSvgAnimateNode11drawCommandEP8QPainterR15QSvgExtraStat'
-        'es',
-        self._addressOf(p), self._addressOf(states),
-    )
+        'es')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QSvgAnimateNode11drawCommandEP8QPainterR15QSvgExt'
+          'raStates')
+    self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))

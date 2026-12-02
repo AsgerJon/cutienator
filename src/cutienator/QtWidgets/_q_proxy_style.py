@@ -1328,9 +1328,10 @@ class QProxyStyle(QCommonStyle):
       change: the change is seen in the object.
     """
     #  void QProxyStyle::polish(QPalette &pal)
-    self.uglySide.call(
-        'ritual_ZN11QProxyStyle6polishER8QPalette', self._addressOf(pal),
-    )
+    ritual = 'ritual_ZN11QProxyStyle6polishER8QPalette'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QProxyStyle6polishER8QPalette'
+    self.uglySide.call(ritual, self._addressOf(pal))
 
   @overload(QApplication)
   def polish(self, app: Optional[QApplication]) -> None:

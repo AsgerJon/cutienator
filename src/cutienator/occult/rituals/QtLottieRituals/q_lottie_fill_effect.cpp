@@ -18,16 +18,17 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQLottieFillEffectCall0)(const void *, int *);
 typedef void (*CuteQLottieFillEffectCall1)(const void *, int, int *);
-typedef bool (*CuteQLottieFillEffectCall2)(const void *, int, const QVariant *, int *);
-typedef int (*CuteQLottieFillEffectCall3)(const void *, const QJsonObject *, int *);
-typedef bool (*CuteQLottieFillEffectCall4)(const void *, int, int *);
-typedef void * (*CuteQLottieFillEffectCall5)(const void *, const QString *, int *);
-typedef const QSize * (*CuteQLottieFillEffectCall6)(const void *, int *);
+typedef void (*CuteQLottieFillEffectCall2)(const void *, QLottieRenderer *, int *);
+typedef bool (*CuteQLottieFillEffectCall3)(const void *, int, const QVariant *, int *);
+typedef int (*CuteQLottieFillEffectCall4)(const void *, const QJsonObject *, int *);
+typedef bool (*CuteQLottieFillEffectCall5)(const void *, int, int *);
+typedef void * (*CuteQLottieFillEffectCall6)(const void *, const QString *, int *);
+typedef const QSize * (*CuteQLottieFillEffectCall7)(const void *, int *);
 class CuteQLottieFillEffect : public QLottieFillEffect {
 public:
   using QLottieFillEffect::QLottieFillEffect;
   CuteQLottieFillEffect(const QLottieFillEffect & other) : QLottieFillEffect(other) {}
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QLottieBase5cloneEv")) {
@@ -38,24 +39,28 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase11setPropertyEN14QLottieLiteral12PropertyTypeE8QVariant")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6renderER15QLottieRenderer")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase5parseERK11QJsonObject")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase11setPropertyEN14QLottieLiteral12PropertyTypeE8QVariant")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase6activeEi")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase5parseERK11QJsonObject")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6activeEi")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+    if (!std::strcmp(key, "_ZN11QLottieBase9findChildERK7QString")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+      taken[7] = call;
       return true;
     }
     return false;
@@ -83,14 +88,25 @@ public:
     QLottieFillEffect::updateProperties(frame);
   }
 
+  //  void QLottieFillEffect::render(QLottieRenderer &renderer) const
+  void render(QLottieRenderer &renderer) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQLottieFillEffectCall2 call = reinterpret_cast<CuteQLottieFillEffectCall2>(taken[2]);
+      call(this, &renderer, &handled);
+      if (handled) return;
+    }
+    QLottieFillEffect::render(renderer);
+  }
+
   //  bool QLottieBase::setProperty(QLottieLiteral::PropertyType
   //      propertyType, QVariant value)
   bool setProperty(
       QLottieLiteral::PropertyType propertyType,
       QVariant value) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQLottieFillEffectCall2 call = reinterpret_cast<CuteQLottieFillEffectCall2>(taken[2]);
+      CuteQLottieFillEffectCall3 call = reinterpret_cast<CuteQLottieFillEffectCall3>(taken[3]);
       bool given = call(this, static_cast<int>(propertyType), &value, &handled);
       if (handled) return given;
     }
@@ -99,9 +115,9 @@ public:
 
   //  int QLottieBase::parse(const QJsonObject &definition)
   int parse(const QJsonObject &definition) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQLottieFillEffectCall3 call = reinterpret_cast<CuteQLottieFillEffectCall3>(taken[3]);
+      CuteQLottieFillEffectCall4 call = reinterpret_cast<CuteQLottieFillEffectCall4>(taken[4]);
       int given = call(this, &definition, &handled);
       if (handled) return given;
     }
@@ -110,9 +126,9 @@ public:
 
   //  bool QLottieBase::active(int frame) const
   bool active(int frame) const override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQLottieFillEffectCall4 call = reinterpret_cast<CuteQLottieFillEffectCall4>(taken[4]);
+      CuteQLottieFillEffectCall5 call = reinterpret_cast<CuteQLottieFillEffectCall5>(taken[5]);
       bool given = call(this, frame, &handled);
       if (handled) return given;
     }
@@ -121,9 +137,9 @@ public:
 
   //  QLottieBase *QLottieBase::findChild(const QString &childName)
   QLottieBase *findChild(const QString &childName) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQLottieFillEffectCall5 call = reinterpret_cast<CuteQLottieFillEffectCall5>(taken[5]);
+      CuteQLottieFillEffectCall6 call = reinterpret_cast<CuteQLottieFillEffectCall6>(taken[6]);
       void * given = call(this, &childName, &handled);
       if (handled) return static_cast<QLottieBase *>(given);
     }
@@ -132,9 +148,9 @@ public:
 
   //  QSize QLottieBase::layerSize() const
   QSize layerSize() const override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQLottieFillEffectCall6 call = reinterpret_cast<CuteQLottieFillEffectCall6>(taken[6]);
+      CuteQLottieFillEffectCall7 call = reinterpret_cast<CuteQLottieFillEffectCall7>(taken[7]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -229,4 +245,16 @@ void ritual_own_ZN17QLottieFillEffect16updatePropertiesEi(
     QLottieFillEffect *self,
     int frame) {
   self->QLottieFillEffect::updateProperties(frame);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QLottieFillEffect::render(QLottieRenderer &renderer) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK17QLottieFillEffect6renderER15QLottieRenderer(
+    const QLottieFillEffect *self,
+    QLottieRenderer *renderer) {
+  self->QLottieFillEffect::render(*renderer);
 }

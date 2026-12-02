@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -238,17 +238,17 @@ class QAbstractNetworkCache(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def cacheSize(self) -> int:
     """
-    Calls Qt's 'qint64 QAbstractNetworkCache::cacheSize() const'.
+    Qt's 'qint64 QAbstractNetworkCache::cacheSize() const', an abstract
+    method: a class built on QAbstractNetworkCache writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractnetworkcache.html#cacheSize
     """
-    #  qint64 QAbstractNetworkCache::cacheSize() const
-    return self.uglySide.call(
-        'ritual_ZNK21QAbstractNetworkCache9cacheSizeEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,10 +347,13 @@ class QAbstractNetworkCache(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl)
+  @abstract
   def metaData(self, url: QUrl) -> QNetworkCacheMetaData:
     """
-    Calls Qt's 'QNetworkCacheMetaData QAbstractNetworkCache::metaData(const
-    QUrl &url)'.
+    Qt's 'QNetworkCacheMetaData QAbstractNetworkCache::metaData(const QUrl
+    &url)', an abstract method: a class built on QAbstractNetworkCache writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractnetworkcache.html#metaData
@@ -368,19 +371,15 @@ class QAbstractNetworkCache(QObject):
       A new cute QNetworkCacheMetaData around the copy Qt gave back. Python
       owns it.
     """
-    #  QNetworkCacheMetaData QAbstractNetworkCache::metaData(const QUrl &url)
-    address = self.uglySide.call(
-        'ritual_ZN21QAbstractNetworkCache8metaDataERK4QUrl',
-        self._valueOf(url),
-    )
-    from . import QNetworkCacheMetaData
-    return QNetworkCacheMetaData._cuteOwning(address)
 
   @overload(QNetworkCacheMetaData)
+  @abstract
   def updateMetaData(self, metaData: QNetworkCacheMetaData) -> None:
     """
-    Calls Qt's 'void QAbstractNetworkCache::updateMetaData(const
-    QNetworkCacheMetaData &metaData)'.
+    Qt's 'void QAbstractNetworkCache::updateMetaData(const
+    QNetworkCacheMetaData &metaData)', an abstract method: a class built on
+    QAbstractNetworkCache writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractnetworkcache.html#updateMetaData
@@ -392,18 +391,15 @@ class QAbstractNetworkCache(QObject):
       Passed on as a value: Qt reads the C++ QNetworkCacheMetaData, which
       stays Python's own.
     """
-    #  void QAbstractNetworkCache::updateMetaData(const QNetworkCacheMetaData
-    #      &metaData)
-    self.uglySide.call(
-        'ritual_ZN21QAbstractNetworkCache14updateMetaDataERK21QNetworkCache'
-        'MetaData',
-        self._valueOf(metaData),
-    )
 
   @overload(QUrl)
+  @abstract
   def data(self, url: QUrl) -> Optional[QIODevice]:
     """
-    Calls Qt's 'QIODevice *QAbstractNetworkCache::data(const QUrl &url)'.
+    Qt's 'QIODevice *QAbstractNetworkCache::data(const QUrl &url)', an
+    abstract method: a class built on QAbstractNetworkCache writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractnetworkcache.html#data
 
@@ -420,17 +416,15 @@ class QAbstractNetworkCache(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QIODevice *QAbstractNetworkCache::data(const QUrl &url)
-    address = self.uglySide.call(
-        'ritual_ZN21QAbstractNetworkCache4dataERK4QUrl', self._valueOf(url),
-    )
-    from ..QtCore import QIODevice
-    return QIODevice._cuteAt(address)
 
   @overload(QUrl)
+  @abstract
   def remove(self, url: QUrl) -> bool:
     """
-    Calls Qt's 'bool QAbstractNetworkCache::remove(const QUrl &url)'.
+    Qt's 'bool QAbstractNetworkCache::remove(const QUrl &url)', an abstract
+    method: a class built on QAbstractNetworkCache writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractnetworkcache.html#remove
 
@@ -440,17 +434,15 @@ class QAbstractNetworkCache(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
-    #  bool QAbstractNetworkCache::remove(const QUrl &url)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractNetworkCache6removeERK4QUrl',
-        self._valueOf(url),
-    )
 
   @overload(QNetworkCacheMetaData)
+  @abstract
   def prepare(self, metaData: QNetworkCacheMetaData) -> Optional[QIODevice]:
     """
-    Calls Qt's 'QIODevice *QAbstractNetworkCache::prepare(const
-    QNetworkCacheMetaData &metaData)'.
+    Qt's 'QIODevice *QAbstractNetworkCache::prepare(const
+    QNetworkCacheMetaData &metaData)', an abstract method: a class built on
+    QAbstractNetworkCache writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractnetworkcache.html#prepare
 
@@ -468,20 +460,16 @@ class QAbstractNetworkCache(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QIODevice *QAbstractNetworkCache::prepare(const QNetworkCacheMetaData
-    #      &metaData)
-    address = self.uglySide.call(
-        'ritual_ZN21QAbstractNetworkCache7prepareERK21QNetworkCacheMetaData',
-        self._valueOf(metaData),
-    )
-    from ..QtCore import QIODevice
-    return QIODevice._cuteAt(address)
 
   @overload(QIODevice)
   @overload(NoneType)
+  @abstract
   def insert(self, device: Optional[QIODevice]) -> None:
     """
-    Calls Qt's 'void QAbstractNetworkCache::insert(QIODevice *device)'.
+    Qt's 'void QAbstractNetworkCache::insert(QIODevice *device)', an abstract
+    method: a class built on QAbstractNetworkCache writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractnetworkcache.html#insert
 
@@ -492,20 +480,17 @@ class QAbstractNetworkCache(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAbstractNetworkCache::insert(QIODevice *device)
-    self.uglySide.call(
-        'ritual_ZN21QAbstractNetworkCache6insertEP9QIODevice',
-        self._addressOf(device),
-    )
 
+  @abstract
   def clear(self) -> None:
     """
-    Calls Qt's 'void QAbstractNetworkCache::clear()'.
+    Qt's 'void QAbstractNetworkCache::clear()', an abstract method: a class
+    built on QAbstractNetworkCache writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractnetworkcache.html#clear
     """
-    #  void QAbstractNetworkCache::clear()
-    self.uglySide.call('ritual_ZN21QAbstractNetworkCache5clearEv')
 
   def d_func(self) -> Optional[QAbstractNetworkCachePrivate]:
     """

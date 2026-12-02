@@ -103,6 +103,9 @@
     ],
     "ritual_drop_QQuickMultiPointHandler__QList_QQuickMultiPointHandler_PointData": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN23QQuickMultiPointHandler13onGrabChangedEP20QQuickPointerHandlerN15QPointingDevice14GrabTransitionEP13QPointerEventR11QEventPoint": [
+      "nothing", "address", "address", "int", "address", "address"
     ]
   }
 }

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -255,9 +255,13 @@ class Node(CuteMixin, metaclass=MetaCute):
 
   @overload(WAIT['DocumentModel.NodeVisitor'])
   @overload(NoneType)
+  @abstract
   def accept(self, visitor: Optional[DocumentModel.NodeVisitor]) -> None:
     """
-    Calls Qt's 'void DocumentModel::Node::accept(NodeVisitor *visitor)'.
+    Qt's 'void DocumentModel::Node::accept(NodeVisitor *visitor)', an
+    abstract method: a class built on Node writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/documentmodel-node.html#accept
 
@@ -268,12 +272,6 @@ class Node(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void DocumentModel::Node::accept(NodeVisitor *visitor)
-    self._callAs(
-        'DocumentModel::Node',
-        'ritual_ZN13DocumentModel4Node6acceptEPNS_11NodeVisitorE',
-        self._addressOf(visitor),
-    )
 
   def asIf(self) -> Optional[DocumentModel.If]:
     """

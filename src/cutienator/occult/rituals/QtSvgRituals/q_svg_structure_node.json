@@ -25,6 +25,13 @@
     "ritual_get_17QSvgStructureNode11m_recursing": ["bool", "address"],
     "ritual_set_17QSvgStructureNode11m_recursing": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN17QSvgStructureNodeC1EP8QSvgNode": ["address", "address"],
+    "ritual_own_ZNK17QSvgStructureNode14internalBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK17QSvgStructureNode23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
     ]
   }
 }

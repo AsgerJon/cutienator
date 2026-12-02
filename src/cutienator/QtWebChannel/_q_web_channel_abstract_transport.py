@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -255,10 +255,14 @@ class QWebChannelAbstractTransport(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QJsonObject)
+  @abstract
   def sendMessage(self, message: QJsonObject) -> None:
     """
-    Calls Qt's 'void QWebChannelAbstractTransport::sendMessage(const
-    QJsonObject &message)'.
+    Qt's 'void QWebChannelAbstractTransport::sendMessage(const QJsonObject
+    &message)', an abstract method: a class built on
+    QWebChannelAbstractTransport writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebchannelabstracttransport.html#sendMessage
@@ -270,13 +274,6 @@ class QWebChannelAbstractTransport(QObject):
       Passed on as a value: Qt reads the C++ QJsonObject, which stays
       Python's own.
     """
-    #  void QWebChannelAbstractTransport::sendMessage(const QJsonObject
-    #      &message)
-    self.uglySide.call(
-        'ritual_ZN28QWebChannelAbstractTransport11sendMessageERK11QJsonObje'
-        'ct',
-        self._valueOf(message),
-    )
 
   @overload(QJsonObject, THIS)
   @overload(QJsonObject, NoneType)

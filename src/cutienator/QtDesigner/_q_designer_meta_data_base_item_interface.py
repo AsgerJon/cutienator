@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList
@@ -145,9 +145,13 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def name(self) -> str:
     """
-    Calls Qt's 'QString QDesignerMetaDataBaseItemInterface::name() const'.
+    Qt's 'QString QDesignerMetaDataBaseItemInterface::name() const', an
+    abstract method: a class built on QDesignerMetaDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html#name
@@ -158,10 +162,6 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerMetaDataBaseItemInterface::name() const
-    return self.uglySide.call(
-        'ritual_ZNK34QDesignerMetaDataBaseItemInterface4nameEv',
-    )
 
   def tabOrder(self) -> QList[QWidget]:
     """
@@ -184,27 +184,31 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     from ..QtWidgets import QWidget
     return QList[QWidget]._cuteOwning(address)
 
+  @abstract
   def enabled(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerMetaDataBaseItemInterface::enabled() const'.
+    Qt's 'bool QDesignerMetaDataBaseItemInterface::enabled() const', an
+    abstract method: a class built on QDesignerMetaDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html#enabled
     """
-    #  bool QDesignerMetaDataBaseItemInterface::enabled() const
-    return self.uglySide.call(
-        'ritual_ZNK34QDesignerMetaDataBaseItemInterface7enabledEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def setName(self, name: str) -> None:
     """
-    Calls Qt's 'void QDesignerMetaDataBaseItemInterface::setName(const
-    QString &name)'.
+    Qt's 'void QDesignerMetaDataBaseItemInterface::setName(const QString
+    &name)', an abstract method: a class built on
+    QDesignerMetaDataBaseItemInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html#setName
@@ -215,11 +219,6 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QDesignerMetaDataBaseItemInterface::setName(const QString &name)
-    self.uglySide.call(
-        'ritual_ZN34QDesignerMetaDataBaseItemInterface7setNameERK7QString',
-        name,
-    )
 
   @overload(QList[QWidget])
   def setTabOrder(self, tabOrder: QList[QWidget]) -> None:
@@ -247,9 +246,13 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(bool)
+  @abstract
   def setEnabled(self, b: bool) -> None:
     """
-    Calls Qt's 'void QDesignerMetaDataBaseItemInterface::setEnabled(bool b)'.
+    Qt's 'void QDesignerMetaDataBaseItemInterface::setEnabled(bool b)', an
+    abstract method: a class built on QDesignerMetaDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html#setEnabled
@@ -260,10 +263,6 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     b : bool
       Passed on as it is.
     """
-    #  void QDesignerMetaDataBaseItemInterface::setEnabled(bool b)
-    self.uglySide.call(
-        'ritual_ZN34QDesignerMetaDataBaseItemInterface10setEnabledEb', b,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

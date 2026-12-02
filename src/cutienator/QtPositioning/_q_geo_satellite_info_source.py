@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -488,21 +488,25 @@ class QGeoSatelliteInfoSource(QObject):
         'ritual_ZNK23QGeoSatelliteInfoSource14updateIntervalEv',
     )
 
+  @abstract
   def minimumUpdateInterval(self) -> int:
     """
-    Calls Qt's 'int QGeoSatelliteInfoSource::minimumUpdateInterval() const'.
+    Qt's 'int QGeoSatelliteInfoSource::minimumUpdateInterval() const', an
+    abstract method: a class built on QGeoSatelliteInfoSource writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeosatelliteinfosource.html#minimumUpdateInterval
     """
-    #  int QGeoSatelliteInfoSource::minimumUpdateInterval() const
-    return self.uglySide.call(
-        'ritual_ZNK23QGeoSatelliteInfoSource21minimumUpdateIntervalEv',
-    )
 
+  @abstract
   def error(self) -> Error:
     """
-    Calls Qt's 'Error QGeoSatelliteInfoSource::error() const'.
+    Qt's 'Error QGeoSatelliteInfoSource::error() const', an abstract method:
+    a class built on QGeoSatelliteInfoSource writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeosatelliteinfosource.html#error
 
@@ -513,10 +517,6 @@ class QGeoSatelliteInfoSource(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Error(number)' gives.
     """
-    #  Error QGeoSatelliteInfoSource::error() const
-    return QGeoSatelliteInfoSource.Error(self.uglySide.call(
-        'ritual_ZNK23QGeoSatelliteInfoSource5errorEv',
-    ))
 
   @overload(str)
   def backendProperty(self, name: str) -> QVariant:
@@ -696,31 +696,38 @@ class QGeoSatelliteInfoSource(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def startUpdates(self) -> None:
     """
-    Calls Qt's 'void QGeoSatelliteInfoSource::startUpdates()'.
+    Qt's 'void QGeoSatelliteInfoSource::startUpdates()', an abstract method:
+    a class built on QGeoSatelliteInfoSource writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeosatelliteinfosource.html#startUpdates
     """
-    #  void QGeoSatelliteInfoSource::startUpdates()
-    self.uglySide.call('ritual_ZN23QGeoSatelliteInfoSource12startUpdatesEv')
 
+  @abstract
   def stopUpdates(self) -> None:
     """
-    Calls Qt's 'void QGeoSatelliteInfoSource::stopUpdates()'.
+    Qt's 'void QGeoSatelliteInfoSource::stopUpdates()', an abstract method: a
+    class built on QGeoSatelliteInfoSource writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeosatelliteinfosource.html#stopUpdates
     """
-    #  void QGeoSatelliteInfoSource::stopUpdates()
-    self.uglySide.call('ritual_ZN23QGeoSatelliteInfoSource11stopUpdatesEv')
 
-  @overload()
   @overload(int)
-  def requestUpdate(self, timeout: int = 0) -> None:
+  @abstract
+  def requestUpdate(self, timeout: int) -> None:
     """
-    Calls Qt's 'void QGeoSatelliteInfoSource::requestUpdate(int timeout)'.
+    Qt's 'void QGeoSatelliteInfoSource::requestUpdate(int timeout)', an
+    abstract method: a class built on QGeoSatelliteInfoSource writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeosatelliteinfosource.html#requestUpdate
@@ -729,12 +736,8 @@ class QGeoSatelliteInfoSource(QObject):
     ----------
 
     timeout : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is.
     """
-    #  void QGeoSatelliteInfoSource::requestUpdate(int timeout)
-    self.uglySide.call(
-        'ritual_ZN23QGeoSatelliteInfoSource13requestUpdateEi', timeout,
-    )
 
   @overload(QList[QGeoSatelliteInfo])
   def satellitesInViewUpdated(

@@ -328,10 +328,13 @@ typedef void (*CuteQGraphicsItemEffectSourcePrivateCall9)(const void *, QPainter
 typedef const QPixmap * (*CuteQGraphicsItemEffectSourcePrivateCall10)(const void *, int, QPoint *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicseffect)
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQGraphicsItemEffectSourcePrivateCall11)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQGraphicsItemEffectSourcePrivate : public QGraphicsItemEffectSourcePrivate {
 public:
   using QGraphicsItemEffectSourcePrivate::QGraphicsItemEffectSourcePrivate;
-  void *taken[11] = {};
+  void *taken[12] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicseffect)
@@ -422,6 +425,12 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicseffect)
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[11] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -598,6 +607,19 @@ public:
   }
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicseffect)
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[11]) {
+      int handled = 0;
+      CuteQGraphicsItemEffectSourcePrivateCall11 call = reinterpret_cast<CuteQGraphicsItemEffectSourcePrivateCall11>(taken[11]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  void QGraphicsItemEffectSourcePrivate::detach()
@@ -851,6 +873,55 @@ void ritual_set_32QGraphicsItemEffectSourcePrivate19lastEffectTransform(
     const QTransform *value) {
   self->lastEffectTransform = *value;
 }
+
+#endif  // QT_CONFIG(graphicseffect)
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicseffect)
+
+#if QT_CONFIG(graphicseffect)
+//  QGraphicsItemEffectSourcePrivate::QGraphicsItemEffectSourcePrivate(QGraph
+//      icsItem *i)
+extern "C" Q_DECL_EXPORT
+QGraphicsItemEffectSourcePrivate *ritual_ZN32QGraphicsItemEffectSourcePrivateC1EP13QGraphicsItem(
+    QGraphicsItem *i) {
+  return new CuteQGraphicsItemEffectSourcePrivate(i);
+}
+#endif  // QT_CONFIG(graphicseffect)
+
+#if QT_CONFIG(graphicseffect)
+//  void QGraphicsItemEffectSourcePrivate::draw(QPainter *a0)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN32QGraphicsItemEffectSourcePrivate4drawEP8QPainter(
+    QGraphicsItemEffectSourcePrivate *self,
+    QPainter *a0) {
+  self->QGraphicsItemEffectSourcePrivate::draw(a0);
+}
+#endif  // QT_CONFIG(graphicseffect)
+
+#if QT_CONFIG(graphicseffect)
+//  QPixmap QGraphicsItemEffectSourcePrivate::pixmap(Qt::CoordinateSystem
+//      system, QPoint *offset, QGraphicsEffect::PixmapPadMode mode) const
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_own_ZNK32QGraphicsItemEffectSourcePrivate6pixmapEN2Qt16CoordinateSystemEP6QPointN15QGraphicsEffect13PixmapPadModeE(
+    const QGraphicsItemEffectSourcePrivate *self,
+    Qt::CoordinateSystem system,
+    QPoint *offset,
+    QGraphicsEffect::PixmapPadMode mode) {
+  return new QPixmap(
+      self->QGraphicsItemEffectSourcePrivate::pixmap(
+          system,
+          offset,
+          mode));
+}
+#endif  // QT_CONFIG(graphicseffect)
 
 #endif  // QT_CONFIG(graphicseffect)
 #endif  // QT_CONFIG(graphicsview)

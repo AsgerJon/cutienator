@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -438,14 +438,18 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, QVirtualKeyboardInputEngine.InputMode)
+  @abstract
   def setInputMode(
       self,
       locale: str,
       inputMode: QVirtualKeyboardInputEngine.InputMode,
   ) -> bool:
     """
-    Calls Qt's 'bool QVirtualKeyboardAbstractInputMethod::setInputMode(const
-    QString &locale, QVirtualKeyboardInputEngine::InputMode inputMode)'.
+    Qt's 'bool QVirtualKeyboardAbstractInputMethod::setInputMode(const
+    QString &locale, QVirtualKeyboardInputEngine::InputMode inputMode)', an
+    abstract method: a class built on QVirtualKeyboardAbstractInputMethod
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html
@@ -459,22 +463,19 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     inputMode : QVirtualKeyboardInputEngine.InputMode
       Passed on as its number.
     """
-    #  bool QVirtualKeyboardAbstractInputMethod::setInputMode(const QString
-    #      &locale, QVirtualKeyboardInputEngine::InputMode inputMode)
-    return self.uglySide.call(
-        'ritual_ZN35QVirtualKeyboardAbstractInputMethod12setInputModeERK7QS'
-        'tringN27QVirtualKeyboardInputEngine9InputModeE',
-        locale, inputMode.value,
-    )
 
   @overload(QVirtualKeyboardInputEngine.TextCase)
+  @abstract
   def setTextCase(
       self,
       textCase: QVirtualKeyboardInputEngine.TextCase,
   ) -> bool:
     """
-    Calls Qt's 'bool QVirtualKeyboardAbstractInputMethod::setTextCase(
-    QVirtualKeyboardInputEngine::TextCase textCase)'.
+    Qt's 'bool QVirtualKeyboardAbstractInputMethod::setTextCase(
+    QVirtualKeyboardInputEngine::TextCase textCase)', an abstract method: a
+    class built on QVirtualKeyboardAbstractInputMethod writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html
@@ -485,13 +486,6 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     textCase : QVirtualKeyboardInputEngine.TextCase
       Passed on as its number.
     """
-    #  bool QVirtualKeyboardAbstractInputMethod::setTextCase(
-    #      QVirtualKeyboardInputEngine::TextCase textCase)
-    return self.uglySide.call(
-        'ritual_ZN35QVirtualKeyboardAbstractInputMethod11setTextCaseEN27QVi'
-        'rtualKeyboardInputEngine8TextCaseE',
-        textCase.value,
-    )
 
   @overload(QVirtualKeyboardInputEngine)
   @overload(NoneType)
@@ -637,6 +631,7 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     return QList[QVirtualKeyboardInputEngine.InputMode]._cuteOwning(address)
 
   @overload(Qt.Key, str, Qt.KeyboardModifiers)
+  @abstract
   def keyEvent(
       self,
       key: Qt.Key,
@@ -644,8 +639,11 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
       modifiers: Qt.KeyboardModifiers,
   ) -> bool:
     """
-    Calls Qt's 'bool QVirtualKeyboardAbstractInputMethod::keyEvent(Qt::Key
-    key, const QString &text, Qt::KeyboardModifiers modifiers)'.
+    Qt's 'bool QVirtualKeyboardAbstractInputMethod::keyEvent(Qt::Key key,
+    const QString &text, Qt::KeyboardModifiers modifiers)', an abstract
+    method: a class built on QVirtualKeyboardAbstractInputMethod writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html#keyEvent
@@ -662,13 +660,6 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     modifiers : Qt.KeyboardModifiers
       Passed on as its number.
     """
-    #  bool QVirtualKeyboardAbstractInputMethod::keyEvent(Qt::Key key, const
-    #      QString &text, Qt::KeyboardModifiers modifiers)
-    return self.uglySide.call(
-        'ritual_ZN35QVirtualKeyboardAbstractInputMethod8keyEventEN2Qt3KeyER'
-        'K7QString6QFlagsINS0_16KeyboardModifierEE',
-        key.value, text, modifiers.value,
-    )
 
   def selectionLists(self) -> QList[QVirtualKeyboardSelectionListModel.Type]:
     """

@@ -19,6 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QSvgNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,11 +53,10 @@ class QSvgStructureNode(QSvgNode):
 
   Every function of Qt's QSvgStructureNode that has a ritual and that Python
   can call so far, 4 names in all: 'internalBounds',
-  'decoratedInternalBounds', 'previousSiblingNode', 'releaseDescendants'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QSvgStructureNode that Python
-  can read are attributes, 1 in all: 'm_recursing'; see the section
-  'NAMESPACE'.
+  'decoratedInternalBounds', 'previousSiblingNode', 'releaseDescendants'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSvgStructureNode that Python can read are attributes, 1 in all:
+  'm_recursing'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +70,8 @@ class QSvgStructureNode(QSvgNode):
   What has no ritual
   ------------------
 
-  2 of the 8 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open; 1 the compiler refuses its ritual as it would be written here.
+  1 of the 8 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -86,7 +85,7 @@ class QSvgStructureNode(QSvgNode):
     is as in C++.
   - Python never removes the C++ QSvgStructureNode.
   - Each name of Qt's QSvgStructureNode that has no cute function yet,
-    '__init__', 'addChild', 'renderers', holds a function that raises
+    'addChild', 'renderers', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -101,6 +100,12 @@ class QSvgStructureNode(QSvgNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgStructureNode'
+
+  #  What C++ makes a QSvgStructureNode of, unasked, where a
+  #  QSvgStructureNode is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QSvgStructureNode is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSvgNode',)
 
   #  A C++ QSvgStructureNode Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -166,10 +171,15 @@ class QSvgStructureNode(QSvgNode):
     """
     #  QRectF QSvgStructureNode::internalBounds(QPainter *p, QSvgExtraStates
     #      &states) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK17QSvgStructureNode14internalBoundsEP8QPainterR15QSvgExt'
-        'raStates',
-        self._addressOf(p), self._addressOf(states),
+        'raStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QSvgStructureNode14internalBoundsEP8QPainterR15Q'
+          'SvgExtraStates')
+    address = self.uglySide.call(
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -207,10 +217,15 @@ class QSvgStructureNode(QSvgNode):
     """
     #  QRectF QSvgStructureNode::decoratedInternalBounds(QPainter *p,
     #      QSvgExtraStates &states) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK17QSvgStructureNode23decoratedInternalBoundsEP8QPainterR'
-        '15QSvgExtraStates',
-        self._addressOf(p), self._addressOf(states),
+        '15QSvgExtraStates')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QSvgStructureNode23decoratedInternalBoundsEP8QPa'
+          'interR15QSvgExtraStates')
+    address = self.uglySide.call(
+        ritual, self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -273,18 +288,28 @@ class QSvgStructureNode(QSvgNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSvgNode)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QSvgNode]) -> None:
     """
-    Qt's 'QSvgStructureNode::QSvgStructureNode(QSvgNode *parent)': the class
-    is abstract, so C++ cannot make one, and the C++ class of ours does not
-    fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QSvgStructureNode::QSvgStructureNode(QSvgNode *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgstructurenode.html#QSvgStructureNode
+
+    Parameters
+    ----------
+
+    parent : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QSvgStructureNode.__init__' has no cute function yet. Qt's "
-        "'QSvgStructureNode::QSvgStructureNode(QSvgNode *parent)': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+    #  QSvgStructureNode::QSvgStructureNode(QSvgNode *parent)
+    self._noteCreation(QSvgStructureNode, lambda: Rituals.call(
+        'ritual_ZN17QSvgStructureNodeC1EP8QSvgNode', self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

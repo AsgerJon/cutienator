@@ -18,37 +18,38 @@
 typedef void (*CuteQAbstractAxisPrivateCall0)(const void *, AbstractDomain *, int *);
 typedef void (*CuteQAbstractAxisPrivateCall1)(const void *, QGraphicsItem *, int *);
 typedef void (*CuteQAbstractAxisPrivateCall2)(const void *, ChartTheme *, bool, int *);
-typedef void (*CuteQAbstractAxisPrivateCall3)(const void *, const QVariant *, int *);
+typedef void (*CuteQAbstractAxisPrivateCall3)(const void *, int, int, QEasingCurve *, int *);
 typedef void (*CuteQAbstractAxisPrivateCall4)(const void *, const QVariant *, int *);
-typedef void (*CuteQAbstractAxisPrivateCall5)(const void *, const QVariant *, const QVariant *, int *);
-typedef void (*CuteQAbstractAxisPrivateCall6)(const void *, qreal, qreal, int *);
-typedef qreal (*CuteQAbstractAxisPrivateCall7)(const void *, int *);
+typedef void (*CuteQAbstractAxisPrivateCall5)(const void *, const QVariant *, int *);
+typedef void (*CuteQAbstractAxisPrivateCall6)(const void *, const QVariant *, const QVariant *, int *);
+typedef void (*CuteQAbstractAxisPrivateCall7)(const void *, qreal, qreal, int *);
 typedef qreal (*CuteQAbstractAxisPrivateCall8)(const void *, int *);
+typedef qreal (*CuteQAbstractAxisPrivateCall9)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQAbstractAxisPrivateCall9)(const void *, QEvent *, int *);
+typedef bool (*CuteQAbstractAxisPrivateCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQAbstractAxisPrivateCall10)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQAbstractAxisPrivateCall11)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractAxisPrivateCall11)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQAbstractAxisPrivateCall12)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractAxisPrivateCall12)(const void *, QChildEvent *, int *);
+typedef void (*CuteQAbstractAxisPrivateCall13)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractAxisPrivateCall13)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractAxisPrivateCall14)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQAbstractAxisPrivateCall14)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQAbstractAxisPrivateCall15)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQAbstractAxisPrivateCall16)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQAbstractAxisPrivate : public QAbstractAxisPrivate {
 public:
   using QAbstractAxisPrivate::QAbstractAxisPrivate;
-  void *taken[16] = {};
+  void *taken[17] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate16initializeDomainEP14AbstractDomain")) {
@@ -63,69 +64,73 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate6setMinERK8QVariant")) {
+    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate6setMaxERK8QVariant")) {
+    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate6setMinERK8QVariant")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate8setRangeERK8QVariantS2_")) {
+    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate6setMaxERK8QVariant")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate8setRangeEdd")) {
+    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate8setRangeERK8QVariantS2_")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate3minEv")) {
+    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate8setRangeEdd")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate3maxEv")) {
+    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate3minEv")) {
       taken[8] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QAbstractAxisPrivate3maxEv")) {
+      taken[9] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[9] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[15] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -164,11 +169,27 @@ public:
     QAbstractAxisPrivate::initializeTheme(theme, forced);
   }
 
-  //  void QAbstractAxisPrivate::setMin(const QVariant &min)
-  void setMin(const QVariant &min) override {
+  //  void
+  //      QAbstractAxisPrivate::initializeAnimations(QChart::AnimationOptio
+  //      ns options, int duration, QEasingCurve &curve)
+  void initializeAnimations(
+      QChart::AnimationOptions options,
+      int duration,
+      QEasingCurve &curve) override {
     if (taken[3]) {
       int handled = 0;
       CuteQAbstractAxisPrivateCall3 call = reinterpret_cast<CuteQAbstractAxisPrivateCall3>(taken[3]);
+      call(this, static_cast<int>(options.toInt()), duration, &curve, &handled);
+      if (handled) return;
+    }
+    QAbstractAxisPrivate::initializeAnimations(options, duration, curve);
+  }
+
+  //  void QAbstractAxisPrivate::setMin(const QVariant &min)
+  void setMin(const QVariant &min) override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQAbstractAxisPrivateCall4 call = reinterpret_cast<CuteQAbstractAxisPrivateCall4>(taken[4]);
       call(this, &min, &handled);
       if (handled) return;
     }
@@ -176,9 +197,9 @@ public:
 
   //  void QAbstractAxisPrivate::setMax(const QVariant &max)
   void setMax(const QVariant &max) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQAbstractAxisPrivateCall4 call = reinterpret_cast<CuteQAbstractAxisPrivateCall4>(taken[4]);
+      CuteQAbstractAxisPrivateCall5 call = reinterpret_cast<CuteQAbstractAxisPrivateCall5>(taken[5]);
       call(this, &max, &handled);
       if (handled) return;
     }
@@ -187,9 +208,9 @@ public:
   //  void QAbstractAxisPrivate::setRange(const QVariant &min, const
   //      QVariant &max)
   void setRange(const QVariant &min, const QVariant &max) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQAbstractAxisPrivateCall5 call = reinterpret_cast<CuteQAbstractAxisPrivateCall5>(taken[5]);
+      CuteQAbstractAxisPrivateCall6 call = reinterpret_cast<CuteQAbstractAxisPrivateCall6>(taken[6]);
       call(this, &min, &max, &handled);
       if (handled) return;
     }
@@ -197,9 +218,9 @@ public:
 
   //  void QAbstractAxisPrivate::setRange(qreal min, qreal max)
   void setRange(qreal min, qreal max) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQAbstractAxisPrivateCall6 call = reinterpret_cast<CuteQAbstractAxisPrivateCall6>(taken[6]);
+      CuteQAbstractAxisPrivateCall7 call = reinterpret_cast<CuteQAbstractAxisPrivateCall7>(taken[7]);
       call(this, min, max, &handled);
       if (handled) return;
     }
@@ -207,32 +228,32 @@ public:
 
   //  qreal QAbstractAxisPrivate::min()
   qreal min() override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQAbstractAxisPrivateCall7 call = reinterpret_cast<CuteQAbstractAxisPrivateCall7>(taken[7]);
-      qreal given = call(this, &handled);
-      if (handled) return given;
-    }
-    return {};
-  }
-
-  //  qreal QAbstractAxisPrivate::max()
-  qreal max() override {
     if (taken[8]) {
       int handled = 0;
       CuteQAbstractAxisPrivateCall8 call = reinterpret_cast<CuteQAbstractAxisPrivateCall8>(taken[8]);
       qreal given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return qreal();
+  }
+
+  //  qreal QAbstractAxisPrivate::max()
+  qreal max() override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQAbstractAxisPrivateCall9 call = reinterpret_cast<CuteQAbstractAxisPrivateCall9>(taken[9]);
+      qreal given = call(this, &handled);
+      if (handled) return given;
+    }
+    return qreal();
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQAbstractAxisPrivateCall9 call = reinterpret_cast<CuteQAbstractAxisPrivateCall9>(taken[9]);
+      CuteQAbstractAxisPrivateCall10 call = reinterpret_cast<CuteQAbstractAxisPrivateCall10>(taken[10]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -243,9 +264,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQAbstractAxisPrivateCall10 call = reinterpret_cast<CuteQAbstractAxisPrivateCall10>(taken[10]);
+      CuteQAbstractAxisPrivateCall11 call = reinterpret_cast<CuteQAbstractAxisPrivateCall11>(taken[11]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -256,9 +277,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQAbstractAxisPrivateCall11 call = reinterpret_cast<CuteQAbstractAxisPrivateCall11>(taken[11]);
+      CuteQAbstractAxisPrivateCall12 call = reinterpret_cast<CuteQAbstractAxisPrivateCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -269,9 +290,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQAbstractAxisPrivateCall12 call = reinterpret_cast<CuteQAbstractAxisPrivateCall12>(taken[12]);
+      CuteQAbstractAxisPrivateCall13 call = reinterpret_cast<CuteQAbstractAxisPrivateCall13>(taken[13]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -282,9 +303,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQAbstractAxisPrivateCall13 call = reinterpret_cast<CuteQAbstractAxisPrivateCall13>(taken[13]);
+      CuteQAbstractAxisPrivateCall14 call = reinterpret_cast<CuteQAbstractAxisPrivateCall14>(taken[14]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -295,9 +316,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQAbstractAxisPrivateCall14 call = reinterpret_cast<CuteQAbstractAxisPrivateCall14>(taken[14]);
+      CuteQAbstractAxisPrivateCall15 call = reinterpret_cast<CuteQAbstractAxisPrivateCall15>(taken[15]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -308,9 +329,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQAbstractAxisPrivateCall15 call = reinterpret_cast<CuteQAbstractAxisPrivateCall15>(taken[15]);
+      CuteQAbstractAxisPrivateCall16 call = reinterpret_cast<CuteQAbstractAxisPrivateCall16>(taken[16]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1003,4 +1024,22 @@ void ritual_set_20QAbstractAxisPrivate9m_reverse(
     QAbstractAxisPrivate *self,
     bool value) {
   self->m_reverse = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QAbstractAxisPrivate::initializeAnimations(QChart::AnimationOptions
+//      options, int duration, QEasingCurve &curve)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN20QAbstractAxisPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve(
+    QAbstractAxisPrivate *self,
+    int options,
+    int duration,
+    QEasingCurve *curve) {
+  self->QAbstractAxisPrivate::initializeAnimations(
+      QFlags<QChart::AnimationOption>::fromInt(options),
+      duration,
+      *curve);
 }

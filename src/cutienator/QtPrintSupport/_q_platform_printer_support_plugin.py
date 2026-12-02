@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -267,10 +267,14 @@ class QPlatformPrinterSupportPlugin(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def create(self, key: str) -> Optional[QPlatformPrinterSupport]:
     """
-    Calls Qt's 'QPlatformPrinterSupport
-    *QPlatformPrinterSupportPlugin::create(const QString &key)'.
+    Qt's 'QPlatformPrinterSupport
+    *QPlatformPrinterSupportPlugin::create(const QString &key)', an abstract
+    method: a class built on QPlatformPrinterSupportPlugin writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformprintersupportplugin.html#create
@@ -288,10 +292,3 @@ class QPlatformPrinterSupportPlugin(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlatformPrinterSupport *QPlatformPrinterSupportPlugin::create(const
-    #      QString &key)
-    address = self.uglySide.call(
-        'ritual_ZN29QPlatformPrinterSupportPlugin6createERK7QString', key,
-    )
-    from . import QPlatformPrinterSupport
-    return QPlatformPrinterSupport._cuteAt(address)

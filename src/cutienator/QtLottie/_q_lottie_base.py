@@ -111,16 +111,6 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QLottieBase'
 
-  #  The functions Qt calls itself that QLottieBase is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'render': (
-          'void QLottieBase::render(QLottieRenderer &) const',
-      ),
-  }
-
   #  The functions Qt calls itself that QLottieBase is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
@@ -166,6 +156,13 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
            ('nothing', 'nothing', ''),
            (
                ('int', 'number', ''),
+           )),
+      ),
+      'render': (
+          ('_ZNK11QLottieBase6renderER15QLottieRenderer',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtLottie:QLottieRenderer'),
            )),
       ),
       'layerSize': (
@@ -897,10 +894,10 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QLottieBase::render(QLottieRenderer &renderer) const
-    self.uglySide.call(
-        'ritual_ZNK11QLottieBase6renderER15QLottieRenderer',
-        self._addressOf(renderer),
-    )
+    ritual = 'ritual_ZNK11QLottieBase6renderER15QLottieRenderer'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QLottieBase6renderER15QLottieRenderer'
+    self.uglySide.call(ritual, self._addressOf(renderer))
 
   @overload(QLottieRenderer)
   def renderChildren(self, renderer: QLottieRenderer) -> None:

@@ -30,12 +30,13 @@ typedef int (*CuteQLottieShapeCall7)(const void *, const QJsonObject *, int *);
 typedef bool (*CuteQLottieShapeCall8)(const void *, int, int *);
 typedef void * (*CuteQLottieShapeCall9)(const void *, const QString *, int *);
 typedef void (*CuteQLottieShapeCall10)(const void *, int, int *);
-typedef const QSize * (*CuteQLottieShapeCall11)(const void *, int *);
+typedef void (*CuteQLottieShapeCall11)(const void *, QLottieRenderer *, int *);
+typedef const QSize * (*CuteQLottieShapeCall12)(const void *, int *);
 class CuteQLottieShape : public QLottieShape {
 public:
   using QLottieShape::QLottieShape;
   CuteQLottieShape(const QLottieShape & other) : QLottieShape(other) {}
-  void *taken[12] = {};
+  void *taken[13] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QLottieBase5cloneEv")) {
@@ -82,8 +83,12 @@ public:
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+    if (!std::strcmp(key, "_ZNK11QLottieBase6renderER15QLottieRenderer")) {
       taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QLottieBase9layerSizeEv")) {
+      taken[12] = call;
       return true;
     }
     return false;
@@ -213,11 +218,22 @@ public:
     QLottieBase::updateProperties(frame);
   }
 
-  //  QSize QLottieBase::layerSize() const
-  QSize layerSize() const override {
+  //  void QLottieBase::render(QLottieRenderer &renderer) const
+  void render(QLottieRenderer &renderer) const override {
     if (taken[11]) {
       int handled = 0;
       CuteQLottieShapeCall11 call = reinterpret_cast<CuteQLottieShapeCall11>(taken[11]);
+      call(this, &renderer, &handled);
+      if (handled) return;
+    }
+    QLottieBase::render(renderer);
+  }
+
+  //  QSize QLottieBase::layerSize() const
+  QSize layerSize() const override {
+    if (taken[12]) {
+      int handled = 0;
+      CuteQLottieShapeCall12 call = reinterpret_cast<CuteQLottieShapeCall12>(taken[12]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -332,18 +332,17 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
     )
     return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
+  @abstract
   def duration(self) -> float:
     """
-    Calls Qt's 'double Qt3DAnimation::Animation::ClipBlendNode::duration()
-    const'.
+    Qt's 'double Qt3DAnimation::Animation::ClipBlendNode::duration() const',
+    an abstract method: a class built on ClipBlendNode writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3danimation-animation-clipblendnode.html
     """
-    #  double Qt3DAnimation::Animation::ClipBlendNode::duration() const
-    return self.uglySide.call(
-        'ritual_ZNK13Qt3DAnimation9Animation13ClipBlendNode8durationEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

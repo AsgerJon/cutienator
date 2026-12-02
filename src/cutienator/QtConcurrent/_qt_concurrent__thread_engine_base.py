@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -591,17 +591,17 @@ class ThreadEngineBase(QRunnable):
       ritual = 'ritual_own_ZN12QtConcurrent16ThreadEngineBase3runEv'
     self.uglySide.call(ritual)
 
+  @abstract
   def asynchronousFinish(self) -> None:
     """
-    Calls Qt's 'void QtConcurrent::ThreadEngineBase::asynchronousFinish()'.
+    Qt's 'void QtConcurrent::ThreadEngineBase::asynchronousFinish()', an
+    abstract method: a class built on ThreadEngineBase writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtconcurrent-threadenginebase.html
     """
-    #  void QtConcurrent::ThreadEngineBase::asynchronousFinish()
-    self.uglySide.call(
-        'ritual_ZN12QtConcurrent16ThreadEngineBase18asynchronousFinishEv',
-    )
 
   @overload(QException)
   def handleException(self, exception: QException) -> None:

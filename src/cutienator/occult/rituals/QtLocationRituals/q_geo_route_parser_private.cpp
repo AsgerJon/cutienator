@@ -16,18 +16,48 @@
 //  A QGeoRouteParserPrivate that Python can take functions over in. Every QGeoRouteParserPrivate
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef const QUrl * (*CuteQGeoRouteParserPrivateCall0)(const void *, const QGeoRouteRequest *, const QString *, int *);
+typedef int (*CuteQGeoRouteParserPrivateCall0)(const void *, QList<QGeoRoute> *, QString *, const QByteArray *, int *);
+typedef const QUrl * (*CuteQGeoRouteParserPrivateCall1)(const void *, const QGeoRouteRequest *, const QString *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQGeoRouteParserPrivateCall2)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQGeoRouteParserPrivate : public QGeoRouteParserPrivate {
 public:
   using QGeoRouteParserPrivate::QGeoRouteParserPrivate;
-  void *taken[1] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK22QGeoRouteParserPrivate10requestUrlERK16QGeoRouteRequestRK7QString")) {
+    if (!std::strcmp(key, "_ZNK22QGeoRouteParserPrivate10parseReplyER5QListI9QGeoRouteER7QStringRK10QByteArray")) {
       taken[0] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZNK22QGeoRouteParserPrivate10requestUrlERK16QGeoRouteRequestRK7QString")) {
+      taken[1] = call;
+      return true;
+    }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
+  }
+
+  //  QGeoRouteReply::Error
+  //      QGeoRouteParserPrivate::parseReply(QList<QGeoRoute> &routes,
+  //      QString &errorString, const QByteArray &reply) const
+  QGeoRouteReply::Error parseReply(
+      QList<QGeoRoute> &routes,
+      QString &errorString,
+      const QByteArray &reply) const override {
+    if (taken[0]) {
+      int handled = 0;
+      CuteQGeoRouteParserPrivateCall0 call = reinterpret_cast<CuteQGeoRouteParserPrivateCall0>(taken[0]);
+      int given = call(this, &routes, &errorString, &reply, &handled);
+      if (handled) return static_cast<QGeoRouteReply::Error>(given);
+    }
+    return QGeoRouteReply::Error();
   }
 
   //  QUrl QGeoRouteParserPrivate::requestUrl(const QGeoRouteRequest
@@ -35,14 +65,27 @@ public:
   QUrl requestUrl(
       const QGeoRouteRequest &request,
       const QString &prefix) const override {
-    if (taken[0]) {
+    if (taken[1]) {
       int handled = 0;
-      CuteQGeoRouteParserPrivateCall0 call = reinterpret_cast<CuteQGeoRouteParserPrivateCall0>(taken[0]);
+      CuteQGeoRouteParserPrivateCall1 call = reinterpret_cast<CuteQGeoRouteParserPrivateCall1>(taken[1]);
       const QUrl * given = call(this, &request, &prefix, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QUrl();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQGeoRouteParserPrivateCall2 call = reinterpret_cast<CuteQGeoRouteParserPrivateCall2>(taken[2]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QGeoRouteParser *QGeoRouteParserPrivate::q_func()
@@ -115,4 +158,14 @@ void ritual_set_22QGeoRouteParserPrivate11trafficSide(
     QGeoRouteParserPrivate *self,
     QGeoRouteParser::TrafficSide value) {
   self->trafficSide = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QGeoRouteParserPrivate::QGeoRouteParserPrivate()
+extern "C" Q_DECL_EXPORT
+QGeoRouteParserPrivate *ritual_ZN22QGeoRouteParserPrivateC1Ev() {
+  return new CuteQGeoRouteParserPrivate();
 }

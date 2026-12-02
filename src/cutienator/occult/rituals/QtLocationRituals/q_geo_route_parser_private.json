@@ -20,6 +20,7 @@
     "ritual_get_22QGeoRouteParserPrivate11trafficSide": ["int", "address"],
     "ritual_set_22QGeoRouteParserPrivate11trafficSide": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN22QGeoRouteParserPrivateC1Ev": ["address"]
   }
 }

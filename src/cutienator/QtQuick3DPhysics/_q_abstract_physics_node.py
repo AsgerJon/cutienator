@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -878,10 +878,13 @@ class QAbstractPhysicsNode(QQuick3DNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def createPhysXBackend(self) -> Optional[int]:
     """
-    Calls Qt's 'QAbstractPhysXNode
-    *QAbstractPhysicsNode::createPhysXBackend()'.
+    Qt's 'QAbstractPhysXNode *QAbstractPhysicsNode::createPhysXBackend()', an
+    abstract method: a class built on QAbstractPhysicsNode writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractphysicsnode.html#createPhysXBackend
@@ -893,10 +896,6 @@ class QAbstractPhysicsNode(QQuick3DNode):
       The address Qt gave back, a 'QAbstractPhysXNode *', as a number; None
       when Qt gave back no address.
     """
-    #  QAbstractPhysXNode *QAbstractPhysicsNode::createPhysXBackend()
-    return self.uglySide.call(
-        'ritual_ZN20QAbstractPhysicsNode18createPhysXBackendEv',
-    )
 
   @overload(int)
   def setfilterGroup(self, newfilterGroup: int) -> None:

@@ -16,7 +16,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -2174,10 +2174,13 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     from . import QQuickItemViewAttached
     return QQuickItemViewAttached._cuteAt(address)
 
+  @abstract
   def layoutOrientation(self) -> Qt.Orientation:
     """
-    Calls Qt's 'Qt::Orientation QQuickItemViewPrivate::layoutOrientation()
-    const'.
+    Qt's 'Qt::Orientation QQuickItemViewPrivate::layoutOrientation() const',
+    an abstract method: a class built on QQuickItemViewPrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#layoutOrientation
@@ -2190,27 +2193,27 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       no name it is the member without a name that 'Qt.Orientation(number)'
       gives.
     """
-    #  Qt::Orientation QQuickItemViewPrivate::layoutOrientation() const
-    return Qt.Orientation(self.uglySide.call(
-        'ritual_ZNK21QQuickItemViewPrivate17layoutOrientationEv',
-    ))
 
+  @abstract
   def isContentFlowReversed(self) -> bool:
     """
-    Calls Qt's 'bool QQuickItemViewPrivate::isContentFlowReversed() const'.
+    Qt's 'bool QQuickItemViewPrivate::isContentFlowReversed() const', an
+    abstract method: a class built on QQuickItemViewPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#isContentFlowReversed
     """
-    #  bool QQuickItemViewPrivate::isContentFlowReversed() const
-    return self.uglySide.call(
-        'ritual_ZNK21QQuickItemViewPrivate21isContentFlowReversedEv',
-    )
 
   @overload(int)
+  @abstract
   def positionAt(self, index: int) -> float:
     """
-    Calls Qt's 'qreal QQuickItemViewPrivate::positionAt(int index) const'.
+    Qt's 'qreal QQuickItemViewPrivate::positionAt(int index) const', an
+    abstract method: a class built on QQuickItemViewPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#positionAt
@@ -2221,15 +2224,15 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     index : int
       Passed on as it is.
     """
-    #  qreal QQuickItemViewPrivate::positionAt(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK21QQuickItemViewPrivate10positionAtEi', index,
-    )
 
   @overload(int)
+  @abstract
   def endPositionAt(self, index: int) -> float:
     """
-    Calls Qt's 'qreal QQuickItemViewPrivate::endPositionAt(int index) const'.
+    Qt's 'qreal QQuickItemViewPrivate::endPositionAt(int index) const', an
+    abstract method: a class built on QQuickItemViewPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#endPositionAt
@@ -2240,64 +2243,63 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     index : int
       Passed on as it is.
     """
-    #  qreal QQuickItemViewPrivate::endPositionAt(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK21QQuickItemViewPrivate13endPositionAtEi', index,
-    )
 
+  @abstract
   def originPosition(self) -> float:
     """
-    Calls Qt's 'qreal QQuickItemViewPrivate::originPosition() const'.
+    Qt's 'qreal QQuickItemViewPrivate::originPosition() const', an abstract
+    method: a class built on QQuickItemViewPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#originPosition
     """
-    #  qreal QQuickItemViewPrivate::originPosition() const
-    return self.uglySide.call(
-        'ritual_ZNK21QQuickItemViewPrivate14originPositionEv',
-    )
 
+  @abstract
   def lastPosition(self) -> float:
     """
-    Calls Qt's 'qreal QQuickItemViewPrivate::lastPosition() const'.
+    Qt's 'qreal QQuickItemViewPrivate::lastPosition() const', an abstract
+    method: a class built on QQuickItemViewPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#lastPosition
     """
-    #  qreal QQuickItemViewPrivate::lastPosition() const
-    return self.uglySide.call(
-        'ritual_ZNK21QQuickItemViewPrivate12lastPositionEv',
-    )
 
+  @abstract
   def headerSize(self) -> float:
     """
-    Calls Qt's 'qreal QQuickItemViewPrivate::headerSize() const'.
+    Qt's 'qreal QQuickItemViewPrivate::headerSize() const', an abstract
+    method: a class built on QQuickItemViewPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#headerSize
     """
-    #  qreal QQuickItemViewPrivate::headerSize() const
-    return self.uglySide.call(
-        'ritual_ZNK21QQuickItemViewPrivate10headerSizeEv',
-    )
 
+  @abstract
   def footerSize(self) -> float:
     """
-    Calls Qt's 'qreal QQuickItemViewPrivate::footerSize() const'.
+    Qt's 'qreal QQuickItemViewPrivate::footerSize() const', an abstract
+    method: a class built on QQuickItemViewPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#footerSize
     """
-    #  qreal QQuickItemViewPrivate::footerSize() const
-    return self.uglySide.call(
-        'ritual_ZNK21QQuickItemViewPrivate10footerSizeEv',
-    )
 
   @overload(int)
+  @abstract
   def showHeaderForIndex(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QQuickItemViewPrivate::showHeaderForIndex(int index)
-    const'.
+    Qt's 'bool QQuickItemViewPrivate::showHeaderForIndex(int index) const',
+    an abstract method: a class built on QQuickItemViewPrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#showHeaderForIndex
@@ -2308,16 +2310,15 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     index : int
       Passed on as it is.
     """
-    #  bool QQuickItemViewPrivate::showHeaderForIndex(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK21QQuickItemViewPrivate18showHeaderForIndexEi', index,
-    )
 
   @overload(int)
+  @abstract
   def showFooterForIndex(self, index: int) -> bool:
     """
-    Calls Qt's 'bool QQuickItemViewPrivate::showFooterForIndex(int index)
-    const'.
+    Qt's 'bool QQuickItemViewPrivate::showFooterForIndex(int index) const',
+    an abstract method: a class built on QQuickItemViewPrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#showFooterForIndex
@@ -2328,10 +2329,6 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     index : int
       Passed on as it is.
     """
-    #  bool QQuickItemViewPrivate::showFooterForIndex(int index) const
-    return self.uglySide.call(
-        'ritual_ZNK21QQuickItemViewPrivate18showFooterForIndexEi', index,
-    )
 
   def hasStickyHeader(self) -> bool:
     """
@@ -3107,9 +3104,13 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     self.uglySide.call('ritual_set_21QQuickItemViewPrivate8inRefill', value)
 
   @overload(float)
+  @abstract
   def setPosition(self, pos: float) -> None:
     """
-    Calls Qt's 'void QQuickItemViewPrivate::setPosition(qreal pos)'.
+    Qt's 'void QQuickItemViewPrivate::setPosition(qreal pos)', an abstract
+    method: a class built on QQuickItemViewPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#setPosition
@@ -3120,10 +3121,6 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     pos : float
       Passed on as it is.
     """
-    #  void QQuickItemViewPrivate::setPosition(qreal pos)
-    self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate11setPositionEd', pos,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3908,32 +3905,38 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
         'ritual_ZN21QQuickItemViewPrivate29storeFirstVisibleItemPositionEv',
     )
 
+  @abstract
   def updateHeader(self) -> None:
     """
-    Calls Qt's 'void QQuickItemViewPrivate::updateHeader()'.
+    Qt's 'void QQuickItemViewPrivate::updateHeader()', an abstract method: a
+    class built on QQuickItemViewPrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#updateHeader
     """
-    #  void QQuickItemViewPrivate::updateHeader()
-    self.uglySide.call('ritual_ZN21QQuickItemViewPrivate12updateHeaderEv')
 
+  @abstract
   def updateFooter(self) -> None:
     """
-    Calls Qt's 'void QQuickItemViewPrivate::updateFooter()'.
+    Qt's 'void QQuickItemViewPrivate::updateFooter()', an abstract method: a
+    class built on QQuickItemViewPrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#updateFooter
     """
-    #  void QQuickItemViewPrivate::updateFooter()
-    self.uglySide.call('ritual_ZN21QQuickItemViewPrivate12updateFooterEv')
 
-  @overload()
   @overload(bool)
-  def createHighlight(self, onDestruction: bool = False) -> None:
+  @abstract
+  def createHighlight(self, onDestruction: bool) -> None:
     """
-    Calls Qt's 'void QQuickItemViewPrivate::createHighlight(bool
-    onDestruction)'.
+    Qt's 'void QQuickItemViewPrivate::createHighlight(bool onDestruction)',
+    an abstract method: a class built on QQuickItemViewPrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#createHighlight
@@ -3942,34 +3945,32 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     ----------
 
     onDestruction : bool
-      Passed on as it is. May be left out, as in Qt: it is then False.
+      Passed on as it is.
     """
-    #  void QQuickItemViewPrivate::createHighlight(bool onDestruction)
-    self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate15createHighlightEb', onDestruction,
-    )
 
+  @abstract
   def updateHighlight(self) -> None:
     """
-    Calls Qt's 'void QQuickItemViewPrivate::updateHighlight()'.
+    Qt's 'void QQuickItemViewPrivate::updateHighlight()', an abstract method:
+    a class built on QQuickItemViewPrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#updateHighlight
     """
-    #  void QQuickItemViewPrivate::updateHighlight()
-    self.uglySide.call('ritual_ZN21QQuickItemViewPrivate15updateHighlightEv')
 
+  @abstract
   def resetHighlightPosition(self) -> None:
     """
-    Calls Qt's 'void QQuickItemViewPrivate::resetHighlightPosition()'.
+    Qt's 'void QQuickItemViewPrivate::resetHighlightPosition()', an abstract
+    method: a class built on QQuickItemViewPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#resetHighlightPosition
     """
-    #  void QQuickItemViewPrivate::resetHighlightPosition()
-    self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate22resetHighlightPositionEv',
-    )
 
   def movingFromHighlight(self) -> bool:
     """
@@ -3984,17 +3985,20 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       ritual = 'ritual_own_ZN21QQuickItemViewPrivate19movingFromHighlightEv'
     return self.uglySide.call(ritual)
 
+  @abstract
   def fixupPosition(self) -> None:
     """
-    Calls Qt's 'void QQuickItemViewPrivate::fixupPosition()'.
+    Qt's 'void QQuickItemViewPrivate::fixupPosition()', an abstract method: a
+    class built on QQuickItemViewPrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#fixupPosition
     """
-    #  void QQuickItemViewPrivate::fixupPosition()
-    self.uglySide.call('ritual_ZN21QQuickItemViewPrivate13fixupPositionEv')
 
   @overload(float, float, float, float, bool)
+  @abstract
   def addVisibleItems(
       self,
       fillFrom: float,
@@ -4004,8 +4008,11 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       doBuffer: bool,
   ) -> bool:
     """
-    Calls Qt's 'bool QQuickItemViewPrivate::addVisibleItems(qreal fillFrom,
-    qreal fillTo, qreal bufferFrom, qreal bufferTo, bool doBuffer)'.
+    Qt's 'bool QQuickItemViewPrivate::addVisibleItems(qreal fillFrom, qreal
+    fillTo, qreal bufferFrom, qreal bufferTo, bool doBuffer)', an abstract
+    method: a class built on QQuickItemViewPrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#addVisibleItems
@@ -4028,22 +4035,19 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     doBuffer : bool
       Passed on as it is.
     """
-    #  bool QQuickItemViewPrivate::addVisibleItems(qreal fillFrom, qreal
-    #      fillTo, qreal bufferFrom, qreal bufferTo, bool doBuffer)
-    return self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate15addVisibleItemsEddddb',
-        fillFrom, fillTo, bufferFrom, bufferTo, doBuffer,
-    )
 
   @overload(float, float)
+  @abstract
   def removeNonVisibleItems(
       self,
       bufferFrom: float,
       bufferTo: float,
   ) -> bool:
     """
-    Calls Qt's 'bool QQuickItemViewPrivate::removeNonVisibleItems(qreal
-    bufferFrom, qreal bufferTo)'.
+    Qt's 'bool QQuickItemViewPrivate::removeNonVisibleItems(qreal bufferFrom,
+    qreal bufferTo)', an abstract method: a class built on
+    QQuickItemViewPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#removeNonVisibleItems
@@ -4057,12 +4061,6 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     bufferTo : float
       Passed on as it is.
     """
-    #  bool QQuickItemViewPrivate::removeNonVisibleItems(qreal bufferFrom,
-    #      qreal bufferTo)
-    return self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate21removeNonVisibleItemsEdd',
-        bufferFrom, bufferTo,
-    )
 
   def visibleItemsChanged(self) -> None:
     """
@@ -4079,14 +4077,17 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
 
   @overload(int, QQuickItem)
   @overload(int, NoneType)
+  @abstract
   def newViewItem(
       self,
       index: int,
       item: Optional[QQuickItem],
   ) -> Optional[FxViewItem]:
     """
-    Calls Qt's 'FxViewItem *QQuickItemViewPrivate::newViewItem(int index,
-    QQuickItem *item)'.
+    Qt's 'FxViewItem *QQuickItemViewPrivate::newViewItem(int index,
+    QQuickItem *item)', an abstract method: a class built on
+    QQuickItemViewPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#newViewItem
@@ -4108,17 +4109,10 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  FxViewItem *QQuickItemViewPrivate::newViewItem(int index, QQuickItem
-    #      *item)
-    address = self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate11newViewItemEiP10QQuickItem',
-        index, self._addressOf(item),
-    )
-    from . import FxViewItem
-    return FxViewItem._cuteAt(address)
 
   @overload(FxViewItem, int, float)
   @overload(NoneType, int, float)
+  @abstract
   def repositionItemAt(
       self,
       item: Optional[FxViewItem],
@@ -4126,8 +4120,10 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       sizeBuffer: float,
   ) -> None:
     """
-    Calls Qt's 'void QQuickItemViewPrivate::repositionItemAt(FxViewItem
-    *item, int index, qreal sizeBuffer)'.
+    Qt's 'void QQuickItemViewPrivate::repositionItemAt(FxViewItem *item, int
+    index, qreal sizeBuffer)', an abstract method: a class built on
+    QQuickItemViewPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#repositionItemAt
@@ -4145,24 +4141,20 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     sizeBuffer : float
       Passed on as it is.
     """
-    #  void QQuickItemViewPrivate::repositionItemAt(FxViewItem *item, int
-    #      index, qreal sizeBuffer)
-    self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate16repositionItemAtEP10FxViewItemid',
-        self._addressOf(item), index, sizeBuffer,
-    )
 
   @overload(QQuickItem, int)
   @overload(NoneType, int)
+  @abstract
   def repositionPackageItemAt(
       self,
       item: Optional[QQuickItem],
       index: int,
   ) -> None:
     """
-    Calls Qt's 'void
-    QQuickItemViewPrivate::repositionPackageItemAt(QQuickItem *item, int
-    index)'.
+    Qt's 'void QQuickItemViewPrivate::repositionPackageItemAt(QQuickItem
+    *item, int index)', an abstract method: a class built on
+    QQuickItemViewPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#repositionPackageItemAt
@@ -4177,20 +4169,15 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     index : int
       Passed on as it is.
     """
-    #  void QQuickItemViewPrivate::repositionPackageItemAt(QQuickItem *item,
-    #      int index)
-    self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate23repositionPackageItemAtEP10QQuic'
-        'kItemi',
-        self._addressOf(item), index,
-    )
 
-  @overload()
   @overload(float)
-  def resetFirstItemPosition(self, pos: float = 0.0) -> None:
+  @abstract
+  def resetFirstItemPosition(self, pos: float) -> None:
     """
-    Calls Qt's 'void QQuickItemViewPrivate::resetFirstItemPosition(qreal
-    pos)'.
+    Qt's 'void QQuickItemViewPrivate::resetFirstItemPosition(qreal pos)', an
+    abstract method: a class built on QQuickItemViewPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#resetFirstItemPosition
@@ -4199,14 +4186,11 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     ----------
 
     pos : float
-      Passed on as it is. May be left out, as in Qt: it is then 0.0.
+      Passed on as it is.
     """
-    #  void QQuickItemViewPrivate::resetFirstItemPosition(qreal pos)
-    self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate22resetFirstItemPositionEd', pos,
-    )
 
   @overload(float, float, int)
+  @abstract
   def adjustFirstItem(
       self,
       forwards: float,
@@ -4214,8 +4198,10 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       changeBeforeVisible: int,
   ) -> None:
     """
-    Calls Qt's 'void QQuickItemViewPrivate::adjustFirstItem(qreal forwards,
-    qreal backwards, int changeBeforeVisible)'.
+    Qt's 'void QQuickItemViewPrivate::adjustFirstItem(qreal forwards, qreal
+    backwards, int changeBeforeVisible)', an abstract method: a class built
+    on QQuickItemViewPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#adjustFirstItem
@@ -4232,19 +4218,15 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     changeBeforeVisible : int
       Passed on as it is.
     """
-    #  void QQuickItemViewPrivate::adjustFirstItem(qreal forwards, qreal
-    #      backwards, int changeBeforeVisible)
-    self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate15adjustFirstItemEddi',
-        forwards, backwards, changeBeforeVisible,
-    )
 
-  @overload()
   @overload(int)
-  def layoutVisibleItems(self, fromModelIndex: int = 0) -> None:
+  @abstract
+  def layoutVisibleItems(self, fromModelIndex: int) -> None:
     """
-    Calls Qt's 'void QQuickItemViewPrivate::layoutVisibleItems(int
-    fromModelIndex)'.
+    Qt's 'void QQuickItemViewPrivate::layoutVisibleItems(int
+    fromModelIndex)', an abstract method: a class built on
+    QQuickItemViewPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#layoutVisibleItems
@@ -4253,19 +4235,17 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     ----------
 
     fromModelIndex : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is.
     """
-    #  void QQuickItemViewPrivate::layoutVisibleItems(int fromModelIndex)
-    self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate18layoutVisibleItemsEi',
-        fromModelIndex,
-    )
 
   @overload(int)
+  @abstract
   def changedVisibleIndex(self, newIndex: int) -> None:
     """
-    Calls Qt's 'void QQuickItemViewPrivate::changedVisibleIndex(int
-    newIndex)'.
+    Qt's 'void QQuickItemViewPrivate::changedVisibleIndex(int newIndex)', an
+    abstract method: a class built on QQuickItemViewPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#changedVisibleIndex
@@ -4276,15 +4256,12 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     newIndex : int
       Passed on as it is.
     """
-    #  void QQuickItemViewPrivate::changedVisibleIndex(int newIndex)
-    self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate19changedVisibleIndexEi', newIndex,
-    )
 
   @overload(QQmlChangeSet.Change, ChangeResult, object, int)
   @overload(QQmlChangeSet.Change, ChangeResult, object, NoneType)
   @overload(QQmlChangeSet.Change, NoneType, object, int)
   @overload(QQmlChangeSet.Change, NoneType, object, NoneType)
+  @abstract
   def applyInsertionChange(
       self,
       insert: QQmlChangeSet.Change,
@@ -4293,9 +4270,12 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       movingIntoView: Optional[int],
   ) -> bool:
     """
-    Calls Qt's 'bool QQuickItemViewPrivate::applyInsertionChange(const
+    Qt's 'bool QQuickItemViewPrivate::applyInsertionChange(const
     QQmlChangeSet::Change &insert, ChangeResult *changeResult,
-    QList<FxViewItem *> *newItems, QList<MovedItem> *movingIntoView)'.
+    QList<FxViewItem *> *newItems, QList<MovedItem> *movingIntoView)', an
+    abstract method: a class built on QQuickItemViewPrivate writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html#applyInsertionChange
@@ -4323,19 +4303,9 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       cute class stands for, as a number: an int, passed on as it is. None is
       passed on as no address.
     """
-    #  bool QQuickItemViewPrivate::applyInsertionChange(const
-    #      QQmlChangeSet::Change &insert, ChangeResult *changeResult,
-    #      QList<FxViewItem *> *newItems, QList<MovedItem> *movingIntoView)
-    newItems = self._memoryOf(newItems, ctypes.c_void_p, True)
-    return self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate20applyInsertionChangeERKN13QQmlCh'
-        'angeSet6ChangeEPNS_12ChangeResultEP5QListIP10FxViewItemEPS6_INS_9M'
-        'ovedItemEE',
-        self._valueOf(insert), self._addressOf(changeResult), newItems[0],
-        movingIntoView,
-    )
 
   @overload(int, ChangeResult, ChangeResult)
+  @abstract
   def translateAndTransitionItemsAfter(
       self,
       afterIndex: int,
@@ -4343,9 +4313,11 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       removalResult: ChangeResult,
   ) -> None:
     """
-    Calls Qt's 'void
-    QQuickItemViewPrivate::translateAndTransitionItemsAfter(int afterIndex,
-    const ChangeResult &insertionResult, const ChangeResult &removalResult)'.
+    Qt's 'void QQuickItemViewPrivate::translateAndTransitionItemsAfter(int
+    afterIndex, const ChangeResult &insertionResult, const ChangeResult
+    &removalResult)', an abstract method: a class built on
+    QQuickItemViewPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickitemviewprivate.html
@@ -4364,15 +4336,6 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       Passed on as a value: Qt reads the C++
       QQuickItemViewPrivate::ChangeResult, which stays Python's own.
     """
-    #  void QQuickItemViewPrivate::translateAndTransitionItemsAfter(int
-    #      afterIndex, const ChangeResult &insertionResult, const
-    #      ChangeResult &removalResult)
-    self.uglySide.call(
-        'ritual_ZN21QQuickItemViewPrivate32translateAndTransitionItemsAfter'
-        'EiRKNS_12ChangeResultES2_',
-        afterIndex, self._valueOf(insertionResult),
-        self._valueOf(removalResult),
-    )
 
   @overload(FxViewItem)
   @overload(NoneType)

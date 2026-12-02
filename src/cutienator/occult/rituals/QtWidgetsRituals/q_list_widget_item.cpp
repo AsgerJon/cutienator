@@ -26,11 +26,21 @@ typedef const QVariant * (*CuteQListWidgetItemCall1)(const void *, int, int *);
 #if QT_CONFIG(listwidget)
 typedef void (*CuteQListWidgetItemCall2)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(listwidget)
+#if QT_CONFIG(listwidget)
+#if !defined(QT_NO_DATASTREAM)
+typedef void (*CuteQListWidgetItemCall3)(const void *, QDataStream *, int *);
+#endif  // !defined(QT_NO_DATASTREAM)
+#endif  // QT_CONFIG(listwidget)
+#if QT_CONFIG(listwidget)
+#if !defined(QT_NO_DATASTREAM)
+typedef void (*CuteQListWidgetItemCall4)(const void *, QDataStream *, int *);
+#endif  // !defined(QT_NO_DATASTREAM)
+#endif  // QT_CONFIG(listwidget)
 class CuteQListWidgetItem : public QListWidgetItem {
 public:
   using QListWidgetItem::QListWidgetItem;
   CuteQListWidgetItem(const QListWidgetItem & other) : QListWidgetItem(other) {}
-  void *taken[3] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(listwidget)
@@ -50,6 +60,22 @@ public:
       taken[2] = call;
       return true;
     }
+#endif  // QT_CONFIG(listwidget)
+#if QT_CONFIG(listwidget)
+#if !defined(QT_NO_DATASTREAM)
+    if (!std::strcmp(key, "_ZN15QListWidgetItem4readER11QDataStream")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DATASTREAM)
+#endif  // QT_CONFIG(listwidget)
+#if QT_CONFIG(listwidget)
+#if !defined(QT_NO_DATASTREAM)
+    if (!std::strcmp(key, "_ZNK15QListWidgetItem5writeER11QDataStream")) {
+      taken[4] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(listwidget)
     return false;
   }
@@ -91,6 +117,36 @@ public:
     }
     QListWidgetItem::setData(role, value);
   }
+#endif  // QT_CONFIG(listwidget)
+
+#if QT_CONFIG(listwidget)
+#if !defined(QT_NO_DATASTREAM)
+  //  void QListWidgetItem::read(QDataStream &in)
+  void read(QDataStream &in) override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQListWidgetItemCall3 call = reinterpret_cast<CuteQListWidgetItemCall3>(taken[3]);
+      call(this, &in, &handled);
+      if (handled) return;
+    }
+    QListWidgetItem::read(in);
+  }
+#endif  // !defined(QT_NO_DATASTREAM)
+#endif  // QT_CONFIG(listwidget)
+
+#if QT_CONFIG(listwidget)
+#if !defined(QT_NO_DATASTREAM)
+  //  void QListWidgetItem::write(QDataStream &out) const
+  void write(QDataStream &out) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQListWidgetItemCall4 call = reinterpret_cast<CuteQListWidgetItemCall4>(taken[4]);
+      call(this, &out, &handled);
+      if (handled) return;
+    }
+    QListWidgetItem::write(out);
+  }
+#endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(listwidget)
 };
 
@@ -650,3 +706,33 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_QString_QListWidgetItem_ptr(QHash<QString, QListWidgetItem *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(listwidget)
+#if QT_CONFIG(listwidget)
+
+#if !defined(QT_NO_DATASTREAM)
+//  void QListWidgetItem::read(QDataStream &in)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN15QListWidgetItem4readER11QDataStream(
+    QListWidgetItem *self,
+    QDataStream *in) {
+  self->QListWidgetItem::read(*in);
+}
+#endif  // !defined(QT_NO_DATASTREAM)
+
+#if !defined(QT_NO_DATASTREAM)
+//  void QListWidgetItem::write(QDataStream &out) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK15QListWidgetItem5writeER11QDataStream(
+    const QListWidgetItem *self,
+    QDataStream *out) {
+  self->QListWidgetItem::write(*out);
+}
+#endif  // !defined(QT_NO_DATASTREAM)
+
+#endif  // QT_CONFIG(listwidget)
+#endif  // QT_CONFIG(listwidget)

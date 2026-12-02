@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -449,9 +449,13 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def gridGeometry(self) -> QRectF:
     """
-    Calls Qt's 'QRectF ChartAxisElement::gridGeometry() const'.
+    Qt's 'QRectF ChartAxisElement::gridGeometry() const', an abstract method:
+    a class built on ChartAxisElement writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/chartaxiselement.html#gridGeometry
 
@@ -461,21 +465,17 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
-    #  QRectF ChartAxisElement::gridGeometry() const
-    address = self.uglySide.call(
-        'ritual_ZNK16ChartAxisElement12gridGeometryEv',
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
 
+  @abstract
   def emptyAxis(self) -> bool:
     """
-    Calls Qt's 'bool ChartAxisElement::emptyAxis() const'.
+    Qt's 'bool ChartAxisElement::emptyAxis() const', an abstract method: a
+    class built on ChartAxisElement writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/chartaxiselement.html#emptyAxis
     """
-    #  bool ChartAxisElement::emptyAxis() const
-    return self.uglySide.call('ritual_ZNK16ChartAxisElement9emptyAxisEv')
 
   def animation(self) -> Optional[AxisAnimation]:
     """
@@ -1095,10 +1095,13 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     )
 
   @overload(QRectF, QRectF)
+  @abstract
   def setGeometry(self, axis: QRectF, grid: QRectF) -> None:
     """
-    Calls Qt's 'void ChartAxisElement::setGeometry(const QRectF &axis, const
-    QRectF &grid)'.
+    Qt's 'void ChartAxisElement::setGeometry(const QRectF &axis, const QRectF
+    &grid)', an abstract method: a class built on ChartAxisElement writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/chartaxiselement.html#setGeometry
 
@@ -1113,12 +1116,6 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
-    #  void ChartAxisElement::setGeometry(const QRectF &axis, const QRectF
-    #      &grid)
-    self.uglySide.call(
-        'ritual_ZN16ChartAxisElement11setGeometryERK6QRectFS2_',
-        self._valueOf(axis), self._valueOf(grid),
-    )
 
   @overload(AxisAnimation)
   @overload(NoneType)
@@ -1738,10 +1735,13 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     )
 
   @overload(QBrush)
+  @abstract
   def handleShadesBrushChanged(self, brush: QBrush) -> None:
     """
-    Calls Qt's 'void ChartAxisElement::handleShadesBrushChanged(const QBrush
-    &brush)'.
+    Qt's 'void ChartAxisElement::handleShadesBrushChanged(const QBrush
+    &brush)', an abstract method: a class built on ChartAxisElement writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/chartaxiselement.html#handleShadesBrushChanged
@@ -1753,17 +1753,15 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
       Passed on as a value: Qt reads the C++ QBrush, which stays Python's
       own.
     """
-    #  void ChartAxisElement::handleShadesBrushChanged(const QBrush &brush)
-    self.uglySide.call(
-        'ritual_ZN16ChartAxisElement24handleShadesBrushChangedERK6QBrush',
-        self._valueOf(brush),
-    )
 
   @overload(QPen)
+  @abstract
   def handleShadesPenChanged(self, pen: QPen) -> None:
     """
-    Calls Qt's 'void ChartAxisElement::handleShadesPenChanged(const QPen
-    &pen)'.
+    Qt's 'void ChartAxisElement::handleShadesPenChanged(const QPen &pen)', an
+    abstract method: a class built on ChartAxisElement writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/chartaxiselement.html#handleShadesPenChanged
@@ -1774,17 +1772,15 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     pen : QPen
       Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
     """
-    #  void ChartAxisElement::handleShadesPenChanged(const QPen &pen)
-    self.uglySide.call(
-        'ritual_ZN16ChartAxisElement22handleShadesPenChangedERK4QPen',
-        self._valueOf(pen),
-    )
 
   @overload(QPen)
+  @abstract
   def handleArrowPenChanged(self, pen: QPen) -> None:
     """
-    Calls Qt's 'void ChartAxisElement::handleArrowPenChanged(const QPen
-    &pen)'.
+    Qt's 'void ChartAxisElement::handleArrowPenChanged(const QPen &pen)', an
+    abstract method: a class built on ChartAxisElement writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/chartaxiselement.html#handleArrowPenChanged
@@ -1795,17 +1791,15 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     pen : QPen
       Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
     """
-    #  void ChartAxisElement::handleArrowPenChanged(const QPen &pen)
-    self.uglySide.call(
-        'ritual_ZN16ChartAxisElement21handleArrowPenChangedERK4QPen',
-        self._valueOf(pen),
-    )
 
   @overload(QPen)
+  @abstract
   def handleGridPenChanged(self, pen: QPen) -> None:
     """
-    Calls Qt's 'void ChartAxisElement::handleGridPenChanged(const QPen
-    &pen)'.
+    Qt's 'void ChartAxisElement::handleGridPenChanged(const QPen &pen)', an
+    abstract method: a class built on ChartAxisElement writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/chartaxiselement.html#handleGridPenChanged
@@ -1816,17 +1810,15 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     pen : QPen
       Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
     """
-    #  void ChartAxisElement::handleGridPenChanged(const QPen &pen)
-    self.uglySide.call(
-        'ritual_ZN16ChartAxisElement20handleGridPenChangedERK4QPen',
-        self._valueOf(pen),
-    )
 
   @overload(QPen)
+  @abstract
   def handleMinorArrowPenChanged(self, pen: QPen) -> None:
     """
-    Calls Qt's 'void ChartAxisElement::handleMinorArrowPenChanged(const QPen
-    &pen)'.
+    Qt's 'void ChartAxisElement::handleMinorArrowPenChanged(const QPen
+    &pen)', an abstract method: a class built on ChartAxisElement writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/chartaxiselement.html#handleMinorArrowPenChanged
@@ -1837,17 +1829,15 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     pen : QPen
       Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
     """
-    #  void ChartAxisElement::handleMinorArrowPenChanged(const QPen &pen)
-    self.uglySide.call(
-        'ritual_ZN16ChartAxisElement26handleMinorArrowPenChangedERK4QPen',
-        self._valueOf(pen),
-    )
 
   @overload(QPen)
+  @abstract
   def handleMinorGridPenChanged(self, pen: QPen) -> None:
     """
-    Calls Qt's 'void ChartAxisElement::handleMinorGridPenChanged(const QPen
-    &pen)'.
+    Qt's 'void ChartAxisElement::handleMinorGridPenChanged(const QPen &pen)',
+    an abstract method: a class built on ChartAxisElement writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/chartaxiselement.html#handleMinorGridPenChanged
@@ -1858,17 +1848,15 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     pen : QPen
       Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
     """
-    #  void ChartAxisElement::handleMinorGridPenChanged(const QPen &pen)
-    self.uglySide.call(
-        'ritual_ZN16ChartAxisElement25handleMinorGridPenChangedERK4QPen',
-        self._valueOf(pen),
-    )
 
   @overload(QColor)
+  @abstract
   def handleMinorGridLineColorChanged(self, color: QColor) -> None:
     """
-    Calls Qt's 'void ChartAxisElement::handleMinorGridLineColorChanged(const
-    QColor &color)'.
+    Qt's 'void ChartAxisElement::handleMinorGridLineColorChanged(const QColor
+    &color)', an abstract method: a class built on ChartAxisElement writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/chartaxiselement.html
@@ -1880,19 +1868,15 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void ChartAxisElement::handleMinorGridLineColorChanged(const QColor
-    #      &color)
-    self.uglySide.call(
-        'ritual_ZN16ChartAxisElement31handleMinorGridLineColorChangedERK6QC'
-        'olor',
-        self._valueOf(color),
-    )
 
   @overload(QColor)
+  @abstract
   def handleGridLineColorChanged(self, color: QColor) -> None:
     """
-    Calls Qt's 'void ChartAxisElement::handleGridLineColorChanged(const
-    QColor &color)'.
+    Qt's 'void ChartAxisElement::handleGridLineColorChanged(const QColor
+    &color)', an abstract method: a class built on ChartAxisElement writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/chartaxiselement.html#handleGridLineColorChanged
@@ -1904,11 +1888,6 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void ChartAxisElement::handleGridLineColorChanged(const QColor &color)
-    self.uglySide.call(
-        'ritual_ZN16ChartAxisElement26handleGridLineColorChangedERK6QColor',
-        self._valueOf(color),
-    )
 
   @overload(QBrush)
   def handleLabelsBrushChanged(self, brush: QBrush) -> None:

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -119,10 +119,13 @@ class QAccessibleBridge(CuteMixin, metaclass=MetaCute):
 
   @overload(QAccessibleInterface)
   @overload(NoneType)
+  @abstract
   def setRootObject(self, a0: Optional[QAccessibleInterface]) -> None:
     """
-    Calls Qt's 'void QAccessibleBridge::setRootObject(QAccessibleInterface
-    *a0)'.
+    Qt's 'void QAccessibleBridge::setRootObject(QAccessibleInterface *a0)',
+    an abstract method: a class built on QAccessibleBridge writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblebridge.html#setRootObject
@@ -134,12 +137,6 @@ class QAccessibleBridge(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAccessibleBridge::setRootObject(QAccessibleInterface *a0)
-    self.uglySide.call(
-        'ritual_ZN17QAccessibleBridge13setRootObjectEP20QAccessibleInterfac'
-        'e',
-        self._addressOf(a0, 'QAccessibleInterface'),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,13 +186,16 @@ class QAccessibleBridge(CuteMixin, metaclass=MetaCute):
 
   @overload(QAccessibleEvent)
   @overload(NoneType)
+  @abstract
   def notifyAccessibilityUpdate(
       self,
       event: Optional[QAccessibleEvent],
   ) -> None:
     """
-    Calls Qt's 'void
-    QAccessibleBridge::notifyAccessibilityUpdate(QAccessibleEvent *event)'.
+    Qt's 'void QAccessibleBridge::notifyAccessibilityUpdate(QAccessibleEvent
+    *event)', an abstract method: a class built on QAccessibleBridge writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblebridge.html#notifyAccessibilityUpdate
@@ -207,10 +207,3 @@ class QAccessibleBridge(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QAccessibleBridge::notifyAccessibilityUpdate(QAccessibleEvent
-    #      *event)
-    self.uglySide.call(
-        'ritual_ZN17QAccessibleBridge25notifyAccessibilityUpdateEP16QAccess'
-        'ibleEvent',
-        self._addressOf(event),
-    )

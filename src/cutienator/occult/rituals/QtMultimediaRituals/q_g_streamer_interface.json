@@ -36,6 +36,7 @@
     ],
     "ritual_take_QGStreamerInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN19QGStreamerInterfaceC1Ev": ["address"]
   }
 }

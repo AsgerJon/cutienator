@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -1270,21 +1270,26 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     #  void QV4::Moth::ByteCodeHandler::reset()
     self.uglySide.call('ritual_ZN3QV44Moth15ByteCodeHandler5resetEv')
 
+  @abstract
   def generate_Ret(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Ret()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Ret()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Ret
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Ret()
-    self.uglySide.call('ritual_ZN3QV44Moth15ByteCodeHandler12generate_RetEv')
 
   @overload(int)
+  @abstract
   def generate_LoadConst(self, index: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadConst(int
-    index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadConst(int index)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_LoadConst
@@ -1295,76 +1300,75 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadConst(int index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_LoadConstEi', index,
-    )
 
+  @abstract
   def generate_LoadZero(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadZero()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadZero()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_LoadZero
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadZero()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_LoadZeroEv',
-    )
 
+  @abstract
   def generate_LoadTrue(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadTrue()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadTrue()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_LoadTrue
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadTrue()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_LoadTrueEv',
-    )
 
+  @abstract
   def generate_LoadFalse(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadFalse()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadFalse()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_LoadFalse
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadFalse()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_LoadFalseEv',
-    )
 
+  @abstract
   def generate_LoadNull(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadNull()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadNull()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_LoadNull
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadNull()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_LoadNullEv',
-    )
 
+  @abstract
   def generate_LoadUndefined(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadUndefined()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadUndefined()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadUndefined()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler22generate_LoadUndefinedEv',
-    )
 
   @overload(int)
+  @abstract
   def generate_LoadInt(self, value: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadInt(int
-    value)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadInt(int value)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_LoadInt
@@ -1375,16 +1379,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     value : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadInt(int value)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler16generate_LoadIntEi', value,
-    )
 
   @overload(int)
+  @abstract
   def generate_LoadRuntimeString(self, stringId: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_LoadRuntimeString(int stringId)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadRuntimeString(int
+    stringId)', an abstract method: a class built on ByteCodeHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1395,18 +1398,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     stringId : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadRuntimeString(int
-    #      stringId)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler26generate_LoadRuntimeStringEi',
-        stringId,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_MoveConst(self, constIndex: int, destTemp: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_MoveConst(int
-    constIndex, int destTemp)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_MoveConst(int constIndex,
+    int destTemp)', an abstract method: a class built on ByteCodeHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_MoveConst
@@ -1420,17 +1420,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     destTemp : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_MoveConst(int constIndex,
-    #      int destTemp)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_MoveConstEii',
-        constIndex, destTemp,
-    )
 
   @overload(int)
+  @abstract
   def generate_LoadReg(self, reg: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadReg(int reg)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadReg(int reg)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_LoadReg
@@ -1441,15 +1439,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     reg : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadReg(int reg)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler16generate_LoadRegEi', reg,
-    )
 
   @overload(int)
+  @abstract
   def generate_StoreReg(self, reg: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreReg(int reg)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreReg(int reg)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_StoreReg
@@ -1460,16 +1458,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     reg : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_StoreReg(int reg)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_StoreRegEi', reg,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_MoveReg(self, srcReg: int, destReg: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_MoveReg(int srcReg,
-    int destReg)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_MoveReg(int srcReg, int
+    destReg)', an abstract method: a class built on ByteCodeHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_MoveReg
@@ -1483,18 +1480,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     destReg : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_MoveReg(int srcReg, int
-    #      destReg)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler16generate_MoveRegEii',
-        srcReg, destReg,
-    )
 
   @overload(int)
+  @abstract
   def generate_LoadImport(self, index: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadImport(int
-    index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadImport(int index)',
+    an abstract method: a class built on ByteCodeHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_LoadImport
@@ -1505,16 +1499,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadImport(int index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler19generate_LoadImportEi', index,
-    )
 
   @overload(int)
+  @abstract
   def generate_LoadLocal(self, index: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadLocal(int
-    index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadLocal(int index)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_LoadLocal
@@ -1525,16 +1518,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadLocal(int index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_LoadLocalEi', index,
-    )
 
   @overload(int)
+  @abstract
   def generate_StoreLocal(self, index: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreLocal(int
-    index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreLocal(int index)',
+    an abstract method: a class built on ByteCodeHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_StoreLocal
@@ -1545,16 +1537,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_StoreLocal(int index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler19generate_StoreLocalEi', index,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_LoadScopedLocal(self, scope: int, index: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadScopedLocal(int
-    scope, int index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadScopedLocal(int
+    scope, int index)', an abstract method: a class built on ByteCodeHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1568,19 +1559,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadScopedLocal(int scope,
-    #      int index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler24generate_LoadScopedLocalEii',
-        scope, index,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_StoreScopedLocal(self, scope: int, index: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_StoreScopedLocal(int scope, int
-    index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreScopedLocal(int
+    scope, int index)', an abstract method: a class built on ByteCodeHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1594,18 +1581,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_StoreScopedLocal(int scope,
-    #      int index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler25generate_StoreScopedLocalEii',
-        scope, index,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_MoveRegExp(self, regExpId: int, destReg: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_MoveRegExp(int
-    regExpId, int destReg)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_MoveRegExp(int regExpId,
+    int destReg)', an abstract method: a class built on ByteCodeHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_MoveRegExp
@@ -1619,18 +1603,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     destReg : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_MoveRegExp(int regExpId, int
-    #      destReg)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler19generate_MoveRegExpEii',
-        regExpId, destReg,
-    )
 
   @overload(int)
+  @abstract
   def generate_LoadClosure(self, value: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadClosure(int
-    value)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadClosure(int value)',
+    an abstract method: a class built on ByteCodeHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_LoadClosure
@@ -1641,16 +1622,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     value : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadClosure(int value)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler20generate_LoadClosureEi', value,
-    )
 
   @overload(int)
+  @abstract
   def generate_LoadName(self, name: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadName(int
-    name)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadName(int name)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_LoadName
@@ -1661,16 +1641,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     name : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadName(int name)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_LoadNameEi', name,
-    )
 
   @overload(int)
+  @abstract
   def generate_LoadGlobalLookup(self, index: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_LoadGlobalLookup(int index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadGlobalLookup(int
+    index)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1681,18 +1660,16 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadGlobalLookup(int index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler25generate_LoadGlobalLookupEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def generate_LoadQmlContextPropertyLookup(self, index: int) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QV4::Moth::ByteCodeHandler::generate_LoadQmlContextPropertyLookup(int
-    index)'.
+    index)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1703,20 +1680,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void
-    #      QV4::Moth::ByteCodeHandler::generate_LoadQmlContextPropertyLookup(
-    #      int index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler37generate_LoadQmlContextProper'
-        'tyLookupEi',
-        index,
-    )
 
   @overload(int)
+  @abstract
   def generate_StoreNameSloppy(self, name: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreNameSloppy(int
-    name)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreNameSloppy(int
+    name)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1727,17 +1699,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     name : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_StoreNameSloppy(int name)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler24generate_StoreNameSloppyEi',
-        name,
-    )
 
   @overload(int)
+  @abstract
   def generate_StoreNameStrict(self, name: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreNameStrict(int
-    name)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreNameStrict(int
+    name)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1748,17 +1718,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     name : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_StoreNameStrict(int name)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler24generate_StoreNameStrictEi',
-        name,
-    )
 
   @overload(int)
+  @abstract
   def generate_LoadElement(self, base: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadElement(int
-    base)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadElement(int base)',
+    an abstract method: a class built on ByteCodeHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_LoadElement
@@ -1769,16 +1737,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     base : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadElement(int base)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler20generate_LoadElementEi', base,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_StoreElement(self, base: int, index: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreElement(int
-    base, int index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreElement(int base,
+    int index)', an abstract method: a class built on ByteCodeHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1792,18 +1759,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_StoreElement(int base, int
-    #      index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler21generate_StoreElementEii',
-        base, index,
-    )
 
   @overload(int)
+  @abstract
   def generate_LoadProperty(self, name: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadProperty(int
-    name)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadProperty(int name)',
+    an abstract method: a class built on ByteCodeHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1814,17 +1778,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     name : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadProperty(int name)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler21generate_LoadPropertyEi', name,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_LoadOptionalProperty(self, name: int, offset: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_LoadOptionalProperty(int name, int
-    offset)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadOptionalProperty(int
+    name, int offset)', an abstract method: a class built on ByteCodeHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1838,19 +1800,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     offset : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadOptionalProperty(int
-    #      name, int offset)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler29generate_LoadOptionalProperty'
-        'Eii',
-        name, offset,
-    )
 
   @overload(int)
+  @abstract
   def generate_GetLookup(self, index: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_GetLookup(int
-    index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_GetLookup(int index)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_GetLookup
@@ -1861,17 +1819,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_GetLookup(int index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_GetLookupEi', index,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_GetOptionalLookup(self, index: int, offset: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_GetOptionalLookup(int index, int
-    offset)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_GetOptionalLookup(int
+    index, int offset)', an abstract method: a class built on ByteCodeHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1885,18 +1841,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     offset : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_GetOptionalLookup(int index,
-    #      int offset)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler26generate_GetOptionalLookupEii',
-        index, offset,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_StoreProperty(self, name: int, base: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreProperty(int
-    name, int base)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreProperty(int name,
+    int base)', an abstract method: a class built on ByteCodeHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1910,18 +1863,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     base : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_StoreProperty(int name, int
-    #      base)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler22generate_StorePropertyEii',
-        name, base,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_SetLookup(self, index: int, base: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_SetLookup(int
-    index, int base)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_SetLookup(int index, int
+    base)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_SetLookup
@@ -1935,18 +1885,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     base : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_SetLookup(int index, int
-    #      base)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_SetLookupEii',
-        index, base,
-    )
 
   @overload(int)
+  @abstract
   def generate_LoadSuperProperty(self, property: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_LoadSuperProperty(int property)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadSuperProperty(int
+    property)', an abstract method: a class built on ByteCodeHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1957,18 +1904,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     property : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadSuperProperty(int
-    #      property)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler26generate_LoadSuperPropertyEi',
-        property,
-    )
 
   @overload(int)
+  @abstract
   def generate_StoreSuperProperty(self, property: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_StoreSuperProperty(int property)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_StoreSuperProperty(int
+    property)', an abstract method: a class built on ByteCodeHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -1979,43 +1923,39 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     property : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_StoreSuperProperty(int
-    #      property)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler27generate_StoreSuperPropertyEi',
-        property,
-    )
 
+  @abstract
   def generate_ConvertThisToObject(self) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_ConvertThisToObject()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_ConvertThisToObject()',
+    an abstract method: a class built on ByteCodeHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_ConvertThisToObject()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler28generate_ConvertThisToObjectE'
-        'v',
-    )
 
+  @abstract
   def generate_ToObject(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_ToObject()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_ToObject()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_ToObject
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_ToObject()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_ToObjectEv',
-    )
 
   @overload(int)
+  @abstract
   def generate_Jump(self, offset: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Jump(int offset)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Jump(int offset)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Jump
@@ -2026,16 +1966,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     offset : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Jump(int offset)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler13generate_JumpEi', offset,
-    )
 
   @overload(int)
+  @abstract
   def generate_JumpTrue(self, offset: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_JumpTrue(int
-    offset)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_JumpTrue(int offset)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_JumpTrue
@@ -2046,16 +1985,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     offset : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_JumpTrue(int offset)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_JumpTrueEi', offset,
-    )
 
   @overload(int)
+  @abstract
   def generate_JumpFalse(self, offset: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_JumpFalse(int
-    offset)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_JumpFalse(int offset)',
+    an abstract method: a class built on ByteCodeHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_JumpFalse
@@ -2066,16 +2004,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     offset : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_JumpFalse(int offset)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_JumpFalseEi', offset,
-    )
 
   @overload(int)
+  @abstract
   def generate_JumpNoException(self, offset: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_JumpNoException(int
-    offset)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_JumpNoException(int
+    offset)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -2086,17 +2023,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     offset : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_JumpNoException(int offset)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler24generate_JumpNoExceptionEi',
-        offset,
-    )
 
   @overload(int)
+  @abstract
   def generate_JumpNotUndefined(self, offset: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_JumpNotUndefined(int offset)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_JumpNotUndefined(int
+    offset)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -2107,52 +2042,51 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     offset : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_JumpNotUndefined(int offset)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler25generate_JumpNotUndefinedEi',
-        offset,
-    )
 
+  @abstract
   def generate_CheckException(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CheckException()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CheckException()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CheckException()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler23generate_CheckExceptionEv',
-    )
 
+  @abstract
   def generate_CmpEqNull(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpEqNull()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpEqNull()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CmpEqNull
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpEqNull()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_CmpEqNullEv',
-    )
 
+  @abstract
   def generate_CmpNeNull(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpNeNull()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpNeNull()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CmpNeNull
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpNeNull()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_CmpNeNullEv',
-    )
 
   @overload(int)
+  @abstract
   def generate_CmpEqInt(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpEqInt(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpEqInt(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CmpEqInt
@@ -2163,15 +2097,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpEqInt(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_CmpEqIntEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_CmpNeInt(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpNeInt(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpNeInt(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CmpNeInt
@@ -2182,15 +2116,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpNeInt(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_CmpNeIntEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_CmpEq(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpEq(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpEq(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CmpEq
@@ -2201,15 +2135,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpEq(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler14generate_CmpEqEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_CmpNe(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpNe(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpNe(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CmpNe
@@ -2220,15 +2154,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpNe(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler14generate_CmpNeEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_CmpGt(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpGt(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpGt(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CmpGt
@@ -2239,15 +2173,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpGt(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler14generate_CmpGtEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_CmpGe(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpGe(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpGe(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CmpGe
@@ -2258,15 +2192,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpGe(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler14generate_CmpGeEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_CmpLt(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpLt(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpLt(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CmpLt
@@ -2277,15 +2211,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpLt(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler14generate_CmpLtEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_CmpLe(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpLe(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpLe(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CmpLe
@@ -2296,16 +2230,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpLe(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler14generate_CmpLeEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_CmpStrictEqual(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpStrictEqual(int
-    lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpStrictEqual(int lhs)',
+    an abstract method: a class built on ByteCodeHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -2316,17 +2249,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpStrictEqual(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler23generate_CmpStrictEqualEi',
-        lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_CmpStrictNotEqual(self, lhs: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_CmpStrictNotEqual(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpStrictNotEqual(int
+    lhs)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -2337,16 +2268,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpStrictNotEqual(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler26generate_CmpStrictNotEqualEi',
-        lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_CmpIn(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpIn(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpIn(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CmpIn
@@ -2357,16 +2287,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpIn(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler14generate_CmpInEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_CmpInstanceOf(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpInstanceOf(int
-    lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CmpInstanceOf(int lhs)',
+    an abstract method: a class built on ByteCodeHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -2377,87 +2306,87 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CmpInstanceOf(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler22generate_CmpInstanceOfEi', lhs,
-    )
 
+  @abstract
   def generate_UNot(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_UNot()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_UNot()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_UNot
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_UNot()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler13generate_UNotEv',
-    )
 
+  @abstract
   def generate_UPlus(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_UPlus()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_UPlus()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_UPlus
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_UPlus()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler14generate_UPlusEv',
-    )
 
+  @abstract
   def generate_UMinus(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_UMinus()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_UMinus()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_UMinus
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_UMinus()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler15generate_UMinusEv',
-    )
 
+  @abstract
   def generate_UCompl(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_UCompl()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_UCompl()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_UCompl
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_UCompl()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler15generate_UComplEv',
-    )
 
+  @abstract
   def generate_Increment(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Increment()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Increment()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Increment
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Increment()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_IncrementEv',
-    )
 
+  @abstract
   def generate_Decrement(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Decrement()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Decrement()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Decrement
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Decrement()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_DecrementEv',
-    )
 
   @overload(int)
+  @abstract
   def generate_Add(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Add(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Add(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Add
@@ -2468,15 +2397,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Add(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler12generate_AddEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_BitAnd(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_BitAnd(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_BitAnd(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_BitAnd
@@ -2487,15 +2416,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_BitAnd(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler15generate_BitAndEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_BitOr(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_BitOr(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_BitOr(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_BitOr
@@ -2506,15 +2435,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_BitOr(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler14generate_BitOrEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_BitXor(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_BitXor(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_BitXor(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_BitXor
@@ -2525,15 +2454,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_BitXor(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler15generate_BitXorEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_UShr(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_UShr(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_UShr(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_UShr
@@ -2544,15 +2473,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_UShr(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler13generate_UShrEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_Shr(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Shr(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Shr(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Shr
@@ -2563,15 +2492,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Shr(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler12generate_ShrEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_Shl(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Shl(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Shl(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Shl
@@ -2582,16 +2511,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Shl(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler12generate_ShlEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_BitAndConst(self, rhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_BitAndConst(int
-    rhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_BitAndConst(int rhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_BitAndConst
@@ -2602,16 +2530,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_BitAndConst(int rhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler20generate_BitAndConstEi', rhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_BitOrConst(self, rhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_BitOrConst(int
-    rhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_BitOrConst(int rhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_BitOrConst
@@ -2622,16 +2549,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_BitOrConst(int rhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler19generate_BitOrConstEi', rhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_BitXorConst(self, rhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_BitXorConst(int
-    rhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_BitXorConst(int rhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_BitXorConst
@@ -2642,16 +2568,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_BitXorConst(int rhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler20generate_BitXorConstEi', rhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_UShrConst(self, rhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_UShrConst(int
-    rhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_UShrConst(int rhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_UShrConst
@@ -2662,15 +2587,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_UShrConst(int rhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_UShrConstEi', rhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_ShrConst(self, rhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_ShrConst(int rhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_ShrConst(int rhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_ShrConst
@@ -2681,15 +2606,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_ShrConst(int rhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_ShrConstEi', rhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_ShlConst(self, rhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_ShlConst(int rhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_ShlConst(int rhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_ShlConst
@@ -2700,15 +2625,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_ShlConst(int rhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_ShlConstEi', rhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_Exp(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Exp(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Exp(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Exp
@@ -2719,15 +2644,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Exp(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler12generate_ExpEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_Mul(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Mul(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Mul(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Mul
@@ -2738,15 +2663,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Mul(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler12generate_MulEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_Div(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Div(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Div(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Div
@@ -2757,15 +2682,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Div(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler12generate_DivEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_Mod(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Mod(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Mod(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Mod
@@ -2776,15 +2701,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Mod(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler12generate_ModEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_Sub(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Sub(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Sub(int lhs)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Sub
@@ -2795,15 +2720,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Sub(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler12generate_SubEi', lhs,
-    )
 
   @overload(int)
+  @abstract
   def generate_As(self, lhs: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_As(int lhs)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_As(int lhs)', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_As
@@ -2814,16 +2739,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_As(int lhs)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler11generate_AsEi', lhs,
-    )
 
   @overload(int, int, int)
+  @abstract
   def generate_CallValue(self, name: int, argc: int, argv: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CallValue(int name,
-    int argc, int argv)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CallValue(int name, int
+    argc, int argv)', an abstract method: a class built on ByteCodeHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CallValue
@@ -2840,14 +2764,9 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argv : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CallValue(int name, int
-    #      argc, int argv)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_CallValueEiii',
-        name, argc, argv,
-    )
 
   @overload(int, int, int, int)
+  @abstract
   def generate_CallWithReceiver(
       self,
       name: int,
@@ -2856,9 +2775,10 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
       argv: int,
   ) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_CallWithReceiver(int name, int
-    thisObject, int argc, int argv)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CallWithReceiver(int
+    name, int thisObject, int argc, int argv)', an abstract method: a class
+    built on ByteCodeHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -2878,15 +2798,9 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argv : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CallWithReceiver(int name,
-    #      int thisObject, int argc, int argv)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler25generate_CallWithReceiverEiii'
-        'i',
-        name, thisObject, argc, argv,
-    )
 
   @overload(int, int, int, int)
+  @abstract
   def generate_CallProperty(
       self,
       name: int,
@@ -2895,8 +2809,10 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
       argv: int,
   ) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CallProperty(int
-    name, int base, int argc, int argv)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CallProperty(int name,
+    int base, int argc, int argv)', an abstract method: a class built on
+    ByteCodeHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -2916,14 +2832,9 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argv : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CallProperty(int name, int
-    #      base, int argc, int argv)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler21generate_CallPropertyEiiii',
-        name, base, argc, argv,
-    )
 
   @overload(int, int, int, int)
+  @abstract
   def generate_CallPropertyLookup(
       self,
       lookupIndex: int,
@@ -2932,9 +2843,10 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
       argv: int,
   ) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_CallPropertyLookup(int lookupIndex,
-    int base, int argc, int argv)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CallPropertyLookup(int
+    lookupIndex, int base, int argc, int argv)', an abstract method: a class
+    built on ByteCodeHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -2954,19 +2866,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argv : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CallPropertyLookup(int
-    #      lookupIndex, int base, int argc, int argv)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler27generate_CallPropertyLookupEi'
-        'iii',
-        lookupIndex, base, argc, argv,
-    )
 
   @overload(int, int, int)
+  @abstract
   def generate_CallName(self, name: int, argc: int, argv: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CallName(int name,
-    int argc, int argv)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CallName(int name, int
+    argc, int argv)', an abstract method: a class built on ByteCodeHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CallName
@@ -2983,19 +2891,16 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argv : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CallName(int name, int argc,
-    #      int argv)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_CallNameEiii',
-        name, argc, argv,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_CallPossiblyDirectEval(self, argc: int, argv: int) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QV4::Moth::ByteCodeHandler::generate_CallPossiblyDirectEval(int argc, int
-    argv)'.
+    argv)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3009,15 +2914,9 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argv : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CallPossiblyDirectEval(int
-    #      argc, int argv)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler31generate_CallPossiblyDirectEv'
-        'alEii',
-        argc, argv,
-    )
 
   @overload(int, int, int)
+  @abstract
   def generate_CallGlobalLookup(
       self,
       index: int,
@@ -3025,9 +2924,10 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
       argv: int,
   ) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_CallGlobalLookup(int index, int
-    argc, int argv)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CallGlobalLookup(int
+    index, int argc, int argv)', an abstract method: a class built on
+    ByteCodeHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3044,14 +2944,9 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argv : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CallGlobalLookup(int index,
-    #      int argc, int argv)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler25generate_CallGlobalLookupEiii',
-        index, argc, argv,
-    )
 
   @overload(int, int, int)
+  @abstract
   def generate_CallQmlContextPropertyLookup(
       self,
       index: int,
@@ -3059,9 +2954,11 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
       argv: int,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QV4::Moth::ByteCodeHandler::generate_CallQmlContextPropertyLookup(int
-    index, int argc, int argv)'.
+    index, int argc, int argv)', an abstract method: a class built on
+    ByteCodeHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3078,16 +2975,9 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argv : int
       Passed on as it is.
     """
-    #  void
-    #      QV4::Moth::ByteCodeHandler::generate_CallQmlContextPropertyLookup(
-    #      int index, int argc, int argv)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler37generate_CallQmlContextProper'
-        'tyLookupEiii',
-        index, argc, argv,
-    )
 
   @overload(int, int, int, int)
+  @abstract
   def generate_CallWithSpread(
       self,
       func: int,
@@ -3096,8 +2986,10 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
       argv: int,
   ) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CallWithSpread(int
-    func, int thisObject, int argc, int argv)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CallWithSpread(int func,
+    int thisObject, int argc, int argv)', an abstract method: a class built
+    on ByteCodeHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3117,18 +3009,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argv : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CallWithSpread(int func, int
-    #      thisObject, int argc, int argv)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler23generate_CallWithSpreadEiiii',
-        func, thisObject, argc, argv,
-    )
 
   @overload(int, int, int)
+  @abstract
   def generate_Construct(self, func: int, argc: int, argv: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Construct(int func,
-    int argc, int argv)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Construct(int func, int
+    argc, int argv)', an abstract method: a class built on ByteCodeHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Construct
@@ -3145,14 +3034,9 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argv : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Construct(int func, int
-    #      argc, int argv)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_ConstructEiii',
-        func, argc, argv,
-    )
 
   @overload(int, int, int)
+  @abstract
   def generate_ConstructWithSpread(
       self,
       func: int,
@@ -3160,9 +3044,10 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
       argv: int,
   ) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_ConstructWithSpread(int func, int
-    argc, int argv)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_ConstructWithSpread(int
+    func, int argc, int argv)', an abstract method: a class built on
+    ByteCodeHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3179,19 +3064,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argv : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_ConstructWithSpread(int
-    #      func, int argc, int argv)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler28generate_ConstructWithSpreadE'
-        'iii',
-        func, argc, argv,
-    )
 
   @overload(int)
+  @abstract
   def generate_SetUnwindHandler(self, offset: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_SetUnwindHandler(int offset)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_SetUnwindHandler(int
+    offset)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3202,29 +3083,27 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     offset : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_SetUnwindHandler(int offset)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler25generate_SetUnwindHandlerEi',
-        offset,
-    )
 
+  @abstract
   def generate_UnwindDispatch(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_UnwindDispatch()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_UnwindDispatch()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_UnwindDispatch()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler23generate_UnwindDispatchEv',
-    )
 
   @overload(int, int)
+  @abstract
   def generate_UnwindToLabel(self, level: int, offset: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_UnwindToLabel(int
-    level, int offset)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_UnwindToLabel(int level,
+    int offset)', an abstract method: a class built on ByteCodeHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3238,18 +3117,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     offset : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_UnwindToLabel(int level, int
-    #      offset)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler22generate_UnwindToLabelEii',
-        level, offset,
-    )
 
   @overload(int)
+  @abstract
   def generate_DeadTemporalZoneCheck(self, name: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_DeadTemporalZoneCheck(int name)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_DeadTemporalZoneCheck(int
+    name)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3260,69 +3136,63 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     name : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_DeadTemporalZoneCheck(int
-    #      name)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler30generate_DeadTemporalZoneChec'
-        'kEi',
-        name,
-    )
 
+  @abstract
   def generate_ThrowException(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_ThrowException()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_ThrowException()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_ThrowException()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler23generate_ThrowExceptionEv',
-    )
 
+  @abstract
   def generate_GetException(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_GetException()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_GetException()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_GetException()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler21generate_GetExceptionEv',
-    )
 
+  @abstract
   def generate_SetException(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_SetException()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_SetException()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_SetException()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler21generate_SetExceptionEv',
-    )
 
+  @abstract
   def generate_CreateCallContext(self) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_CreateCallContext()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CreateCallContext()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CreateCallContext()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler26generate_CreateCallContextEv',
-    )
 
   @overload(int, int)
+  @abstract
   def generate_PushCatchContext(self, index: int, name: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_PushCatchContext(int index, int
-    name)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_PushCatchContext(int
+    index, int name)', an abstract method: a class built on ByteCodeHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3336,30 +3206,27 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     name : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_PushCatchContext(int index,
-    #      int name)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler25generate_PushCatchContextEii',
-        index, name,
-    )
 
+  @abstract
   def generate_PushWithContext(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_PushWithContext()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_PushWithContext()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_PushWithContext()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler24generate_PushWithContextEv',
-    )
 
   @overload(int)
+  @abstract
   def generate_PushBlockContext(self, index: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_PushBlockContext(int index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_PushBlockContext(int
+    index)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3370,42 +3237,39 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_PushBlockContext(int index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler25generate_PushBlockContextEi',
-        index,
-    )
 
+  @abstract
   def generate_CloneBlockContext(self) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_CloneBlockContext()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CloneBlockContext()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CloneBlockContext()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler26generate_CloneBlockContextEv',
-    )
 
+  @abstract
   def generate_PopContext(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_PopContext()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_PopContext()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_PopContext
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_PopContext()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler19generate_PopContextEv',
-    )
 
   @overload(int)
+  @abstract
   def generate_GetIterator(self, iterator: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_GetIterator(int
-    iterator)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_GetIterator(int
+    iterator)', an abstract method: a class built on ByteCodeHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_GetIterator
@@ -3416,17 +3280,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     iterator : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_GetIterator(int iterator)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler20generate_GetIteratorEi',
-        iterator,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_IteratorNext(self, value: int, offset: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_IteratorNext(int
-    value, int offset)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_IteratorNext(int value,
+    int offset)', an abstract method: a class built on ByteCodeHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3440,44 +3302,40 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     offset : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_IteratorNext(int value, int
-    #      offset)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler21generate_IteratorNextEii',
-        value, offset,
-    )
 
+  @abstract
   def generate_IteratorClose(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_IteratorClose()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_IteratorClose()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_IteratorClose()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler22generate_IteratorCloseEv',
-    )
 
+  @abstract
   def generate_DestructureRestElement(self) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_DestructureRestElement()'.
+    Qt's 'void
+    QV4::Moth::ByteCodeHandler::generate_DestructureRestElement()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_DestructureRestElement()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler31generate_DestructureRestEleme'
-        'ntEv',
-    )
 
   @overload(int, int)
+  @abstract
   def generate_DeleteProperty(self, base: int, index: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_DeleteProperty(int
-    base, int index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_DeleteProperty(int base,
+    int index)', an abstract method: a class built on ByteCodeHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3491,18 +3349,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_DeleteProperty(int base, int
-    #      index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler23generate_DeletePropertyEii',
-        base, index,
-    )
 
   @overload(int)
+  @abstract
   def generate_DeleteName(self, name: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_DeleteName(int
-    name)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_DeleteName(int name)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_DeleteName
@@ -3513,16 +3368,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     name : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_DeleteName(int name)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler19generate_DeleteNameEi', name,
-    )
 
   @overload(int)
+  @abstract
   def generate_TypeofName(self, name: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_TypeofName(int
-    name)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_TypeofName(int name)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_TypeofName
@@ -3533,28 +3387,27 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     name : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_TypeofName(int name)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler19generate_TypeofNameEi', name,
-    )
 
+  @abstract
   def generate_TypeofValue(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_TypeofValue()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_TypeofValue()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_TypeofValue
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_TypeofValue()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler20generate_TypeofValueEv',
-    )
 
   @overload(int, int)
+  @abstract
   def generate_DeclareVar(self, varName: int, isDeletable: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_DeclareVar(int
-    varName, int isDeletable)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_DeclareVar(int varName,
+    int isDeletable)', an abstract method: a class built on ByteCodeHandler
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_DeclareVar
@@ -3568,18 +3421,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     isDeletable : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_DeclareVar(int varName, int
-    #      isDeletable)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler19generate_DeclareVarEii',
-        varName, isDeletable,
-    )
 
   @overload(int, int)
+  @abstract
   def generate_DefineArray(self, argc: int, args: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_DefineArray(int
-    argc, int args)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_DefineArray(int argc, int
+    args)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_DefineArray
@@ -3593,14 +3443,9 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     args : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_DefineArray(int argc, int
-    #      args)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler20generate_DefineArrayEii',
-        argc, args,
-    )
 
   @overload(int, int, int)
+  @abstract
   def generate_DefineObjectLiteral(
       self,
       internalClassId: int,
@@ -3608,9 +3453,10 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
       args: int,
   ) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_DefineObjectLiteral(int
-    internalClassId, int argc, int args)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_DefineObjectLiteral(int
+    internalClassId, int argc, int args)', an abstract method: a class built
+    on ByteCodeHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3627,49 +3473,41 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     args : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_DefineObjectLiteral(int
-    #      internalClassId, int argc, int args)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler28generate_DefineObjectLiteralE'
-        'iii',
-        internalClassId, argc, args,
-    )
 
+  @abstract
   def generate_CreateMappedArgumentsObject(self) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_CreateMappedArgumentsObject()'.
+    Qt's 'void
+    QV4::Moth::ByteCodeHandler::generate_CreateMappedArgumentsObject()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void
-    #      QV4::Moth::ByteCodeHandler::generate_CreateMappedArgumentsObject()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler36generate_CreateMappedArgument'
-        'sObjectEv',
-    )
 
+  @abstract
   def generate_CreateUnmappedArgumentsObject(self) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_CreateUnmappedArgumentsObject()'.
+    Qt's 'void
+    QV4::Moth::ByteCodeHandler::generate_CreateUnmappedArgumentsObject()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::
-    #      generate_CreateUnmappedArgumentsObject()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler38generate_CreateUnmappedArgume'
-        'ntsObjectEv',
-    )
 
   @overload(int)
+  @abstract
   def generate_CreateRestParameter(self, argIndex: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_CreateRestParameter(int argIndex)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CreateRestParameter(int
+    argIndex)', an abstract method: a class built on ByteCodeHandler writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3680,43 +3518,39 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argIndex : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CreateRestParameter(int
-    #      argIndex)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler28generate_CreateRestParameterE'
-        'i',
-        argIndex,
-    )
 
+  @abstract
   def generate_Yield(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Yield()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Yield()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Yield
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Yield()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler14generate_YieldEv',
-    )
 
+  @abstract
   def generate_YieldStar(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_YieldStar()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_YieldStar()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_YieldStar
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_YieldStar()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler18generate_YieldStarEv',
-    )
 
   @overload(int)
+  @abstract
   def generate_Resume(self, offset: int) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Resume(int
-    offset)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Resume(int offset)', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Resume
@@ -3727,12 +3561,9 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     offset : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Resume(int offset)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler15generate_ResumeEi', offset,
-    )
 
   @overload(int, int, int)
+  @abstract
   def generate_IteratorNextForYieldStar(
       self,
       iterator: int,
@@ -3740,9 +3571,11 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
       offset: int,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QV4::Moth::ByteCodeHandler::generate_IteratorNextForYieldStar(int
-    iterator, int object, int offset)'.
+    iterator, int object, int offset)', an abstract method: a class built on
+    ByteCodeHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3759,15 +3592,9 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     offset : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_IteratorNextForYieldStar(int
-    #      iterator, int object, int offset)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler33generate_IteratorNextForYield'
-        'StarEiii',
-        iterator, object, offset,
-    )
 
   @overload(int, int, int)
+  @abstract
   def generate_CreateClass(
       self,
       classIndex: int,
@@ -3775,8 +3602,11 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
       computedNames: int,
   ) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_CreateClass(int
-    classIndex, int heritage, int computedNames)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_CreateClass(int
+    classIndex, int heritage, int computedNames)', an abstract method: a
+    class built on ByteCodeHandler writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_CreateClass
@@ -3793,32 +3623,27 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     computedNames : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_CreateClass(int classIndex,
-    #      int heritage, int computedNames)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler20generate_CreateClassEiii',
-        classIndex, heritage, computedNames,
-    )
 
+  @abstract
   def generate_LoadSuperConstructor(self) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_LoadSuperConstructor()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_LoadSuperConstructor()',
+    an abstract method: a class built on ByteCodeHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_LoadSuperConstructor()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler29generate_LoadSuperConstructor'
-        'Ev',
-    )
 
   @overload(int)
+  @abstract
   def generate_PushScriptContext(self, index: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_PushScriptContext(int index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_PushScriptContext(int
+    index)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3829,35 +3654,32 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_PushScriptContext(int index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler26generate_PushScriptContextEi',
-        index,
-    )
 
+  @abstract
   def generate_PopScriptContext(self) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_PopScriptContext()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_PopScriptContext()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_PopScriptContext()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler25generate_PopScriptContextEv',
-    )
 
   @overload(int, int)
+  @abstract
   def generate_InitializeBlockDeadTemporalZone(
       self,
       firstReg: int,
       count: int,
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QV4::Moth::ByteCodeHandler::generate_InitializeBlockDeadTemporalZone(int
-    firstReg, int count)'.
+    firstReg, int count)', an abstract method: a class built on
+    ByteCodeHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3871,33 +3693,28 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     count : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::
-    #      generate_InitializeBlockDeadTemporalZone(int firstReg, int count)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler40generate_InitializeBlockDeadT'
-        'emporalZoneEii',
-        firstReg, count,
-    )
 
+  @abstract
   def generate_ThrowOnNullOrUndefined(self) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_ThrowOnNullOrUndefined()'.
+    Qt's 'void
+    QV4::Moth::ByteCodeHandler::generate_ThrowOnNullOrUndefined()', an
+    abstract method: a class built on ByteCodeHandler writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_ThrowOnNullOrUndefined()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler31generate_ThrowOnNullOrUndefin'
-        'edEv',
-    )
 
   @overload(int)
+  @abstract
   def generate_GetTemplateObject(self, index: int) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::generate_GetTemplateObject(int index)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_GetTemplateObject(int
+    index)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html
@@ -3908,13 +3725,9 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     index : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_GetTemplateObject(int index)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler26generate_GetTemplateObjectEi',
-        index,
-    )
 
   @overload(int, int, int, int)
+  @abstract
   def generate_TailCall(
       self,
       func: int,
@@ -3923,8 +3736,10 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
       argv: int,
   ) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_TailCall(int func,
-    int thisObject, int argc, int argv)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_TailCall(int func, int
+    thisObject, int argc, int argv)', an abstract method: a class built on
+    ByteCodeHandler writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_TailCall
@@ -3944,30 +3759,28 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     argv : int
       Passed on as it is.
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_TailCall(int func, int
-    #      thisObject, int argc, int argv)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler17generate_TailCallEiiii',
-        func, thisObject, argc, argv,
-    )
 
+  @abstract
   def generate_Debug(self) -> None:
     """
-    Calls Qt's 'void QV4::Moth::ByteCodeHandler::generate_Debug()'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::generate_Debug()', an abstract
+    method: a class built on ByteCodeHandler writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#generate_Debug
     """
-    #  void QV4::Moth::ByteCodeHandler::generate_Debug()
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler14generate_DebugEv',
-    )
 
   @overload(QV4.Moth.Instr.Type)
+  @abstract
   def startInstruction(self, instr: QV4.Moth.Instr.Type) -> Verdict:
     """
-    Calls Qt's 'Verdict
-    QV4::Moth::ByteCodeHandler::startInstruction(Moth::Instr::Type instr)'.
+    Qt's 'Verdict
+    QV4::Moth::ByteCodeHandler::startInstruction(Moth::Instr::Type instr)',
+    an abstract method: a class built on ByteCodeHandler writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#startInstruction
@@ -3985,19 +3798,15 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Verdict(number)' gives.
     """
-    #  Verdict QV4::Moth::ByteCodeHandler::startInstruction(Moth::Instr::Type
-    #      instr)
-    return ByteCodeHandler.Verdict(self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler16startInstructionENS0_5Instr4T'
-        'ypeE',
-        instr.value,
-    ))
 
   @overload(QV4.Moth.Instr.Type)
+  @abstract
   def endInstruction(self, instr: QV4.Moth.Instr.Type) -> None:
     """
-    Calls Qt's 'void
-    QV4::Moth::ByteCodeHandler::endInstruction(Moth::Instr::Type instr)'.
+    Qt's 'void QV4::Moth::ByteCodeHandler::endInstruction(Moth::Instr::Type
+    instr)', an abstract method: a class built on ByteCodeHandler writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#endInstruction
@@ -4008,13 +3817,6 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     instr : QV4.Moth.Instr.Type
       Passed on as its number.
     """
-    #  void QV4::Moth::ByteCodeHandler::endInstruction(Moth::Instr::Type
-    #      instr)
-    self.uglySide.call(
-        'ritual_ZN3QV44Moth15ByteCodeHandler14endInstructionENS0_5Instr4Typ'
-        'eE',
-        instr.value,
-    )
 
   @staticmethod
   def decode(*__, **_) -> Never:

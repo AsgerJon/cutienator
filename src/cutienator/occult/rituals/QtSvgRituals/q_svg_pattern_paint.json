@@ -21,6 +21,9 @@
     "ritual_get_16QSvgPatternPaint13m_parentBound": ["address", "address"],
     "ritual_set_16QSvgPatternPaint13m_parentBound": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN16QSvgPatternPaint5brushEP8QPainterPK8QSvgNodeR15QSvgExtraStates": [
+      "address", "address", "address", "address", "address"
     ]
   }
 }

@@ -372,7 +372,7 @@ class QLottieRepeater(QLottieShape):
       change: the change is seen in the object.
     """
     #  void QLottieRepeater::render(QLottieRenderer &renderer) const
-    self.uglySide.call(
-        'ritual_ZNK15QLottieRepeater6renderER15QLottieRenderer',
-        self._addressOf(renderer),
-    )
+    ritual = 'ritual_ZNK15QLottieRepeater6renderER15QLottieRenderer'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QLottieRepeater6renderER15QLottieRenderer'
+    self.uglySide.call(ritual, self._addressOf(renderer))

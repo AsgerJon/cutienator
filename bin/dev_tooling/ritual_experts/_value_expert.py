@@ -152,8 +152,8 @@ class ValueExpert(TypeExpert):
     """
     className = giving['className']
     if giving['kind'] == 'text' and '&' not in written:
-      return '%s *' % className, ('address', 'text', ''), '*given'
+      return '%s *' % className, ('address', 'text', ''), '*cuteGiven'
     if giving['kind'] == 'value':
       given = 'const %s *' % className
-      return given, ('address', 'value', className), '*given'
+      return given, ('address', 'value', className), '*cuteGiven'
     return None

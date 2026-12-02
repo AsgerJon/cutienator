@@ -15,6 +15,9 @@
     ],
     "ritual_ZNK10QSvgSymbol4typeEv": ["int", "address"],
     "ritual_take_QSvgSymbol": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK10QSvgSymbol4typeEv": ["int", "address"]
+    "ritual_own_ZNK10QSvgSymbol4typeEv": ["int", "address"],
+    "ritual_own_ZN10QSvgSymbol11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

@@ -106,15 +106,17 @@ class QQuickStyleItemRadioButton(QQuickStyleItem):
   __qt_class__ = 'QQuickStyleItemRadioButton'
 
   #  The functions Qt calls itself that QQuickStyleItemRadioButton is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'initStyleOption': (
-          'void '
-          'QQuickStyleItemRadioButton::initStyleOption(QStyleOptionButton '
-          '&) const',
+          ('_ZNK26QQuickStyleItemRadioButton15initStyleOptionERN4QQC218QSty'
+           'leOptionButtonE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtWidgets:QStyleOptionButton'),
+           )),
       ),
   }
 
@@ -311,8 +313,11 @@ class QQuickStyleItemRadioButton(QQuickStyleItem):
     """
     #  void QQuickStyleItemRadioButton::initStyleOption(QStyleOptionButton
     #      &styleOption) const
-    self.uglySide.call(
+    ritual = (
         'ritual_ZNK26QQuickStyleItemRadioButton15initStyleOptionERN4QQC218Q'
-        'StyleOptionButtonE',
-        self._addressOf(styleOption),
-    )
+        'StyleOptionButtonE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QQuickStyleItemRadioButton15initStyleOptionERN4Q'
+          'QC218QStyleOptionButtonE')
+    self.uglySide.call(ritual, self._addressOf(styleOption))

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -247,18 +247,17 @@ class QDesignerNewFormWidgetInterface(QWidget):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def hasCurrentTemplate(self) -> bool:
     """
-    Calls Qt's 'bool QDesignerNewFormWidgetInterface::hasCurrentTemplate()
-    const'.
+    Qt's 'bool QDesignerNewFormWidgetInterface::hasCurrentTemplate() const',
+    an abstract method: a class built on QDesignerNewFormWidgetInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignernewformwidgetinterface.html
     """
-    #  bool QDesignerNewFormWidgetInterface::hasCurrentTemplate() const
-    return self.uglySide.call(
-        'ritual_ZNK31QDesignerNewFormWidgetInterface18hasCurrentTemplateEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,13 +321,16 @@ class QDesignerNewFormWidgetInterface(QWidget):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
   @overload(QString)
   @overload(NoneType)
-  def currentTemplate(self, errorMessage: Optional[QString] = None) -> str:
+  @abstract
+  def currentTemplate(self, errorMessage: Optional[QString]) -> str:
     """
-    Calls Qt's 'QString
-    QDesignerNewFormWidgetInterface::currentTemplate(QString *errorMessage)'.
+    Qt's 'QString QDesignerNewFormWidgetInterface::currentTemplate(QString
+    *errorMessage)', an abstract method: a class built on
+    QDesignerNewFormWidgetInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignernewformwidgetinterface.html
@@ -338,7 +340,7 @@ class QDesignerNewFormWidgetInterface(QWidget):
 
     errorMessage : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     Returns
     -------
@@ -346,13 +348,6 @@ class QDesignerNewFormWidgetInterface(QWidget):
     str
       The text Qt gave back.
     """
-    #  QString QDesignerNewFormWidgetInterface::currentTemplate(QString
-    #      *errorMessage)
-    return self.uglySide.call(
-        'ritual_ZN31QDesignerNewFormWidgetInterface15currentTemplateEP7QStr'
-        'ing',
-        self._addressOf(errorMessage),
-    )
 
   def templateActivated(self) -> None:
     """

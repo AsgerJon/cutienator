@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -631,16 +631,14 @@ class QPlatformGraphicsBuffer(QObject):
         previousAccessTypes.value,
     )
 
-  @overload(AccessTypes)
   @overload(AccessTypes, QRect)
-  def doLock(
-      self,
-      access: AccessTypes,
-      rect: Optional[QRect] = None,
-  ) -> bool:
+  @abstract
+  def doLock(self, access: AccessTypes, rect: QRect) -> bool:
     """
-    Calls Qt's 'bool QPlatformGraphicsBuffer::doLock(AccessTypes access,
-    const QRect &rect)'.
+    Qt's 'bool QPlatformGraphicsBuffer::doLock(AccessTypes access, const
+    QRect &rect)', an abstract method: a class built on
+    QPlatformGraphicsBuffer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformgraphicsbuffer.html#doLock
@@ -651,27 +649,18 @@ class QPlatformGraphicsBuffer(QObject):
     access : AccessTypes
       Passed on as its number.
 
-    rect : Optional[QRect]
+    rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
-      May be left out, as in Qt: a new 'QRect()' is then passed on.
     """
-    #  bool QPlatformGraphicsBuffer::doLock(AccessTypes access, const QRect
-    #      &rect)
-    if rect is None:
-      from ..QtCore import QRect
-      rect = QRect()
-    return self.uglySide.call(
-        'ritual_ZN23QPlatformGraphicsBuffer6doLockE6QFlagsINS_10AccessTypeE'
-        'ERK5QRect',
-        access.value, self._valueOf(rect),
-    )
 
+  @abstract
   def doUnlock(self) -> None:
     """
-    Calls Qt's 'void QPlatformGraphicsBuffer::doUnlock()'.
+    Qt's 'void QPlatformGraphicsBuffer::doUnlock()', an abstract method: a
+    class built on QPlatformGraphicsBuffer writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformgraphicsbuffer.html#doUnlock
     """
-    #  void QPlatformGraphicsBuffer::doUnlock()
-    self.uglySide.call('ritual_ZN23QPlatformGraphicsBuffer8doUnlockEv')

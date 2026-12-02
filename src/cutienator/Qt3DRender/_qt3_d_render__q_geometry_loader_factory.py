@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -261,13 +261,17 @@ class QGeometryLoaderFactory(QObject, QFactoryInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def create(
       self,
       ext: str,
   ) -> Optional[Qt3DRender.QGeometryLoaderInterface]:
     """
-    Calls Qt's 'QGeometryLoaderInterface
-    *Qt3DRender::QGeometryLoaderFactory::create(const QString &ext)'.
+    Qt's 'QGeometryLoaderInterface
+    *Qt3DRender::QGeometryLoaderFactory::create(const QString &ext)', an
+    abstract method: a class built on QGeometryLoaderFactory writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qgeometryloaderfactory.html#create
@@ -285,10 +289,3 @@ class QGeometryLoaderFactory(QObject, QFactoryInterface):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QGeometryLoaderInterface
-    #      *Qt3DRender::QGeometryLoaderFactory::create(const QString &ext)
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender22QGeometryLoaderFactory6createERK7QString',
-        ext,
-    )
-    return Qt3DRender.QGeometryLoaderInterface._cuteAt(address)

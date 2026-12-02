@@ -21,6 +21,8 @@ struct OwnQDateTimeEdit : QDateTimeEdit {
   using QDateTimeEdit::wheelEvent;
   using QDateTimeEdit::focusInEvent;
   using QDateTimeEdit::focusNextPrevChild;
+  using QDateTimeEdit::validate;
+  using QDateTimeEdit::fixup;
   using QDateTimeEdit::dateTimeFromText;
   using QDateTimeEdit::textFromDateTime;
   using QDateTimeEdit::stepEnabled;
@@ -64,124 +66,134 @@ typedef void (*CuteQDateTimeEditCall6)(const void *, QFocusEvent *, int *);
 #if QT_CONFIG(datetimeedit)
 typedef bool (*CuteQDateTimeEditCall7)(const void *, bool, int *);
 #endif  // QT_CONFIG(datetimeedit)
-#if QT_CONFIG(datetimeedit)
-typedef const QDateTime * (*CuteQDateTimeEditCall8)(const void *, const QString *, int *);
-#endif  // QT_CONFIG(datetimeedit)
-#if QT_CONFIG(datetimeedit)
-typedef QString * (*CuteQDateTimeEditCall9)(const void *, const QDateTime *, int *);
-#endif  // QT_CONFIG(datetimeedit)
 #if QT_CONFIG(spinbox)
 #if QT_CONFIG(datetimeedit)
-typedef int (*CuteQDateTimeEditCall10)(const void *, int *);
-#endif  // QT_CONFIG(datetimeedit)
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(datetimeedit)
-typedef void (*CuteQDateTimeEditCall11)(const void *, QMouseEvent *, int *);
-#endif  // QT_CONFIG(datetimeedit)
-#if QT_CONFIG(datetimeedit)
-typedef void (*CuteQDateTimeEditCall12)(const void *, QPaintEvent *, int *);
-#endif  // QT_CONFIG(datetimeedit)
-#if QT_CONFIG(spinbox)
-#if QT_CONFIG(datetimeedit)
-typedef void (*CuteQDateTimeEditCall13)(const void *, QStyleOptionSpinBox *, int *);
+typedef int (*CuteQDateTimeEditCall8)(const void *, QString *, int *, int *);
 #endif  // QT_CONFIG(datetimeedit)
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef const QSize * (*CuteQDateTimeEditCall14)(const void *, int *);
+#if QT_CONFIG(datetimeedit)
+typedef void (*CuteQDateTimeEditCall9)(const void *, QString *, int *);
+#endif  // QT_CONFIG(datetimeedit)
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(datetimeedit)
+typedef const QDateTime * (*CuteQDateTimeEditCall10)(const void *, const QString *, int *);
+#endif  // QT_CONFIG(datetimeedit)
+#if QT_CONFIG(datetimeedit)
+typedef QString * (*CuteQDateTimeEditCall11)(const void *, const QDateTime *, int *);
+#endif  // QT_CONFIG(datetimeedit)
+#if QT_CONFIG(spinbox)
+#if QT_CONFIG(datetimeedit)
+typedef int (*CuteQDateTimeEditCall12)(const void *, int *);
+#endif  // QT_CONFIG(datetimeedit)
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(datetimeedit)
+typedef void (*CuteQDateTimeEditCall13)(const void *, QMouseEvent *, int *);
+#endif  // QT_CONFIG(datetimeedit)
+#if QT_CONFIG(datetimeedit)
+typedef void (*CuteQDateTimeEditCall14)(const void *, QPaintEvent *, int *);
+#endif  // QT_CONFIG(datetimeedit)
+#if QT_CONFIG(spinbox)
+#if QT_CONFIG(datetimeedit)
+typedef void (*CuteQDateTimeEditCall15)(const void *, QStyleOptionSpinBox *, int *);
+#endif  // QT_CONFIG(datetimeedit)
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef const QVariant * (*CuteQDateTimeEditCall15)(const void *, int, int *);
+typedef const QSize * (*CuteQDateTimeEditCall16)(const void *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDateTimeEditCall16)(const void *, QResizeEvent *, int *);
+typedef const QVariant * (*CuteQDateTimeEditCall17)(const void *, int, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDateTimeEditCall17)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQDateTimeEditCall18)(const void *, QResizeEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDateTimeEditCall18)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQDateTimeEditCall19)(const void *, QKeyEvent *, int *);
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+typedef void (*CuteQDateTimeEditCall20)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(spinbox)
 #if QT_CONFIG(contextmenu)
-typedef void (*CuteQDateTimeEditCall19)(const void *, QContextMenuEvent *, int *);
+typedef void (*CuteQDateTimeEditCall21)(const void *, QContextMenuEvent *, int *);
 #endif  // QT_CONFIG(contextmenu)
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDateTimeEditCall20)(const void *, QEvent *, int *);
+typedef void (*CuteQDateTimeEditCall22)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDateTimeEditCall21)(const void *, QCloseEvent *, int *);
+typedef void (*CuteQDateTimeEditCall23)(const void *, QCloseEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDateTimeEditCall22)(const void *, QHideEvent *, int *);
+typedef void (*CuteQDateTimeEditCall24)(const void *, QHideEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDateTimeEditCall23)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQDateTimeEditCall25)(const void *, QMouseEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDateTimeEditCall24)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQDateTimeEditCall26)(const void *, QMouseEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDateTimeEditCall25)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQDateTimeEditCall27)(const void *, QTimerEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQDateTimeEditCall26)(const void *, QShowEvent *, int *);
+typedef void (*CuteQDateTimeEditCall28)(const void *, QShowEvent *, int *);
 #endif  // QT_CONFIG(spinbox)
-typedef int (*CuteQDateTimeEditCall27)(const void *, int *);
-typedef void (*CuteQDateTimeEditCall28)(const void *, bool, int *);
-typedef int (*CuteQDateTimeEditCall29)(const void *, int, int *);
-typedef bool (*CuteQDateTimeEditCall30)(const void *, int *);
-typedef void * (*CuteQDateTimeEditCall31)(const void *, int *);
-typedef void (*CuteQDateTimeEditCall32)(const void *, QMouseEvent *, int *);
-typedef void (*CuteQDateTimeEditCall33)(const void *, QEnterEvent *, int *);
-typedef void (*CuteQDateTimeEditCall34)(const void *, QEvent *, int *);
-typedef void (*CuteQDateTimeEditCall35)(const void *, QMoveEvent *, int *);
+typedef int (*CuteQDateTimeEditCall29)(const void *, int *);
+typedef void (*CuteQDateTimeEditCall30)(const void *, bool, int *);
+typedef int (*CuteQDateTimeEditCall31)(const void *, int, int *);
+typedef bool (*CuteQDateTimeEditCall32)(const void *, int *);
+typedef void * (*CuteQDateTimeEditCall33)(const void *, int *);
+typedef void (*CuteQDateTimeEditCall34)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQDateTimeEditCall35)(const void *, QEnterEvent *, int *);
+typedef void (*CuteQDateTimeEditCall36)(const void *, QEvent *, int *);
+typedef void (*CuteQDateTimeEditCall37)(const void *, QMoveEvent *, int *);
 #if QT_CONFIG(tabletevent)
-typedef void (*CuteQDateTimeEditCall36)(const void *, QTabletEvent *, int *);
+typedef void (*CuteQDateTimeEditCall38)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
-typedef void (*CuteQDateTimeEditCall37)(const void *, QActionEvent *, int *);
+typedef void (*CuteQDateTimeEditCall39)(const void *, QActionEvent *, int *);
 #endif  // !defined(QT_NO_ACTION)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDateTimeEditCall38)(const void *, QDragEnterEvent *, int *);
+typedef void (*CuteQDateTimeEditCall40)(const void *, QDragEnterEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDateTimeEditCall39)(const void *, QDragMoveEvent *, int *);
+typedef void (*CuteQDateTimeEditCall41)(const void *, QDragMoveEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDateTimeEditCall40)(const void *, QDragLeaveEvent *, int *);
+typedef void (*CuteQDateTimeEditCall42)(const void *, QDragLeaveEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDateTimeEditCall41)(const void *, QDropEvent *, int *);
+typedef void (*CuteQDateTimeEditCall43)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
-typedef int (*CuteQDateTimeEditCall42)(const void *, int, int *);
-typedef void (*CuteQDateTimeEditCall43)(const void *, QPainter *, int *);
-typedef void * (*CuteQDateTimeEditCall44)(const void *, QPoint *, int *);
-typedef void * (*CuteQDateTimeEditCall45)(const void *, int *);
-typedef void (*CuteQDateTimeEditCall46)(const void *, QInputMethodEvent *, int *);
+typedef int (*CuteQDateTimeEditCall44)(const void *, int, int *);
+typedef void (*CuteQDateTimeEditCall45)(const void *, QPainter *, int *);
+typedef void * (*CuteQDateTimeEditCall46)(const void *, QPoint *, int *);
+typedef void * (*CuteQDateTimeEditCall47)(const void *, int *);
+typedef void (*CuteQDateTimeEditCall48)(const void *, QInputMethodEvent *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQDateTimeEditCall47)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQDateTimeEditCall49)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDateTimeEditCall48)(const void *, QChildEvent *, int *);
+typedef void (*CuteQDateTimeEditCall50)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDateTimeEditCall49)(const void *, QEvent *, int *);
+typedef void (*CuteQDateTimeEditCall51)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDateTimeEditCall50)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQDateTimeEditCall52)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDateTimeEditCall51)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQDateTimeEditCall53)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQDateTimeEdit : public QDateTimeEdit {
 public:
   using QDateTimeEdit::QDateTimeEdit;
-  void *taken[52] = {};
+  void *taken[54] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(datetimeedit)
@@ -240,73 +252,89 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(datetimeedit)
+#if QT_CONFIG(spinbox)
+#if QT_CONFIG(datetimeedit)
+    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox8validateER7QStringRi")) {
+      taken[8] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(datetimeedit)
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+#if QT_CONFIG(datetimeedit)
+    if (!std::strcmp(key, "_ZNK16QAbstractSpinBox5fixupER7QString")) {
+      taken[9] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(datetimeedit)
+#endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(datetimeedit)
     if (!std::strcmp(key, "_ZNK13QDateTimeEdit16dateTimeFromTextERK7QString")) {
-      taken[8] = call;
+      taken[10] = call;
       return true;
     }
 #endif  // QT_CONFIG(datetimeedit)
 #if QT_CONFIG(datetimeedit)
     if (!std::strcmp(key, "_ZNK13QDateTimeEdit16textFromDateTimeERK9QDateTime")) {
-      taken[9] = call;
+      taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(datetimeedit)
 #if QT_CONFIG(spinbox)
 #if QT_CONFIG(datetimeedit)
     if (!std::strcmp(key, "_ZNK16QAbstractSpinBox11stepEnabledEv")) {
-      taken[10] = call;
+      taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(datetimeedit)
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(datetimeedit)
     if (!std::strcmp(key, "_ZN7QWidget15mousePressEventEP11QMouseEvent")) {
-      taken[11] = call;
+      taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(datetimeedit)
 #if QT_CONFIG(datetimeedit)
     if (!std::strcmp(key, "_ZN7QWidget10paintEventEP11QPaintEvent")) {
-      taken[12] = call;
+      taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(datetimeedit)
 #if QT_CONFIG(spinbox)
 #if QT_CONFIG(datetimeedit)
     if (!std::strcmp(key, "_ZNK16QAbstractSpinBox15initStyleOptionEP19QStyleOptionSpinBox")) {
-      taken[13] = call;
+      taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(datetimeedit)
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZNK7QWidget15minimumSizeHintEv")) {
-      taken[14] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
-      taken[15] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget11resizeEventEP12QResizeEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget13focusOutEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget11resizeEventEP12QResizeEvent")) {
       taken[18] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
+      taken[19] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN7QWidget13focusOutEventEP11QFocusEvent")) {
+      taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
@@ -314,7 +342,7 @@ public:
 #if QT_CONFIG(spinbox)
 #if QT_CONFIG(contextmenu)
     if (!std::strcmp(key, "_ZN7QWidget16contextMenuEventEP17QContextMenuEvent")) {
-      taken[19] = call;
+      taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(contextmenu)
@@ -322,167 +350,167 @@ public:
 #endif  // !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
-      taken[20] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
-      taken[21] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
       taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget17mouseReleaseEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
       taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN7QWidget14mouseMoveEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
       taken[24] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN7QWidget17mouseReleaseEventEP11QMouseEvent")) {
+      taken[25] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN7QWidget14mouseMoveEventEP11QMouseEvent")) {
+      taken[26] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[25] = call;
+      taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZN7QWidget9showEventEP10QShowEvent")) {
-      taken[26] = call;
+      taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
     if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
-      taken[27] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
-      taken[28] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
       taken[29] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
+    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
       taken[30] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
       taken[31] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
       taken[35] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
+      taken[36] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
+      taken[37] = call;
       return true;
     }
 #if QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWidget11tabletEventEP12QTabletEvent")) {
-      taken[36] = call;
+      taken[38] = call;
       return true;
     }
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
     if (!std::strcmp(key, "_ZN7QWidget11actionEventEP12QActionEvent")) {
-      taken[37] = call;
+      taken[39] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ACTION)
 #if QT_CONFIG(draganddrop)
     if (!std::strcmp(key, "_ZN7QWidget14dragEnterEventEP15QDragEnterEvent")) {
-      taken[38] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(draganddrop)
-#if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget13dragMoveEventEP14QDragMoveEvent")) {
-      taken[39] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(draganddrop)
-#if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget14dragLeaveEventEP15QDragLeaveEvent")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget9dropEventEP10QDropEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget13dragMoveEventEP14QDragMoveEvent")) {
       taken[41] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+#if QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN7QWidget14dragLeaveEventEP15QDragLeaveEvent")) {
       taken[42] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+#endif  // QT_CONFIG(draganddrop)
+#if QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN7QWidget9dropEventEP10QDropEvent")) {
       taken[43] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+#endif  // QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[44] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[45] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[46] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+      taken[47] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+      taken[48] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[47] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[48] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[49] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[50] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[51] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[52] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[53] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -601,12 +629,43 @@ public:
   }
 #endif  // QT_CONFIG(datetimeedit)
 
+#if QT_CONFIG(spinbox)
 #if QT_CONFIG(datetimeedit)
-  //  QDateTime QDateTimeEdit::dateTimeFromText(const QString &text) const
-  QDateTime dateTimeFromText(const QString &text) const override {
+  //  QValidator::State QDateTimeEdit::validate(QString &input, int &pos)
+  //      const
+  QValidator::State validate(QString &input, int &pos) const override {
     if (taken[8]) {
       int handled = 0;
       CuteQDateTimeEditCall8 call = reinterpret_cast<CuteQDateTimeEditCall8>(taken[8]);
+      int given = call(this, &input, &pos, &handled);
+      if (handled) return static_cast<QValidator::State>(given);
+    }
+    return QDateTimeEdit::validate(input, pos);
+  }
+#endif  // QT_CONFIG(datetimeedit)
+#endif  // QT_CONFIG(spinbox)
+
+#if QT_CONFIG(spinbox)
+#if QT_CONFIG(datetimeedit)
+  //  void QDateTimeEdit::fixup(QString &input) const
+  void fixup(QString &input) const override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQDateTimeEditCall9 call = reinterpret_cast<CuteQDateTimeEditCall9>(taken[9]);
+      call(this, &input, &handled);
+      if (handled) return;
+    }
+    QDateTimeEdit::fixup(input);
+  }
+#endif  // QT_CONFIG(datetimeedit)
+#endif  // QT_CONFIG(spinbox)
+
+#if QT_CONFIG(datetimeedit)
+  //  QDateTime QDateTimeEdit::dateTimeFromText(const QString &text) const
+  QDateTime dateTimeFromText(const QString &text) const override {
+    if (taken[10]) {
+      int handled = 0;
+      CuteQDateTimeEditCall10 call = reinterpret_cast<CuteQDateTimeEditCall10>(taken[10]);
       const QDateTime * given = call(this, &text, &handled);
       if (handled && given) return *given;
     }
@@ -617,9 +676,9 @@ public:
 #if QT_CONFIG(datetimeedit)
   //  QString QDateTimeEdit::textFromDateTime(const QDateTime &dt) const
   QString textFromDateTime(const QDateTime &dt) const override {
-    if (taken[9]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQDateTimeEditCall9 call = reinterpret_cast<CuteQDateTimeEditCall9>(taken[9]);
+      CuteQDateTimeEditCall11 call = reinterpret_cast<CuteQDateTimeEditCall11>(taken[11]);
       QString * given = call(this, &dt, &handled);
       if (handled && given) {
         QString back(*given);
@@ -635,9 +694,9 @@ public:
 #if QT_CONFIG(datetimeedit)
   //  StepEnabled QDateTimeEdit::stepEnabled() const
   QAbstractSpinBox::StepEnabled stepEnabled() const override {
-    if (taken[10]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQDateTimeEditCall10 call = reinterpret_cast<CuteQDateTimeEditCall10>(taken[10]);
+      CuteQDateTimeEditCall12 call = reinterpret_cast<CuteQDateTimeEditCall12>(taken[12]);
       int given = call(this, &handled);
       if (handled) return QFlags<QAbstractSpinBox::StepEnabledFlag>::fromInt(given);
     }
@@ -649,9 +708,9 @@ public:
 #if QT_CONFIG(datetimeedit)
   //  void QDateTimeEdit::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
-    if (taken[11]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQDateTimeEditCall11 call = reinterpret_cast<CuteQDateTimeEditCall11>(taken[11]);
+      CuteQDateTimeEditCall13 call = reinterpret_cast<CuteQDateTimeEditCall13>(taken[13]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -662,9 +721,9 @@ public:
 #if QT_CONFIG(datetimeedit)
   //  void QDateTimeEdit::paintEvent(QPaintEvent *event)
   void paintEvent(QPaintEvent *event) override {
-    if (taken[12]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQDateTimeEditCall12 call = reinterpret_cast<CuteQDateTimeEditCall12>(taken[12]);
+      CuteQDateTimeEditCall14 call = reinterpret_cast<CuteQDateTimeEditCall14>(taken[14]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -677,9 +736,9 @@ public:
   //  void QDateTimeEdit::initStyleOption(QStyleOptionSpinBox *option)
   //      const
   void initStyleOption(QStyleOptionSpinBox *option) const override {
-    if (taken[13]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQDateTimeEditCall13 call = reinterpret_cast<CuteQDateTimeEditCall13>(taken[13]);
+      CuteQDateTimeEditCall15 call = reinterpret_cast<CuteQDateTimeEditCall15>(taken[15]);
       call(this, option, &handled);
       if (handled) return;
     }
@@ -691,9 +750,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  QSize QAbstractSpinBox::minimumSizeHint() const
   QSize minimumSizeHint() const override {
-    if (taken[14]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQDateTimeEditCall14 call = reinterpret_cast<CuteQDateTimeEditCall14>(taken[14]);
+      CuteQDateTimeEditCall16 call = reinterpret_cast<CuteQDateTimeEditCall16>(taken[16]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -705,9 +764,9 @@ public:
   //  QVariant QAbstractSpinBox::inputMethodQuery(Qt::InputMethodQuery a0)
   //      const
   QVariant inputMethodQuery(Qt::InputMethodQuery a0) const override {
-    if (taken[15]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQDateTimeEditCall15 call = reinterpret_cast<CuteQDateTimeEditCall15>(taken[15]);
+      CuteQDateTimeEditCall17 call = reinterpret_cast<CuteQDateTimeEditCall17>(taken[17]);
       const QVariant * given = call(this, static_cast<int>(a0), &handled);
       if (handled && given) return *given;
     }
@@ -718,9 +777,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::resizeEvent(QResizeEvent *event)
   void resizeEvent(QResizeEvent *event) override {
-    if (taken[16]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQDateTimeEditCall16 call = reinterpret_cast<CuteQDateTimeEditCall16>(taken[16]);
+      CuteQDateTimeEditCall18 call = reinterpret_cast<CuteQDateTimeEditCall18>(taken[18]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -731,9 +790,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[17]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQDateTimeEditCall17 call = reinterpret_cast<CuteQDateTimeEditCall17>(taken[17]);
+      CuteQDateTimeEditCall19 call = reinterpret_cast<CuteQDateTimeEditCall19>(taken[19]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -744,9 +803,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
-    if (taken[18]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQDateTimeEditCall18 call = reinterpret_cast<CuteQDateTimeEditCall18>(taken[18]);
+      CuteQDateTimeEditCall20 call = reinterpret_cast<CuteQDateTimeEditCall20>(taken[20]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -759,9 +818,9 @@ public:
 #if QT_CONFIG(contextmenu)
   //  void QAbstractSpinBox::contextMenuEvent(QContextMenuEvent *event)
   void contextMenuEvent(QContextMenuEvent *event) override {
-    if (taken[19]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQDateTimeEditCall19 call = reinterpret_cast<CuteQDateTimeEditCall19>(taken[19]);
+      CuteQDateTimeEditCall21 call = reinterpret_cast<CuteQDateTimeEditCall21>(taken[21]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -774,9 +833,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::changeEvent(QEvent *event)
   void changeEvent(QEvent *event) override {
-    if (taken[20]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQDateTimeEditCall20 call = reinterpret_cast<CuteQDateTimeEditCall20>(taken[20]);
+      CuteQDateTimeEditCall22 call = reinterpret_cast<CuteQDateTimeEditCall22>(taken[22]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -787,9 +846,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
-    if (taken[21]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQDateTimeEditCall21 call = reinterpret_cast<CuteQDateTimeEditCall21>(taken[21]);
+      CuteQDateTimeEditCall23 call = reinterpret_cast<CuteQDateTimeEditCall23>(taken[23]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -800,9 +859,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
-    if (taken[22]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQDateTimeEditCall22 call = reinterpret_cast<CuteQDateTimeEditCall22>(taken[22]);
+      CuteQDateTimeEditCall24 call = reinterpret_cast<CuteQDateTimeEditCall24>(taken[24]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -813,9 +872,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
-    if (taken[23]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQDateTimeEditCall23 call = reinterpret_cast<CuteQDateTimeEditCall23>(taken[23]);
+      CuteQDateTimeEditCall25 call = reinterpret_cast<CuteQDateTimeEditCall25>(taken[25]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -826,9 +885,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
-    if (taken[24]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQDateTimeEditCall24 call = reinterpret_cast<CuteQDateTimeEditCall24>(taken[24]);
+      CuteQDateTimeEditCall26 call = reinterpret_cast<CuteQDateTimeEditCall26>(taken[26]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -840,9 +899,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[25]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQDateTimeEditCall25 call = reinterpret_cast<CuteQDateTimeEditCall25>(taken[25]);
+      CuteQDateTimeEditCall27 call = reinterpret_cast<CuteQDateTimeEditCall27>(taken[27]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -854,9 +913,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAbstractSpinBox::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
-    if (taken[26]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQDateTimeEditCall26 call = reinterpret_cast<CuteQDateTimeEditCall26>(taken[26]);
+      CuteQDateTimeEditCall28 call = reinterpret_cast<CuteQDateTimeEditCall28>(taken[28]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -866,9 +925,9 @@ public:
 
   //  int QWidget::devType() const
   int devType() const override {
-    if (taken[27]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQDateTimeEditCall27 call = reinterpret_cast<CuteQDateTimeEditCall27>(taken[27]);
+      CuteQDateTimeEditCall29 call = reinterpret_cast<CuteQDateTimeEditCall29>(taken[29]);
       int given = call(this, &handled);
       if (handled) return given;
     }
@@ -877,9 +936,9 @@ public:
 
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
-    if (taken[28]) {
+    if (taken[30]) {
       int handled = 0;
-      CuteQDateTimeEditCall28 call = reinterpret_cast<CuteQDateTimeEditCall28>(taken[28]);
+      CuteQDateTimeEditCall30 call = reinterpret_cast<CuteQDateTimeEditCall30>(taken[30]);
       call(this, visible, &handled);
       if (handled) return;
     }
@@ -888,9 +947,9 @@ public:
 
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
-    if (taken[29]) {
+    if (taken[31]) {
       int handled = 0;
-      CuteQDateTimeEditCall29 call = reinterpret_cast<CuteQDateTimeEditCall29>(taken[29]);
+      CuteQDateTimeEditCall31 call = reinterpret_cast<CuteQDateTimeEditCall31>(taken[31]);
       int given = call(this, a0, &handled);
       if (handled) return given;
     }
@@ -899,9 +958,9 @@ public:
 
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
-    if (taken[30]) {
+    if (taken[32]) {
       int handled = 0;
-      CuteQDateTimeEditCall30 call = reinterpret_cast<CuteQDateTimeEditCall30>(taken[30]);
+      CuteQDateTimeEditCall32 call = reinterpret_cast<CuteQDateTimeEditCall32>(taken[32]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -910,9 +969,9 @@ public:
 
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
-    if (taken[31]) {
+    if (taken[33]) {
       int handled = 0;
-      CuteQDateTimeEditCall31 call = reinterpret_cast<CuteQDateTimeEditCall31>(taken[31]);
+      CuteQDateTimeEditCall33 call = reinterpret_cast<CuteQDateTimeEditCall33>(taken[33]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPaintEngine *>(given);
     }
@@ -921,9 +980,9 @@ public:
 
   //  void QWidget::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
-    if (taken[32]) {
+    if (taken[34]) {
       int handled = 0;
-      CuteQDateTimeEditCall32 call = reinterpret_cast<CuteQDateTimeEditCall32>(taken[32]);
+      CuteQDateTimeEditCall34 call = reinterpret_cast<CuteQDateTimeEditCall34>(taken[34]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -932,9 +991,9 @@ public:
 
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
-    if (taken[33]) {
+    if (taken[35]) {
       int handled = 0;
-      CuteQDateTimeEditCall33 call = reinterpret_cast<CuteQDateTimeEditCall33>(taken[33]);
+      CuteQDateTimeEditCall35 call = reinterpret_cast<CuteQDateTimeEditCall35>(taken[35]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -943,9 +1002,9 @@ public:
 
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
-    if (taken[34]) {
+    if (taken[36]) {
       int handled = 0;
-      CuteQDateTimeEditCall34 call = reinterpret_cast<CuteQDateTimeEditCall34>(taken[34]);
+      CuteQDateTimeEditCall36 call = reinterpret_cast<CuteQDateTimeEditCall36>(taken[36]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -954,9 +1013,9 @@ public:
 
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
-    if (taken[35]) {
+    if (taken[37]) {
       int handled = 0;
-      CuteQDateTimeEditCall35 call = reinterpret_cast<CuteQDateTimeEditCall35>(taken[35]);
+      CuteQDateTimeEditCall37 call = reinterpret_cast<CuteQDateTimeEditCall37>(taken[37]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -966,9 +1025,9 @@ public:
 #if QT_CONFIG(tabletevent)
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
-    if (taken[36]) {
+    if (taken[38]) {
       int handled = 0;
-      CuteQDateTimeEditCall36 call = reinterpret_cast<CuteQDateTimeEditCall36>(taken[36]);
+      CuteQDateTimeEditCall38 call = reinterpret_cast<CuteQDateTimeEditCall38>(taken[38]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -979,9 +1038,9 @@ public:
 #if !defined(QT_NO_ACTION)
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
-    if (taken[37]) {
+    if (taken[39]) {
       int handled = 0;
-      CuteQDateTimeEditCall37 call = reinterpret_cast<CuteQDateTimeEditCall37>(taken[37]);
+      CuteQDateTimeEditCall39 call = reinterpret_cast<CuteQDateTimeEditCall39>(taken[39]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -992,9 +1051,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
-    if (taken[38]) {
+    if (taken[40]) {
       int handled = 0;
-      CuteQDateTimeEditCall38 call = reinterpret_cast<CuteQDateTimeEditCall38>(taken[38]);
+      CuteQDateTimeEditCall40 call = reinterpret_cast<CuteQDateTimeEditCall40>(taken[40]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1005,9 +1064,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
-    if (taken[39]) {
+    if (taken[41]) {
       int handled = 0;
-      CuteQDateTimeEditCall39 call = reinterpret_cast<CuteQDateTimeEditCall39>(taken[39]);
+      CuteQDateTimeEditCall41 call = reinterpret_cast<CuteQDateTimeEditCall41>(taken[41]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1018,9 +1077,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
-    if (taken[40]) {
+    if (taken[42]) {
       int handled = 0;
-      CuteQDateTimeEditCall40 call = reinterpret_cast<CuteQDateTimeEditCall40>(taken[40]);
+      CuteQDateTimeEditCall42 call = reinterpret_cast<CuteQDateTimeEditCall42>(taken[42]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1031,9 +1090,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
-    if (taken[41]) {
+    if (taken[43]) {
       int handled = 0;
-      CuteQDateTimeEditCall41 call = reinterpret_cast<CuteQDateTimeEditCall41>(taken[41]);
+      CuteQDateTimeEditCall43 call = reinterpret_cast<CuteQDateTimeEditCall43>(taken[43]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1043,9 +1102,9 @@ public:
 
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[42]) {
+    if (taken[44]) {
       int handled = 0;
-      CuteQDateTimeEditCall42 call = reinterpret_cast<CuteQDateTimeEditCall42>(taken[42]);
+      CuteQDateTimeEditCall44 call = reinterpret_cast<CuteQDateTimeEditCall44>(taken[44]);
       int given = call(this, static_cast<int>(a0), &handled);
       if (handled) return given;
     }
@@ -1054,9 +1113,9 @@ public:
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[43]) {
+    if (taken[45]) {
       int handled = 0;
-      CuteQDateTimeEditCall43 call = reinterpret_cast<CuteQDateTimeEditCall43>(taken[43]);
+      CuteQDateTimeEditCall45 call = reinterpret_cast<CuteQDateTimeEditCall45>(taken[45]);
       call(this, painter, &handled);
       if (handled) return;
     }
@@ -1065,9 +1124,9 @@ public:
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[44]) {
+    if (taken[46]) {
       int handled = 0;
-      CuteQDateTimeEditCall44 call = reinterpret_cast<CuteQDateTimeEditCall44>(taken[44]);
+      CuteQDateTimeEditCall46 call = reinterpret_cast<CuteQDateTimeEditCall46>(taken[46]);
       void * given = call(this, offset, &handled);
       if (handled) return static_cast<QPaintDevice *>(given);
     }
@@ -1076,9 +1135,9 @@ public:
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[45]) {
+    if (taken[47]) {
       int handled = 0;
-      CuteQDateTimeEditCall45 call = reinterpret_cast<CuteQDateTimeEditCall45>(taken[45]);
+      CuteQDateTimeEditCall47 call = reinterpret_cast<CuteQDateTimeEditCall47>(taken[47]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPainter *>(given);
     }
@@ -1087,9 +1146,9 @@ public:
 
   //  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[46]) {
+    if (taken[48]) {
       int handled = 0;
-      CuteQDateTimeEditCall46 call = reinterpret_cast<CuteQDateTimeEditCall46>(taken[46]);
+      CuteQDateTimeEditCall48 call = reinterpret_cast<CuteQDateTimeEditCall48>(taken[48]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -1099,9 +1158,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[47]) {
+    if (taken[49]) {
       int handled = 0;
-      CuteQDateTimeEditCall47 call = reinterpret_cast<CuteQDateTimeEditCall47>(taken[47]);
+      CuteQDateTimeEditCall49 call = reinterpret_cast<CuteQDateTimeEditCall49>(taken[49]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -1112,9 +1171,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[48]) {
+    if (taken[50]) {
       int handled = 0;
-      CuteQDateTimeEditCall48 call = reinterpret_cast<CuteQDateTimeEditCall48>(taken[48]);
+      CuteQDateTimeEditCall50 call = reinterpret_cast<CuteQDateTimeEditCall50>(taken[50]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1125,9 +1184,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[49]) {
+    if (taken[51]) {
       int handled = 0;
-      CuteQDateTimeEditCall49 call = reinterpret_cast<CuteQDateTimeEditCall49>(taken[49]);
+      CuteQDateTimeEditCall51 call = reinterpret_cast<CuteQDateTimeEditCall51>(taken[51]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1138,9 +1197,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[50]) {
+    if (taken[52]) {
       int handled = 0;
-      CuteQDateTimeEditCall50 call = reinterpret_cast<CuteQDateTimeEditCall50>(taken[50]);
+      CuteQDateTimeEditCall52 call = reinterpret_cast<CuteQDateTimeEditCall52>(taken[52]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1151,9 +1210,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[51]) {
+    if (taken[53]) {
       int handled = 0;
-      CuteQDateTimeEditCall51 call = reinterpret_cast<CuteQDateTimeEditCall51>(taken[51]);
+      CuteQDateTimeEditCall53 call = reinterpret_cast<CuteQDateTimeEditCall53>(taken[53]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1877,6 +1936,36 @@ void ritual_own_ZNK13QDateTimeEdit15initStyleOptionEP19QStyleOptionSpinBox(
     QStyleOptionSpinBox *option) {
   static_cast<const OwnQDateTimeEdit *>(self)->OwnQDateTimeEdit::initStyleOption(
       option);
+}
+
+#endif  // QT_CONFIG(datetimeedit)
+#endif  // QT_CONFIG(datetimeedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(datetimeedit)
+#if QT_CONFIG(datetimeedit)
+
+//  QValidator::State QDateTimeEdit::validate(QString &input, int &pos) const
+extern "C" Q_DECL_EXPORT
+QValidator::State ritual_own_ZNK13QDateTimeEdit8validateER7QStringRi(
+    const QDateTimeEdit *self,
+    QString *input,
+    int *pos) {
+  return static_cast<const OwnQDateTimeEdit *>(self)->OwnQDateTimeEdit::validate(
+      *input,
+      *pos);
+}
+
+//  void QDateTimeEdit::fixup(QString &input) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK13QDateTimeEdit5fixupER7QString(
+    const QDateTimeEdit *self,
+    QString *input) {
+  static_cast<const OwnQDateTimeEdit *>(self)->OwnQDateTimeEdit::fixup(
+      *input);
 }
 
 #endif  // QT_CONFIG(datetimeedit)

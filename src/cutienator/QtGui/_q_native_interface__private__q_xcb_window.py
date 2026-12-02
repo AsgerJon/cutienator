@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
@@ -316,28 +316,31 @@ class QXcbWindow(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def visualId(self) -> int:
     """
-    Calls Qt's 'uint QNativeInterface::Private::QXcbWindow::visualId()
-    const'.
+    Qt's 'uint QNativeInterface::Private::QXcbWindow::visualId() const', an
+    abstract method: a class built on QXcbWindow writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qxcbwindow.html#visualId
     """
-    #  uint QNativeInterface::Private::QXcbWindow::visualId() const
-    return self.uglySide.call(
-        'ritual_ZNK16QNativeInterface7Private10QXcbWindow8visualIdEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WindowTypes)
+  @abstract
   def setWindowType(self, type: WindowTypes) -> None:
     """
-    Calls Qt's 'void
-    QNativeInterface::Private::QXcbWindow::setWindowType(WindowTypes type)'.
+    Qt's 'void
+    QNativeInterface::Private::QXcbWindow::setWindowType(WindowTypes type)',
+    an abstract method: a class built on QXcbWindow writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qxcbwindow.html
@@ -348,20 +351,15 @@ class QXcbWindow(CuteMixin, metaclass=MetaCute):
     type : WindowTypes
       Passed on as its number.
     """
-    #  void QNativeInterface::Private::QXcbWindow::setWindowType(WindowTypes
-    #      type)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private10QXcbWindow13setWindowTypeE6QF'
-        'lagsINS1_10WindowTypeEE',
-        type.value,
-    )
 
   @overload(str)
+  @abstract
   def setWindowRole(self, role: str) -> None:
     """
-    Calls Qt's 'void
-    QNativeInterface::Private::QXcbWindow::setWindowRole(const QString
-    &role)'.
+    Qt's 'void QNativeInterface::Private::QXcbWindow::setWindowRole(const
+    QString &role)', an abstract method: a class built on QXcbWindow writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qxcbwindow.html
@@ -372,20 +370,15 @@ class QXcbWindow(CuteMixin, metaclass=MetaCute):
     role : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QNativeInterface::Private::QXcbWindow::setWindowRole(const
-    #      QString &role)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private10QXcbWindow13setWindowRoleERK7'
-        'QString',
-        role,
-    )
 
   @overload(str)
+  @abstract
   def setWindowIconText(self, text: str) -> None:
     """
-    Calls Qt's 'void
-    QNativeInterface::Private::QXcbWindow::setWindowIconText(const QString
-    &text)'.
+    Qt's 'void QNativeInterface::Private::QXcbWindow::setWindowIconText(const
+    QString &text)', an abstract method: a class built on QXcbWindow writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qxcbwindow.html
@@ -396,13 +389,6 @@ class QXcbWindow(CuteMixin, metaclass=MetaCute):
     text : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QNativeInterface::Private::QXcbWindow::setWindowIconText(const
-    #      QString &text)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private10QXcbWindow17setWindowIconText'
-        'ERK7QString',
-        text,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

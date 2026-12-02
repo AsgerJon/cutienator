@@ -97,20 +97,25 @@ inline void QCanvasGridPatternPrivate::createGridPattern() const
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQCanvasGridPatternPrivateCall0)(const void *, int *);
-typedef const QCPaint * (*CuteQCanvasGridPatternPrivateCall1)(const void *, QCanvasPainter *, int *);
+typedef bool (*CuteQCanvasGridPatternPrivateCall1)(const void *, const QCanvasBrushPrivate *, int *);
+typedef const QCPaint * (*CuteQCanvasGridPatternPrivateCall2)(const void *, QCanvasPainter *, int *);
 class CuteQCanvasGridPatternPrivate : public QCanvasGridPatternPrivate {
 public:
   using QCanvasGridPatternPrivate::QCanvasGridPatternPrivate;
   CuteQCanvasGridPatternPrivate(const QCanvasGridPatternPrivate & other) : QCanvasGridPatternPrivate(other) {}
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN19QCanvasBrushPrivate5cloneEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK19QCanvasBrushPrivate11createPaintEP14QCanvasPainter")) {
+    if (!std::strcmp(key, "_ZNK19QCanvasBrushPrivate6equalsERKS_")) {
       taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK19QCanvasBrushPrivate11createPaintEP14QCanvasPainter")) {
+      taken[2] = call;
       return true;
     }
     return false;
@@ -127,12 +132,24 @@ public:
     return QCanvasGridPatternPrivate::clone();
   }
 
-  //  QCPaint QCanvasGridPatternPrivate::createPaint(QCanvasPainter
-  //      *painter) const
-  QCPaint createPaint(QCanvasPainter *painter) const override {
+  //  bool QCanvasGridPatternPrivate::equals(const QCanvasBrushPrivate
+  //      &other) const
+  bool equals(const QCanvasBrushPrivate &other) const noexcept override {
     if (taken[1]) {
       int handled = 0;
       CuteQCanvasGridPatternPrivateCall1 call = reinterpret_cast<CuteQCanvasGridPatternPrivateCall1>(taken[1]);
+      bool given = call(this, &other, &handled);
+      if (handled) return given;
+    }
+    return QCanvasGridPatternPrivate::equals(other);
+  }
+
+  //  QCPaint QCanvasGridPatternPrivate::createPaint(QCanvasPainter
+  //      *painter) const
+  QCPaint createPaint(QCanvasPainter *painter) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQCanvasGridPatternPrivateCall2 call = reinterpret_cast<CuteQCanvasGridPatternPrivateCall2>(taken[2]);
       const QCPaint * given = call(this, painter, &handled);
       if (handled && given) return *given;
     }
@@ -422,4 +439,17 @@ void ritual_set_25QCanvasGridPatternPrivate7changed(
     QCanvasGridPatternPrivate *self,
     bool value) {
   self->changed = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QCanvasGridPatternPrivate::equals(const QCanvasBrushPrivate &other)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK25QCanvasGridPatternPrivate6equalsERK19QCanvasBrushPrivate(
+    const QCanvasGridPatternPrivate *self,
+    const QCanvasBrushPrivate *other) {
+  return self->QCanvasGridPatternPrivate::equals(*other);
 }

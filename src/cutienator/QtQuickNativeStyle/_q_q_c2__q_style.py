@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -1402,14 +1402,17 @@ class QStyle(QObject):
 
   @overload(SubElement, WAIT['QQC2.QStyleOption'])
   @overload(SubElement, NoneType)
+  @abstract
   def subElementRect(
       self,
       subElement: SubElement,
       option: Optional[QQC2.QStyleOption],
   ) -> QRect:
     """
-    Calls Qt's 'QRect QQC2::QStyle::subElementRect(SubElement subElement,
-    const QStyleOption *option) const'.
+    Qt's 'QRect QQC2::QStyle::subElementRect(SubElement subElement, const
+    QStyleOption *option) const', an abstract method: a class built on QStyle
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqc2-qstyle.html#subElementRect
 
@@ -1429,18 +1432,10 @@ class QStyle(QObject):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect QQC2::QStyle::subElementRect(SubElement subElement, const
-    #      QStyleOption *option) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle14subElementRectENS0_10SubElementEPKNS_12QSt'
-        'yleOptionE',
-        subElement.value, self._addressOf(option),
-    )
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
   @overload(ComplexControl, WAIT['QQC2.QStyleOptionComplex'], SubControl)
   @overload(ComplexControl, NoneType, SubControl)
+  @abstract
   def subControlRect(
       self,
       cc: ComplexControl,
@@ -1448,8 +1443,10 @@ class QStyle(QObject):
       sc: SubControl,
   ) -> QRect:
     """
-    Calls Qt's 'QRect QQC2::QStyle::subControlRect(ComplexControl cc, const
-    QStyleOptionComplex *opt, SubControl sc) const'.
+    Qt's 'QRect QQC2::QStyle::subControlRect(ComplexControl cc, const
+    QStyleOptionComplex *opt, SubControl sc) const', an abstract method: a
+    class built on QStyle writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqc2-qstyle.html#subControlRect
 
@@ -1472,18 +1469,10 @@ class QStyle(QObject):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect QQC2::QStyle::subControlRect(ComplexControl cc, const
-    #      QStyleOptionComplex *opt, SubControl sc) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle14subControlRectENS0_14ComplexControlEPKNS_1'
-        '9QStyleOptionComplexENS0_10SubControlE',
-        cc.value, self._addressOf(opt), sc.value,
-    )
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
   @overload(ContentsType, WAIT['QQC2.QStyleOption'], QSize)
   @overload(ContentsType, NoneType, QSize)
+  @abstract
   def sizeFromContents(
       self,
       ct: ContentsType,
@@ -1491,8 +1480,10 @@ class QStyle(QObject):
       contentsSize: QSize,
   ) -> QSize:
     """
-    Calls Qt's 'QSize QQC2::QStyle::sizeFromContents(ContentsType ct, const
-    QStyleOption *opt, const QSize &contentsSize) const'.
+    Qt's 'QSize QQC2::QStyle::sizeFromContents(ContentsType ct, const
+    QStyleOption *opt, const QSize &contentsSize) const', an abstract method:
+    a class built on QStyle writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqc2-qstyle.html#sizeFromContents
 
@@ -1515,21 +1506,15 @@ class QStyle(QObject):
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
-    #  QSize QQC2::QStyle::sizeFromContents(ContentsType ct, const
-    #      QStyleOption *opt, const QSize &contentsSize) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle16sizeFromContentsENS0_12ContentsTypeEPKNS_1'
-        '2QStyleOptionERK5QSize',
-        ct.value, self._addressOf(opt), self._valueOf(contentsSize),
-    )
-    from ..QtCore import QSize
-    return QSize._cuteOwning(address)
 
   @overload(ControlElement, State)
+  @abstract
   def font(self, element: ControlElement, state: State) -> QFont:
     """
-    Calls Qt's 'QFont QQC2::QStyle::font(ControlElement element, const
-    QStyle::State state) const'.
+    Qt's 'QFont QQC2::QStyle::font(ControlElement element, const
+    QStyle::State state) const', an abstract method: a class built on QStyle
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqc2-qstyle.html#font
 
@@ -1548,18 +1533,10 @@ class QStyle(QObject):
     QFont
       A new cute QFont around the copy Qt gave back. Python owns it.
     """
-    #  QFont QQC2::QStyle::font(ControlElement element, const QStyle::State
-    #      state) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle4fontENS0_14ControlElementE6QFlagsINS0_9Stat'
-        'eFlagEE',
-        element.value, state.value,
-    )
-    from ..QtGui import QFont
-    return QFont._cuteOwning(address)
 
   @overload(ControlElement, WAIT['QQC2.QStyleOption'], QSize)
   @overload(ControlElement, NoneType, QSize)
+  @abstract
   def ninePatchMargins(
       self,
       ce: ControlElement,
@@ -1567,8 +1544,10 @@ class QStyle(QObject):
       imageSize: QSize,
   ) -> QMargins:
     """
-    Calls Qt's 'QMargins QQC2::QStyle::ninePatchMargins(ControlElement ce,
-    const QStyleOption *opt, const QSize &imageSize) const'.
+    Qt's 'QMargins QQC2::QStyle::ninePatchMargins(ControlElement ce, const
+    QStyleOption *opt, const QSize &imageSize) const', an abstract method: a
+    class built on QStyle writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqc2-qstyle.html#ninePatchMargins
 
@@ -1591,18 +1570,10 @@ class QStyle(QObject):
     QMargins
       A new cute QMargins around the copy Qt gave back. Python owns it.
     """
-    #  QMargins QQC2::QStyle::ninePatchMargins(ControlElement ce, const
-    #      QStyleOption *opt, const QSize &imageSize) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle16ninePatchMarginsENS0_14ControlElementEPKNS'
-        '_12QStyleOptionERK5QSize',
-        ce.value, self._addressOf(opt), self._valueOf(imageSize),
-    )
-    from ..QtCore import QMargins
-    return QMargins._cuteOwning(address)
 
   @overload(ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QSize)
   @overload(ComplexControl, NoneType, QSize)
+  @abstract
   def ninePatchMargins(
       self,
       cc: ComplexControl,
@@ -1610,8 +1581,11 @@ class QStyle(QObject):
       imageSize: QSize,
   ) -> QMargins:
     """
-    Calls Qt's 'QMargins QQC2::QStyle::ninePatchMargins(ComplexControl cc,
-    const QStyleOptionComplex *opt, const QSize &imageSize) const'.
+    Qt's 'QMargins QQC2::QStyle::ninePatchMargins(ComplexControl cc, const
+    QStyleOptionComplex *opt, const QSize &imageSize) const', an abstract
+    method: a class built on QStyle writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqc2-qstyle.html#ninePatchMargins
 
@@ -1634,18 +1608,10 @@ class QStyle(QObject):
     QMargins
       A new cute QMargins around the copy Qt gave back. Python owns it.
     """
-    #  QMargins QQC2::QStyle::ninePatchMargins(ComplexControl cc, const
-    #      QStyleOptionComplex *opt, const QSize &imageSize) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle16ninePatchMarginsENS0_14ComplexControlEPKNS'
-        '_19QStyleOptionComplexERK5QSize',
-        cc.value, self._addressOf(opt), self._valueOf(imageSize),
-    )
-    from ..QtCore import QMargins
-    return QMargins._cuteOwning(address)
 
   @overload(ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QPoint)
   @overload(ComplexControl, NoneType, QPoint)
+  @abstract
   def hitTestComplexControl(
       self,
       cc: ComplexControl,
@@ -1653,8 +1619,11 @@ class QStyle(QObject):
       pt: QPoint,
   ) -> SubControl:
     """
-    Calls Qt's 'SubControl QQC2::QStyle::hitTestComplexControl(ComplexControl
-    cc, const QStyleOptionComplex *opt, const QPoint &pt) const'.
+    Qt's 'SubControl QQC2::QStyle::hitTestComplexControl(ComplexControl cc,
+    const QStyleOptionComplex *opt, const QPoint &pt) const', an abstract
+    method: a class built on QStyle writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqc2-qstyle.html#hitTestComplexControl
@@ -1681,25 +1650,20 @@ class QStyle(QObject):
       no name it is the member without a name that 'SubControl(number)'
       gives.
     """
-    #  SubControl QQC2::QStyle::hitTestComplexControl(ComplexControl cc,
-    #      const QStyleOptionComplex *opt, const QPoint &pt) const
-    return QStyle.SubControl(self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle21hitTestComplexControlENS0_14ComplexControl'
-        'EPKNS_19QStyleOptionComplexERK6QPoint',
-        cc.value, self._addressOf(opt), self._valueOf(pt),
-    ))
 
-  @overload(PixelMetric)
   @overload(PixelMetric, WAIT['QQC2.QStyleOption'])
   @overload(PixelMetric, NoneType)
+  @abstract
   def pixelMetric(
       self,
       metric: PixelMetric,
-      option: Optional[QQC2.QStyleOption] = None,
+      option: Optional[QQC2.QStyleOption],
   ) -> int:
     """
-    Calls Qt's 'int QQC2::QStyle::pixelMetric(PixelMetric metric, const
-    QStyleOption *option) const'.
+    Qt's 'int QQC2::QStyle::pixelMetric(PixelMetric metric, const
+    QStyleOption *option) const', an abstract method: a class built on QStyle
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqc2-qstyle.html#pixelMetric
 
@@ -1711,34 +1675,27 @@ class QStyle(QObject):
 
     option : Optional[QQC2.QStyleOption]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
     """
-    #  int QQC2::QStyle::pixelMetric(PixelMetric metric, const QStyleOption
-    #      *option) const
-    return self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle11pixelMetricENS0_11PixelMetricEPKNS_12QStyl'
-        'eOptionE',
-        metric.value, self._addressOf(option),
-    )
 
-  @overload(StyleHint)
-  @overload(StyleHint, WAIT['QQC2.QStyleOption'])
-  @overload(StyleHint, NoneType)
   @overload(
       StyleHint, WAIT['QQC2.QStyleOption'], WAIT['QQC2.QStyleHintReturn'],
   )
   @overload(StyleHint, WAIT['QQC2.QStyleOption'], NoneType)
   @overload(StyleHint, NoneType, WAIT['QQC2.QStyleHintReturn'])
   @overload(StyleHint, NoneType, NoneType)
+  @abstract
   def styleHint(
       self,
       stylehint: StyleHint,
-      opt: Optional[QQC2.QStyleOption] = None,
-      returnData: Optional[QQC2.QStyleHintReturn] = None,
+      opt: Optional[QQC2.QStyleOption],
+      returnData: Optional[QQC2.QStyleHintReturn],
   ) -> int:
     """
-    Calls Qt's 'int QQC2::QStyle::styleHint(StyleHint stylehint, const
-    QStyleOption *opt, QStyleHintReturn *returnData) const'.
+    Qt's 'int QQC2::QStyle::styleHint(StyleHint stylehint, const QStyleOption
+    *opt, QStyleHintReturn *returnData) const', an abstract method: a class
+    built on QStyle writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqc2-qstyle.html#styleHint
 
@@ -1750,19 +1707,12 @@ class QStyle(QObject):
 
     opt : Optional[QQC2.QStyleOption]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     returnData : Optional[QQC2.QStyleHintReturn]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
     """
-    #  int QQC2::QStyle::styleHint(StyleHint stylehint, const QStyleOption
-    #      *opt, QStyleHintReturn *returnData) const
-    return self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle9styleHintENS0_9StyleHintEPKNS_12QStyleOptio'
-        'nEPNS_16QStyleHintReturnE',
-        stylehint.value, self._addressOf(opt), self._addressOf(returnData),
-    )
 
   def standardPalette(self) -> QPalette:
     """
@@ -1783,17 +1733,19 @@ class QStyle(QObject):
     address = self.uglySide.call(ritual)
     return QPalette._cuteOwning(address)
 
-  @overload(StandardPixmap)
   @overload(StandardPixmap, WAIT['QQC2.QStyleOption'])
   @overload(StandardPixmap, NoneType)
+  @abstract
   def standardPixmap(
       self,
       standardPixmap: StandardPixmap,
-      opt: Optional[QQC2.QStyleOption] = None,
+      opt: Optional[QQC2.QStyleOption],
   ) -> QPixmap:
     """
-    Calls Qt's 'QPixmap QQC2::QStyle::standardPixmap(StandardPixmap
-    standardPixmap, const QStyleOption *opt) const'.
+    Qt's 'QPixmap QQC2::QStyle::standardPixmap(StandardPixmap standardPixmap,
+    const QStyleOption *opt) const', an abstract method: a class built on
+    QStyle writes it, and Qt calls what it wrote. worktoy's '@abstract' makes
+    no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqc2-qstyle.html#standardPixmap
 
@@ -1805,7 +1757,7 @@ class QStyle(QObject):
 
     opt : Optional[QQC2.QStyleOption]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     Returns
     -------
@@ -1813,27 +1765,20 @@ class QStyle(QObject):
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
     """
-    #  QPixmap QQC2::QStyle::standardPixmap(StandardPixmap standardPixmap,
-    #      const QStyleOption *opt) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle14standardPixmapENS0_14StandardPixmapEPKNS_1'
-        '2QStyleOptionE',
-        standardPixmap.value, self._addressOf(opt),
-    )
-    from ..QtGui import QPixmap
-    return QPixmap._cuteOwning(address)
 
-  @overload(StandardPixmap)
   @overload(StandardPixmap, WAIT['QQC2.QStyleOption'])
   @overload(StandardPixmap, NoneType)
+  @abstract
   def standardIcon(
       self,
       standardIcon: StandardPixmap,
-      option: Optional[QQC2.QStyleOption] = None,
+      option: Optional[QQC2.QStyleOption],
   ) -> QIcon:
     """
-    Calls Qt's 'QIcon QQC2::QStyle::standardIcon(StandardPixmap standardIcon,
-    const QStyleOption *option) const'.
+    Qt's 'QIcon QQC2::QStyle::standardIcon(StandardPixmap standardIcon, const
+    QStyleOption *option) const', an abstract method: a class built on QStyle
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqc2-qstyle.html#standardIcon
 
@@ -1845,7 +1790,7 @@ class QStyle(QObject):
 
     option : Optional[QQC2.QStyleOption]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     Returns
     -------
@@ -1853,17 +1798,10 @@ class QStyle(QObject):
     QIcon
       A new cute QIcon around the copy Qt gave back. Python owns it.
     """
-    #  QIcon QQC2::QStyle::standardIcon(StandardPixmap standardIcon, const
-    #      QStyleOption *option) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle12standardIconENS0_14StandardPixmapEPKNS_12Q'
-        'StyleOptionE',
-        standardIcon.value, self._addressOf(option),
-    )
-    return QIcon._cuteOwning(address)
 
   @overload(QIcon.Mode, QPixmap, WAIT['QQC2.QStyleOption'])
   @overload(QIcon.Mode, QPixmap, NoneType)
+  @abstract
   def generatedIconPixmap(
       self,
       iconMode: QIcon.Mode,
@@ -1871,8 +1809,11 @@ class QStyle(QObject):
       opt: Optional[QQC2.QStyleOption],
   ) -> QPixmap:
     """
-    Calls Qt's 'QPixmap QQC2::QStyle::generatedIconPixmap(QIcon::Mode
-    iconMode, const QPixmap &pixmap, const QStyleOption *opt) const'.
+    Qt's 'QPixmap QQC2::QStyle::generatedIconPixmap(QIcon::Mode iconMode,
+    const QPixmap &pixmap, const QStyleOption *opt) const', an abstract
+    method: a class built on QStyle writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqc2-qstyle.html#generatedIconPixmap
@@ -1897,15 +1838,6 @@ class QStyle(QObject):
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
     """
-    #  QPixmap QQC2::QStyle::generatedIconPixmap(QIcon::Mode iconMode, const
-    #      QPixmap &pixmap, const QStyleOption *opt) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle19generatedIconPixmapEN5QIcon4ModeERK7QPixma'
-        'pPKNS_12QStyleOptionE',
-        iconMode.value, self._valueOf(pixmap), self._addressOf(opt),
-    )
-    from ..QtGui import QPixmap
-    return QPixmap._cuteOwning(address)
 
   def proxy(self) -> Optional[QStyle]:
     """
@@ -2114,6 +2046,7 @@ class QStyle(QObject):
   @overload(PrimitiveElement, WAIT['QQC2.QStyleOption'], NoneType)
   @overload(PrimitiveElement, NoneType, QPainter)
   @overload(PrimitiveElement, NoneType, NoneType)
+  @abstract
   def drawPrimitive(
       self,
       pe: PrimitiveElement,
@@ -2121,8 +2054,10 @@ class QStyle(QObject):
       p: Optional[QPainter],
   ) -> None:
     """
-    Calls Qt's 'void QQC2::QStyle::drawPrimitive(PrimitiveElement pe, const
-    QStyleOption *opt, QPainter *p) const'.
+    Qt's 'void QQC2::QStyle::drawPrimitive(PrimitiveElement pe, const
+    QStyleOption *opt, QPainter *p) const', an abstract method: a class built
+    on QStyle writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqc2-qstyle.html#drawPrimitive
 
@@ -2140,18 +2075,12 @@ class QStyle(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQC2::QStyle::drawPrimitive(PrimitiveElement pe, const
-    #      QStyleOption *opt, QPainter *p) const
-    self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle13drawPrimitiveENS0_16PrimitiveElementEPKNS_'
-        '12QStyleOptionEP8QPainter',
-        pe.value, self._addressOf(opt), self._addressOf(p),
-    )
 
   @overload(ControlElement, WAIT['QQC2.QStyleOption'], QPainter)
   @overload(ControlElement, WAIT['QQC2.QStyleOption'], NoneType)
   @overload(ControlElement, NoneType, QPainter)
   @overload(ControlElement, NoneType, NoneType)
+  @abstract
   def drawControl(
       self,
       element: ControlElement,
@@ -2159,8 +2088,10 @@ class QStyle(QObject):
       p: Optional[QPainter],
   ) -> None:
     """
-    Calls Qt's 'void QQC2::QStyle::drawControl(ControlElement element, const
-    QStyleOption *opt, QPainter *p) const'.
+    Qt's 'void QQC2::QStyle::drawControl(ControlElement element, const
+    QStyleOption *opt, QPainter *p) const', an abstract method: a class built
+    on QStyle writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqc2-qstyle.html#drawControl
 
@@ -2178,18 +2109,12 @@ class QStyle(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQC2::QStyle::drawControl(ControlElement element, const
-    #      QStyleOption *opt, QPainter *p) const
-    self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle11drawControlENS0_14ControlElementEPKNS_12QS'
-        'tyleOptionEP8QPainter',
-        element.value, self._addressOf(opt), self._addressOf(p),
-    )
 
   @overload(ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QPainter)
   @overload(ComplexControl, WAIT['QQC2.QStyleOptionComplex'], NoneType)
   @overload(ComplexControl, NoneType, QPainter)
   @overload(ComplexControl, NoneType, NoneType)
+  @abstract
   def drawComplexControl(
       self,
       cc: ComplexControl,
@@ -2197,8 +2122,10 @@ class QStyle(QObject):
       p: Optional[QPainter],
   ) -> None:
     """
-    Calls Qt's 'void QQC2::QStyle::drawComplexControl(ComplexControl cc,
-    const QStyleOptionComplex *opt, QPainter *p) const'.
+    Qt's 'void QQC2::QStyle::drawComplexControl(ComplexControl cc, const
+    QStyleOptionComplex *opt, QPainter *p) const', an abstract method: a
+    class built on QStyle writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqc2-qstyle.html#drawComplexControl
@@ -2217,13 +2144,6 @@ class QStyle(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQC2::QStyle::drawComplexControl(ComplexControl cc, const
-    #      QStyleOptionComplex *opt, QPainter *p) const
-    self.uglySide.call(
-        'ritual_ZNK4QQC26QStyle18drawComplexControlENS0_14ComplexControlEPK'
-        'NS_19QStyleOptionComplexEP8QPainter',
-        cc.value, self._addressOf(opt), self._addressOf(p),
-    )
 
   def polish(self) -> None:
     """

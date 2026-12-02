@@ -41,6 +41,18 @@
       "bool", "address"
     ],
     "ritual_get_12QSvgPolyline6m_poly": ["address", "address"],
-    "ritual_set_12QSvgPolyline6m_poly": ["nothing", "address", "address"]
+    "ritual_set_12QSvgPolyline6m_poly": ["nothing", "address", "address"],
+    "ritual_own_ZN12QSvgPolyline11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZNK12QSvgPolyline18internalFastBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK12QSvgPolyline14internalBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK12QSvgPolyline23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
+    ]
   }
 }

@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -149,16 +149,6 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'customShaderSnippet': (
-          'QByteArray '
-          'QSSGShaderMaterialAdapter::customShaderSnippet(QSSGShaderCache::'
-          'ShaderType, QSSGShaderLibraryManager &, bool)',
-      ),
-      'hasCustomShaderFunction': (
-          'bool '
-          'QSSGShaderMaterialAdapter::hasCustomShaderFunction(QSSGShaderCac'
-          'he::ShaderType, const QByteArray &, QSSGShaderLibraryManager &)',
-      ),
       'setCustomPropertyUniforms': (
           'void QSSGShaderMaterialAdapter::setCustomPropertyUniforms(char '
           '*, QSSGRhiShaderPipeline &, const QSSGRenderContextInterface &)',
@@ -464,6 +454,31 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
                 'QtQuick3DRuntimeRender:QSSGShaderCache.ShaderType'),
            )),
       ),
+      'customShaderSnippet': (
+          ('_ZN25QSSGShaderMaterialAdapter19customShaderSnippetEN15QSSGShad'
+           'erCache10ShaderTypeER24QSSGShaderLibraryManagerb',
+           ('address', 'value', 'QtCore:QByteArray'),
+           (
+               ('int', 'enum',
+                'QtQuick3DRuntimeRender:QSSGShaderCache.ShaderType'),
+               ('address', 'address',
+                'QtQuick3DRuntimeRender:QSSGShaderLibraryManager'),
+               ('bool', 'number', ''),
+           )),
+      ),
+      'hasCustomShaderFunction': (
+          ('_ZN25QSSGShaderMaterialAdapter23hasCustomShaderFunctionEN15QSSG'
+           'ShaderCache10ShaderTypeERK10QByteArrayR24QSSGShaderLibraryManag'
+           'er',
+           ('bool', 'number', ''),
+           (
+               ('int', 'enum',
+                'QtQuick3DRuntimeRender:QSSGShaderCache.ShaderType'),
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'address',
+                'QtQuick3DRuntimeRender:QSSGShaderLibraryManager'),
+           )),
+      ),
       'usesSharedVariables': (
           ('_ZN25QSSGShaderMaterialAdapter19usesSharedVariablesEv',
            ('bool', 'number', ''),
@@ -525,9 +540,15 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     #      *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
     #      QSSGRenderContextInterface &context)
     ubufData = self._memoryOf(ubufData, ctypes.c_char, True)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN25QSSGShaderMaterialAdapter25setCustomPropertyUniformsEPc'
-        'R21QSSGRhiShaderPipelineRK26QSSGRenderContextInterface',
+        'R21QSSGRhiShaderPipelineRK26QSSGRenderContextInterface')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QSSGShaderMaterialAdapter25setCustomPropertyUnifo'
+          'rmsEPcR21QSSGRhiShaderPipelineRK26QSSGRenderContextInterface')
+    self.uglySide.call(
+        ritual,
         ubufData[0], self._addressOf(shaderPipeline),
         self._addressOf(context),
     )
@@ -579,222 +600,220 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def isPrincipled(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::isPrincipled()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::isPrincipled()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#isPrincipled
     """
-    #  bool QSSGShaderMaterialAdapter::isPrincipled()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter12isPrincipledEv',
-    )
 
+  @abstract
   def isSpecularGlossy(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::isSpecularGlossy()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::isSpecularGlossy()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#isSpecularGlossy
     """
-    #  bool QSSGShaderMaterialAdapter::isSpecularGlossy()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter16isSpecularGlossyEv',
-    )
 
+  @abstract
   def isMetalnessEnabled(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::isMetalnessEnabled()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::isMetalnessEnabled()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#isMetalnessEnabled
     """
-    #  bool QSSGShaderMaterialAdapter::isMetalnessEnabled()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter18isMetalnessEnabledEv',
-    )
 
+  @abstract
   def isSpecularEnabled(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::isSpecularEnabled()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::isSpecularEnabled()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#isSpecularEnabled
     """
-    #  bool QSSGShaderMaterialAdapter::isSpecularEnabled()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter17isSpecularEnabledEv',
-    )
 
+  @abstract
   def isVertexColorsEnabled(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::isVertexColorsEnabled()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::isVertexColorsEnabled()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  bool QSSGShaderMaterialAdapter::isVertexColorsEnabled()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter21isVertexColorsEnabledEv',
-    )
 
+  @abstract
   def isVertexColorsMaskEnabled(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::isVertexColorsMaskEnabled()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::isVertexColorsMaskEnabled()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  bool QSSGShaderMaterialAdapter::isVertexColorsMaskEnabled()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter25isVertexColorsMaskEnabledEv',
-    )
 
+  @abstract
   def isInvertOpacityMapValue(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::isInvertOpacityMapValue()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::isInvertOpacityMapValue()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  bool QSSGShaderMaterialAdapter::isInvertOpacityMapValue()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter23isInvertOpacityMapValueEv',
-    )
 
+  @abstract
   def isBaseColorSingleChannelEnabled(self) -> bool:
     """
-    Calls Qt's 'bool
-    QSSGShaderMaterialAdapter::isBaseColorSingleChannelEnabled()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::isBaseColorSingleChannelEnabled()',
+    an abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  bool QSSGShaderMaterialAdapter::isBaseColorSingleChannelEnabled()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter31isBaseColorSingleChannelEnab'
-        'ledEv',
-    )
 
+  @abstract
   def isSpecularAmountSingleChannelEnabled(self) -> bool:
     """
-    Calls Qt's 'bool
-    QSSGShaderMaterialAdapter::isSpecularAmountSingleChannelEnabled()'.
+    Qt's 'bool
+    QSSGShaderMaterialAdapter::isSpecularAmountSingleChannelEnabled()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  bool QSSGShaderMaterialAdapter::isSpecularAmountSingleChannelEnabled()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter36isSpecularAmountSingleChanne'
-        'lEnabledEv',
-    )
 
+  @abstract
   def isEmissiveSingleChannelEnabled(self) -> bool:
     """
-    Calls Qt's 'bool
-    QSSGShaderMaterialAdapter::isEmissiveSingleChannelEnabled()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::isEmissiveSingleChannelEnabled()',
+    an abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  bool QSSGShaderMaterialAdapter::isEmissiveSingleChannelEnabled()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter30isEmissiveSingleChannelEnabl'
-        'edEv',
-    )
 
+  @abstract
   def isFresnelScaleBiasEnabled(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::isFresnelScaleBiasEnabled()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::isFresnelScaleBiasEnabled()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  bool QSSGShaderMaterialAdapter::isFresnelScaleBiasEnabled()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter25isFresnelScaleBiasEnabledEv',
-    )
 
+  @abstract
   def isClearcoatFresnelScaleBiasEnabled(self) -> bool:
     """
-    Calls Qt's 'bool
-    QSSGShaderMaterialAdapter::isClearcoatFresnelScaleBiasEnabled()'.
+    Qt's 'bool
+    QSSGShaderMaterialAdapter::isClearcoatFresnelScaleBiasEnabled()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  bool QSSGShaderMaterialAdapter::isClearcoatFresnelScaleBiasEnabled()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter34isClearcoatFresnelScaleBiasE'
-        'nabledEv',
-    )
 
+  @abstract
   def isClearcoatEnabled(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::isClearcoatEnabled()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::isClearcoatEnabled()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#isClearcoatEnabled
     """
-    #  bool QSSGShaderMaterialAdapter::isClearcoatEnabled()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter18isClearcoatEnabledEv',
-    )
 
+  @abstract
   def isTransmissionEnabled(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::isTransmissionEnabled()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::isTransmissionEnabled()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  bool QSSGShaderMaterialAdapter::isTransmissionEnabled()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter21isTransmissionEnabledEv',
-    )
 
+  @abstract
   def hasLighting(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::hasLighting()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::hasLighting()', an abstract method:
+    a class built on QSSGShaderMaterialAdapter writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#hasLighting
     """
-    #  bool QSSGShaderMaterialAdapter::hasLighting()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter11hasLightingEv',
-    )
 
+  @abstract
   def usesCustomSkinning(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::usesCustomSkinning()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::usesCustomSkinning()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#usesCustomSkinning
     """
-    #  bool QSSGShaderMaterialAdapter::usesCustomSkinning()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter18usesCustomSkinningEv',
-    )
 
+  @abstract
   def usesCustomMorphing(self) -> bool:
     """
-    Calls Qt's 'bool QSSGShaderMaterialAdapter::usesCustomMorphing()'.
+    Qt's 'bool QSSGShaderMaterialAdapter::usesCustomMorphing()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#usesCustomMorphing
     """
-    #  bool QSSGShaderMaterialAdapter::usesCustomMorphing()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter18usesCustomMorphingEv',
-    )
 
+  @abstract
   def specularModel(self) -> QSSGRenderDefaultMaterial.MaterialSpecularModel:
     """
-    Calls Qt's 'QSSGRenderDefaultMaterial::MaterialSpecularModel
-    QSSGShaderMaterialAdapter::specularModel()'.
+    Qt's 'QSSGRenderDefaultMaterial::MaterialSpecularModel
+    QSSGShaderMaterialAdapter::specularModel()', an abstract method: a class
+    built on QSSGShaderMaterialAdapter writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#specularModel
@@ -807,17 +826,15 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QSSGRenderDefaultMaterial.MaterialSpecularModel(number)' gives.
     """
-    #  QSSGRenderDefaultMaterial::MaterialSpecularModel
-    #      QSSGShaderMaterialAdapter::specularModel()
-    return QSSGRenderDefaultMaterial.MaterialSpecularModel(
-        self.uglySide.call(
-            'ritual_ZN25QSSGShaderMaterialAdapter13specularModelEv',
-        ))
 
+  @abstract
   def alphaMode(self) -> QSSGRenderDefaultMaterial.MaterialAlphaMode:
     """
-    Calls Qt's 'QSSGRenderDefaultMaterial::MaterialAlphaMode
-    QSSGShaderMaterialAdapter::alphaMode()'.
+    Qt's 'QSSGRenderDefaultMaterial::MaterialAlphaMode
+    QSSGShaderMaterialAdapter::alphaMode()', an abstract method: a class
+    built on QSSGShaderMaterialAdapter writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#alphaMode
@@ -830,18 +847,17 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QSSGRenderDefaultMaterial.MaterialAlphaMode(number)' gives.
     """
-    #  QSSGRenderDefaultMaterial::MaterialAlphaMode
-    #      QSSGShaderMaterialAdapter::alphaMode()
-    return QSSGRenderDefaultMaterial.MaterialAlphaMode(self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter9alphaModeEv',
-    ))
 
+  @abstract
   def vertexColorRedMask(
       self,
   ) -> QSSGRenderDefaultMaterial.VertexColorMaskFlags:
     """
-    Calls Qt's 'QSSGRenderDefaultMaterial::VertexColorMaskFlags
-    QSSGShaderMaterialAdapter::vertexColorRedMask()'.
+    Qt's 'QSSGRenderDefaultMaterial::VertexColorMaskFlags
+    QSSGShaderMaterialAdapter::vertexColorRedMask()', an abstract method: a
+    class built on QSSGShaderMaterialAdapter writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#vertexColorRedMask
@@ -852,18 +868,17 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     QSSGRenderDefaultMaterial.VertexColorMaskFlags
       The value standing for the combination Qt gave back.
     """
-    #  QSSGRenderDefaultMaterial::VertexColorMaskFlags
-    #      QSSGShaderMaterialAdapter::vertexColorRedMask()
-    return QSSGRenderDefaultMaterial.VertexColorMaskFlags(self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter18vertexColorRedMaskEv',
-    ))
 
+  @abstract
   def vertexColorGreenMask(
       self,
   ) -> QSSGRenderDefaultMaterial.VertexColorMaskFlags:
     """
-    Calls Qt's 'QSSGRenderDefaultMaterial::VertexColorMaskFlags
-    QSSGShaderMaterialAdapter::vertexColorGreenMask()'.
+    Qt's 'QSSGRenderDefaultMaterial::VertexColorMaskFlags
+    QSSGShaderMaterialAdapter::vertexColorGreenMask()', an abstract method: a
+    class built on QSSGShaderMaterialAdapter writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
@@ -874,18 +889,17 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     QSSGRenderDefaultMaterial.VertexColorMaskFlags
       The value standing for the combination Qt gave back.
     """
-    #  QSSGRenderDefaultMaterial::VertexColorMaskFlags
-    #      QSSGShaderMaterialAdapter::vertexColorGreenMask()
-    return QSSGRenderDefaultMaterial.VertexColorMaskFlags(self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter20vertexColorGreenMaskEv',
-    ))
 
+  @abstract
   def vertexColorBlueMask(
       self,
   ) -> QSSGRenderDefaultMaterial.VertexColorMaskFlags:
     """
-    Calls Qt's 'QSSGRenderDefaultMaterial::VertexColorMaskFlags
-    QSSGShaderMaterialAdapter::vertexColorBlueMask()'.
+    Qt's 'QSSGRenderDefaultMaterial::VertexColorMaskFlags
+    QSSGShaderMaterialAdapter::vertexColorBlueMask()', an abstract method: a
+    class built on QSSGShaderMaterialAdapter writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#vertexColorBlueMask
@@ -896,18 +910,17 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     QSSGRenderDefaultMaterial.VertexColorMaskFlags
       The value standing for the combination Qt gave back.
     """
-    #  QSSGRenderDefaultMaterial::VertexColorMaskFlags
-    #      QSSGShaderMaterialAdapter::vertexColorBlueMask()
-    return QSSGRenderDefaultMaterial.VertexColorMaskFlags(self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter19vertexColorBlueMaskEv',
-    ))
 
+  @abstract
   def vertexColorAlphaMask(
       self,
   ) -> QSSGRenderDefaultMaterial.VertexColorMaskFlags:
     """
-    Calls Qt's 'QSSGRenderDefaultMaterial::VertexColorMaskFlags
-    QSSGShaderMaterialAdapter::vertexColorAlphaMask()'.
+    Qt's 'QSSGRenderDefaultMaterial::VertexColorMaskFlags
+    QSSGShaderMaterialAdapter::vertexColorAlphaMask()', an abstract method: a
+    class built on QSSGShaderMaterialAdapter writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
@@ -918,15 +931,14 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     QSSGRenderDefaultMaterial.VertexColorMaskFlags
       The value standing for the combination Qt gave back.
     """
-    #  QSSGRenderDefaultMaterial::VertexColorMaskFlags
-    #      QSSGShaderMaterialAdapter::vertexColorAlphaMask()
-    return QSSGRenderDefaultMaterial.VertexColorMaskFlags(self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter20vertexColorAlphaMaskEv',
-    ))
 
+  @abstract
   def iblProbe(self) -> Optional[QSSGRenderImage]:
     """
-    Calls Qt's 'QSSGRenderImage *QSSGShaderMaterialAdapter::iblProbe()'.
+    Qt's 'QSSGRenderImage *QSSGShaderMaterialAdapter::iblProbe()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#iblProbe
@@ -938,16 +950,14 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QSSGRenderImage *QSSGShaderMaterialAdapter::iblProbe()
-    address = self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter8iblProbeEv',
-    )
-    from . import QSSGRenderImage
-    return QSSGRenderImage._cuteAt(address)
 
+  @abstract
   def emissiveColor(self) -> QVector3D:
     """
-    Calls Qt's 'QVector3D QSSGShaderMaterialAdapter::emissiveColor()'.
+    Qt's 'QVector3D QSSGShaderMaterialAdapter::emissiveColor()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#emissiveColor
@@ -958,16 +968,14 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     QVector3D
       A new cute QVector3D around the copy Qt gave back. Python owns it.
     """
-    #  QVector3D QSSGShaderMaterialAdapter::emissiveColor()
-    address = self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter13emissiveColorEv',
-    )
-    from ..QtGui import QVector3D
-    return QVector3D._cuteOwning(address)
 
+  @abstract
   def color(self) -> QVector4D:
     """
-    Calls Qt's 'QVector4D QSSGShaderMaterialAdapter::color()'.
+    Qt's 'QVector4D QSSGShaderMaterialAdapter::color()', an abstract method:
+    a class built on QSSGShaderMaterialAdapter writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#color
@@ -978,16 +986,14 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     QVector4D
       A new cute QVector4D around the copy Qt gave back. Python owns it.
     """
-    #  QVector4D QSSGShaderMaterialAdapter::color()
-    address = self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter5colorEv',
-    )
-    from ..QtGui import QVector4D
-    return QVector4D._cuteOwning(address)
 
+  @abstract
   def specularTint(self) -> QVector3D:
     """
-    Calls Qt's 'QVector3D QSSGShaderMaterialAdapter::specularTint()'.
+    Qt's 'QVector3D QSSGShaderMaterialAdapter::specularTint()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#specularTint
@@ -998,325 +1004,325 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     QVector3D
       A new cute QVector3D around the copy Qt gave back. Python owns it.
     """
-    #  QVector3D QSSGShaderMaterialAdapter::specularTint()
-    address = self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter12specularTintEv',
-    )
-    from ..QtGui import QVector3D
-    return QVector3D._cuteOwning(address)
 
+  @abstract
   def ior(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::ior()'.
+    Qt's 'float QSSGShaderMaterialAdapter::ior()', an abstract method: a
+    class built on QSSGShaderMaterialAdapter writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#ior
     """
-    #  float QSSGShaderMaterialAdapter::ior()
-    return self.uglySide.call('ritual_ZN25QSSGShaderMaterialAdapter3iorEv')
 
+  @abstract
   def fresnelScale(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::fresnelScale()'.
+    Qt's 'float QSSGShaderMaterialAdapter::fresnelScale()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#fresnelScale
     """
-    #  float QSSGShaderMaterialAdapter::fresnelScale()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter12fresnelScaleEv',
-    )
 
+  @abstract
   def fresnelBias(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::fresnelBias()'.
+    Qt's 'float QSSGShaderMaterialAdapter::fresnelBias()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#fresnelBias
     """
-    #  float QSSGShaderMaterialAdapter::fresnelBias()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter11fresnelBiasEv',
-    )
 
+  @abstract
   def fresnelPower(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::fresnelPower()'.
+    Qt's 'float QSSGShaderMaterialAdapter::fresnelPower()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#fresnelPower
     """
-    #  float QSSGShaderMaterialAdapter::fresnelPower()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter12fresnelPowerEv',
-    )
 
+  @abstract
   def clearcoatFresnelScale(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::clearcoatFresnelScale()'.
+    Qt's 'float QSSGShaderMaterialAdapter::clearcoatFresnelScale()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  float QSSGShaderMaterialAdapter::clearcoatFresnelScale()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter21clearcoatFresnelScaleEv',
-    )
 
+  @abstract
   def clearcoatFresnelBias(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::clearcoatFresnelBias()'.
+    Qt's 'float QSSGShaderMaterialAdapter::clearcoatFresnelBias()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  float QSSGShaderMaterialAdapter::clearcoatFresnelBias()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter20clearcoatFresnelBiasEv',
-    )
 
+  @abstract
   def clearcoatFresnelPower(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::clearcoatFresnelPower()'.
+    Qt's 'float QSSGShaderMaterialAdapter::clearcoatFresnelPower()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  float QSSGShaderMaterialAdapter::clearcoatFresnelPower()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter21clearcoatFresnelPowerEv',
-    )
 
+  @abstract
   def metalnessAmount(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::metalnessAmount()'.
+    Qt's 'float QSSGShaderMaterialAdapter::metalnessAmount()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#metalnessAmount
     """
-    #  float QSSGShaderMaterialAdapter::metalnessAmount()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter15metalnessAmountEv',
-    )
 
+  @abstract
   def specularAmount(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::specularAmount()'.
+    Qt's 'float QSSGShaderMaterialAdapter::specularAmount()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#specularAmount
     """
-    #  float QSSGShaderMaterialAdapter::specularAmount()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter14specularAmountEv',
-    )
 
+  @abstract
   def specularRoughness(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::specularRoughness()'.
+    Qt's 'float QSSGShaderMaterialAdapter::specularRoughness()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#specularRoughness
     """
-    #  float QSSGShaderMaterialAdapter::specularRoughness()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter17specularRoughnessEv',
-    )
 
+  @abstract
   def bumpAmount(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::bumpAmount()'.
+    Qt's 'float QSSGShaderMaterialAdapter::bumpAmount()', an abstract method:
+    a class built on QSSGShaderMaterialAdapter writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#bumpAmount
     """
-    #  float QSSGShaderMaterialAdapter::bumpAmount()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter10bumpAmountEv',
-    )
 
+  @abstract
   def translucentFallOff(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::translucentFallOff()'.
+    Qt's 'float QSSGShaderMaterialAdapter::translucentFallOff()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#translucentFallOff
     """
-    #  float QSSGShaderMaterialAdapter::translucentFallOff()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter18translucentFallOffEv',
-    )
 
+  @abstract
   def diffuseLightWrap(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::diffuseLightWrap()'.
+    Qt's 'float QSSGShaderMaterialAdapter::diffuseLightWrap()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#diffuseLightWrap
     """
-    #  float QSSGShaderMaterialAdapter::diffuseLightWrap()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter16diffuseLightWrapEv',
-    )
 
+  @abstract
   def occlusionAmount(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::occlusionAmount()'.
+    Qt's 'float QSSGShaderMaterialAdapter::occlusionAmount()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#occlusionAmount
     """
-    #  float QSSGShaderMaterialAdapter::occlusionAmount()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter15occlusionAmountEv',
-    )
 
+  @abstract
   def alphaCutOff(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::alphaCutOff()'.
+    Qt's 'float QSSGShaderMaterialAdapter::alphaCutOff()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#alphaCutOff
     """
-    #  float QSSGShaderMaterialAdapter::alphaCutOff()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter11alphaCutOffEv',
-    )
 
+  @abstract
   def pointSize(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::pointSize()'.
+    Qt's 'float QSSGShaderMaterialAdapter::pointSize()', an abstract method:
+    a class built on QSSGShaderMaterialAdapter writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#pointSize
     """
-    #  float QSSGShaderMaterialAdapter::pointSize()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter9pointSizeEv',
-    )
 
+  @abstract
   def lineWidth(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::lineWidth()'.
+    Qt's 'float QSSGShaderMaterialAdapter::lineWidth()', an abstract method:
+    a class built on QSSGShaderMaterialAdapter writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#lineWidth
     """
-    #  float QSSGShaderMaterialAdapter::lineWidth()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter9lineWidthEv',
-    )
 
+  @abstract
   def heightAmount(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::heightAmount()'.
+    Qt's 'float QSSGShaderMaterialAdapter::heightAmount()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#heightAmount
     """
-    #  float QSSGShaderMaterialAdapter::heightAmount()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter12heightAmountEv',
-    )
 
+  @abstract
   def minHeightSamples(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::minHeightSamples()'.
+    Qt's 'float QSSGShaderMaterialAdapter::minHeightSamples()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#minHeightSamples
     """
-    #  float QSSGShaderMaterialAdapter::minHeightSamples()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter16minHeightSamplesEv',
-    )
 
+  @abstract
   def maxHeightSamples(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::maxHeightSamples()'.
+    Qt's 'float QSSGShaderMaterialAdapter::maxHeightSamples()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#maxHeightSamples
     """
-    #  float QSSGShaderMaterialAdapter::maxHeightSamples()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter16maxHeightSamplesEv',
-    )
 
+  @abstract
   def clearcoatAmount(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::clearcoatAmount()'.
+    Qt's 'float QSSGShaderMaterialAdapter::clearcoatAmount()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#clearcoatAmount
     """
-    #  float QSSGShaderMaterialAdapter::clearcoatAmount()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter15clearcoatAmountEv',
-    )
 
+  @abstract
   def clearcoatRoughnessAmount(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::clearcoatRoughnessAmount()'.
+    Qt's 'float QSSGShaderMaterialAdapter::clearcoatRoughnessAmount()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  float QSSGShaderMaterialAdapter::clearcoatRoughnessAmount()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter24clearcoatRoughnessAmountEv',
-    )
 
+  @abstract
   def clearcoatNormalStrength(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::clearcoatNormalStrength()'.
+    Qt's 'float QSSGShaderMaterialAdapter::clearcoatNormalStrength()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
     """
-    #  float QSSGShaderMaterialAdapter::clearcoatNormalStrength()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter23clearcoatNormalStrengthEv',
-    )
 
+  @abstract
   def transmissionFactor(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::transmissionFactor()'.
+    Qt's 'float QSSGShaderMaterialAdapter::transmissionFactor()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#transmissionFactor
     """
-    #  float QSSGShaderMaterialAdapter::transmissionFactor()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter18transmissionFactorEv',
-    )
 
+  @abstract
   def thicknessFactor(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::thicknessFactor()'.
+    Qt's 'float QSSGShaderMaterialAdapter::thicknessFactor()', an abstract
+    method: a class built on QSSGShaderMaterialAdapter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#thicknessFactor
     """
-    #  float QSSGShaderMaterialAdapter::thicknessFactor()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter15thicknessFactorEv',
-    )
 
+  @abstract
   def attenuationDistance(self) -> float:
     """
-    Calls Qt's 'float QSSGShaderMaterialAdapter::attenuationDistance()'.
+    Qt's 'float QSSGShaderMaterialAdapter::attenuationDistance()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#attenuationDistance
     """
-    #  float QSSGShaderMaterialAdapter::attenuationDistance()
-    return self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter19attenuationDistanceEv',
-    )
 
+  @abstract
   def attenuationColor(self) -> QVector3D:
     """
-    Calls Qt's 'QVector3D QSSGShaderMaterialAdapter::attenuationColor()'.
+    Qt's 'QVector3D QSSGShaderMaterialAdapter::attenuationColor()', an
+    abstract method: a class built on QSSGShaderMaterialAdapter writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#attenuationColor
@@ -1327,12 +1333,6 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     QVector3D
       A new cute QVector3D around the copy Qt gave back. Python owns it.
     """
-    #  QVector3D QSSGShaderMaterialAdapter::attenuationColor()
-    address = self.uglySide.call(
-        'ritual_ZN25QSSGShaderMaterialAdapter16attenuationColorEv',
-    )
-    from ..QtGui import QVector3D
-    return QVector3D._cuteOwning(address)
 
   def isUnshaded(self) -> bool:
     """
@@ -1413,9 +1413,15 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     #      QSSGShaderMaterialAdapter::customShaderSnippet(QSSGShaderCache::
     #      ShaderType type, QSSGShaderLibraryManager &shaderLibraryManager,
     #      bool multiViewCompatible)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN25QSSGShaderMaterialAdapter19customShaderSnippetEN15QSSGS'
-        'haderCache10ShaderTypeER24QSSGShaderLibraryManagerb',
+        'haderCache10ShaderTypeER24QSSGShaderLibraryManagerb')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QSSGShaderMaterialAdapter19customShaderSnippetEN1'
+          '5QSSGShaderCache10ShaderTypeER24QSSGShaderLibraryManagerb')
+    address = self.uglySide.call(
+        ritual,
         type.value, self._addressOf(shaderLibraryManager),
         multiViewCompatible,
     )
@@ -1455,10 +1461,17 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     #  bool QSSGShaderMaterialAdapter::hasCustomShaderFunction(
     #      QSSGShaderCache::ShaderType shaderType, const QByteArray
     #      &funcName, QSSGShaderLibraryManager &shaderLibraryManager)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN25QSSGShaderMaterialAdapter23hasCustomShaderFunctionEN15Q'
         'SSGShaderCache10ShaderTypeERK10QByteArrayR24QSSGShaderLibraryManag'
-        'er',
+        'er')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QSSGShaderMaterialAdapter23hasCustomShaderFunctio'
+          'nEN15QSSGShaderCache10ShaderTypeERK10QByteArrayR24QSSGShaderLibr'
+          'aryManager')
+    return self.uglySide.call(
+        ritual,
         shaderType.value, self._valueOf(funcName),
         self._addressOf(shaderLibraryManager),
     )

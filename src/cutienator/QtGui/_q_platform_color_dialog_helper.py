@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -202,9 +202,13 @@ class QPlatformColorDialogHelper(QPlatformDialogHelper):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def currentColor(self) -> QColor:
     """
-    Calls Qt's 'QColor QPlatformColorDialogHelper::currentColor() const'.
+    Qt's 'QColor QPlatformColorDialogHelper::currentColor() const', an
+    abstract method: a class built on QPlatformColorDialogHelper writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformcolordialoghelper.html#currentColor
@@ -215,22 +219,19 @@ class QPlatformColorDialogHelper(QPlatformDialogHelper):
     QColor
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
-    #  QColor QPlatformColorDialogHelper::currentColor() const
-    address = self.uglySide.call(
-        'ritual_ZNK26QPlatformColorDialogHelper12currentColorEv',
-    )
-    from . import QColor
-    return QColor._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QColor)
+  @abstract
   def setCurrentColor(self, a0: QColor) -> None:
     """
-    Calls Qt's 'void QPlatformColorDialogHelper::setCurrentColor(const QColor
-    &a0)'.
+    Qt's 'void QPlatformColorDialogHelper::setCurrentColor(const QColor
+    &a0)', an abstract method: a class built on QPlatformColorDialogHelper
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformcolordialoghelper.html#setCurrentColor
@@ -242,11 +243,6 @@ class QPlatformColorDialogHelper(QPlatformDialogHelper):
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
-    #  void QPlatformColorDialogHelper::setCurrentColor(const QColor &a0)
-    self.uglySide.call(
-        'ritual_ZN26QPlatformColorDialogHelper15setCurrentColorERK6QColor',
-        self._valueOf(a0),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,31 +22,34 @@
 #if QT_CONFIG(permissions)
 typedef int (*CuteQPermissionPluginCall0)(const void *, const QPermission *, int *);
 #endif  // QT_CONFIG(permissions)
+#if QT_CONFIG(permissions)
+typedef void (*CuteQPermissionPluginCall1)(const void *, const QPermission *, const QPermissions::Private::PermissionCallback *, int *);
+#endif  // QT_CONFIG(permissions)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPermissionPluginCall1)(const void *, QEvent *, int *);
+typedef bool (*CuteQPermissionPluginCall2)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPermissionPluginCall2)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQPermissionPluginCall3)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPermissionPluginCall3)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQPermissionPluginCall4)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPermissionPluginCall4)(const void *, QChildEvent *, int *);
+typedef void (*CuteQPermissionPluginCall5)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPermissionPluginCall5)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPermissionPluginCall6)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPermissionPluginCall6)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQPermissionPluginCall7)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQPermissionPluginCall8)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQPermissionPlugin : public QPermissionPlugin {
 public:
   using QPermissionPlugin::QPermissionPlugin;
-  void *taken[8] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(permissions)
@@ -55,45 +58,51 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(permissions)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+#if QT_CONFIG(permissions)
+    if (!std::strcmp(key, "_ZN17QPermissionPlugin17requestPermissionERK11QPermissionRKSt8functionIFvN2Qt16PermissionStatusEEE")) {
       taken[1] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
+#endif  // QT_CONFIG(permissions)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[7] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -111,16 +120,32 @@ public:
       int given = call(this, &permission, &handled);
       if (handled) return static_cast<Qt::PermissionStatus>(given);
     }
-    return {};
+    return Qt::PermissionStatus();
+  }
+#endif  // QT_CONFIG(permissions)
+
+#if QT_CONFIG(permissions)
+  //  void QPermissionPlugin::requestPermission(const QPermission
+  //      &permission, const QPermissions::Private::PermissionCallback
+  //      &callback)
+  void requestPermission(
+      const QPermission &permission,
+      const QPermissions::Private::PermissionCallback &callback) override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQPermissionPluginCall1 call = reinterpret_cast<CuteQPermissionPluginCall1>(taken[1]);
+      call(this, &permission, &callback, &handled);
+      if (handled) return;
+    }
   }
 #endif  // QT_CONFIG(permissions)
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[1]) {
+    if (taken[2]) {
       int handled = 0;
-      CuteQPermissionPluginCall1 call = reinterpret_cast<CuteQPermissionPluginCall1>(taken[1]);
+      CuteQPermissionPluginCall2 call = reinterpret_cast<CuteQPermissionPluginCall2>(taken[2]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -131,9 +156,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQPermissionPluginCall2 call = reinterpret_cast<CuteQPermissionPluginCall2>(taken[2]);
+      CuteQPermissionPluginCall3 call = reinterpret_cast<CuteQPermissionPluginCall3>(taken[3]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -144,9 +169,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQPermissionPluginCall3 call = reinterpret_cast<CuteQPermissionPluginCall3>(taken[3]);
+      CuteQPermissionPluginCall4 call = reinterpret_cast<CuteQPermissionPluginCall4>(taken[4]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -157,9 +182,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQPermissionPluginCall4 call = reinterpret_cast<CuteQPermissionPluginCall4>(taken[4]);
+      CuteQPermissionPluginCall5 call = reinterpret_cast<CuteQPermissionPluginCall5>(taken[5]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -170,9 +195,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQPermissionPluginCall5 call = reinterpret_cast<CuteQPermissionPluginCall5>(taken[5]);
+      CuteQPermissionPluginCall6 call = reinterpret_cast<CuteQPermissionPluginCall6>(taken[6]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -183,9 +208,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQPermissionPluginCall6 call = reinterpret_cast<CuteQPermissionPluginCall6>(taken[6]);
+      CuteQPermissionPluginCall7 call = reinterpret_cast<CuteQPermissionPluginCall7>(taken[7]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -196,9 +221,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQPermissionPluginCall7 call = reinterpret_cast<CuteQPermissionPluginCall7>(taken[7]);
+      CuteQPermissionPluginCall8 call = reinterpret_cast<CuteQPermissionPluginCall8>(taken[8]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -240,6 +265,22 @@ bool ritual_take_QPermissionPlugin(
     const char *key,
     void *call) {
   return static_cast<CuteQPermissionPlugin *>(self)->take(key, call);
+}
+
+#endif  // QT_CONFIG(permissions)
+#endif  // QT_CONFIG(permissions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(permissions)
+#if QT_CONFIG(permissions)
+
+//  QPermissionPlugin::QPermissionPlugin()
+extern "C" Q_DECL_EXPORT
+QPermissionPlugin *ritual_ZN17QPermissionPluginC1Ev() {
+  return new CuteQPermissionPlugin();
 }
 
 #endif  // QT_CONFIG(permissions)

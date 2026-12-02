@@ -20,6 +20,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QHash, QList
 from . import QV4
 
@@ -44,11 +45,10 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlCustomParser that has a ritual and that Python
   can call so far, 7 names in all: 'clearErrors', 'flags', 'errors', 'error',
-  'evaluateEnum', 'resolveType', 'typeLoader'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QQmlCustomParser that Python can read are attributes, 4 in
-  all: 'exceptions', 'engine', 'validator', 'm_flags'; see the section
-  'NAMESPACE'.
+  'evaluateEnum', 'resolveType', 'typeLoader'. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QQmlCustomParser that
+  Python can read are attributes, 4 in all: 'exceptions', 'engine',
+  'validator', 'm_flags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,13 +66,6 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
     'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
     yet.
 
-  What has no ritual
-  ------------------
-
-  2 of the 14 functions Qt declares: 2 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
-
   What to expect
   --------------
 
@@ -85,8 +78,8 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlCustomParser.
   - Each name of Qt's QQmlCustomParser that has no cute function yet,
-    '__init__', 'applyBindings', 'verifyBindings', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'applyBindings', 'verifyBindings', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlCustomParser, each a class in here as in
@@ -115,6 +108,17 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlCustomParser'
+
+  #  What C++ makes a QQmlCustomParser of, unasked, where a QQmlCustomParser
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlCustomParser is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlCustomParser.Flag',)
+
+  #  A C++ QQmlCustomParser Python makes is of a C++ class of ours, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QQmlCustomParser'
 
   #  The functions Qt calls itself that QQmlCustomParser is the first to
   #  declare and that cannot be handed to Python yet, each as Qt declares it.
@@ -386,24 +390,39 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    - Qt's 'QQmlCustomParser::QQmlCustomParser()': the class is abstract, so
-      C++ cannot make one, and the C++ class of ours does not fill in every
-      function it leaves open.
-    - Qt's 'QQmlCustomParser::QQmlCustomParser(Flags f)': the class is
-      abstract, so C++ cannot make one, and the C++ class of ours does not
-      fill in every function it leaves open.
+    Notes what was given, for Qt's 'QQmlCustomParser::QQmlCustomParser()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcustomparser.html#QQmlCustomParser
     """
-    raise NotImplementedError(
-        "'QQmlCustomParser.__init__' has no cute function yet. Qt's "
-        "'QQmlCustomParser::QQmlCustomParser()': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open. Qt's "
-        "'QQmlCustomParser::QQmlCustomParser(Flags f)': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+    #  QQmlCustomParser::QQmlCustomParser()
+    self._noteCreation(QQmlCustomParser, lambda: Rituals.call(
+        'ritual_ZN16QQmlCustomParserC1Ev',
+    ))
+
+  @overload(Flags)
+  def __init__(self, f: Flags) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlCustomParser::QQmlCustomParser(Flags
+    f)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcustomparser.html#QQmlCustomParser
+
+    Parameters
+    ----------
+
+    f : Flags
+      Passed on as its number.
+    """
+    #  QQmlCustomParser::QQmlCustomParser(Flags f)
+    self._noteCreation(QQmlCustomParser, lambda: Rituals.call(
+        'ritual_ZN16QQmlCustomParserC1E6QFlagsINS_4FlagEE', f.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -217,14 +217,17 @@ class QQmlInspectorService(QQmlDebugService):
   @overload(QQuickWindow, NoneType)
   @overload(NoneType, QWindow)
   @overload(NoneType, NoneType)
+  @abstract
   def setParentWindow(
       self,
       a0: Optional[QQuickWindow],
       a1: Optional[QWindow],
   ) -> None:
     """
-    Calls Qt's 'void QQmlInspectorService::setParentWindow(QQuickWindow *a0,
-    QWindow *a1)'.
+    Qt's 'void QQmlInspectorService::setParentWindow(QQuickWindow *a0,
+    QWindow *a1)', an abstract method: a class built on QQmlInspectorService
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlinspectorservice.html#setParentWindow
@@ -240,13 +243,6 @@ class QQmlInspectorService(QQmlDebugService):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlInspectorService::setParentWindow(QQuickWindow *a0, QWindow
-    #      *a1)
-    self.uglySide.call(
-        'ritual_ZN20QQmlInspectorService15setParentWindowEP12QQuickWindowP7'
-        'QWindow',
-        self._addressOf(a0), self._addressOf(a1),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,9 +311,13 @@ class QQmlInspectorService(QQmlDebugService):
 
   @overload(QQuickWindow)
   @overload(NoneType)
+  @abstract
   def addWindow(self, a0: Optional[QQuickWindow]) -> None:
     """
-    Calls Qt's 'void QQmlInspectorService::addWindow(QQuickWindow *a0)'.
+    Qt's 'void QQmlInspectorService::addWindow(QQuickWindow *a0)', an
+    abstract method: a class built on QQmlInspectorService writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlinspectorservice.html#addWindow
@@ -329,17 +329,16 @@ class QQmlInspectorService(QQmlDebugService):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlInspectorService::addWindow(QQuickWindow *a0)
-    self.uglySide.call(
-        'ritual_ZN20QQmlInspectorService9addWindowEP12QQuickWindow',
-        self._addressOf(a0),
-    )
 
   @overload(QQuickWindow)
   @overload(NoneType)
+  @abstract
   def removeWindow(self, a0: Optional[QQuickWindow]) -> None:
     """
-    Calls Qt's 'void QQmlInspectorService::removeWindow(QQuickWindow *a0)'.
+    Qt's 'void QQmlInspectorService::removeWindow(QQuickWindow *a0)', an
+    abstract method: a class built on QQmlInspectorService writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlinspectorservice.html#removeWindow
@@ -351,8 +350,3 @@ class QQmlInspectorService(QQmlDebugService):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  void QQmlInspectorService::removeWindow(QQuickWindow *a0)
-    self.uglySide.call(
-        'ritual_ZN20QQmlInspectorService12removeWindowEP12QQuickWindow',
-        self._addressOf(a0),
-    )

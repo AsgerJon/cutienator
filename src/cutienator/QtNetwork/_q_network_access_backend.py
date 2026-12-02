@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
@@ -419,17 +419,17 @@ class QNetworkAccessBackend(QObject):
     from . import QSslConfiguration
     return QSslConfiguration._cuteOwning(address)
 
+  @abstract
   def bytesAvailable(self) -> int:
     """
-    Calls Qt's 'qint64 QNetworkAccessBackend::bytesAvailable() const'.
+    Qt's 'qint64 QNetworkAccessBackend::bytesAvailable() const', an abstract
+    method: a class built on QNetworkAccessBackend writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkaccessbackend.html#bytesAvailable
     """
-    #  qint64 QNetworkAccessBackend::bytesAvailable() const
-    return self.uglySide.call(
-        'ritual_ZNK21QNetworkAccessBackend14bytesAvailableEv',
-    )
 
   def proxyList(self) -> QList[QNetworkProxy]:
     """
@@ -1059,23 +1059,27 @@ class QNetworkAccessBackend(QObject):
       ritual = 'ritual_own_ZN21QNetworkAccessBackend5startEv'
     return self.uglySide.call(ritual)
 
+  @abstract
   def open(self) -> None:
     """
-    Calls Qt's 'void QNetworkAccessBackend::open()'.
+    Qt's 'void QNetworkAccessBackend::open()', an abstract method: a class
+    built on QNetworkAccessBackend writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qnetworkaccessbackend.html#open
     """
-    #  void QNetworkAccessBackend::open()
-    self.uglySide.call('ritual_ZN21QNetworkAccessBackend4openEv')
 
+  @abstract
   def close(self) -> None:
     """
-    Calls Qt's 'void QNetworkAccessBackend::close()'.
+    Qt's 'void QNetworkAccessBackend::close()', an abstract method: a class
+    built on QNetworkAccessBackend writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qnetworkaccessbackend.html#close
     """
-    #  void QNetworkAccessBackend::close()
-    self.uglySide.call('ritual_ZN21QNetworkAccessBackend5closeEv')
 
   @overload()
   def ignoreSslErrors(self) -> None:

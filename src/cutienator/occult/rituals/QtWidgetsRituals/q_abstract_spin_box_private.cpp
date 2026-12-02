@@ -560,10 +560,13 @@ typedef void (*CuteQAbstractSpinBoxPrivateCall28)(const void *, int *);
 typedef void (*CuteQAbstractSpinBoxPrivateCall29)(const void *, int *);
 typedef bool (*CuteQAbstractSpinBoxPrivateCall30)(const void *, int *);
 typedef bool (*CuteQAbstractSpinBoxPrivateCall31)(const void *, int *);
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQAbstractSpinBoxPrivateCall32)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQAbstractSpinBoxPrivate : public QAbstractSpinBoxPrivate {
 public:
   using QAbstractSpinBoxPrivate::QAbstractSpinBoxPrivate;
-  void *taken[32] = {};
+  void *taken[33] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(spinbox)
@@ -722,6 +725,12 @@ public:
       taken[31] = call;
       return true;
     }
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[32] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
   }
 
@@ -1120,6 +1129,19 @@ public:
     }
     return QWidgetPrivate::toggleStereoTargetBuffer();
   }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[32]) {
+      int handled = 0;
+      CuteQAbstractSpinBoxPrivateCall32 call = reinterpret_cast<CuteQAbstractSpinBoxPrivateCall32>(taken[32]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
 };
 
 //  QAbstractSpinBox *QAbstractSpinBoxPrivate::q_func()

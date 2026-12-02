@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
@@ -143,10 +143,13 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(WebAttribute)
+  @abstract
   def doTestAttribute(self, a: WebAttribute) -> bool:
     """
-    Calls Qt's 'bool QWebViewSettings::doTestAttribute(WebAttribute a)
-    const'.
+    Qt's 'bool QWebViewSettings::doTestAttribute(WebAttribute a) const', an
+    abstract method: a class built on QWebViewSettings writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebviewsettings.html#doTestAttribute
@@ -157,11 +160,6 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
     a : WebAttribute
       Passed on as its number.
     """
-    #  bool QWebViewSettings::doTestAttribute(WebAttribute a) const
-    return self.uglySide.call(
-        'ritual_ZNK16QWebViewSettings15doTestAttributeENS_12WebAttributeE',
-        a.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,10 +235,13 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WebAttribute, bool)
+  @abstract
   def doSetAttribute(self, a: WebAttribute, v: bool) -> None:
     """
-    Calls Qt's 'void QWebViewSettings::doSetAttribute(WebAttribute a, bool
-    v)'.
+    Qt's 'void QWebViewSettings::doSetAttribute(WebAttribute a, bool v)', an
+    abstract method: a class built on QWebViewSettings writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebviewsettings.html#doSetAttribute
@@ -254,8 +255,3 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
     v : bool
       Passed on as it is.
     """
-    #  void QWebViewSettings::doSetAttribute(WebAttribute a, bool v)
-    self.uglySide.call(
-        'ritual_ZN16QWebViewSettings14doSetAttributeENS_12WebAttributeEb',
-        a.value, v,
-    )

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -120,10 +120,13 @@ class DtlsCookieVerifier(QTlsPrivate.DtlsBase):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def verifiedHello(self) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QTlsPrivate::DtlsCookieVerifier::verifiedHello()
-    const'.
+    Qt's 'QByteArray QTlsPrivate::DtlsCookieVerifier::verifiedHello() const',
+    an abstract method: a class built on DtlsCookieVerifier writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscookieverifier.html#verifiedHello
@@ -134,12 +137,6 @@ class DtlsCookieVerifier(QTlsPrivate.DtlsBase):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QByteArray QTlsPrivate::DtlsCookieVerifier::verifiedHello() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate18DtlsCookieVerifier13verifiedHelloEv',
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +191,7 @@ class DtlsCookieVerifier(QTlsPrivate.DtlsBase):
 
   @overload(QUdpSocket, QByteArray, QHostAddress, int)
   @overload(NoneType, QByteArray, QHostAddress, int)
+  @abstract
   def verifyClient(
       self,
       socket: Optional[QUdpSocket],
@@ -202,9 +200,11 @@ class DtlsCookieVerifier(QTlsPrivate.DtlsBase):
       port: int,
   ) -> bool:
     """
-    Calls Qt's 'bool QTlsPrivate::DtlsCookieVerifier::verifyClient(QUdpSocket
+    Qt's 'bool QTlsPrivate::DtlsCookieVerifier::verifyClient(QUdpSocket
     *socket, const QByteArray &dgram, const QHostAddress &address, quint16
-    port)'.
+    port)', an abstract method: a class built on DtlsCookieVerifier writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscookieverifier.html#verifyClient
@@ -227,12 +227,3 @@ class DtlsCookieVerifier(QTlsPrivate.DtlsBase):
     port : int
       Passed on as it is.
     """
-    #  bool QTlsPrivate::DtlsCookieVerifier::verifyClient(QUdpSocket *socket,
-    #      const QByteArray &dgram, const QHostAddress &address, quint16
-    #      port)
-    return self.uglySide.call(
-        'ritual_ZN11QTlsPrivate18DtlsCookieVerifier12verifyClientEP10QUdpSo'
-        'cketRK10QByteArrayRK12QHostAddresst',
-        self._addressOf(socket), self._valueOf(dgram),
-        self._valueOf(address), port,
-    )

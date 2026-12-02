@@ -15,7 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -227,15 +227,17 @@ class QNonContiguousByteDevice(QObject):
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def atEnd(self) -> bool:
     """
-    Calls Qt's 'bool QNonContiguousByteDevice::atEnd() const'.
+    Qt's 'bool QNonContiguousByteDevice::atEnd() const', an abstract method:
+    a class built on QNonContiguousByteDevice writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnoncontiguousbytedevice.html#atEnd
     """
-    #  bool QNonContiguousByteDevice::atEnd() const
-    return self.uglySide.call('ritual_ZNK24QNonContiguousByteDevice5atEndEv')
 
   def pos(self) -> int:
     """
@@ -249,14 +251,16 @@ class QNonContiguousByteDevice(QObject):
       ritual = 'ritual_own_ZNK24QNonContiguousByteDevice3posEv'
     return self.uglySide.call(ritual)
 
+  @abstract
   def size(self) -> int:
     """
-    Calls Qt's 'qint64 QNonContiguousByteDevice::size() const'.
+    Qt's 'qint64 QNonContiguousByteDevice::size() const', an abstract method:
+    a class built on QNonContiguousByteDevice writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qnoncontiguousbytedevice.html#size
     """
-    #  qint64 QNonContiguousByteDevice::size() const
-    return self.uglySide.call('ritual_ZNK24QNonContiguousByteDevice4sizeEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,10 +352,13 @@ class QNonContiguousByteDevice(QObject):
     return given, len.value
 
   @overload(int)
+  @abstract
   def advanceReadPointer(self, amount: int) -> bool:
     """
-    Calls Qt's 'bool QNonContiguousByteDevice::advanceReadPointer(qint64
-    amount)'.
+    Qt's 'bool QNonContiguousByteDevice::advanceReadPointer(qint64 amount)',
+    an abstract method: a class built on QNonContiguousByteDevice writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnoncontiguousbytedevice.html#advanceReadPointer
@@ -362,20 +369,18 @@ class QNonContiguousByteDevice(QObject):
     amount : int
       Passed on as it is.
     """
-    #  bool QNonContiguousByteDevice::advanceReadPointer(qint64 amount)
-    return self.uglySide.call(
-        'ritual_ZN24QNonContiguousByteDevice18advanceReadPointerEx', amount,
-    )
 
+  @abstract
   def reset(self) -> bool:
     """
-    Calls Qt's 'bool QNonContiguousByteDevice::reset()'.
+    Qt's 'bool QNonContiguousByteDevice::reset()', an abstract method: a
+    class built on QNonContiguousByteDevice writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnoncontiguousbytedevice.html#reset
     """
-    #  bool QNonContiguousByteDevice::reset()
-    return self.uglySide.call('ritual_ZN24QNonContiguousByteDevice5resetEv')
 
   def readyRead(self) -> None:
     """

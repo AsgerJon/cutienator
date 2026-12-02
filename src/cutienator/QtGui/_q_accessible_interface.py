@@ -11,7 +11,7 @@ import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -231,20 +231,24 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def isValid(self) -> bool:
     """
-    Calls Qt's 'bool QAccessibleInterface::isValid() const'.
+    Qt's 'bool QAccessibleInterface::isValid() const', an abstract method: a
+    class built on QAccessibleInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#isValid
     """
-    #  bool QAccessibleInterface::isValid() const
-    return self._callAs(
-        'QAccessibleInterface', 'ritual_ZNK20QAccessibleInterface7isValidEv',
-    )
 
+  @abstract
   def object(self) -> Optional[QObject]:
     """
-    Calls Qt's 'QObject *QAccessibleInterface::object() const'.
+    Qt's 'QObject *QAccessibleInterface::object() const', an abstract method:
+    a class built on QAccessibleInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#object
 
@@ -255,12 +259,6 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QObject *QAccessibleInterface::object() const
-    address = self._callAs(
-        'QAccessibleInterface', 'ritual_ZNK20QAccessibleInterface6objectEv',
-    )
-    from ..QtCore import QObject
-    return QObject._cuteAt(address)
 
   def window(self) -> Optional[QWindow]:
     """
@@ -306,10 +304,13 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     return QAccessibleInterface._cuteAt(address)
 
   @overload(int, int)
+  @abstract
   def childAt(self, x: int, y: int) -> Optional[QAccessibleInterface]:
     """
-    Calls Qt's 'QAccessibleInterface *QAccessibleInterface::childAt(int x,
-    int y) const'.
+    Qt's 'QAccessibleInterface *QAccessibleInterface::childAt(int x, int y)
+    const', an abstract method: a class built on QAccessibleInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#childAt
 
@@ -329,18 +330,14 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAccessibleInterface *QAccessibleInterface::childAt(int x, int y)
-    #      const
-    address = self._callAs(
-        'QAccessibleInterface',
-        'ritual_ZNK20QAccessibleInterface7childAtEii',
-        x, y,
-    )
-    return QAccessibleInterface._cuteAt(address)
 
+  @abstract
   def parent(self) -> Optional[QAccessibleInterface]:
     """
-    Calls Qt's 'QAccessibleInterface *QAccessibleInterface::parent() const'.
+    Qt's 'QAccessibleInterface *QAccessibleInterface::parent() const', an
+    abstract method: a class built on QAccessibleInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#parent
 
@@ -351,17 +348,15 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAccessibleInterface *QAccessibleInterface::parent() const
-    address = self._callAs(
-        'QAccessibleInterface', 'ritual_ZNK20QAccessibleInterface6parentEv',
-    )
-    return QAccessibleInterface._cuteAt(address)
 
   @overload(int)
+  @abstract
   def child(self, index: int) -> Optional[QAccessibleInterface]:
     """
-    Calls Qt's 'QAccessibleInterface *QAccessibleInterface::child(int index)
-    const'.
+    Qt's 'QAccessibleInterface *QAccessibleInterface::child(int index)
+    const', an abstract method: a class built on QAccessibleInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#child
 
@@ -378,32 +373,28 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QAccessibleInterface *QAccessibleInterface::child(int index) const
-    address = self._callAs(
-        'QAccessibleInterface', 'ritual_ZNK20QAccessibleInterface5childEi',
-        index,
-    )
-    return QAccessibleInterface._cuteAt(address)
 
+  @abstract
   def childCount(self) -> int:
     """
-    Calls Qt's 'int QAccessibleInterface::childCount() const'.
+    Qt's 'int QAccessibleInterface::childCount() const', an abstract method:
+    a class built on QAccessibleInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleinterface.html#childCount
     """
-    #  int QAccessibleInterface::childCount() const
-    return self._callAs(
-        'QAccessibleInterface',
-        'ritual_ZNK20QAccessibleInterface10childCountEv',
-    )
 
   @overload(THIS)
   @overload(NoneType)
+  @abstract
   def indexOfChild(self, child: Optional[QAccessibleInterface]) -> int:
     """
-    Calls Qt's 'int QAccessibleInterface::indexOfChild(const
-    QAccessibleInterface *a0) const'.
+    Qt's 'int QAccessibleInterface::indexOfChild(const QAccessibleInterface
+    *a0) const', an abstract method: a class built on QAccessibleInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleinterface.html#indexOfChild
@@ -415,19 +406,15 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    #  int QAccessibleInterface::indexOfChild(const QAccessibleInterface *a0)
-    #      const
-    return self._callAs(
-        'QAccessibleInterface',
-        'ritual_ZNK20QAccessibleInterface12indexOfChildEPKS_',
-        self._addressOf(child, 'QAccessibleInterface'),
-    )
 
   @overload(QAccessible.Text)
+  @abstract
   def text(self, t: QAccessible.Text) -> str:
     """
-    Calls Qt's 'QString QAccessibleInterface::text(QAccessible::Text t)
-    const'.
+    Qt's 'QString QAccessibleInterface::text(QAccessible::Text t) const', an
+    abstract method: a class built on QAccessibleInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#text
 
@@ -443,16 +430,14 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QAccessibleInterface::text(QAccessible::Text t) const
-    return self._callAs(
-        'QAccessibleInterface',
-        'ritual_ZNK20QAccessibleInterface4textEN11QAccessible4TextE',
-        t.value,
-    )
 
+  @abstract
   def rect(self) -> QRect:
     """
-    Calls Qt's 'QRect QAccessibleInterface::rect() const'.
+    Qt's 'QRect QAccessibleInterface::rect() const', an abstract method: a
+    class built on QAccessibleInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#rect
 
@@ -462,16 +447,14 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
     """
-    #  QRect QAccessibleInterface::rect() const
-    address = self._callAs(
-        'QAccessibleInterface', 'ritual_ZNK20QAccessibleInterface4rectEv',
-    )
-    from ..QtCore import QRect
-    return QRect._cuteOwning(address)
 
+  @abstract
   def role(self) -> QAccessible.Role:
     """
-    Calls Qt's 'QAccessible::Role QAccessibleInterface::role() const'.
+    Qt's 'QAccessible::Role QAccessibleInterface::role() const', an abstract
+    method: a class built on QAccessibleInterface writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#role
 
@@ -483,14 +466,14 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'QAccessible.Role(number)'
       gives.
     """
-    #  QAccessible::Role QAccessibleInterface::role() const
-    return QAccessible.Role(self._callAs(
-        'QAccessibleInterface', 'ritual_ZNK20QAccessibleInterface4roleEv',
-    ))
 
+  @abstract
   def state(self) -> QAccessible.State:
     """
-    Calls Qt's 'QAccessible::State QAccessibleInterface::state() const'.
+    Qt's 'QAccessible::State QAccessibleInterface::state() const', an
+    abstract method: a class built on QAccessibleInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#state
 
@@ -501,11 +484,6 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       A new cute QAccessible::State around the copy Qt gave back. Python owns
       it.
     """
-    #  QAccessible::State QAccessibleInterface::state() const
-    address = self._callAs(
-        'QAccessibleInterface', 'ritual_ZNK20QAccessibleInterface5stateEv',
-    )
-    return QAccessible.State._cuteOwning(address)
 
   def foregroundColor(self) -> QColor:
     """
@@ -554,10 +532,13 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAccessible.Text, str)
+  @abstract
   def setText(self, t: QAccessible.Text, text: str) -> None:
     """
-    Calls Qt's 'void QAccessibleInterface::setText(QAccessible::Text t, const
-    QString &text)'.
+    Qt's 'void QAccessibleInterface::setText(QAccessible::Text t, const
+    QString &text)', an abstract method: a class built on
+    QAccessibleInterface writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#setText
 
@@ -570,14 +551,6 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     text : str
       Passed on as it is: a QString is made of it for the call.
     """
-    #  void QAccessibleInterface::setText(QAccessible::Text t, const QString
-    #      &text)
-    self._callAs(
-        'QAccessibleInterface',
-        'ritual_ZN20QAccessibleInterface7setTextEN11QAccessible4TextERK7QSt'
-        'ring',
-        t.value, text,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

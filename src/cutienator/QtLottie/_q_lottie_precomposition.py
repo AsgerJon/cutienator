@@ -337,10 +337,11 @@ class QLottiePrecomposition(QLottieBase):
       change: the change is seen in the object.
     """
     #  void QLottiePrecomposition::render(QLottieRenderer &renderer) const
-    self.uglySide.call(
-        'ritual_ZNK21QLottiePrecomposition6renderER15QLottieRenderer',
-        self._addressOf(renderer),
-    )
+    ritual = 'ritual_ZNK21QLottiePrecomposition6renderER15QLottieRenderer'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QLottiePrecomposition6renderER15QLottieRenderer')
+    self.uglySide.call(ritual, self._addressOf(renderer))
 
 
 #  Qt's 'QMap<QString, QLottiePrecomposition *>': the QMap from text to

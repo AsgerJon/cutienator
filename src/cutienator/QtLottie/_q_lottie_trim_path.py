@@ -411,10 +411,10 @@ class QLottieTrimPath(QLottieShape):
       change: the change is seen in the object.
     """
     #  void QLottieTrimPath::render(QLottieRenderer &renderer) const
-    self.uglySide.call(
-        'ritual_ZNK15QLottieTrimPath6renderER15QLottieRenderer',
-        self._addressOf(renderer),
-    )
+    ritual = 'ritual_ZNK15QLottieTrimPath6renderER15QLottieRenderer'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QLottieTrimPath6renderER15QLottieRenderer'
+    self.uglySide.call(ritual, self._addressOf(renderer))
 
   @overload(THIS)
   def applyTrim(self, trimmer: QLottieTrimPath) -> None:

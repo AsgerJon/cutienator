@@ -164,13 +164,18 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
   __take_ritual__ = 'ritual_take_QQuickSinglePointHandler'
 
   #  The functions Qt calls itself that QQuickSinglePointHandler is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  to declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'handleEventPoint': (
-          'void QQuickSinglePointHandler::handleEventPoint(QPointerEvent '
-          '*, QEventPoint &)',
+          ('_ZN24QQuickSinglePointHandler16handleEventPointEP13QPointerEven'
+           'tR11QEventPoint',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QPointerEvent'),
+               ('address', 'address', 'QtGui:QEventPoint'),
+           )),
       ),
   }
 
@@ -458,10 +463,15 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
     """
     #  void QQuickSinglePointHandler::handleEventPoint(QPointerEvent *event,
     #      QEventPoint &point)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN24QQuickSinglePointHandler16handleEventPointEP13QPointerE'
-        'ventR11QEventPoint',
-        self._addressOf(event), self._addressOf(point),
+        'ventR11QEventPoint')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QQuickSinglePointHandler16handleEventPointEP13QPo'
+          'interEventR11QEventPoint')
+    self.uglySide.call(
+        ritual, self._addressOf(event), self._addressOf(point),
     )
 
   @overload(
@@ -513,10 +523,17 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
     #  void QQuickSinglePointHandler::onGrabChanged(QQuickPointerHandler
     #      *grabber, QPointingDevice::GrabTransition transition,
     #      QPointerEvent *event, QEventPoint &point)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN24QQuickSinglePointHandler13onGrabChangedEP20QQuickPointe'
         'rHandlerN15QPointingDevice14GrabTransitionEP13QPointerEventR11QEve'
-        'ntPoint',
+        'ntPoint')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QQuickSinglePointHandler13onGrabChangedEP20QQuick'
+          'PointerHandlerN15QPointingDevice14GrabTransitionEP13QPointerEven'
+          'tR11QEventPoint')
+    self.uglySide.call(
+        ritual,
         self._addressOf(grabber), transition.value, self._addressOf(event),
         self._addressOf(point),
     )

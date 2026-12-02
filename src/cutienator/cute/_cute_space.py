@@ -10,7 +10,7 @@ import threading
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload, TypeSig
-from worktoy.mcls import BaseSpace
+from worktoy.mcls import ABCSpace
 from worktoy.mcls.space_hooks import LoadSpaceHook
 from worktoy.waitaminute import TypeException
 from worktoy.waitaminute.dispatch import DuplicateSignature
@@ -19,7 +19,7 @@ from worktoy.waitaminute.meta import OverloadConflict, ReboundOverload
 
 from ..occult import Rituals
 
-from . import DoorNumber, CuteFlags, CuteNum
+from . import DoorNumber, CuteFlags, CuteJoin, CuteNum
 from . import WAIT, WaitingOverload, WaitingSignature
 from . import CuteOverload, CuteLoadHook
 
@@ -33,7 +33,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 _PASSING = threading.local()
 
 
-class CuteSpace(BaseSpace):
+class CuteSpace(ABCSpace):
   """
   The namespace 'MetaCute' prepares for the body of every cute class.
   It is worktoy's 'BaseSpace' with one thing added: it keeps the
@@ -147,8 +147,9 @@ class CuteSpace(BaseSpace):
   the number in many places, as 'data(index, int role)', and C++ lets
   a member be given there. So every overloaded name of a cute class
   gets a door: when no signature takes a call as it is written, each
-  member of an enum or value of flags in it is swapped for its number,
-  and the call is tried once more. A call that is taken as written
+  member of an enum, value of flags or join of them, 'CuteJoin', in it
+  is swapped for its number, and the call is tried once more: the one
+  place a number is made of them, on the way to C++. A call that is taken as written
   never comes near the door. See 'collectFallback' and 'DoorNumber'.
 
   The door does one thing more. When a late class is made, each name
@@ -490,7 +491,7 @@ class CuteSpace(BaseSpace):
       A hook of the namespace refused the read.
     """
     try:
-      return BaseSpace.__getitem__(self, key, **kwargs)
+      return ABCSpace.__getitem__(self, key, **kwargs)
     except KeyError:
       if key == 'overload':
         return CuteOverload
@@ -559,7 +560,7 @@ class CuteSpace(BaseSpace):
     methodKinds, bound = overload.peelMethodKinds(val)
     if not isinstance(bound, WaitingOverload):
       before = len(self.getOverloads().get(key, []))
-      BaseSpace.__setitem__(self, key, val, **kwargs)
+      ABCSpace.__setitem__(self, key, val, **kwargs)
       for signature, _ in self.getOverloads().get(key, [])[before:]:
         self._getDeclaredSignatures(key).append(signature)
       return
@@ -667,7 +668,7 @@ class CuteSpace(BaseSpace):
       For each door 'classmethod', 'staticmethod', or None for an
       ordinary method.
     """
-    kinds = [k for _, k in BaseSpace.collectFunctionKinds(self, methodName)]
+    kinds = [k for _, k in ABCSpace.collectFunctionKinds(self, methodName)]
     if all(kind is None for kind in kinds):
       return (None,)
     if any(kind is classmethod for kind in kinds):
@@ -747,7 +748,7 @@ class CuteSpace(BaseSpace):
       function = getattr(bound, '__func__', bound)
       swapped, wasSwapped = [], False
       for arg in given:
-        if isinstance(arg, (CuteNum, CuteFlags)):
+        if isinstance(arg, (CuteNum, CuteFlags, CuteJoin)):
           arg, wasSwapped = DoorNumber(arg.value), True
         swapped.append(arg)
       #  The call is tried once more on the function as it is now, with
@@ -961,7 +962,7 @@ class CuteSpace(BaseSpace):
     try:
       return self.__inherited_spaces__[name]
     except KeyError:
-      spaces = BaseSpace._getInheritedSpaces(self, name)
+      spaces = ABCSpace._getInheritedSpaces(self, name)
       self.__inherited_spaces__[name] = spaces
       return spaces
 
@@ -986,7 +987,7 @@ class CuteSpace(BaseSpace):
     for methodName, _ in self._getWaitingList():
       if methodName == name:
         return True
-    return BaseSpace.hasOverloads(self, name)
+    return ABCSpace.hasOverloads(self, name)
 
   def collectFallback(self, name: str) -> Optional[Callable]:
     """
@@ -1012,7 +1013,7 @@ class CuteSpace(BaseSpace):
       The declared fallback, or the door, or None for a name with
       nothing on record and nothing waiting.
     """
-    fallback = BaseSpace.collectFallback(self, name)
+    fallback = ABCSpace.collectFallback(self, name)
     if fallback is not None:
       return fallback
     registries = (
@@ -1051,7 +1052,7 @@ class CuteSpace(BaseSpace):
       The functions, as worktoy gathers them, with the doors added. It
       is empty for a name with nothing on record and nothing waiting.
     """
-    gathered = BaseSpace.collectFallbacks(self, name)
+    gathered = ABCSpace.collectFallbacks(self, name)
     if not gathered:
       return gathered
     doors = self._getDoors(name)
@@ -1090,7 +1091,7 @@ class CuteSpace(BaseSpace):
       A 'List[Tuple[Callable, Any]]': each function with 'classmethod',
       'staticmethod', or None for an ordinary method.
     """
-    kinds = BaseSpace.collectFunctionKinds(self, name)
+    kinds = ABCSpace.collectFunctionKinds(self, name)
     doors = (self.__name_doors__ or dict()).get(name, ())
     return [*kinds, *doors]
 
@@ -1120,7 +1121,7 @@ class CuteSpace(BaseSpace):
     Without it the name would not be on the class at all, and reading
     it would raise 'AttributeError'.
     """
-    names = BaseSpace.getOverloadNames(self)
+    names = ABCSpace.getOverloadNames(self)
     for space in (self, *self._getLookupSpaces()):
       if not isinstance(space, CuteSpace):
         continue
@@ -1161,7 +1162,7 @@ class CuteSpace(BaseSpace):
       A waiting signature names a 'WAIT' for a late class that the body
       binds no 'WAIT' for any more.
     """
-    namespace = BaseSpace.postCompile(self, namespace)
+    namespace = ABCSpace.postCompile(self, namespace)
     className = self.getClassName()
     for methodName, waitingSignature in self.getWaitingSignatures():
       entries = []

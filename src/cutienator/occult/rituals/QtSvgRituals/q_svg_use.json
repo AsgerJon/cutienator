@@ -39,6 +39,15 @@
     "ritual_get_7QSvgUse8m_linkId": ["text", "address"],
     "ritual_set_7QSvgUse8m_linkId": ["nothing", "address", "text"],
     "ritual_get_7QSvgUse11m_recursing": ["bool", "address"],
-    "ritual_set_7QSvgUse11m_recursing": ["nothing", "address", "bool"]
+    "ritual_set_7QSvgUse11m_recursing": ["nothing", "address", "bool"],
+    "ritual_own_ZN7QSvgUse11drawCommandEP8QPainterR15QSvgExtraStates": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZNK7QSvgUse14internalBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK7QSvgUse23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates": [
+      "address", "address", "address", "address"
+    ]
   }
 }

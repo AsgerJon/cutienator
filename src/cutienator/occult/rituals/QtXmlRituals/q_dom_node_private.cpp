@@ -650,11 +650,17 @@ typedef void (*CuteQDomNodePrivateCall8)(const void *, int *);
 #if QT_CONFIG(dom)
 typedef int (*CuteQDomNodePrivateCall9)(const void *, int *);
 #endif  // QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+typedef void (*CuteQDomNodePrivateCall10)(const void *, QTextStream *, int, int, int *);
+#endif  // QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+typedef void (*CuteQDomNodePrivateCall11)(const void *, QTextStream *, int, int, int *);
+#endif  // QT_CONFIG(dom)
 class CuteQDomNodePrivate : public QDomNodePrivate {
 public:
   using QDomNodePrivate::QDomNodePrivate;
   CuteQDomNodePrivate(const QDomNodePrivate & other) : QDomNodePrivate(other) {}
-  void *taken[10] = {};
+  void *taken[12] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(dom)
@@ -714,6 +720,18 @@ public:
 #if QT_CONFIG(dom)
     if (!std::strcmp(key, "_ZNK15QDomNodePrivate8nodeTypeEv")) {
       taken[9] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+    if (!std::strcmp(key, "_ZNK15QDomNodePrivate4saveER11QTextStreamii")) {
+      taken[10] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+    if (!std::strcmp(key, "_ZNK15QDomNodePrivate9afterSaveER11QTextStreamii")) {
+      taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(dom)
@@ -858,6 +876,33 @@ public:
       if (handled) return static_cast<QDomNode::NodeType>(given);
     }
     return QDomNodePrivate::nodeType();
+  }
+#endif  // QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+  //  void QDomNodePrivate::save(QTextStream &a0, int a1, int a2) const
+  void save(QTextStream &a0, int a1, int a2) const override {
+    if (taken[10]) {
+      int handled = 0;
+      CuteQDomNodePrivateCall10 call = reinterpret_cast<CuteQDomNodePrivateCall10>(taken[10]);
+      call(this, &a0, a1, a2, &handled);
+      if (handled) return;
+    }
+    QDomNodePrivate::save(a0, a1, a2);
+  }
+#endif  // QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+  //  void QDomNodePrivate::afterSave(QTextStream &a0, int a1, int a2)
+  //      const
+  void afterSave(QTextStream &a0, int a1, int a2) const override {
+    if (taken[11]) {
+      int handled = 0;
+      CuteQDomNodePrivateCall11 call = reinterpret_cast<CuteQDomNodePrivateCall11>(taken[11]);
+      call(this, &a0, a1, a2, &handled);
+      if (handled) return;
+    }
+    QDomNodePrivate::afterSave(a0, a1, a2);
   }
 #endif  // QT_CONFIG(dom)
 };
@@ -1523,6 +1568,36 @@ QDomNodePrivate *ritual_list_at_QDomNodePrivate_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QDomNodePrivate_ptr(QList<QDomNodePrivate *> *self) {
   delete self;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  void QDomNodePrivate::save(QTextStream &a0, int a1, int a2) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK15QDomNodePrivate4saveER11QTextStreamii(
+    const QDomNodePrivate *self,
+    QTextStream *a0,
+    int a1,
+    int a2) {
+  self->QDomNodePrivate::save(*a0, a1, a2);
+}
+
+//  void QDomNodePrivate::afterSave(QTextStream &a0, int a1, int a2) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK15QDomNodePrivate9afterSaveER11QTextStreamii(
+    const QDomNodePrivate *self,
+    QTextStream *a0,
+    int a1,
+    int a2) {
+  self->QDomNodePrivate::afterSave(*a0, a1, a2);
 }
 
 #endif  // QT_CONFIG(dom)

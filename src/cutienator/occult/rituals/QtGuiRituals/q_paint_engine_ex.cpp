@@ -24,249 +24,269 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQPaintEngineExCall0)(const void *, QPainterState *, int *);
-typedef void (*CuteQPaintEngineExCall1)(const void *, const QRect *, int, int *);
-typedef void (*CuteQPaintEngineExCall2)(const void *, const QRegion *, int, int *);
-typedef void (*CuteQPaintEngineExCall3)(const void *, const QPainterPath *, int, int *);
-typedef void (*CuteQPaintEngineExCall4)(const void *, int *);
-typedef void (*CuteQPaintEngineExCall5)(const void *, int *);
-typedef void (*CuteQPaintEngineExCall6)(const void *, int *);
-typedef void (*CuteQPaintEngineExCall7)(const void *, int *);
+typedef void (*CuteQPaintEngineExCall1)(const void *, const QVectorPath *, int *);
+typedef void (*CuteQPaintEngineExCall2)(const void *, const QVectorPath *, const QBrush *, int *);
+typedef void (*CuteQPaintEngineExCall3)(const void *, const QVectorPath *, const QPen *, int *);
+typedef void (*CuteQPaintEngineExCall4)(const void *, const QVectorPath *, int, int *);
+typedef void (*CuteQPaintEngineExCall5)(const void *, const QRect *, int, int *);
+typedef void (*CuteQPaintEngineExCall6)(const void *, const QRegion *, int, int *);
+typedef void (*CuteQPaintEngineExCall7)(const void *, const QPainterPath *, int, int *);
 typedef void (*CuteQPaintEngineExCall8)(const void *, int *);
 typedef void (*CuteQPaintEngineExCall9)(const void *, int *);
 typedef void (*CuteQPaintEngineExCall10)(const void *, int *);
 typedef void (*CuteQPaintEngineExCall11)(const void *, int *);
-typedef void (*CuteQPaintEngineExCall12)(const void *, const QRectF *, const QBrush *, int *);
-typedef void (*CuteQPaintEngineExCall13)(const void *, const QRectF *, const QColor *, int *);
-typedef void (*CuteQPaintEngineExCall14)(const void *, const QRectF *, qreal, qreal, int, int *);
-typedef void (*CuteQPaintEngineExCall15)(const void *, const QRect *, int, int *);
-typedef void (*CuteQPaintEngineExCall16)(const void *, const QRectF *, int, int *);
-typedef void (*CuteQPaintEngineExCall17)(const void *, const QLine *, int, int *);
-typedef void (*CuteQPaintEngineExCall18)(const void *, const QLineF *, int, int *);
-typedef void (*CuteQPaintEngineExCall19)(const void *, const QRectF *, int *);
-typedef void (*CuteQPaintEngineExCall20)(const void *, const QRect *, int *);
-typedef void (*CuteQPaintEngineExCall21)(const void *, const QPainterPath *, int *);
-typedef void (*CuteQPaintEngineExCall22)(const void *, const QPointF *, int, int *);
-typedef void (*CuteQPaintEngineExCall23)(const void *, const QPoint *, int, int *);
-typedef void (*CuteQPaintEngineExCall24)(const void *, const QPointF *, int, int, int *);
-typedef void (*CuteQPaintEngineExCall25)(const void *, const QPoint *, int, int, int *);
-typedef void (*CuteQPaintEngineExCall26)(const void *, const QRectF *, const QPixmap *, const QRectF *, int *);
-typedef void (*CuteQPaintEngineExCall27)(const void *, const QPointF *, const QPixmap *, int *);
-typedef void (*CuteQPaintEngineExCall28)(const void *, const QRectF *, const QImage *, const QRectF *, int, int *);
-typedef void (*CuteQPaintEngineExCall29)(const void *, const QPointF *, const QImage *, int *);
-typedef void (*CuteQPaintEngineExCall30)(const void *, const QRectF *, const QPixmap *, const QPointF *, int *);
-typedef void (*CuteQPaintEngineExCall31)(const void *, const QPainter::PixmapFragment *, int, const QPixmap *, int, int *);
-typedef void (*CuteQPaintEngineExCall32)(const void *, const QPaintEngineState *, int *);
-typedef void (*CuteQPaintEngineExCall33)(const void *, QStaticTextItem *, int *);
-typedef void (*CuteQPaintEngineExCall34)(const void *, QPainterState *, int *);
-typedef void (*CuteQPaintEngineExCall35)(const void *, int *);
-typedef void (*CuteQPaintEngineExCall36)(const void *, int *);
-typedef void (*CuteQPaintEngineExCall37)(const void *, int *);
-typedef uint (*CuteQPaintEngineExCall38)(const void *, int *);
-typedef bool (*CuteQPaintEngineExCall39)(const void *, QFontEngine *, const QTransform *, int *);
-typedef bool (*CuteQPaintEngineExCall40)(const void *, QFontEngine *, const QTransform *, int *);
-typedef bool (*CuteQPaintEngineExCall41)(const void *, QPaintDevice *, int *);
-typedef bool (*CuteQPaintEngineExCall42)(const void *, int *);
-typedef void (*CuteQPaintEngineExCall43)(const void *, const QPointF *, const QTextItem *, int *);
-typedef const QPoint * (*CuteQPaintEngineExCall44)(const void *, int *);
-typedef int (*CuteQPaintEngineExCall45)(const void *, int *);
-typedef const QPixmap * (*CuteQPaintEngineExCall46)(const void *, const QSize *, int *);
-typedef const QPixmap * (*CuteQPaintEngineExCall47)(const void *, const QImage *, int, int *);
+typedef void (*CuteQPaintEngineExCall12)(const void *, int *);
+typedef void (*CuteQPaintEngineExCall13)(const void *, int *);
+typedef void (*CuteQPaintEngineExCall14)(const void *, int *);
+typedef void (*CuteQPaintEngineExCall15)(const void *, int *);
+typedef void (*CuteQPaintEngineExCall16)(const void *, const QRectF *, const QBrush *, int *);
+typedef void (*CuteQPaintEngineExCall17)(const void *, const QRectF *, const QColor *, int *);
+typedef void (*CuteQPaintEngineExCall18)(const void *, const QRectF *, qreal, qreal, int, int *);
+typedef void (*CuteQPaintEngineExCall19)(const void *, const QRect *, int, int *);
+typedef void (*CuteQPaintEngineExCall20)(const void *, const QRectF *, int, int *);
+typedef void (*CuteQPaintEngineExCall21)(const void *, const QLine *, int, int *);
+typedef void (*CuteQPaintEngineExCall22)(const void *, const QLineF *, int, int *);
+typedef void (*CuteQPaintEngineExCall23)(const void *, const QRectF *, int *);
+typedef void (*CuteQPaintEngineExCall24)(const void *, const QRect *, int *);
+typedef void (*CuteQPaintEngineExCall25)(const void *, const QPainterPath *, int *);
+typedef void (*CuteQPaintEngineExCall26)(const void *, const QPointF *, int, int *);
+typedef void (*CuteQPaintEngineExCall27)(const void *, const QPoint *, int, int *);
+typedef void (*CuteQPaintEngineExCall28)(const void *, const QPointF *, int, int, int *);
+typedef void (*CuteQPaintEngineExCall29)(const void *, const QPoint *, int, int, int *);
+typedef void (*CuteQPaintEngineExCall30)(const void *, const QRectF *, const QPixmap *, const QRectF *, int *);
+typedef void (*CuteQPaintEngineExCall31)(const void *, const QPointF *, const QPixmap *, int *);
+typedef void (*CuteQPaintEngineExCall32)(const void *, const QRectF *, const QImage *, const QRectF *, int, int *);
+typedef void (*CuteQPaintEngineExCall33)(const void *, const QPointF *, const QImage *, int *);
+typedef void (*CuteQPaintEngineExCall34)(const void *, const QRectF *, const QPixmap *, const QPointF *, int *);
+typedef void (*CuteQPaintEngineExCall35)(const void *, const QPainter::PixmapFragment *, int, const QPixmap *, int, int *);
+typedef void (*CuteQPaintEngineExCall36)(const void *, const QPaintEngineState *, int *);
+typedef void (*CuteQPaintEngineExCall37)(const void *, QStaticTextItem *, int *);
+typedef void (*CuteQPaintEngineExCall38)(const void *, QPainterState *, int *);
+typedef void (*CuteQPaintEngineExCall39)(const void *, int *);
+typedef void (*CuteQPaintEngineExCall40)(const void *, int *);
+typedef void (*CuteQPaintEngineExCall41)(const void *, int *);
+typedef uint (*CuteQPaintEngineExCall42)(const void *, int *);
+typedef bool (*CuteQPaintEngineExCall43)(const void *, QFontEngine *, const QTransform *, int *);
+typedef bool (*CuteQPaintEngineExCall44)(const void *, QFontEngine *, const QTransform *, int *);
+typedef bool (*CuteQPaintEngineExCall45)(const void *, QPaintDevice *, int *);
+typedef bool (*CuteQPaintEngineExCall46)(const void *, int *);
+typedef void (*CuteQPaintEngineExCall47)(const void *, const QPointF *, const QTextItem *, int *);
+typedef const QPoint * (*CuteQPaintEngineExCall48)(const void *, int *);
+typedef int (*CuteQPaintEngineExCall49)(const void *, int *);
+typedef const QPixmap * (*CuteQPaintEngineExCall50)(const void *, const QSize *, int *);
+typedef const QPixmap * (*CuteQPaintEngineExCall51)(const void *, const QImage *, int, int *);
 class CuteQPaintEngineEx : public QPaintEngineEx {
 public:
   using QPaintEngineEx::QPaintEngineEx;
-  void *taken[48] = {};
+  void *taken[52] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK14QPaintEngineEx11createStateEP13QPainterState")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx4clipERK5QRectN2Qt13ClipOperationE")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx4drawERK11QVectorPath")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx4clipERK7QRegionN2Qt13ClipOperationE")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx4fillERK11QVectorPathRK6QBrush")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx4clipERK12QPainterPathN2Qt13ClipOperationE")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx6strokeERK11QVectorPathRK4QPen")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx18clipEnabledChangedEv")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx4clipERK11QVectorPathN2Qt13ClipOperationE")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx10penChangedEv")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx4clipERK5QRectN2Qt13ClipOperationE")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx12brushChangedEv")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx4clipERK7QRegionN2Qt13ClipOperationE")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx18brushOriginChangedEv")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx4clipERK12QPainterPathN2Qt13ClipOperationE")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx14opacityChangedEv")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx18clipEnabledChangedEv")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx22compositionModeChangedEv")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx10penChangedEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx18renderHintsChangedEv")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx12brushChangedEv")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx16transformChangedEv")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx18brushOriginChangedEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx8fillRectERK6QRectFRK6QBrush")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx14opacityChangedEv")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx8fillRectERK6QRectFRK6QColor")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx22compositionModeChangedEv")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx15drawRoundedRectERK6QRectFddN2Qt8SizeModeE")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx18renderHintsChangedEv")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine9drawRectsEPK5QRecti")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx16transformChangedEv")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine9drawRectsEPK6QRectFi")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx8fillRectERK6QRectFRK6QBrush")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine9drawLinesEPK5QLinei")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx8fillRectERK6QRectFRK6QColor")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine9drawLinesEPK6QLineFi")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx15drawRoundedRectERK6QRectFddN2Qt8SizeModeE")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine11drawEllipseERK6QRectF")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine9drawRectsEPK5QRecti")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine11drawEllipseERK5QRect")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine9drawRectsEPK6QRectFi")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine8drawPathERK12QPainterPath")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine9drawLinesEPK5QLinei")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine10drawPointsEPK7QPointFi")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine9drawLinesEPK6QLineFi")) {
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine10drawPointsEPK6QPointi")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine11drawEllipseERK6QRectF")) {
       taken[23] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDrawModeE")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine11drawEllipseERK5QRect")) {
       taken[24] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDrawModeE")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine8drawPathERK12QPainterPath")) {
       taken[25] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine10drawPixmapERK6QRectFRK7QPixmapS2_")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine10drawPointsEPK7QPointFi")) {
       taken[26] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx10drawPixmapERK7QPointFRK7QPixmap")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine10drawPointsEPK6QPointi")) {
       taken[27] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine9drawImageERK6QRectFRK6QImageS2_6QFlagsIN2Qt19ImageConversionFlagEE")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDrawModeE")) {
       taken[28] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx9drawImageERK7QPointFRK6QImage")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDrawModeE")) {
       taken[29] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine15drawTiledPixmapERK6QRectFRK7QPixmapRK7QPointF")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine10drawPixmapERK6QRectFRK7QPixmapS2_")) {
       taken[30] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx19drawPixmapFragmentsEPKN8QPainter14PixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx10drawPixmapERK7QPointFRK7QPixmap")) {
       taken[31] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine11updateStateERK17QPaintEngineState")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine9drawImageERK6QRectFRK6QImageS2_6QFlagsIN2Qt19ImageConversionFlagEE")) {
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx18drawStaticTextItemEP15QStaticTextItem")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx9drawImageERK7QPointFRK6QImage")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx8setStateEP13QPainterState")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine15drawTiledPixmapERK6QRectFRK7QPixmapRK7QPointF")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx4syncEv")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx19drawPixmapFragmentsEPKN8QPainter14PixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx19beginNativePaintingEv")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine11updateStateERK17QPaintEngineState")) {
       taken[36] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QPaintEngineEx17endNativePaintingEv")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx18drawStaticTextItemEP15QStaticTextItem")) {
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK14QPaintEngineEx5flagsEv")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx8setStateEP13QPainterState")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK14QPaintEngineEx36requiresPretransformedGlyphPositionsEP11QFontEngineRK10QTransform")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx4syncEv")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK14QPaintEngineEx22shouldDrawCachedGlyphsEP11QFontEngineRK10QTransform")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx19beginNativePaintingEv")) {
       taken[40] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine5beginEP12QPaintDevice")) {
+    if (!std::strcmp(key, "_ZN14QPaintEngineEx17endNativePaintingEv")) {
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine3endEv")) {
+    if (!std::strcmp(key, "_ZNK14QPaintEngineEx5flagsEv")) {
       taken[42] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine12drawTextItemERK7QPointFRK9QTextItem")) {
+    if (!std::strcmp(key, "_ZNK14QPaintEngineEx36requiresPretransformedGlyphPositionsEP11QFontEngineRK10QTransform")) {
       taken[43] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintEngine16coordinateOffsetEv")) {
+    if (!std::strcmp(key, "_ZNK14QPaintEngineEx22shouldDrawCachedGlyphsEP11QFontEngineRK10QTransform")) {
       taken[44] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintEngine4typeEv")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine5beginEP12QPaintDevice")) {
       taken[45] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine12createPixmapE5QSize")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine3endEv")) {
       taken[46] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QPaintEngine21createPixmapFromImageE6QImage6QFlagsIN2Qt19ImageConversionFlagEE")) {
+    if (!std::strcmp(key, "_ZN12QPaintEngine12drawTextItemERK7QPointFRK9QTextItem")) {
       taken[47] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QPaintEngine16coordinateOffsetEv")) {
+      taken[48] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QPaintEngine4typeEv")) {
+      taken[49] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN12QPaintEngine12createPixmapE5QSize")) {
+      taken[50] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN12QPaintEngine21createPixmapFromImageE6QImage6QFlagsIN2Qt19ImageConversionFlagEE")) {
+      taken[51] = call;
       return true;
     }
     return false;
@@ -283,11 +303,55 @@ public:
     return QPaintEngineEx::createState(orig);
   }
 
-  //  void QPaintEngineEx::clip(const QRect &rect, Qt::ClipOperation op)
-  void clip(const QRect &rect, Qt::ClipOperation op) override {
+  //  void QPaintEngineEx::draw(const QVectorPath &path)
+  void draw(const QVectorPath &path) override {
     if (taken[1]) {
       int handled = 0;
       CuteQPaintEngineExCall1 call = reinterpret_cast<CuteQPaintEngineExCall1>(taken[1]);
+      call(this, &path, &handled);
+      if (handled) return;
+    }
+    QPaintEngineEx::draw(path);
+  }
+
+  //  void QPaintEngineEx::fill(const QVectorPath &path, const QBrush
+  //      &brush)
+  void fill(const QVectorPath &path, const QBrush &brush) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQPaintEngineExCall2 call = reinterpret_cast<CuteQPaintEngineExCall2>(taken[2]);
+      call(this, &path, &brush, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void QPaintEngineEx::stroke(const QVectorPath &path, const QPen &pen)
+  void stroke(const QVectorPath &path, const QPen &pen) override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQPaintEngineExCall3 call = reinterpret_cast<CuteQPaintEngineExCall3>(taken[3]);
+      call(this, &path, &pen, &handled);
+      if (handled) return;
+    }
+    QPaintEngineEx::stroke(path, pen);
+  }
+
+  //  void QPaintEngineEx::clip(const QVectorPath &path, Qt::ClipOperation
+  //      op)
+  void clip(const QVectorPath &path, Qt::ClipOperation op) override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQPaintEngineExCall4 call = reinterpret_cast<CuteQPaintEngineExCall4>(taken[4]);
+      call(this, &path, static_cast<int>(op), &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void QPaintEngineEx::clip(const QRect &rect, Qt::ClipOperation op)
+  void clip(const QRect &rect, Qt::ClipOperation op) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQPaintEngineExCall5 call = reinterpret_cast<CuteQPaintEngineExCall5>(taken[5]);
       call(this, &rect, static_cast<int>(op), &handled);
       if (handled) return;
     }
@@ -297,9 +361,9 @@ public:
   //  void QPaintEngineEx::clip(const QRegion &region, Qt::ClipOperation
   //      op)
   void clip(const QRegion &region, Qt::ClipOperation op) override {
-    if (taken[2]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQPaintEngineExCall2 call = reinterpret_cast<CuteQPaintEngineExCall2>(taken[2]);
+      CuteQPaintEngineExCall6 call = reinterpret_cast<CuteQPaintEngineExCall6>(taken[6]);
       call(this, &region, static_cast<int>(op), &handled);
       if (handled) return;
     }
@@ -309,9 +373,9 @@ public:
   //  void QPaintEngineEx::clip(const QPainterPath &path, Qt::ClipOperation
   //      op)
   void clip(const QPainterPath &path, Qt::ClipOperation op) override {
-    if (taken[3]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQPaintEngineExCall3 call = reinterpret_cast<CuteQPaintEngineExCall3>(taken[3]);
+      CuteQPaintEngineExCall7 call = reinterpret_cast<CuteQPaintEngineExCall7>(taken[7]);
       call(this, &path, static_cast<int>(op), &handled);
       if (handled) return;
     }
@@ -320,46 +384,6 @@ public:
 
   //  void QPaintEngineEx::clipEnabledChanged()
   void clipEnabledChanged() override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQPaintEngineExCall4 call = reinterpret_cast<CuteQPaintEngineExCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
-    }
-  }
-
-  //  void QPaintEngineEx::penChanged()
-  void penChanged() override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQPaintEngineExCall5 call = reinterpret_cast<CuteQPaintEngineExCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
-    }
-  }
-
-  //  void QPaintEngineEx::brushChanged()
-  void brushChanged() override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQPaintEngineExCall6 call = reinterpret_cast<CuteQPaintEngineExCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
-    }
-  }
-
-  //  void QPaintEngineEx::brushOriginChanged()
-  void brushOriginChanged() override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQPaintEngineExCall7 call = reinterpret_cast<CuteQPaintEngineExCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
-    }
-  }
-
-  //  void QPaintEngineEx::opacityChanged()
-  void opacityChanged() override {
     if (taken[8]) {
       int handled = 0;
       CuteQPaintEngineExCall8 call = reinterpret_cast<CuteQPaintEngineExCall8>(taken[8]);
@@ -368,8 +392,8 @@ public:
     }
   }
 
-  //  void QPaintEngineEx::compositionModeChanged()
-  void compositionModeChanged() override {
+  //  void QPaintEngineEx::penChanged()
+  void penChanged() override {
     if (taken[9]) {
       int handled = 0;
       CuteQPaintEngineExCall9 call = reinterpret_cast<CuteQPaintEngineExCall9>(taken[9]);
@@ -378,8 +402,8 @@ public:
     }
   }
 
-  //  void QPaintEngineEx::renderHintsChanged()
-  void renderHintsChanged() override {
+  //  void QPaintEngineEx::brushChanged()
+  void brushChanged() override {
     if (taken[10]) {
       int handled = 0;
       CuteQPaintEngineExCall10 call = reinterpret_cast<CuteQPaintEngineExCall10>(taken[10]);
@@ -388,8 +412,8 @@ public:
     }
   }
 
-  //  void QPaintEngineEx::transformChanged()
-  void transformChanged() override {
+  //  void QPaintEngineEx::brushOriginChanged()
+  void brushOriginChanged() override {
     if (taken[11]) {
       int handled = 0;
       CuteQPaintEngineExCall11 call = reinterpret_cast<CuteQPaintEngineExCall11>(taken[11]);
@@ -398,12 +422,52 @@ public:
     }
   }
 
-  //  void QPaintEngineEx::fillRect(const QRectF &rect, const QBrush
-  //      &brush)
-  void fillRect(const QRectF &rect, const QBrush &brush) override {
+  //  void QPaintEngineEx::opacityChanged()
+  void opacityChanged() override {
     if (taken[12]) {
       int handled = 0;
       CuteQPaintEngineExCall12 call = reinterpret_cast<CuteQPaintEngineExCall12>(taken[12]);
+      call(this, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void QPaintEngineEx::compositionModeChanged()
+  void compositionModeChanged() override {
+    if (taken[13]) {
+      int handled = 0;
+      CuteQPaintEngineExCall13 call = reinterpret_cast<CuteQPaintEngineExCall13>(taken[13]);
+      call(this, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void QPaintEngineEx::renderHintsChanged()
+  void renderHintsChanged() override {
+    if (taken[14]) {
+      int handled = 0;
+      CuteQPaintEngineExCall14 call = reinterpret_cast<CuteQPaintEngineExCall14>(taken[14]);
+      call(this, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void QPaintEngineEx::transformChanged()
+  void transformChanged() override {
+    if (taken[15]) {
+      int handled = 0;
+      CuteQPaintEngineExCall15 call = reinterpret_cast<CuteQPaintEngineExCall15>(taken[15]);
+      call(this, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  void QPaintEngineEx::fillRect(const QRectF &rect, const QBrush
+  //      &brush)
+  void fillRect(const QRectF &rect, const QBrush &brush) override {
+    if (taken[16]) {
+      int handled = 0;
+      CuteQPaintEngineExCall16 call = reinterpret_cast<CuteQPaintEngineExCall16>(taken[16]);
       call(this, &rect, &brush, &handled);
       if (handled) return;
     }
@@ -413,9 +477,9 @@ public:
   //  void QPaintEngineEx::fillRect(const QRectF &rect, const QColor
   //      &color)
   void fillRect(const QRectF &rect, const QColor &color) override {
-    if (taken[13]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQPaintEngineExCall13 call = reinterpret_cast<CuteQPaintEngineExCall13>(taken[13]);
+      CuteQPaintEngineExCall17 call = reinterpret_cast<CuteQPaintEngineExCall17>(taken[17]);
       call(this, &rect, &color, &handled);
       if (handled) return;
     }
@@ -429,9 +493,9 @@ public:
       qreal xrad,
       qreal yrad,
       Qt::SizeMode mode) override {
-    if (taken[14]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQPaintEngineExCall14 call = reinterpret_cast<CuteQPaintEngineExCall14>(taken[14]);
+      CuteQPaintEngineExCall18 call = reinterpret_cast<CuteQPaintEngineExCall18>(taken[18]);
       call(this, &rect, xrad, yrad, static_cast<int>(mode), &handled);
       if (handled) return;
     }
@@ -440,9 +504,9 @@ public:
 
   //  void QPaintEngineEx::drawRects(const QRect *rects, int rectCount)
   void drawRects(const QRect *rects, int rectCount) override {
-    if (taken[15]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQPaintEngineExCall15 call = reinterpret_cast<CuteQPaintEngineExCall15>(taken[15]);
+      CuteQPaintEngineExCall19 call = reinterpret_cast<CuteQPaintEngineExCall19>(taken[19]);
       call(this, rects, rectCount, &handled);
       if (handled) return;
     }
@@ -451,9 +515,9 @@ public:
 
   //  void QPaintEngineEx::drawRects(const QRectF *rects, int rectCount)
   void drawRects(const QRectF *rects, int rectCount) override {
-    if (taken[16]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQPaintEngineExCall16 call = reinterpret_cast<CuteQPaintEngineExCall16>(taken[16]);
+      CuteQPaintEngineExCall20 call = reinterpret_cast<CuteQPaintEngineExCall20>(taken[20]);
       call(this, rects, rectCount, &handled);
       if (handled) return;
     }
@@ -462,9 +526,9 @@ public:
 
   //  void QPaintEngineEx::drawLines(const QLine *lines, int lineCount)
   void drawLines(const QLine *lines, int lineCount) override {
-    if (taken[17]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQPaintEngineExCall17 call = reinterpret_cast<CuteQPaintEngineExCall17>(taken[17]);
+      CuteQPaintEngineExCall21 call = reinterpret_cast<CuteQPaintEngineExCall21>(taken[21]);
       call(this, lines, lineCount, &handled);
       if (handled) return;
     }
@@ -473,9 +537,9 @@ public:
 
   //  void QPaintEngineEx::drawLines(const QLineF *lines, int lineCount)
   void drawLines(const QLineF *lines, int lineCount) override {
-    if (taken[18]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQPaintEngineExCall18 call = reinterpret_cast<CuteQPaintEngineExCall18>(taken[18]);
+      CuteQPaintEngineExCall22 call = reinterpret_cast<CuteQPaintEngineExCall22>(taken[22]);
       call(this, lines, lineCount, &handled);
       if (handled) return;
     }
@@ -484,9 +548,9 @@ public:
 
   //  void QPaintEngineEx::drawEllipse(const QRectF &r)
   void drawEllipse(const QRectF &r) override {
-    if (taken[19]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQPaintEngineExCall19 call = reinterpret_cast<CuteQPaintEngineExCall19>(taken[19]);
+      CuteQPaintEngineExCall23 call = reinterpret_cast<CuteQPaintEngineExCall23>(taken[23]);
       call(this, &r, &handled);
       if (handled) return;
     }
@@ -495,9 +559,9 @@ public:
 
   //  void QPaintEngineEx::drawEllipse(const QRect &r)
   void drawEllipse(const QRect &r) override {
-    if (taken[20]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQPaintEngineExCall20 call = reinterpret_cast<CuteQPaintEngineExCall20>(taken[20]);
+      CuteQPaintEngineExCall24 call = reinterpret_cast<CuteQPaintEngineExCall24>(taken[24]);
       call(this, &r, &handled);
       if (handled) return;
     }
@@ -506,9 +570,9 @@ public:
 
   //  void QPaintEngineEx::drawPath(const QPainterPath &path)
   void drawPath(const QPainterPath &path) override {
-    if (taken[21]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQPaintEngineExCall21 call = reinterpret_cast<CuteQPaintEngineExCall21>(taken[21]);
+      CuteQPaintEngineExCall25 call = reinterpret_cast<CuteQPaintEngineExCall25>(taken[25]);
       call(this, &path, &handled);
       if (handled) return;
     }
@@ -518,9 +582,9 @@ public:
   //  void QPaintEngineEx::drawPoints(const QPointF *points, int
   //      pointCount)
   void drawPoints(const QPointF *points, int pointCount) override {
-    if (taken[22]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQPaintEngineExCall22 call = reinterpret_cast<CuteQPaintEngineExCall22>(taken[22]);
+      CuteQPaintEngineExCall26 call = reinterpret_cast<CuteQPaintEngineExCall26>(taken[26]);
       call(this, points, pointCount, &handled);
       if (handled) return;
     }
@@ -529,9 +593,9 @@ public:
 
   //  void QPaintEngineEx::drawPoints(const QPoint *points, int pointCount)
   void drawPoints(const QPoint *points, int pointCount) override {
-    if (taken[23]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQPaintEngineExCall23 call = reinterpret_cast<CuteQPaintEngineExCall23>(taken[23]);
+      CuteQPaintEngineExCall27 call = reinterpret_cast<CuteQPaintEngineExCall27>(taken[27]);
       call(this, points, pointCount, &handled);
       if (handled) return;
     }
@@ -544,9 +608,9 @@ public:
       const QPointF *points,
       int pointCount,
       QPaintEngine::PolygonDrawMode mode) override {
-    if (taken[24]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQPaintEngineExCall24 call = reinterpret_cast<CuteQPaintEngineExCall24>(taken[24]);
+      CuteQPaintEngineExCall28 call = reinterpret_cast<CuteQPaintEngineExCall28>(taken[28]);
       call(this, points, pointCount, static_cast<int>(mode), &handled);
       if (handled) return;
     }
@@ -559,9 +623,9 @@ public:
       const QPoint *points,
       int pointCount,
       QPaintEngine::PolygonDrawMode mode) override {
-    if (taken[25]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQPaintEngineExCall25 call = reinterpret_cast<CuteQPaintEngineExCall25>(taken[25]);
+      CuteQPaintEngineExCall29 call = reinterpret_cast<CuteQPaintEngineExCall29>(taken[29]);
       call(this, points, pointCount, static_cast<int>(mode), &handled);
       if (handled) return;
     }
@@ -574,9 +638,9 @@ public:
       const QRectF &r,
       const QPixmap &pm,
       const QRectF &sr) override {
-    if (taken[26]) {
+    if (taken[30]) {
       int handled = 0;
-      CuteQPaintEngineExCall26 call = reinterpret_cast<CuteQPaintEngineExCall26>(taken[26]);
+      CuteQPaintEngineExCall30 call = reinterpret_cast<CuteQPaintEngineExCall30>(taken[30]);
       call(this, &r, &pm, &sr, &handled);
       if (handled) return;
     }
@@ -585,9 +649,9 @@ public:
   //  void QPaintEngineEx::drawPixmap(const QPointF &pos, const QPixmap
   //      &pm)
   void drawPixmap(const QPointF &pos, const QPixmap &pm) override {
-    if (taken[27]) {
+    if (taken[31]) {
       int handled = 0;
-      CuteQPaintEngineExCall27 call = reinterpret_cast<CuteQPaintEngineExCall27>(taken[27]);
+      CuteQPaintEngineExCall31 call = reinterpret_cast<CuteQPaintEngineExCall31>(taken[31]);
       call(this, &pos, &pm, &handled);
       if (handled) return;
     }
@@ -601,9 +665,9 @@ public:
       const QImage &pm,
       const QRectF &sr,
       Qt::ImageConversionFlags flags) override {
-    if (taken[28]) {
+    if (taken[32]) {
       int handled = 0;
-      CuteQPaintEngineExCall28 call = reinterpret_cast<CuteQPaintEngineExCall28>(taken[28]);
+      CuteQPaintEngineExCall32 call = reinterpret_cast<CuteQPaintEngineExCall32>(taken[32]);
       call(this, &r, &pm, &sr, static_cast<int>(flags.toInt()), &handled);
       if (handled) return;
     }
@@ -612,9 +676,9 @@ public:
   //  void QPaintEngineEx::drawImage(const QPointF &pos, const QImage
   //      &image)
   void drawImage(const QPointF &pos, const QImage &image) override {
-    if (taken[29]) {
+    if (taken[33]) {
       int handled = 0;
-      CuteQPaintEngineExCall29 call = reinterpret_cast<CuteQPaintEngineExCall29>(taken[29]);
+      CuteQPaintEngineExCall33 call = reinterpret_cast<CuteQPaintEngineExCall33>(taken[33]);
       call(this, &pos, &image, &handled);
       if (handled) return;
     }
@@ -627,9 +691,9 @@ public:
       const QRectF &r,
       const QPixmap &pixmap,
       const QPointF &s) override {
-    if (taken[30]) {
+    if (taken[34]) {
       int handled = 0;
-      CuteQPaintEngineExCall30 call = reinterpret_cast<CuteQPaintEngineExCall30>(taken[30]);
+      CuteQPaintEngineExCall34 call = reinterpret_cast<CuteQPaintEngineExCall34>(taken[34]);
       call(this, &r, &pixmap, &s, &handled);
       if (handled) return;
     }
@@ -644,9 +708,9 @@ public:
       int fragmentCount,
       const QPixmap &pixmap,
       QFlags<QPainter::PixmapFragmentHint> hints) override {
-    if (taken[31]) {
+    if (taken[35]) {
       int handled = 0;
-      CuteQPaintEngineExCall31 call = reinterpret_cast<CuteQPaintEngineExCall31>(taken[31]);
+      CuteQPaintEngineExCall35 call = reinterpret_cast<CuteQPaintEngineExCall35>(taken[35]);
       call(this, fragments, fragmentCount, &pixmap, static_cast<int>(hints.toInt()), &handled);
       if (handled) return;
     }
@@ -655,9 +719,9 @@ public:
 
   //  void QPaintEngineEx::updateState(const QPaintEngineState &state)
   void updateState(const QPaintEngineState &state) override {
-    if (taken[32]) {
+    if (taken[36]) {
       int handled = 0;
-      CuteQPaintEngineExCall32 call = reinterpret_cast<CuteQPaintEngineExCall32>(taken[32]);
+      CuteQPaintEngineExCall36 call = reinterpret_cast<CuteQPaintEngineExCall36>(taken[36]);
       call(this, &state, &handled);
       if (handled) return;
     }
@@ -666,9 +730,9 @@ public:
 
   //  void QPaintEngineEx::drawStaticTextItem(QStaticTextItem *a0)
   void drawStaticTextItem(QStaticTextItem *a0) override {
-    if (taken[33]) {
+    if (taken[37]) {
       int handled = 0;
-      CuteQPaintEngineExCall33 call = reinterpret_cast<CuteQPaintEngineExCall33>(taken[33]);
+      CuteQPaintEngineExCall37 call = reinterpret_cast<CuteQPaintEngineExCall37>(taken[37]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -677,9 +741,9 @@ public:
 
   //  void QPaintEngineEx::setState(QPainterState *s)
   void setState(QPainterState *s) override {
-    if (taken[34]) {
+    if (taken[38]) {
       int handled = 0;
-      CuteQPaintEngineExCall34 call = reinterpret_cast<CuteQPaintEngineExCall34>(taken[34]);
+      CuteQPaintEngineExCall38 call = reinterpret_cast<CuteQPaintEngineExCall38>(taken[38]);
       call(this, s, &handled);
       if (handled) return;
     }
@@ -688,9 +752,9 @@ public:
 
   //  void QPaintEngineEx::sync()
   void sync() override {
-    if (taken[35]) {
+    if (taken[39]) {
       int handled = 0;
-      CuteQPaintEngineExCall35 call = reinterpret_cast<CuteQPaintEngineExCall35>(taken[35]);
+      CuteQPaintEngineExCall39 call = reinterpret_cast<CuteQPaintEngineExCall39>(taken[39]);
       call(this, &handled);
       if (handled) return;
     }
@@ -699,9 +763,9 @@ public:
 
   //  void QPaintEngineEx::beginNativePainting()
   void beginNativePainting() override {
-    if (taken[36]) {
+    if (taken[40]) {
       int handled = 0;
-      CuteQPaintEngineExCall36 call = reinterpret_cast<CuteQPaintEngineExCall36>(taken[36]);
+      CuteQPaintEngineExCall40 call = reinterpret_cast<CuteQPaintEngineExCall40>(taken[40]);
       call(this, &handled);
       if (handled) return;
     }
@@ -710,9 +774,9 @@ public:
 
   //  void QPaintEngineEx::endNativePainting()
   void endNativePainting() override {
-    if (taken[37]) {
+    if (taken[41]) {
       int handled = 0;
-      CuteQPaintEngineExCall37 call = reinterpret_cast<CuteQPaintEngineExCall37>(taken[37]);
+      CuteQPaintEngineExCall41 call = reinterpret_cast<CuteQPaintEngineExCall41>(taken[41]);
       call(this, &handled);
       if (handled) return;
     }
@@ -721,9 +785,9 @@ public:
 
   //  uint QPaintEngineEx::flags() const
   uint flags() const override {
-    if (taken[38]) {
+    if (taken[42]) {
       int handled = 0;
-      CuteQPaintEngineExCall38 call = reinterpret_cast<CuteQPaintEngineExCall38>(taken[38]);
+      CuteQPaintEngineExCall42 call = reinterpret_cast<CuteQPaintEngineExCall42>(taken[42]);
       uint given = call(this, &handled);
       if (handled) return given;
     }
@@ -735,9 +799,9 @@ public:
   bool requiresPretransformedGlyphPositions(
       QFontEngine *fontEngine,
       const QTransform &m) const override {
-    if (taken[39]) {
+    if (taken[43]) {
       int handled = 0;
-      CuteQPaintEngineExCall39 call = reinterpret_cast<CuteQPaintEngineExCall39>(taken[39]);
+      CuteQPaintEngineExCall43 call = reinterpret_cast<CuteQPaintEngineExCall43>(taken[43]);
       bool given = call(this, fontEngine, &m, &handled);
       if (handled) return given;
     }
@@ -749,9 +813,9 @@ public:
   bool shouldDrawCachedGlyphs(
       QFontEngine *fontEngine,
       const QTransform &m) const override {
-    if (taken[40]) {
+    if (taken[44]) {
       int handled = 0;
-      CuteQPaintEngineExCall40 call = reinterpret_cast<CuteQPaintEngineExCall40>(taken[40]);
+      CuteQPaintEngineExCall44 call = reinterpret_cast<CuteQPaintEngineExCall44>(taken[44]);
       bool given = call(this, fontEngine, &m, &handled);
       if (handled) return given;
     }
@@ -760,32 +824,32 @@ public:
 
   //  bool QPaintEngine::begin(QPaintDevice *pdev)
   bool begin(QPaintDevice *pdev) override {
-    if (taken[41]) {
+    if (taken[45]) {
       int handled = 0;
-      CuteQPaintEngineExCall41 call = reinterpret_cast<CuteQPaintEngineExCall41>(taken[41]);
+      CuteQPaintEngineExCall45 call = reinterpret_cast<CuteQPaintEngineExCall45>(taken[45]);
       bool given = call(this, pdev, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  bool QPaintEngine::end()
   bool end() override {
-    if (taken[42]) {
+    if (taken[46]) {
       int handled = 0;
-      CuteQPaintEngineExCall42 call = reinterpret_cast<CuteQPaintEngineExCall42>(taken[42]);
+      CuteQPaintEngineExCall46 call = reinterpret_cast<CuteQPaintEngineExCall46>(taken[46]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
   }
 
   //  void QPaintEngine::drawTextItem(const QPointF &p, const QTextItem
   //      &textItem)
   void drawTextItem(const QPointF &p, const QTextItem &textItem) override {
-    if (taken[43]) {
+    if (taken[47]) {
       int handled = 0;
-      CuteQPaintEngineExCall43 call = reinterpret_cast<CuteQPaintEngineExCall43>(taken[43]);
+      CuteQPaintEngineExCall47 call = reinterpret_cast<CuteQPaintEngineExCall47>(taken[47]);
       call(this, &p, &textItem, &handled);
       if (handled) return;
     }
@@ -794,9 +858,9 @@ public:
 
   //  QPoint QPaintEngine::coordinateOffset() const
   QPoint coordinateOffset() const override {
-    if (taken[44]) {
+    if (taken[48]) {
       int handled = 0;
-      CuteQPaintEngineExCall44 call = reinterpret_cast<CuteQPaintEngineExCall44>(taken[44]);
+      CuteQPaintEngineExCall48 call = reinterpret_cast<CuteQPaintEngineExCall48>(taken[48]);
       const QPoint * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -805,20 +869,20 @@ public:
 
   //  Type QPaintEngine::type() const
   QPaintEngine::Type type() const override {
-    if (taken[45]) {
+    if (taken[49]) {
       int handled = 0;
-      CuteQPaintEngineExCall45 call = reinterpret_cast<CuteQPaintEngineExCall45>(taken[45]);
+      CuteQPaintEngineExCall49 call = reinterpret_cast<CuteQPaintEngineExCall49>(taken[49]);
       int given = call(this, &handled);
       if (handled) return static_cast<QPaintEngine::Type>(given);
     }
-    return {};
+    return QPaintEngine::Type();
   }
 
   //  QPixmap QPaintEngine::createPixmap(QSize size)
   QPixmap createPixmap(QSize size) override {
-    if (taken[46]) {
+    if (taken[50]) {
       int handled = 0;
-      CuteQPaintEngineExCall46 call = reinterpret_cast<CuteQPaintEngineExCall46>(taken[46]);
+      CuteQPaintEngineExCall50 call = reinterpret_cast<CuteQPaintEngineExCall50>(taken[50]);
       const QPixmap * given = call(this, &size, &handled);
       if (handled && given) return *given;
     }
@@ -830,9 +894,9 @@ public:
   QPixmap createPixmapFromImage(
       QImage image,
       Qt::ImageConversionFlags flags) override {
-    if (taken[47]) {
+    if (taken[51]) {
       int handled = 0;
-      CuteQPaintEngineExCall47 call = reinterpret_cast<CuteQPaintEngineExCall47>(taken[47]);
+      CuteQPaintEngineExCall51 call = reinterpret_cast<CuteQPaintEngineExCall51>(taken[51]);
       const QPixmap * given = call(this, &image, static_cast<int>(flags.toInt()), &handled);
       if (handled && given) return *given;
     }
@@ -1639,4 +1703,38 @@ void ritual_listed_ZN14QPaintEngineEx19drawPixmapFragmentsEPKN8QPainter14PixmapF
       fragments->constData(), int(fragments->size()),
       *pixmap,
       QFlags<QPainter::PixmapFragmentHint>::fromInt(hints));
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QPaintEngineEx::QPaintEngineEx()
+extern "C" Q_DECL_EXPORT
+QPaintEngineEx *ritual_ZN14QPaintEngineExC1Ev() {
+  return new CuteQPaintEngineEx();
+}
+
+//  QPaintEngineEx::QPaintEngineEx(QPaintEngineExPrivate &data)
+extern "C" Q_DECL_EXPORT
+QPaintEngineEx *ritual_ZN14QPaintEngineExC1ER21QPaintEngineExPrivate(
+    QPaintEngineExPrivate *data) {
+  return new CuteQPaintEngineEx(*data);
+}
+
+//  void QPaintEngineEx::draw(const QVectorPath &path)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN14QPaintEngineEx4drawERK11QVectorPath(
+    QPaintEngineEx *self,
+    const QVectorPath *path) {
+  self->QPaintEngineEx::draw(*path);
+}
+
+//  void QPaintEngineEx::stroke(const QVectorPath &path, const QPen &pen)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN14QPaintEngineEx6strokeERK11QVectorPathRK4QPen(
+    QPaintEngineEx *self,
+    const QVectorPath *path,
+    const QPen *pen) {
+  self->QPaintEngineEx::stroke(*path, *pen);
 }
