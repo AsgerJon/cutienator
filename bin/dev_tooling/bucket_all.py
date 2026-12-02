@@ -1,0 +1,241 @@
+"""Every item cutienator misses, in one set of buckets: the measure of
+bin/dev_tooling/missing_ledger.md.
+
+  python bucket_all.py PACKAGE STUBS_TSV [UNSORTED_OUT]
+
+PACKAGE is src/cutienator; STUBS_TSV what count_stubs.py, beside this
+file, writes as its DETAIL. Three kinds of items are counted, public
+and private apart (a class file whose heading says 'Qt means X to be
+private' is private):
+
+- a stubbed function (a staticmethod raising NotImplementedError), by
+  the reason its docstring gives, and for a reason naming a type by the
+  kind of that type;
+- a function Qt calls itself that Python cannot take over yet, from the
+  '__virtual_left_out__' of each class body, by the kinds of the types
+  it takes and gives;
+- a whole class with no cute class, a stand-in ('UnsupportedMeta').
+
+Prints one table; UNSORTED_OUT, when given, gets every item that fell
+into no bucket but 'other', to sort further.
+"""
+from __future__ import annotations
+
+import ast
+import collections
+import os
+import re
+import sys
+
+#  The kind of a C++ type, the first rule that matches; order matters.
+#  Enums of another class the generator fails to name where a type is
+#  only named, as 'QFile::FileTime' (the reasons name the others).
+ENUMS_UNNAMED = (r'\bQFile::(?:FileTime|Permissions)\b|\bQListView::'
+                 r'ScrollHint\b|\bQLocale::Territory\b|\bQSurface3D'
+                 r'Series::Shading\b')
+KINDS = (
+    ('Vulkan handles and lists', r'\bVk[A-Z]\w*|PFN_vk|QVulkanInfoVector'),
+    ('Native handles of the system (EGL, GLX, Wayland, X11, Windows, '
+     'macOS, Android)',
+     r'\b(?:EGL[A-Z]\w*|GLX\w+|wl_\w+|xcb_\w+|xkb_\w+|Qt::HANDLE|HWND|'
+     r'HDC|HGLRC|HMONITOR|HICON|HBITMAP|HMENU|HINSTANCE|LPARAM|WPARAM|'
+     r'LRESULT|IDXGI\w*|ID3D\w*|IUnknown|IDispatch|MTL\w+|NSView|'
+     r'NSWindow|CGContext\w*|CFTypeRef|jobject|JNIEnv|AHardwareBuffer|'
+     r'GLuint|GLenum|GLint|Display\s*\*|EGLNativeWindowType)'),
+    ('Callbacks (std::function, function types)',
+     r'std::function|Callback\b|Filter\b|SchemaHandler|ModifyParameters'
+     r'Function|Modifier\b|ResourceProvider|Handler\b|\(\*|Fn\b|Functor'),
+    ('QBindable (bindable properties)', r'QBindable<'),
+    ('C++ iterators', r'iterator\b|Iterator\b'),
+    ('QSpan (a view of memory)', r'QSpan<|std::span'),
+    ('Smart pointers (QSharedPointer, unique_ptr, ...Ptr)',
+     r'QSharedPointer|QWeakPointer|std::shared_ptr|std::unique_ptr|'
+     r'std::weak_ptr|QScopedPointer|QExplicitlySharedDataPointer|'
+     r'QSharedDataPointer|QArrayDataPointer|QPointer<|\w*Ptr\b|'
+     r'MessagePointer'),
+    ('Futures (QFuture, QPromise)', r'QFuture|QPromise'),
+    ('Pairs and tuples', r'QPair<|std::pair|std::tuple'),
+    ('QQmlListProperty', r'QQmlListProperty'),
+    ('QDBusReply<T>', r'QDBusReply'),
+    ('Standard-library types (std::string, vector, optional, ...)',
+     r'std::'),
+    ('Lists, maps, sets of kinds not made yet',
+     r'\bQ(?:Vector|List|VarLengthArray|Hash|Map|MultiHash|MultiMap|Set|'
+     r'Queue|Stack|Cache|ContiguousCache)<|\w+(?:List|Array|Hash|Map|'
+     r'Vector|Set|Values|Descriptions|Stops)\b'),
+    ('Values moved in (&&)', r'&&'),
+    ('Pointers to pointers, references to pointers', r'\*\s*&|\*\s*\*'),
+    ('Raw memory (void *, char *, uchar *)',
+     r'\b(?:void|char|uchar|unsigned char|char16_t|char32_t|wchar_t|'
+     r'std::byte|quint8|qint8|uint8_t)\s*\*'),
+    ('A number by reference or pointer (int &, qreal *, ...)',
+     r'\b(?:int|uint|qreal|float|double|bool|short|ushort|long|ulong|'
+     r'qint\w*|quint\w*|qsizetype|qintptr|quintptr|size_t|QRgb|'
+     r'unsigned|signed)\s*[&*]'),
+    ('Other templates with no cute class', r'<|\bQMatrix\dx\d\b'),
+)
+OTHER_CLASS = 'Other classes with no cute class yet'
+ENUM_BUCKET = (
+    'Enums with no class to name them, or of a class the generator fails '
+    'to name')
+VIRTUAL_UNSORTED = (
+    'Methods Qt calls that Python cannot take over: cause not recorded')
+
+#  Reasons that say themselves what is missing.
+REASONS = (
+    ('Not exported by Qt\'s library, and no code of it can be copied',
+     r'^cannot be called and cannot be called through the meta-object'),
+    ('Leans on something Qt\'s library does not export and that has no '
+     'code to copy', r'^leans on |^the class keeps '),
+    ('Qt\'s code does not compile copied out of its .cpp file',
+     r'does not compile apart from its file'),
+    ('The compiler refuses the ritual as written',
+     r'^the compiler refuses'),
+    ('Template functions: a pattern, no single function',
+     r'^a template: a pattern'),
+    ('Abstract classes whose abstract methods cannot all be handed over:'
+     ' no constructor', r'^the class is abstract'),
+    (ENUM_BUCKET,
+     r'enum .*whose class cannot be named|list of the enum .* which no '
+     r'class declares'),
+    ('C++ iterators', r'an iterator of C\+\+'),
+    ('QBindable (bindable properties)', r'^gives a binding of Qt'),
+    ('Lists, maps, sets of kinds not made yet',
+     r'(?:list|map) (?:of|to) .*whose class has no rituals'),
+    ('Single odd cases',
+     r'^takes any number of arguments|^can only be called on a value about'
+     r'|^takes a number or text to change, which a constructor|^gives a '
+     r'value of .* which Python cannot own|not equally wide on every '
+     r'system'),
+)
+#  Reasons that name a type: bucketed by the kind of that type.
+NAMED = (
+    r"^(?:names|gives) '(?P<type>[^']*)', which has no cute class yet",
+    r'^takes or gives a type that cannot be passed yet: (?P<type>.*)\.$',
+)
+TAKES = r'^takes a type Python has no way to hand over yet'
+GIVES = r'^gives a type Python has no way to take yet'
+
+
+def kindOf(text: str) -> str:
+  """The bucket of the kind of a C++ type, or of the first of several
+  types that has one."""
+  if re.search(ENUMS_UNNAMED, text):
+    return ENUM_BUCKET
+  for name, pattern in KINDS:
+    if re.search(pattern, text):
+      return name
+  return OTHER_CLASS
+
+
+def splitArguments(func: str) -> list:
+  """The arguments of a function as Qt declares it, split where no
+  bracket is open."""
+  if '(' not in func:
+    return []
+  inside = func[func.index('(') + 1:func.rindex(')')]
+  parts, depth, now = [], 0, ''
+  for letter in inside:
+    depth += 1 if letter in '<(' else -1 if letter in '>)' else 0
+    if letter == ',' and depth == 0:
+      parts.append(now)
+      now = ''
+    else:
+      now += letter
+  parts.append(now)
+  return [re.sub(r'\s*=.*$', '', p).strip() for p in parts if p.strip()]
+
+
+def givenType(func: str) -> str:
+  """What a function as Qt declares it gives, the words before its
+  name."""
+  head = func.split('(')[0].strip()
+  return head.rsplit(' ', 1)[0] if ' ' in head else ''
+
+
+def bucketOfStub(func: str, info: str) -> str:
+  """The bucket of one stubbed function, by its reason."""
+  for name, pattern in REASONS:
+    if re.search(pattern, info):
+      return name
+  for pattern in NAMED:
+    match = re.search(pattern, info)
+    if match:
+      return kindOf(match.group('type'))
+  if re.search(GIVES, info):
+    return kindOf(givenType(func))
+  if re.search(TAKES, info):
+    for argument in splitArguments(func):
+      kind = kindOf(argument)
+      if kind != OTHER_CLASS:
+        return kind
+    return OTHER_CLASS
+  return 'Unsorted: ' + info[:60]
+
+
+def bucketOfVirtual(written: str) -> str:
+  """The bucket of one function Qt calls itself that Python cannot take
+  over, by the first of its types that has a kind."""
+  for text in (*splitArguments(written), givenType(written)):
+    kind = kindOf(text)
+    if kind != OTHER_CLASS:
+      return kind
+  return VIRTUAL_UNSORTED
+
+
+def isPrivate(text: str) -> bool:
+  """Whether a class file is of a class Qt means to be private."""
+  return re.search(r'^#  Qt means .* to be private', text, re.M) is not None
+
+
+def main() -> None:
+  package, stubsPath = sys.argv[1:3]
+  unsortedPath = sys.argv[3] if len(sys.argv) > 3 else None
+  counts = collections.defaultdict(lambda: [0, 0])
+  unsorted = []
+  for line in open(stubsPath):
+    pub, _, path, func, info = line.rstrip('\n').split('\t')
+    bucket = bucketOfStub(func, info)
+    counts[bucket][0 if pub == 'pub' else 1] += 1
+    if bucket.endswith(OTHER_CLASS) or 'Unsorted' in bucket:
+      unsorted.append('%s\t%s\t%s\t%s' % (bucket, path, func, info))
+  for part in sorted(os.listdir(package)):
+    folder = os.path.join(package, part)
+    if not part.startswith('Qt') or not os.path.isdir(folder):
+      continue
+    for name in sorted(os.listdir(folder)):
+      if not name.endswith('.py') or name == '__init__.py':
+        continue
+      path = os.path.join(folder, name)
+      with open(path) as file:
+        text = file.read()
+      side = 1 if isPrivate(text) else 0
+      if 'metaclass=UnsupportedMeta' in text:
+        counts['Whole classes with no cute class (stand-ins)'][side] += 1
+        continue
+      for block in re.finditer(
+          r'^( *)__virtual_left_out__ = (\{.*?\n\1\})', text, re.M | re.S):
+        for written in ast.literal_eval(block.group(2)).values():
+          for one in written:
+            bucket = bucketOfVirtual(one)
+            counts[bucket][side] += 1
+            if bucket == VIRTUAL_UNSORTED:
+              unsorted.append('%s\t%s\t%s' % (bucket, path, one))
+  rows = sorted(counts.items(), key=lambda item: -sum(item[1]))
+  width = max(len(name) for name, _ in rows)
+  print('%-*s %8s %8s %8s' % (width, 'Missing', 'Public', 'Private',
+                              'Total'))
+  for name, (public, private) in rows:
+    print('%-*s %8d %8d %8d' % (width, name, public, private,
+                                public + private))
+  public = sum(one[0] for one in counts.values())
+  private = sum(one[1] for one in counts.values())
+  print('%-*s %8d %8d %8d' % (width, 'Total', public, private,
+                              public + private))
+  if unsortedPath:
+    with open(unsortedPath, 'w') as file:
+      file.write('\n'.join(unsorted) + '\n')
+
+
+if __name__ == '__main__':
+  main()
