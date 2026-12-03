@@ -22,6 +22,13 @@ from ._waiting_overload import WaitingOverload
 from ._waiting_signature import WaitingSignature
 from ._wait import WAIT
 from ._cute_overload import CuteOverload
+from ._cute_number import CuteNumber
+from ._sized_numbers import (
+    quint8, qint16, quint16, qint32, quint32, qint64, quint64)
+from ._slot import Slot
+from ._property import Property
+from ._cute_value import CuteValue
+from ._class_info import ClassInfo
 from ._signal import Signal
 from ._cute_space import CuteSpace
 from ._meta_cute import MetaCute
@@ -46,6 +53,18 @@ __all__ = (
     'WaitingSignature',
     'WAIT',
     'CuteOverload',
+    'CuteNumber',
+    'quint8',
+    'qint16',
+    'quint16',
+    'qint32',
+    'quint32',
+    'qint64',
+    'quint64',
+    'Slot',
+    'Property',
+    'CuteValue',
+    'ClassInfo',
     'Signal',
     'CuteSpace',
     'EventClasses',

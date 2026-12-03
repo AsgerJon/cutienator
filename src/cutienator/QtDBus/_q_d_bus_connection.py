@@ -4,9 +4,17 @@ QDBusConnection binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDBus/qdbusconnection.h, Qt 6.12.0. Changes made here are lost.
+#  QtDBus/qdbusconnection.h, Qt 6.12.0. Changes made here are lost,
+#  save 'connect', 'disconnect', 'registerObject', 'unregisterObject',
+#  'registerService', 'unregisterService', written by hand on 2026-12-03
+#  and kept by hand: a slot named as text, and a function, are connected
+#  through a DBusReceiver, see QtDBus/_d_bus_receiver.py; an object of a
+#  program is served by a DBusExporter, see QtDBus/_d_bus_exporter.py;
+#  where no D-Bus runs, a service runs on the carrier, see
+#  QtDBus/_d_bus_carrier.py.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -957,6 +965,14 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #  bool QDBusConnection::connect(const QString &service, const QString
     #      &path, const QString &interface, const QString &name, QObject
     #      *receiver, const char *slot)
+    if isinstance(slot, str) and receiver is not None and (
+        slot.startswith('1') or (slot.startswith('2')
+                                 and not self.isConnected())):
+      #  Written by hand: Qt finds no method of Python by its text, and
+      #  where no D-Bus runs, the carrier emits a signal named so.
+      from ._d_bus_receiver import DBusReceiver
+      match = (service, path, interface, name)
+      return DBusReceiver.connectSlot(self, match, receiver, slot)
     return self.uglySide.call(
         'ritual_ZN15QDBusConnection7connectERK7QStringS2_S2_S2_P7QObjectPKc',
         service, path, interface, name, self._addressOf(receiver, 'QObject'),
@@ -1012,6 +1028,14 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #  bool QDBusConnection::connect(const QString &service, const QString
     #      &path, const QString &interface, const QString &name, const
     #      QString &signature, QObject *receiver, const char *slot)
+    if isinstance(slot, str) and receiver is not None and (
+        slot.startswith('1') or (slot.startswith('2')
+                                 and not self.isConnected())):
+      #  Written by hand: Qt finds no method of Python by its text, and
+      #  where no D-Bus runs, the carrier emits a signal named so.
+      from ._d_bus_receiver import DBusReceiver
+      match = (service, path, interface, name, signature)
+      return DBusReceiver.connectSlot(self, match, receiver, slot)
     return self.uglySide.call(
         'ritual_ZN15QDBusConnection7connectERK7QStringS2_S2_S2_S2_P7QObject'
         'PKc',
@@ -1076,12 +1100,77 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #      &path, const QString &interface, const QString &name, const
     #      QStringList &argumentMatch, const QString &signature, QObject
     #      *receiver, const char *slot)
+    if isinstance(slot, str) and receiver is not None and (
+        slot.startswith('1') or (slot.startswith('2')
+                                 and not self.isConnected())):
+      #  Written by hand: Qt finds no method of Python by its text, and
+      #  where no D-Bus runs, the carrier emits a signal named so.
+      from ._d_bus_receiver import DBusReceiver
+      match = (service, path, interface, name, argumentMatch, signature)
+      return DBusReceiver.connectSlot(self, match, receiver, slot)
     return self.uglySide.call(
         'ritual_ZN15QDBusConnection7connectERK7QStringS2_S2_S2_RK5QListIS0_'
         'ES2_P7QObjectPKc',
         service, path, interface, name, self._valueOf(argumentMatch),
         signature, self._addressOf(receiver, 'QObject'), self._bytesOf(slot),
     )
+
+  @overload(str, str, str, str, Callable)
+  def connect(
+      self,
+      service: str,
+      path: str,
+      interface: str,
+      name: str,
+      function: Callable,
+  ) -> bool:
+    """
+    Connects the D-Bus signal to a function of Python, written by hand:
+    the D-Bus signal is handed to it, typed by its hints; see
+    'DBusReceiver'. Gives whether Qt connected it.
+    """
+    from ._d_bus_receiver import DBusReceiver
+    match = (service, path, interface, name)
+    return DBusReceiver.connectFunction(self, match, function)
+
+  @overload(str, str, str, str, str, Callable)
+  def connect(
+      self,
+      service: str,
+      path: str,
+      interface: str,
+      name: str,
+      signature: str,
+      function: Callable,
+  ) -> bool:
+    """
+    Connects the D-Bus signal to a function of Python, written by hand:
+    the D-Bus signal is handed to it, typed by its hints; see
+    'DBusReceiver'. Gives whether Qt connected it.
+    """
+    from ._d_bus_receiver import DBusReceiver
+    match = (service, path, interface, name, signature)
+    return DBusReceiver.connectFunction(self, match, function)
+
+  @overload(str, str, str, str, QStringList, str, Callable)
+  def connect(
+      self,
+      service: str,
+      path: str,
+      interface: str,
+      name: str,
+      argumentMatch: QStringList,
+      signature: str,
+      function: Callable,
+  ) -> bool:
+    """
+    Connects the D-Bus signal to a function of Python, written by hand:
+    the D-Bus signal is handed to it, typed by its hints; see
+    'DBusReceiver'. Gives whether Qt connected it.
+    """
+    from ._d_bus_receiver import DBusReceiver
+    match = (service, path, interface, name, argumentMatch, signature)
+    return DBusReceiver.connectFunction(self, match, function)
 
   @overload(str, str, str, str, QObject, str)
   @overload(str, str, str, str, QObject, NoneType)
@@ -1128,6 +1217,14 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #  bool QDBusConnection::disconnect(const QString &service, const QString
     #      &path, const QString &interface, const QString &name, QObject
     #      *receiver, const char *slot)
+    if isinstance(slot, str) and receiver is not None and (
+        slot.startswith('1') or (slot.startswith('2')
+                                 and not self.isConnected())):
+      #  Written by hand: Qt finds no method of Python by its text, and
+      #  where no D-Bus runs, the carrier emits a signal named so.
+      from ._d_bus_receiver import DBusReceiver
+      match = (service, path, interface, name)
+      return DBusReceiver.disconnectSlot(self, match, receiver, slot)
     return self.uglySide.call(
         'ritual_ZN15QDBusConnection10disconnectERK7QStringS2_S2_S2_P7QObjec'
         'tPKc',
@@ -1184,6 +1281,14 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #  bool QDBusConnection::disconnect(const QString &service, const QString
     #      &path, const QString &interface, const QString &name, const
     #      QString &signature, QObject *receiver, const char *slot)
+    if isinstance(slot, str) and receiver is not None and (
+        slot.startswith('1') or (slot.startswith('2')
+                                 and not self.isConnected())):
+      #  Written by hand: Qt finds no method of Python by its text, and
+      #  where no D-Bus runs, the carrier emits a signal named so.
+      from ._d_bus_receiver import DBusReceiver
+      match = (service, path, interface, name, signature)
+      return DBusReceiver.disconnectSlot(self, match, receiver, slot)
     return self.uglySide.call(
         'ritual_ZN15QDBusConnection10disconnectERK7QStringS2_S2_S2_S2_P7QOb'
         'jectPKc',
@@ -1248,12 +1353,77 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #      &path, const QString &interface, const QString &name, const
     #      QStringList &argumentMatch, const QString &signature, QObject
     #      *receiver, const char *slot)
+    if isinstance(slot, str) and receiver is not None and (
+        slot.startswith('1') or (slot.startswith('2')
+                                 and not self.isConnected())):
+      #  Written by hand: Qt finds no method of Python by its text, and
+      #  where no D-Bus runs, the carrier emits a signal named so.
+      from ._d_bus_receiver import DBusReceiver
+      match = (service, path, interface, name, argumentMatch, signature)
+      return DBusReceiver.disconnectSlot(self, match, receiver, slot)
     return self.uglySide.call(
         'ritual_ZN15QDBusConnection10disconnectERK7QStringS2_S2_S2_RK5QList'
         'IS0_ES2_P7QObjectPKc',
         service, path, interface, name, self._valueOf(argumentMatch),
         signature, self._addressOf(receiver, 'QObject'), self._bytesOf(slot),
     )
+
+  @overload(str, str, str, str, Callable)
+  def disconnect(
+      self,
+      service: str,
+      path: str,
+      interface: str,
+      name: str,
+      function: Callable,
+  ) -> bool:
+    """
+    Ends the connection of the D-Bus signal to a function of Python,
+    written by hand: the D-Bus signal is no longer handed to it; see
+    'DBusReceiver'. False when there was none.
+    """
+    from ._d_bus_receiver import DBusReceiver
+    match = (service, path, interface, name)
+    return DBusReceiver.disconnectFunction(self, match, function)
+
+  @overload(str, str, str, str, str, Callable)
+  def disconnect(
+      self,
+      service: str,
+      path: str,
+      interface: str,
+      name: str,
+      signature: str,
+      function: Callable,
+  ) -> bool:
+    """
+    Ends the connection of the D-Bus signal to a function of Python,
+    written by hand: the D-Bus signal is no longer handed to it; see
+    'DBusReceiver'. False when there was none.
+    """
+    from ._d_bus_receiver import DBusReceiver
+    match = (service, path, interface, name, signature)
+    return DBusReceiver.disconnectFunction(self, match, function)
+
+  @overload(str, str, str, str, QStringList, str, Callable)
+  def disconnect(
+      self,
+      service: str,
+      path: str,
+      interface: str,
+      name: str,
+      argumentMatch: QStringList,
+      signature: str,
+      function: Callable,
+  ) -> bool:
+    """
+    Ends the connection of the D-Bus signal to a function of Python,
+    written by hand: the D-Bus signal is no longer handed to it; see
+    'DBusReceiver'. False when there was none.
+    """
+    from ._d_bus_receiver import DBusReceiver
+    match = (service, path, interface, name, argumentMatch, signature)
+    return DBusReceiver.disconnectFunction(self, match, function)
 
   @overload(str, QObject)
   @overload(str, NoneType)
@@ -1288,6 +1458,12 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     """
     #  bool QDBusConnection::registerObject(const QString &path, QObject
     #      *object, RegisterOptions options)
+    from ._d_bus_exporter import DBusExporter
+    if DBusExporter.isOfProgram(object):
+      #  Written by hand: Qt serves what moc wrote of a class, and a class
+      #  of Python has its type hints instead.
+      return DBusExporter.registerTarget(
+          self, path, None, object, options.value)
     return self.uglySide.call(
         'ritual_ZN15QDBusConnection14registerObjectERK7QStringP7QObject6QFl'
         'agsINS_14RegisterOptionEE',
@@ -1331,6 +1507,11 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     """
     #  bool QDBusConnection::registerObject(const QString &path, const
     #      QString &interface, QObject *object, RegisterOptions options)
+    from ._d_bus_exporter import DBusExporter
+    if DBusExporter.isOfProgram(object):
+      #  Written by hand: see the other 'registerObject'.
+      return DBusExporter.registerTarget(
+          self, path, interface, object, options.value)
     return self.uglySide.call(
         'ritual_ZN15QDBusConnection14registerObjectERK7QStringS2_P7QObject6'
         'QFlagsINS_14RegisterOptionEE',
@@ -1363,6 +1544,10 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusConnection::unregisterObject(const QString &path,
     #      UnregisterMode mode)
+    #  Written by hand: the objects of a program at the path are let go
+    #  of too; see 'registerObject'.
+    from ._d_bus_exporter import DBusExporter
+    DBusExporter.unregisterPath(self, path)
     self.uglySide.call(
         'ritual_ZN15QDBusConnection16unregisterObjectERK7QStringNS_14Unregi'
         'sterModeE',
@@ -1425,6 +1610,11 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QDBusConnection::registerService(const QString &serviceName)
+    if not self.isConnected():
+      #  Written by hand: where no D-Bus runs, the service runs on the
+      #  carrier, for other programs of cutienator; see DBusCarrier.
+      from ._d_bus_carrier import DBusCarrier
+      return DBusCarrier.of(self).registerService(serviceName)
     return self.uglySide.call(
         'ritual_ZN15QDBusConnection15registerServiceERK7QString',
         serviceName,
@@ -1446,6 +1636,11 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QDBusConnection::unregisterService(const QString &serviceName)
+    if not self.isConnected():
+      #  Written by hand: where no D-Bus runs, the service runs on the
+      #  carrier, for other programs of cutienator; see DBusCarrier.
+      from ._d_bus_carrier import DBusCarrier
+      return DBusCarrier.of(self).unregisterService(serviceName)
     return self.uglySide.call(
         'ritual_ZN15QDBusConnection17unregisterServiceERK7QString',
         serviceName,

@@ -48,7 +48,9 @@ import os
 import platform
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from typing import TYPE_CHECKING
 
 from cutienator.occult import Summon, Rituals
@@ -61,6 +63,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 #  every '_EVERY' seconds, unless it is asked for.
 _EVERY = 30.0
 _PROGRESS = dict(total=0, done=0, began=0.0, said=0.0)
+#  The parts are built side by side, so the count is kept under a lock.
+_PROGRESS_LOCK = threading.Lock()
 
 
 def showTime(seconds: float) -> str:
@@ -76,12 +80,13 @@ def sayProgress(step: str, done: int = 0, force: bool = False) -> None:
   how many of all the ritual files are compiled, the step, the time
   gone, and the time it should still take at the pace so far.
   """
-  _PROGRESS['done'] += done
-  now = time.time()
-  if not force and now - _PROGRESS['said'] < _EVERY:
-    return
-  _PROGRESS['said'] = now
-  total, count = _PROGRESS['total'], _PROGRESS['done']
+  with _PROGRESS_LOCK:
+    _PROGRESS['done'] += done
+    now = time.time()
+    if not force and now - _PROGRESS['said'] < _EVERY:
+      return
+    _PROGRESS['said'] = now
+    total, count = _PROGRESS['total'], _PROGRESS['done']
   gone = now - _PROGRESS['began']
   share = count / total if total else 1.0
   bar = ('#' * int(20 * share)).ljust(20, '.')
@@ -235,8 +240,13 @@ def main(reportFile: str, *named: str) -> int:
       total=sum(len(build.getRitualFiles()) for build in builds),
       began=began)
   sayProgress('%d parts of Qt' % len(builds), force=True)
-  for partName, build in zip(partNames, builds):
-    found.extend(buildPart(partName, build))
+  #  The parts are built side by side, as 'Rituals.summon' builds them:
+  #  one after the other, each would wait on its precompiled header,
+  #  made by one process, with the other processors idle. 'Summon' lets
+  #  no more programs run at once than the machine has processors.
+  with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
+    for lines in pool.map(buildPart, partNames, builds):
+      found.extend(lines)
   sayProgress('done', force=True)
   ritualCount = sum(len(build.getRitualFiles()) for build in builds)
   records = [build.getRecord()['ritual files'] for build in builds]

@@ -16,7 +16,7 @@ from . import WAIT, CuteSpace
 from ._signal import Signal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Optional, Tuple
+  from typing import Any, Dict, List, Mapping, Optional, Tuple
 
   WaitingField = Tuple[type, str, WAIT]
   Family = List[Tuple[type, CuteSpace]]
@@ -172,9 +172,58 @@ class MetaCute(ABCMeta):
     waitingFields = mcls._getWaitingFields()
     return (*sorted(name for name in waitingFields if waitingFields[name]),)
 
+  def getClassInfo(cls) -> Dict[str, str]:
+    """
+    Gives the class infos of a class, by name, as Qt's 'Q_CLASSINFO'
+    gives a class of C++: those of the classes it is built on, then its
+    own, so its own win. Its own are kept in its '__class_info__'; see
+    'setClassInfo'.
+
+      Notes.getClassInfo()   # {'D-Bus Interface': 'org.example.Notes'}
+    """
+    found = {}  # type: Dict[str, str]
+    for holder in reversed(cls.__mro__):
+      found.update(vars(holder).get('__class_info__', None) or {})
+    return found
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def setClassInfo(cls, info: Mapping[str, str]) -> None:
+    """
+    Gives a class class infos, by name, joined to those it has, as Qt's
+    'Q_CLASSINFO' gives a class of C++. The class statement gives them
+    as its keywords, before the method list is made; see
+    '_findClassInfo'. Given here after the class is made, as
+    '@ClassInfo' over the class statement gives them, the method list of
+    the class is made again with them. Qt reads them from the method
+    list: QtDBus reads 'D-Bus Interface' as the name of the interface an
+    object of the class offers on the bus.
+
+    Raises
+    ------
+
+    TypeException
+      A name or value is not text.
+
+    TypeError
+      The class is one of Qt.
+    """
+    if '__qt_class__' in vars(cls):
+      infoSpec = """'%s' is a class of Qt, whose class infos moc
+      wrote."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    for key, value in info.items():
+      if not isinstance(key, str):
+        raise TypeException('name', key, str)
+      if not isinstance(value, str):
+        raise TypeException(key, value, str)
+    own = dict(vars(cls).get('__class_info__', None) or {})
+    own.update(info)
+    type.__setattr__(cls, '__class_info__', own)
+    Signal.__class_lists__.pop(cls, None)
+    Signal.settleClass(cls)
 
   @classmethod
   def addWaiting(
@@ -275,6 +324,11 @@ class MetaCute(ABCMeta):
     try:
       super().__init__(name, bases, space, **kwargs)
       mcls._placeSignals(cls)
+      #  The class infos the class statement gives, before the method
+      #  list is made, which holds them.
+      info = mcls._findClassInfo(kwargs)
+      if info:
+        type.__setattr__(cls, '__class_info__', info)
       #  The extra method list of a class of a program with signals of
       #  its own, as moc writes the method list of a class of C++.
       Signal.settleClass(cls)
@@ -295,6 +349,34 @@ class MetaCute(ABCMeta):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _findClassInfo(kwargs: Dict[str, Any]) -> Dict[str, str]:
+    """
+    Gives the class infos a class statement gives as its keywords, as
+    Qt's 'Q_CLASSINFO' gives them a class of C++:
+
+      class HelloDesktop(QObject, **{'D-Bus Interface': 'org.example.Hi'}):
+        ...
+
+    Every keyword but those of worktoy, whose names begin with '_', as
+    '_strictMRO', and 'trustMeBro'. A name with a space is given through
+    '**', as Python allows. See 'setClassInfo'.
+
+    Raises
+    ------
+
+    TypeException
+      The value of such a keyword is not text.
+    """
+    info = {}  # type: Dict[str, str]
+    for key, value in kwargs.items():
+      if key.startswith('_') or key == 'trustMeBro':
+        continue
+      if not isinstance(value, str):
+        raise TypeException(key, value, str)
+      info[key] = value
+    return info
 
   @staticmethod
   def _placeSignals(cls: type) -> None:

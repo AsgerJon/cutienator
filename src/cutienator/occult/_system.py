@@ -321,6 +321,30 @@ class System:
     words = libraries.replace('$$[QT_INSTALL_LIBS]', qtFolder).split()
     return (*words,)
 
+  def getKeptLibraries(self, outsideLibraries: Paths) -> Paths:
+    """
+    Gives what the line joining a built file names before the Qt shared
+    objects, of the libraries outside Qt they need: those the built
+    file must name whether or not its own code calls into them, so the
+    linker takes what the Qt shared objects need from them and from no
+    shared object of Qt that carries a copy of its own.
+
+    Nothing here; see 'Linux'.
+
+    Parameters
+    ----------
+
+    outsideLibraries : Paths
+      What 'Summon.getOutsideLibraries' gives.
+
+    Returns
+    -------
+
+    Paths
+      A 'Tuple[str, ...]', one argument per entry.
+    """
+    return ()
+
   @abstractmethod
   def getCompilerFlags(self, qtFolder: str) -> Paths:
     """

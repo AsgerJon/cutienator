@@ -273,6 +273,184 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-03, his wish (real programs in the tests): tests/
+  d_bus_apps_check.py, run by tests.test_d_bus_apps and on Linux by a
+  new step of both four-horsemen workflows (apt: dbus, libnotify-bin,
+  playerctl). 'notify-send' talks to a notification service of Python:
+  16 of 16 here (hints a{sv} with a byte, uint32 in and out, actions,
+  ActionInvoked and NotificationClosed back). 'playerctl' against an
+  MPRIS player of Python (two interfaces at one path, Metadata a{sv}
+  with int64 and object path, volume set, seek): not installed here,
+  first run on GitHub. Two gaps it hit, fixed: QTimer.singleShot took
+  no Python function (Qt's functor templates, now by hand, four
+  forms); a QCoreApplication no name held was removed by Python, and
+  the next loop crashed (now kept as PySide6 keeps it; CuteMixin).
+
+- 2026-12-03, his rule: PyObjC or PyWinRT missing fails only where used.
+  cutienator.native.NativeLibrary.load brings in their modules at use
+  and raises NotImplementedError naming the package; NativeWindow and
+  the Windows toast use it, and the translator lets it through, not
+  wrapped. Checked here, where neither is installed: cutienator, native
+  and QtDBus load; test_native.test_library_missing. Then his "they have
+  to be optional": pyproject.toml has them only as the extra 'native'
+  ('pip install cutienator[native]'); his "drop them then": not in
+  requirements.txt either; the workflows' test step tries to install
+  them and warns on the run's page when pip cannot.
+
+- 2026-12-03, his "Implement this please! Include testing this on
+  windows and macOS as part of the four horsemen workflow": D-Bus code
+  runs unchanged where no D-Bus runs. A QDBusConnection that is not
+  connected: registerService, registerObject, connect and QDBusInterface
+  go to the CARRIER (QtDBus/_d_bus_carrier.py: one QLocalServer per
+  service and user, messages of _d_bus_wire.py, JSON with each value's
+  D-Bus signature), for programs of cutienator; a service of the desktop
+  goes to its TRANSLATOR (_d_bus_translators.py): notifications
+  (_notifications_translator.py: a toast through PyWinRT on Windows,
+  osascript on macOS). The exporter's logic is one core on plain values
+  ('serveCall') under D-Bus and the carrier; DBusFault, DBusTyped,
+  SignalEmitter new. Dependencies: winrt-Windows.UI.Notifications and
+  winrt-Windows.Data.Xml.Dom on Windows. Both four-horsemen workflows
+  build QtCore, QtNetwork and QtDBus and run test_native, test_d_bus_wire,
+  test_d_bus_types, test_d_bus_bridge (a second program as service) and
+  test_cute_qobject_removal; the step's result goes on the run's page.
+  BUG FOUND AND FIXED: every QObject built on a value class with a
+  destructor ritual (26 QIODevices: QFile, QBuffer, QProcess, sockets;
+  8 more in QML/Quick) was destroyed twice when Python let go of it:
+  crash at the next round of Qt's loop. CuteMixin gives a QObject no
+  destructor ritual (Qt alone removes it); _cuteOwning refuses QObjects.
+  gcloud: suite 708 OK, dbus_check 65/65, bridge tests pass; here too.
+  Not yet: MPRIS and system events translators; the workflows not run.
+
+- 2026-12-03, his "implement 1" (the systems' own libraries through
+  PyObjC on macOS and PyWinRT on Windows): pyproject.toml and
+  requirements.txt depend on pyobjc-core (macOS) and winrt-runtime
+  (Windows), Python 3.9 or newer; new package cutienator.native:
+  MainThread (a call from any thread runs in Qt's loop's thread, queued
+  through a connection tied to the QCoreApplication), NativeTasks
+  (awaits PyWinRT's operations beside Qt's loop: 'later', 'wait'),
+  NativeValue (cutienator values as plain Python), NativeWindow (NSView
+  or HWND of a widget). tests/test_native.py: 4 pass here, the one for
+  the libraries runs on macOS and Windows only (release workflows).
+  GAP FOUND: the cute QObject.moveToThread cannot be called: Qt 6.12
+  declares it 'moveToThread(QThread*, Qt::Disambiguated_t =
+  Qt::Disambiguated)' (QT6_DECL_NEW_OVERLOAD_TAIL); ClassGenerator made
+  the tag a required argument of a WAIT type that never settles, so no
+  signature is left. FINISHED BY HAND the same day (his rule: generated
+  classes are finished by hand): QObject.moveToThread(thread), and
+  QThread.wait() with Qt's default (wait for ever), which was missing
+  too; test_native moves an object to a thread and back; a rerun keeps
+  both (all 13 hand-kept files checked).
+
+- 2026-12-03, his go "3,1,2,5,4", the rest of D-Bus: (3) QDBusInterface
+  reads what the other program offers itself (QtDBus/_d_bus_remote.py,
+  DBusRemote: 'Introspect' parsed, DBusTypes.hintOf of each signature),
+  so every method can be called, structs included, arguments in exact
+  types; (1) 'player.Volume = 0.5' sets a property of the other program
+  (hand __setattr__), read-only raises AttributeError; (2)
+  'method.later(callback, *args, failed=...)' (QtDBus/_d_bus_method.py,
+  asyncCall and QDBusPendingCallWatcher); (5) 'ExportChildObjects': named
+  children of an object of a program at the paths below (virtual object
+  with SubPath), signals from their paths; (4) open files ('h',
+  QDBusUnixFileDescriptor): given as a file of Python or a descriptor,
+  taken as a new descriptor Python owns (hand file cute_d_bus_value).
+  gcloud: QtDBus built, dbus_check 65 of 65 (part 12 with a second
+  program, dbus_fd_client.py), suite 694 OK; target file brought home,
+  65 of 65 here.
+
+- 2026-12-03, his go: an object of a program with no class info 'D-Bus
+  Interface' offers the interface Qt would name
+  (DBusExporter.interfaceOf, a copy of qDBusInterfaceFromMetaObject of
+  qdbusmisc.cpp, which Qt's library does not offer): the application's
+  name and domain the other way round, then the class,
+  'com.example.notes.Notes'; 'local.' without a name. Test
+  test_d_bus_exporter; dbus_check part 9, 47/47 here.
+
+- 2026-12-03, his "allow class HelloDesktop(**{...})": the keywords of
+  a cute class statement are its class infos (MetaCute._findClassInfo,
+  all but worktoy's own: '_...' and 'trustMeBro'), set before the
+  method list is made, one pass; a value not text raises TypeException.
+  Before, such keywords were swallowed silently by worktoy's _Chill.
+  dbus_check's Notes uses it: 45/45 here.
+
+- 2026-12-03, his design: class infos live in MetaCute,
+  'setClassInfo' (joins, makes the method list again) and
+  'getClassInfo' (the MRO's, own last); '@ClassInfo' (dict, '**' or
+  keywords, as PySide6) only calls 'setClassInfo'. Slot tests and
+  dbus_check 45/45 here; the full suite not run again (Python only).
+
+- 2026-12-03, his "Let's do 1 to 3" (a program as a desktop service):
+  an object of a program put on the bus by 'registerObject' is served
+  by QtDBus/_d_bus_exporter.py (DBusExporter on QDBusVirtualObject;
+  registerObject/unregisterObject kept by hand), typed by its hints
+  (QtDBus/_d_bus_types.py): (1) sized numbers, cute 'quint32' and
+  kin (cute/_cute_number.py, _sized_numbers.py); (2) 'Property'
+  (cute/_property.py, as PySide6), Get/Set/GetAll and PropertiesChanged
+  sent on each set; (3) structs ('Tuple[...]'), object paths, dicts of
+  any key, several values back. Values are written by their signature
+  (hand file QtDBus cute_d_bus_value: a meta-type made per signature,
+  QDBusArgument's public writer). Several objects at one path, one
+  interface each (MPRIS). gcloud: QtDBus built, dbus_check 45 of 45,
+  suite 691 OK; target file brought home, the same passes here.
+
+- 2026-12-03, his go on four D-Bus items: (1) a '@Slot' gives its value
+  back by its return hint (QMetaMethodBuilder return type; Python puts
+  the value in args[0], ritual_cute_slot_give); a wrong value raises
+  TypeError here and the caller gets a D-Bus error (cuteMetaInvoke gives
+  the place, QtDBus answers InternalError). (2) Signals and slots take
+  bytes, lists and dicts (cute.CuteValue: 'List[str]' as QStringList,
+  'List[int]' as QList<qlonglong>, list as QVariantList, dict as
+  QVariantMap); what D-Bus packs comes plain (hand file QtDBus
+  cute_d_bus_value). (3) QDBusInterface: methods and properties of the
+  other program as attributes ('dbus.ListNames()'), kept by hand; an
+  int is made the 'uint' a method takes. (4) '@ClassInfo' (as PySide6)
+  names the D-Bus interface; signals of a Python object put on the bus
+  go out. ClassGenerator keeps several new hand functions in order and
+  the 'typing' names they use. gcloud: QtCore and QtDBus built, suite
+  682 OK, dbus_check 31 of 31; the two target files brought home, the
+  same passes here.
+
+- 2026-12-03: the target files brought home (his standing order: after
+  every gcloud summon, unasked). The stray QtGrpc in every target file
+  FIXED at its cause: Qt's QtCore calls zlib ('uncompress'); under
+  '--as-needed' the linker let go of zlib and took it from the copy of
+  zlib inside the kit's QtGrpc. 'System.getKeptLibraries' (Linux: zlib
+  between '--no-as-needed' and '--as-needed', before the Qt shared
+  objects) in Summon.getLinkCommand; test in test_occult_summon. Relinked
+  on gcloud (final7, 23 s): only QtGrpc and QtGrpcQuick name QtGrpc,
+  suite 675 OK, dbus_check 18/18. Here: 118 of 151 load (the rest are
+  parts of Qt not installed here), signal/slot tests and dbus_check pass
+  on one core. Old ones kept in tmp/scratch/old_target_files_20261203.
+
+- 2026-12-03, his "ok I accept!": slots of Python classes. 'Slot'
+  (cute/_slot.py) marks a method, '@Slot' (types from the hints) or
+  '@Slot(str)' (as PySide6; hints must agree), or each form of its
+  '@overload' records. MetaCute puts them in the extra method list of
+  the class after its signals (Signal._findClassList, codes '2'/'1' to
+  ritual_cute_class_meta). The Cute++ class of every QObject hands each
+  call of a method of an extra method list to cuteMetaInvoke of the hand
+  file cute_slot_object, handed to it with the list
+  (CuteClassExpert.writeClassMeta; 2,085 shipped files patched by
+  tmp/keep/finish/gen/class_meta2.py): a signal is emitted, a slot goes
+  to Python (Signal._callClassSlot), which calls the method of that
+  name. Signal.connect still takes any function as before. Checked on
+  gcloud: build 151 of 151 (left out exactly as final5), suite 674 OK
+  (39 skipped), dbus_check 18 of 18 (another program calls a '@Slot'
+  of a Python object put on the bus; an unmarked method is not there).
+  bin/check_summon.py now builds the parts side by side (it built them
+  one by one, each waiting on its precompiled header on one core).
+
+- 2026-12-03, his "Fine fucking implement it": a D-Bus signal reaches a
+  plain method of Python. QDBusConnection.connect and disconnect are
+  kept by hand: a slot named as text ('1onChanged(QString)') and a
+  function given as one (new overloads, as PyQt5 has) go through a
+  DBusReceiver (QtDBus/_d_bus_receiver.py, Python only, no C++): a
+  QObject whose one signal 'delivered(QDBusMessage)' Qt is given, which
+  QtDBus hands any D-Bus signal. Types from the text, else the hints,
+  checked at connect and on each signal (TypeError, where Qt drops it).
+  ClassGenerator keeps several hand functions of one name an empty line
+  apart, and a 'collections.abc' import. dbus_check 15 of 15 on gcloud,
+  suite 669 OK (39 skipped). Slots in the method lists NOT built.
+
 - 2026-12-02 late, his "ad 1 fix it, ad 2 avoid the staticMetaObject,
   ad 4 [decide]": (1) retake.py never writes a ritual file the compiler
   refuses (refusedBy: with copied code, then without, else the shipped

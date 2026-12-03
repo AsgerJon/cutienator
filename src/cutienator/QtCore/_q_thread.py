@@ -4,7 +4,9 @@ QThread binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qthread.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qthread.h, Qt 6.12.0. Changes made here are lost, save 'wait',
+#  written by hand on 2026-12-03 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -750,6 +752,18 @@ class QThread(QObject):
     """
     #  void QThread::quit()
     self.uglySide.call('ritual_ZN7QThread4quitEv')
+
+  @overload()
+  def wait(self) -> bool:
+    """
+    Calls Qt's 'bool QThread::wait(QDeadlineTimer deadline =
+    QDeadlineTimer(QDeadlineTimer::Forever))' with its default, written
+    by hand on 2026-12-03: it waits until the thread has finished. The
+    default is an object Qt makes, which ClassGenerator does not write,
+    so the form taking nothing was missing.
+    """
+    from . import QDeadlineTimer
+    return self.wait(QDeadlineTimer(QDeadlineTimer.ForeverConstant.Forever))
 
   @overload(QDeadlineTimer)
   def wait(self, deadline: QDeadlineTimer) -> bool:

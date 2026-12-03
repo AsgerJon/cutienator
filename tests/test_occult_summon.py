@@ -709,6 +709,23 @@ class TestOccultSummon(BaseTest):
         *objects, '-o', build.getTargetFile(), *build.getQtSharedObjects(),
         '-lm', '/usr/lib/libzstd.so.1.5.7'))
 
+  def test_zlib_is_named_first_and_kept(self) -> None:
+    """On Linux zlib, among the libraries outside Qt, is named before
+    the Qt shared objects and kept, so the linker takes what QtCore
+    needs of zlib from it, and not from the copy in QtGrpc."""
+    build = self._build(_ONE)
+    zlib = '/usr/lib/libz.so.1.3.2'
+    build.setOutsideLibraries('/usr/lib/libzstd.so.1.5.7', zlib)
+    command = build.getLinkCommand()
+    at = command.index(build.getTargetFile()) + 1
+    kept = ('-Wl,--no-as-needed', zlib, '-Wl,--as-needed')
+    if isinstance(System.getHere(), Linux):
+      self.assertEqual(command[at:at + 3], kept)
+    self.assertEqual(Linux().getKeptLibraries(
+        ('/usr/lib/libzstd.so.1.5.7', zlib)), kept)
+    self.assertEqual(Linux().getKeptLibraries(('/usr/lib/libzstd.so',)),
+                     ())
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  THE RECORD   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

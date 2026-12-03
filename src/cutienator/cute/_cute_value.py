@@ -1,0 +1,268 @@
+"""CuteValue turns values of Qt into values of Python and back."""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+from __future__ import annotations
+
+import ctypes
+from typing import TYPE_CHECKING
+
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any, Callable, Optional, Tuple
+
+  Kind = Tuple[str, Any, Callable[[Any], Any], Callable[[Any], Any]]
+
+#  QMetaType's numbers of the values Python takes as its own: signed
+#  and unsigned whole numbers, floating ones, and the rest by number.
+SIGNED = (2, 4, 32, 33, 34, 40)
+UNSIGNED = (3, 5, 35, 36, 37)
+FLOATING = (6, 38)
+BOOL, QSTRING, QSTRINGLIST, QBYTEARRAY = 1, 10, 11, 12
+QVARIANTMAP, QVARIANTLIST, QLONGLONG = 8, 9, 4
+#  The names of the types QtDBus wraps a value in, which are made plain
+#  before Python reads them.
+WRAPPED = ('QDBusArgument', 'QDBusVariant', 'QDBusObjectPath',
+           'QDBusSignature', 'QDBusUnixFileDescriptor')
+
+
+class CuteValue:
+  """
+  Turns values of Qt into values of Python and back, for what Python
+  hands Qt and takes from it without a cute function between: the
+  arguments of signals and slots of a program, and the values of D-Bus.
+
+  - 'fromVariant' gives what a QVariant holds as Python has it: bool,
+    int, float, str, bytes, a list or a dict, each value of a list or
+    dict so too; a value of another class stays a QVariant. A value
+    QtDBus packed or wrapped, as a dict or a struct D-Bus carried, is
+    made plain first.
+  - 'toVariant' makes a QVariant of a value of Python.
+  - 'findKind' says how a type of Python a signal or slot names, as
+    'bytes', 'List[str]' or 'dict', is handed to Qt: the type of Qt, as
+    'QStringList', and how a value is turned each way.
+
+  The types a signal or slot of a program takes besides the plain ones
+  of 'Signal': 'bytes', as 'QByteArray'; a list of str, int or float,
+  written 'List[str]' or 'list[str]', as 'QStringList',
+  'QList<qlonglong>' or 'QList<double>'; any other list, as
+  'QVariantList'; a tuple, as 'QVariantList' too; a dict, its keys
+  text, as 'QVariantMap', which D-Bus carries as 'a{sv}'; and 'Any' or
+  'object', as 'QVariant'.
+  """
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _readHint(hint: Any) -> Tuple[Any, tuple]:
+    """Gives the class a hint names and the types in its brackets, as
+    'list' and (str,) of 'List[str]'; for a plain class, the class and
+    nothing."""
+    origin = getattr(hint, '__origin__', None)
+    if origin is None:
+      return hint, ()
+    return origin, (*(getattr(hint, '__args__', None) or ()),)
+
+  @staticmethod
+  def baseOf(hint: Any) -> Any:
+    """Gives the class a value of a hint is of, as 'list' for
+    'List[str]'."""
+    return CuteValue._readHint(hint)[0]
+
+  @staticmethod
+  def findKind(hint: Any) -> Optional[Kind]:
+    """
+    Gives how a type of Python a signal or slot names is handed to Qt:
+    the name of the type of Qt, its cute class, the function turning a
+    value of the cute class into one of Python and the function turning
+    one of Python into one of the cute class. None for a type that is
+    not one of these; see the class.
+    """
+    import typing
+    from ..QtCore import QByteArray, QList, QMap, QStringList, QVariant
+    if hint is typing.Any or hint is object:
+      return ('QVariant', QVariant, CuteValue.fromVariant,
+              CuteValue.toVariant)
+    origin, inside = CuteValue._readHint(hint)
+    if origin is tuple:
+      kind = QList[QVariant]
+      return ('QVariantList', kind,
+              lambda value: (*(CuteValue.fromVariant(each)
+                               for each in value),),
+              lambda value: kind([CuteValue.toVariant(each)
+                                  for each in value]))
+    if origin is bytes:
+      return ('QByteArray', QByteArray, bytes, QByteArray)
+    if origin is list:
+      if inside == (str,):
+        return ('QStringList', QStringList, list, QStringList)
+      if inside == (int,):
+        kind = QList['qlonglong']
+        return ('QList<qlonglong>', kind, list, kind)
+      if inside == (float,):
+        kind = QList[float]
+        return ('QList<double>', kind, list, kind)
+      kind = QList[QVariant]
+      return ('QVariantList', kind,
+              lambda value: [CuteValue.fromVariant(each)
+                             for each in value],
+              lambda value: kind([CuteValue.toVariant(each)
+                                  for each in value]))
+    if origin is dict:
+      kind = QMap[str, QVariant]
+      return ('QVariantMap', kind,
+              lambda value: {key: CuteValue.fromVariant(value[key])
+                             for key in value.keys()},
+              lambda value: kind({CuteValue._keyOf(key):
+                                  CuteValue.toVariant(each)
+                                  for key, each in value.items()}))
+    return None
+
+  @staticmethod
+  def fits(value: Any, hint: Any) -> bool:
+    """Says whether a value is one of a type a signal or slot names: of
+    its class, an int where a float is named, or a list or dict whose
+    values are of the types its brackets name."""
+    from ._cute_number import CuteNumber
+    import typing
+    if hint is typing.Any or hint is object:
+      return True
+    origin, inside = CuteValue._readHint(hint)
+    if isinstance(origin, type) and issubclass(origin, CuteNumber):
+      return origin.holds(value)
+    if origin is float and isinstance(value, int) and not isinstance(
+        value, bool):
+      return True
+    if not isinstance(origin, type) or not isinstance(value, origin):
+      return False
+    if origin is list and len(inside) == 1 and isinstance(
+        inside[0], type):
+      return all(CuteValue.fits(each, inside[0]) for each in value)
+    return True
+
+  @staticmethod
+  def _keyOf(key: Any) -> str:
+    """
+    Gives a key of a dict handed to Qt, which takes text alone.
+
+    Raises
+    ------
+
+    TypeException
+      The key is not text: a dict handed to Qt takes text as its keys,
+      as D-Bus carries it ('a{sv}').
+    """
+    if not isinstance(key, str):
+      raise TypeException('key', key, str)
+    return key
+
+  @staticmethod
+  def fromVariant(variant: Any) -> Any:
+    """Gives what a QVariant holds as Python has it; see the class."""
+    from ..QtCore import QVariant
+    if not isinstance(variant, QVariant):
+      return variant
+    if (variant.typeName() or '') in WRAPPED:
+      address = Rituals.call('ritual_cute_dbus_plain',
+                             variant._addressAs('QVariant'))
+      variant = QVariant._cuteOwning(address)
+    typeId = variant.typeId()
+    if typeId == BOOL:
+      return variant.toBool()
+    if typeId in SIGNED:
+      return variant.toLongLong()[0]
+    if typeId in UNSIGNED:
+      return variant.toULongLong()[0]
+    if typeId in FLOATING:
+      return variant.toDouble()[0]
+    if typeId == QSTRING:
+      return variant.toString()
+    if typeId == QSTRINGLIST:
+      return list(variant.toStringList())
+    if typeId == QBYTEARRAY:
+      return bytes(variant.toByteArray())
+    if typeId == QVARIANTLIST:
+      return [CuteValue.fromVariant(each) for each in variant.toList()]
+    if typeId == QVARIANTMAP:
+      found = variant.toMap()
+      return {key: CuteValue.fromVariant(found[key])
+              for key in found.keys()}
+    return variant
+
+  @staticmethod
+  def toVariant(value: Any) -> Any:
+    """
+    Gives a new QVariant of a value of Python: bool, int (as
+    'qlonglong'), float, str, bytes, a list (of text alone as a
+    'QStringList'), a dict with text keys, a QVariant as it is, or a
+    value of a class of Qt.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no QVariant of such a value.
+    """
+    from ..QtCore import QByteArray, QStringList, QVariant
+    if isinstance(value, QVariant):
+      return value
+    from ._cute_number import CuteNumber
+    if isinstance(value, bool):
+      return QVariant(value)
+    if isinstance(value, CuteNumber):
+      return CuteValue._variantOfSized(value)
+    if isinstance(value, int):
+      number = ctypes.c_longlong(value)
+      address = Rituals.call('ritual_cute_variant_of', QLONGLONG,
+                             ctypes.addressof(number))
+      return QVariant._cuteOwning(address)
+    if isinstance(value, float):
+      return QVariant(value)
+    if isinstance(value, str):
+      return QVariant(value)
+    if isinstance(value, (bytes, bytearray)):
+      return QVariant(QByteArray(bytes(value)))
+    if isinstance(value, (list, tuple)):
+      if value and all(isinstance(each, str) for each in value):
+        return QVariant(QStringList(list(value)))
+      return CuteValue._variantOfKind(list, value)
+    if isinstance(value, dict):
+      return CuteValue._variantOfKind(dict, value)
+    qtClass = getattr(type(value), '__qt_class__', None)
+    if isinstance(qtClass, str):
+      typeId = Rituals.call('ritual_cute_type_id', qtClass.encode())
+      if typeId:
+        address = Rituals.call('ritual_cute_variant_of', typeId,
+                               value._addressAs(qtClass))
+        return QVariant._cuteOwning(address)
+    infoSpec = """Qt has no QVariant of %r, a '%s'."""
+    info = infoSpec % (value, type(value).__name__)
+    raise TypeError(' '.join(info.split()))
+
+  @staticmethod
+  def _variantOfSized(value: Any) -> Any:
+    """Gives a new QVariant of a sized whole number, of its type of
+    C++, as 'uint' of a 'quint32'."""
+    from ..QtCore import QVariant
+    from ._signal import SIZED
+    qtType = type(value).__qt_type__
+    number = SIZED[qtType](int(value))
+    typeId = Rituals.call('ritual_cute_type_id', qtType.encode())
+    address = Rituals.call('ritual_cute_variant_of', typeId,
+                           ctypes.addressof(number))
+    return QVariant._cuteOwning(address)
+
+  @staticmethod
+  def _variantOfKind(origin: type, value: Any) -> Any:
+    """Gives a new QVariant of a list or dict, through its kind."""
+    from ..QtCore import QVariant
+    name, cuteClass, _, toCute = CuteValue.findKind(origin)
+    held = toCute(value)
+    typeId = Rituals.call('ritual_cute_type_id', name.encode())
+    address = Rituals.call('ritual_cute_variant_of', typeId,
+                           held._addressAs(cuteClass.__qt_class__))
+    return QVariant._cuteOwning(address)

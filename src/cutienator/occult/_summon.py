@@ -1229,6 +1229,7 @@ class Summon:
       'Linux', 'MacOS' and 'Windows' say what each is for;
       the path of the object file of each ritual file;
       '-o' with the path of the target file;
+      what 'getKeptLibraries' of the system gives, as zlib on Linux;
       the path of each Qt shared object the target file calls into;
       what 'setStaticDependencies' set, as '-lole32', for a static
       library of Qt among them;
@@ -1251,13 +1252,15 @@ class Summon:
     system = System.getHere()
     qtFolder = self.getQtSharedObjectFolder()
     ritualFiles = self.getRitualFiles()
+    outside = self.getOutsideLibraries()
     return (
         'clang++', '-shared',
         *system.getCompilerFlags(qtFolder),
         *system.getLinkerFlags(qtFolder),
         *(self.getObjectFile(ritualFile) for ritualFile in ritualFiles),
-        '-o', self.getTargetFile(), *self.getQtSharedObjects(),
-        *self.getStaticDependencies(), *self.getOutsideLibraries(),
+        '-o', self.getTargetFile(), *system.getKeptLibraries(outside),
+        *self.getQtSharedObjects(), *self.getStaticDependencies(),
+        *outside,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

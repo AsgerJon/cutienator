@@ -1,6 +1,7 @@
 //  Written by hand on 2026-11-30: the link from a signal of Qt to a
-//  function of Python, and the signals a class of Python declares, for
-//  'cute.Signal'. Kept as it is when the generator runs again.
+//  function of Python, and the signals and slots a class of Python
+//  declares, for 'cute.Signal' and 'cute.Slot' (the slots on
+//  2026-12-03). Kept as it is when the generator runs again.
 //
 //  'CuteSlotObject' is a slot object of Qt, as Qt makes one of a lambda
 //  given to 'QObject::connect': Qt keeps it with the connection, calls it
@@ -23,6 +24,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qvariant.h>
 #include <QtCore/6.12.0/QtCore/private/qmetaobjectbuilder_p.h>
 
 //  The function Python gives for a call: the key, and Qt's arguments.
@@ -106,26 +108,112 @@ void *ritual_cute_slot_copy(void **args, int i, int typeId) {
 }
 
 //  The extra method list of a class of Python: the method list of the
-//  class it is built on, 'superClass', with the signals the class of
-//  Python adds, as Qt's QMetaObjectBuilder makes one: its class name
-//  and the normalized signature of each signal, one to a line, as
-//  "derp(int,QString)". One for each class of Python, kept as long as
-//  the program runs, as moc's are. Its object hands it to Qt from
-//  'metaObject()' of its Cute++ class, which emits a signal of it
-//  called by its index; see 'ritual_cute_set_class_meta'.
+//  class it is built on, 'superClass', with the signals and slots the
+//  class of Python adds, as Qt's QMetaObjectBuilder makes one: its class
+//  name and one line for each method, its normalized signature after
+//  its code as Qt's SIGNAL and SLOT write it: "2derp(int)" for a
+//  signal, "1onChanged(QString)" for a slot, and for a slot giving a
+//  value the name of its type after a tab, "1volume()\tqlonglong". A
+//  line "c" names a class info, as Q_CLASSINFO does, its value after a
+//  tab: "cD-Bus Interface\torg.example.Player". The signals come first,
+//  as moc orders them: Qt takes the place of a signal among the methods
+//  of its list for its place among the signals. One for each class of
+//  Python, kept as long as the program runs, as moc's are. Its object
+//  hands it to Qt from 'metaObject()' of its Cute++ class, which hands
+//  every call of a method of it to 'cuteMetaInvoke'; see
+//  'ritual_cute_set_class_meta'.
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_cute_class_meta(
     const QMetaObject *superClass,
     const char *className,
     const char *signatures) {
+  //  The lists of numbers a signal or slot of Python takes, which Qt
+  //  knows by name only once they are registered.
+  qRegisterMetaType<QList<qlonglong>>();
+  qRegisterMetaType<QList<double>>();
   QMetaObjectBuilder builder;
   builder.setClassName(QByteArray(className));
   builder.setSuperClass(superClass);
   for (const QByteArray &line : QByteArray(signatures).split('\n')) {
-    if (!line.isEmpty())
-      builder.addSignal(line);
+    const qsizetype tab = line.indexOf('\t');
+    const QByteArray head = tab < 0 ? line : line.left(tab);
+    const QByteArray tail = tab < 0 ? QByteArray() : line.mid(tab + 1);
+    if (head.startsWith('2')) {
+      builder.addSignal(head.mid(1));
+    } else if (head.startsWith('1')) {
+      QMetaMethodBuilder slot = builder.addSlot(head.mid(1));
+      if (!tail.isEmpty())
+        slot.setReturnType(tail);
+    } else if (head.startsWith('c')) {
+      builder.addClassInfo(head.mid(1), tail);
+    }
   }
   return builder.toMetaObject();
+}
+
+//  The function Python gives for a call of a slot of a class of Python:
+//  the object, the extra method list the slot is in, its place among
+//  the methods of that list, and Qt's arguments ('args[0]' the place of
+//  a return value, 'args[i]' the address of argument i). Python calls
+//  the method of the object by its name, puts what it gives in
+//  'args[0]', see 'ritual_cute_slot_give', and gives 0, or 1 when the
+//  method raised. Set once; see 'ritual_cute_set_slot_call'.
+typedef int (*CuteClassSlotCall)(QObject *object, const QMetaObject *meta,
+                                 int place, void **args);
+static CuteClassSlotCall cuteClassSlotCall = nullptr;
+
+//  Sets the function Python gives for a call of a slot of a class of
+//  Python.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_set_slot_call(void *call) {
+  cuteClassSlotCall = reinterpret_cast<CuteClassSlotCall>(call);
+}
+
+//  Runs a method of an extra method list, called by its place among the
+//  methods of the list 'meta', for the Cute++ class of every QObject of
+//  Qt, which hands it each call Qt makes of such a method, by number:
+//  a signal is emitted, as moc's code for a signal does; a slot is
+//  handed to Python. Gives -1, the call taken, as moc's 'qt_metacall'
+//  does for a method of its own; for a slot that raised in Python, the
+//  place, so the caller sees the call failed, as QtDBus does, which
+//  then answers the other program with an error.
+static int cuteMetaInvoke(QObject *object, const QMetaObject *meta,
+                          int place, void **args) {
+  const QMetaMethod method = meta->method(meta->methodOffset() + place);
+  if (method.methodType() == QMetaMethod::Signal) {
+    QMetaObject::activate(object, meta, place, args);
+    return -1;
+  }
+  if (!cuteClassSlotCall)
+    return place;
+  return cuteClassSlotCall(object, meta, place, args) ? place : -1;
+}
+
+//  Puts what a slot of Python gives where Qt asked for it, 'args[0]',
+//  a value of the meta-type 'typeId' Qt made there, replaced by a copy
+//  of the value at 'value'. Nothing when Qt asked for none.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_slot_give(void **args, int typeId, const void *value) {
+  if (!args[0])
+    return;
+  const QMetaType type(typeId);
+  type.destruct(args[0]);
+  type.construct(args[0], value);
+}
+
+//  Gives a new QVariant holding a copy of the value at 'value', of the
+//  meta-type 'typeId', as Python makes one of a number, a list or a
+//  value of a class of Qt.
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_cute_variant_of(int typeId, const void *value) {
+  return new QVariant(QMetaType(typeId), value);
+}
+
+//  Gives the number of the meta-type of a name, as "QList<qlonglong>";
+//  0 for a name Qt does not know.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_type_id(const char *name) {
+  return QMetaType::fromName(name).id();
 }
 
 //  Gives the method list an object tells Qt of now: before it holds an
@@ -145,13 +233,17 @@ int ritual_cute_method_offset(const QMetaObject *meta) {
 }
 
 //  Hands the extra method list of its class of Python to an object,
-//  through 'qt_metacall' with a call kind Qt never makes, which the
-//  Cute++ class of every QObject of Qt takes (the index -0x43757465 is
-//  'Cute' in ASCII). Gives false when the object is no Cute++ object,
-//  as one Qt made itself, whose 'qt_metacall' gives the index back.
+//  with the function running its methods, 'cuteMetaInvoke', through
+//  'qt_metacall' with a call kind Qt never makes, which the Cute++ class
+//  of every QObject of Qt takes (the index -0x43757465 is 'Cute' in
+//  ASCII). The function is handed over, not named, since the Cute++
+//  classes stand in the libraries of every part of Qt and this one in
+//  that of QtCore. Gives false when the object is no Cute++ object, as
+//  one Qt made itself, whose 'qt_metacall' gives the index back.
 extern "C" Q_DECL_EXPORT
 bool ritual_cute_set_class_meta(QObject *object, const QMetaObject *meta) {
-  void *argv[] = {const_cast<QMetaObject *>(meta)};
+  void *argv[] = {const_cast<QMetaObject *>(meta),
+                  reinterpret_cast<void *>(&cuteMetaInvoke)};
   return object->qt_metacall(QMetaObject::CustomCall, -0x43757465,
                              argv) == 1;
 }

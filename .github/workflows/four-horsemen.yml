@@ -186,6 +186,55 @@ jobs:
         run: |
           mkdir -p horsemen
           python -u -B bin/check_summon.py horsemen/report.txt
+      # D-Bus where no D-Bus runs, and the system's own libraries, on
+      # this machine: the carrier between two programs of cutienator,
+      # the translator of the desktop's notifications (on Windows a
+      # toast, on macOS a notification of Notification Center, shown for
+      # real), 'cutienator.native' with PyObjC or PyWinRT, installed
+      # here as optional, and QIODevices removed by Qt alone. The target files of QtCore, QtNetwork and QtDBus are made
+      # first: built here where the step above did not build them, as
+      # in the short run, else joined again from what it compiled. The
+      # lines of the tests go to 'horsemen/bridges.txt'; the step fails
+      # when a test fails.
+      - name: Test D-Bus where none runs, and the system's own libraries
+        if: ${{ always() }}
+        shell: bash
+        env:
+          PYTHONPATH: ${{ github.workspace }}/src
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          mkdir -p horsemen
+          # The optional libraries of the system, 'cutienator[native]':
+          # tried, and a warning on the page of the run where pip cannot
+          # install them; the tests that need them then fail, naming them.
+          python -m pip install \
+              'pyobjc-core>=10.0; sys_platform == "darwin"' \
+              'winrt-runtime>=2.0; sys_platform == "win32"' \
+              'winrt-Windows.UI.Notifications; sys_platform == "win32"' \
+              'winrt-Windows.Data.Xml.Dom; sys_platform == "win32"' \
+            || echo "::warning title=${{ matrix.name }}::the optional libraries of the system could not be installed"
+          python -u -B bin/check_summon.py horsemen/bridges-build.txt QtCore QtNetwork QtDBus
+          python -B -m unittest -v tests.test_native tests.test_d_bus_wire \
+            tests.test_d_bus_types tests.test_d_bus_bridge \
+            tests.test_cute_qobject_removal 2>&1 | tee horsemen/bridges.txt
+          exit ${PIPESTATUS[0]}
+      # Real desktop programs over D-Bus, on Linux: 'notify-send' calls a
+      # notification service of Python, 'playerctl' controls a media
+      # player of Python, under a session bus of the step's own.
+      - name: Talk over D-Bus with real programs
+        if: ${{ always() && runner.os == 'Linux' }}
+        shell: bash
+        env:
+          PYTHONPATH: ${{ github.workspace }}/src
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          mkdir -p horsemen
+          sudo apt-get install -y --no-install-recommends \
+              dbus libnotify-bin playerctl \
+            || echo "::warning title=${{ matrix.name }}::dbus, notify-send or playerctl could not be installed"
+          dbus-run-session -- python -u -B tests/d_bus_apps_check.py \
+            2>&1 | tee horsemen/apps.txt
+          exit ${PIPESTATUS[0]}
       # The head of the report and its verdict, on the page of the run,
       # one block for each machine, so that how each system did shows
       # without opening a log or an artifact.
@@ -201,6 +250,17 @@ jobs:
               grep -E '^(seconds|verdict):' horsemen/report.txt
             else
               echo 'no report: the check ended before it wrote one'
+            fi
+            echo 'D-Bus where none runs, and the system libraries:'
+            if [ -f horsemen/bridges.txt ]; then
+              grep -E '^(Ran|OK|FAILED)' horsemen/bridges.txt || true
+              grep -E '(FAIL|ERROR): ' horsemen/bridges.txt || true
+            else
+              echo 'no report: the tests did not run'
+            fi
+            if [ -f horsemen/apps.txt ]; then
+              echo 'real programs over D-Bus:'
+              grep -E '(checks pass|^FAIL|^skip)' horsemen/apps.txt || true
             fi
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

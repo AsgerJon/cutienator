@@ -1,0 +1,11 @@
+{
+  "about": [
+    "Written by hand on 2026-12-03: the values D-Bus hands Python, made",
+    "plain, and values Python hands D-Bus, written by their signature.",
+    "See cute_d_bus_value.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_dbus_plain": ["address", "address"],
+    "ritual_cute_dbus_marshal": ["address", "chars", "address"]
+  }
+}

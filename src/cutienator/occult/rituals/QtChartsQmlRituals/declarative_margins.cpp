@@ -178,43 +178,48 @@ public:
 
   //  The extra method list of the class of Python this object is
   //  of: one for each class, made by ritual_cute_class_meta and
-  //  handed over by ritual_cute_set_class_meta. Qt asks
-  //  'metaObject()' for it, as of every class moc wrote.
+  //  handed over by ritual_cute_set_class_meta, with the function
+  //  running its methods (cuteMetaInvoke of cute_slot_object). Qt
+  //  asks 'metaObject()' for the list, as of every class moc
+  //  wrote.
   const QMetaObject *cuteClassMeta = nullptr;
+  int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
+                        void **) = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : DeclarativeMargins::metaObject();
   }
 
   //  Takes the extra method list (the index -0x43757465 is 'Cute'
-  //  in ASCII), and emits a signal of it called by its index, as
-  //  QtDBus calls one; every other call goes to Qt. The lists
-  //  of the classes of Python a class is built on come before
-  //  its own, as moc chains them, and each holds signals alone,
-  //  so the place of a method in its list is that of the signal.
-  //  A list Python made has no 'static_metacall', where every
-  //  one moc wrote has one: so no 'staticMetaObject' is named,
-  //  which Qt does not offer for every class.
+  //  in ASCII) and its function, and hands that function each
+  //  call of a method of the list by its number, with the list
+  //  the method is in and its place there; every other call goes
+  //  to Qt. The lists of the classes of Python a class is built
+  //  on come before its own, as moc chains them. A list Python
+  //  made has no 'static_metacall', where every one moc wrote has
+  //  one: so no 'staticMetaObject' is named, which Qt does not
+  //  offer for every class.
   int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
                   void **cuteArguments) override {
     if (cuteKind == QMetaObject::CustomCall
         && cuteIndex == -0x43757465) {
       cuteClassMeta =
           static_cast<const QMetaObject *>(cuteArguments[0]);
+      cuteMetaInvoke = reinterpret_cast<int (*)(
+          QObject *, const QMetaObject *, int, void **)>(
+          cuteArguments[1]);
       return 1;
     }
     if (cuteKind == QMetaObject::InvokeMetaMethod
-        && cuteClassMeta) {
+        && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
       while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
         cuteOwner = cuteOwner->superClass();
-      if (cuteOwner && !cuteOwner->d.static_metacall) {
-        QMetaObject::activate(this, cuteOwner,
+      if (cuteOwner && !cuteOwner->d.static_metacall)
+        return cuteMetaInvoke(this, cuteOwner,
                               cuteIndex
                               - cuteOwner->methodOffset(),
                               cuteArguments);
-        return -1;
-      }
     }
     return DeclarativeMargins::qt_metacall(cuteKind, cuteIndex, cuteArguments);
   }

@@ -2100,15 +2100,25 @@ class ClassGenerator:
                       said)
     if found is None:
       return text
+    #  Where the next function the generator wrote nothing at goes: after
+    #  the banner of the section 'Python API', each after the one before,
+    #  in the order the heading names them.
+    added = None  # type: Optional[int]
     for name in re.findall(r"'([^']+)'", found.group(1)):
       blocks = self._findBlocks(kept, name)
       if not blocks:
         infoSpec = """The heading of '%s' keeps '%s' by hand, and the
         file has no function of that name."""
         raise ValueError(' '.join((infoSpec % (path, name)).split()))
-      hand = ''.join(kept[start:end] for start, end in blocks)
+      #  Several functions of one name, as the overloads of
+      #  'QDBusConnection.connect', stand an empty line apart.
+      hand = '\n'.join(kept[start:end] for start, end in blocks)
       ours = self._findBlocks(text, name)
-      if ours:
+      between = ''.join(text[ours[index][1]:ours[index + 1][0]]
+                        for index in range(len(ours) - 1))
+      if ours and not between.strip():
+        text = text[:ours[0][0]] + hand + text[ours[-1][1]:]
+      elif ours:
         start = ours[0][0]
         for begin, end in reversed(ours):
           text = text[:begin] + text[end:]
@@ -2117,8 +2127,11 @@ class ClassGenerator:
         banner = text.find('  #  Python API')
         if banner < 0:
           raise ValueError('%s has no section Python API' % path)
-        at = text.find('\n', text.find('\n', banner) + 1) + 1
+        at = added
+        if at is None:
+          at = text.find('\n', text.find('\n', banner) + 1) + 1
         text = '%s\n%s%s' % (text[:at], hand, text[at:])
+        added = at + 1 + len(hand)
     #  What the functions kept use of Python's own modules, brought in
     #  at the top as the file of the generator brings in its own.
     marker = 'from __future__ import annotations\n'
@@ -2130,6 +2143,18 @@ class ClassGenerator:
       if '%s.' % module in handWritten and line not in text:
         text = text.replace(
             '%s\n' % marker, '%s\n%s' % (marker, line), 1)
+    #  The classes of 'collections.abc' the kept file brings in, as
+    #  'Callable' for an overload taking a function, before the line
+    #  bringing in from 'typing'.
+    for line in re.findall(
+        r'^from collections\.abc import [^\n]+\n', kept, re.M):
+      if line not in text:
+        at = text.find('from typing import')
+        at = at if at >= 0 else text.find('\n\n', text.find(marker)) + 2
+        text = '%s%s%s' % (text[:at], line, text[at:])
+    #  The names of 'typing' the kept file brings in for its hints, as
+    #  'Any', joined to those the generator brings in.
+    text = self._joinTypingNames(text, kept)
     #  What they use of cutienator's own, as 'CuteJoin' in the options
     #  of 'QUrl._formattingOf', joins the names the file brings in.
     text = self._joinCuteNames(text, handWritten, path)
@@ -2142,6 +2167,20 @@ class ClassGenerator:
       raise ValueError('%s has no heading of the generator' % path)
     return '%s%s%s' % (
         ownHead[:ownStart], head[keptStart:], text[len(ownHead):])
+
+  @staticmethod
+  def _joinTypingNames(text: str, kept: str) -> str:
+    """Gives the text of a class file with the names the kept file
+    brings in from 'typing' for its hints, under 'TYPE_CHECKING', joined
+    to those the generator brings in there, in order."""
+    pattern = re.compile(r'^  from typing import ([^\n]+)\n', re.M)
+    keptLine, ownLine = pattern.search(kept), pattern.search(text)
+    if keptLine is None or ownLine is None:
+      return text
+    names = {name.strip() for name in keptLine.group(1).split(',')}
+    names.update(name.strip() for name in ownLine.group(1).split(','))
+    line = '  from typing import %s\n' % ', '.join(sorted(names))
+    return '%s%s%s' % (text[:ownLine.start()], line, text[ownLine.end():])
 
   @staticmethod
   def _joinCuteNames(text: str, handWritten: str, path: str) -> str:
@@ -2163,9 +2202,13 @@ class ClassGenerator:
     )
     #  The names the code reads, not words of its docstrings or
     #  comments.
-    tokens = tokenize.generate_tokens(io.StringIO(handWritten).readline)
-    read = {token.string for token in tokens
-            if token.type == tokenize.NAME}
+    tokens = [*tokenize.generate_tokens(
+        io.StringIO(handWritten).readline)]
+    #  A name read after a dot, as 'MethodType.Signal', is an attribute,
+    #  not the name of the module.
+    read = {token.string for place, token in enumerate(tokens)
+            if token.type == tokenize.NAME and not (
+                place and tokens[place - 1].string == '.')}
     used = [name for name in names if name in read]
     found = re.search(r'^from \.\.cute import ([^\n]+)\n', text, re.M)
     if found is None:

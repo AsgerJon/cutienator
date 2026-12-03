@@ -264,6 +264,27 @@ class Linux(System):
         '-Wl,--version-script=%s' % offers, '-Wl,--as-needed',
     )
 
+  def getKeptLibraries(self, outsideLibraries: Paths) -> Paths:
+    """
+    Gives zlib among the libraries outside Qt, as the line joining a
+    built file names it before the Qt shared objects, between
+    '-Wl,--no-as-needed' and '-Wl,--as-needed', so the built file names
+    it whatever its own code calls; nothing when it is not among them.
+
+    QtCore calls zlib, as 'uncompress', and so does QtNetwork. Qt's own
+    installer builds QtGrpc with a copy of zlib in it, which offers
+    'uncompress' and 'inflate' too. Under '-Wl,--as-needed' the linker
+    lets go of zlib, which only Qt's shared objects call, and takes
+    those functions from QtGrpc, so every built file named QtGrpc and
+    no program could open one where QtGrpc is not installed. Named
+    first and kept, zlib is where the linker finds them.
+    """
+    zlib = [path for path in outsideLibraries
+            if os.path.basename(path).startswith('libz.so')]
+    if not zlib:
+      return ()
+    return ('-Wl,--no-as-needed', zlib[0], '-Wl,--as-needed')
+
   def readOutsideLibraries(self, qtFile: str) -> Paths:
     """
     Gives the shared objects outside Qt that one Qt shared object needs,

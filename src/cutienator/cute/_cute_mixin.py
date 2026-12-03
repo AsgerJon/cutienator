@@ -854,7 +854,12 @@ class CuteMixin(BaseObject):
     self._refuseLeftOut()
     ugly = self._createUgly()
     ugly.setAddress(creationCall())
-    if self.__delete_ritual__ is not None:
+    #  A QObject is removed by Qt alone, by 'deleteLater' or its parent;
+    #  see 'Ugly.letGo'. A destructor ritual it has from a base that is
+    #  no QObject, as 'QIODeviceBase' of every QIODevice, would remove
+    #  it a second time, under Qt's feet: the program then crashes at
+    #  the next round of Qt's loop.
+    if self.__delete_ritual__ is not None and not self.__watched_by_qt__:
       ugly.setDeleteRitual(self.__delete_ritual__)
     if self.__watched_by_qt__:
       ugly.watch()
@@ -871,8 +876,11 @@ class CuteMixin(BaseObject):
         atexit.register(CuteMixin._finishDeletes)
       #  A QObject made with a parent is held by Qt from the start, and
       #  one made without is Python's alone until Qt takes it; see
-      #  'Ugly.keepCuteSide' and 'Ugly.letGo'.
-      if ugly.hasParent():
+      #  'Ugly.keepCuteSide' and 'Ugly.letGo'. The application is kept
+      #  as long as the program runs, as PySide6 keeps it, though no
+      #  name of the program holds it: 'QCoreApplication(argv)' alone
+      #  makes the one every later 'QCoreApplication.instance()' gives.
+      if ugly.hasParent() or self._isApplication():
         ugly.keepCuteSide()
       else:
         letting = weakref.finalize(self, ugly.letGo)
@@ -909,6 +917,13 @@ class CuteMixin(BaseObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _isApplication(cls) -> bool:
+    """Says whether the class is QCoreApplication, or built on it, as
+    QGuiApplication, QApplication and a class of a program are."""
+    return any(vars(holder).get('__qt_class__', None) == 'QCoreApplication'
+               for holder in cls.__mro__)
 
   @classmethod
   def _getPartName(cls) -> Optional[str]:
@@ -1203,10 +1218,11 @@ class CuteMixin(BaseObject):
       The class names no '__delete_ritual__': its C++ objects are no
       values, and Python owns none of them.
     """
-    if cls.__delete_ritual__ is None:
-      infoSpec = """'%s' names no '__delete_ritual__', so Python owns no
-      C++ object of it. An object Qt hands out by its address is given
-      to '_cuteAt'."""
+    if cls.__delete_ritual__ is None or cls.__watched_by_qt__:
+      infoSpec = """'%s' names no '__delete_ritual__' of its own, or is
+      a QObject, which Qt alone removes, so Python owns no C++ object of
+      it. An object Qt hands out by its address is given to
+      '_cuteAt'."""
       raise TypeError(' '.join((infoSpec % cls.__name__).split()))
     cuteSide = cls.__new__(cls)
     ugly = cls._createUgly()

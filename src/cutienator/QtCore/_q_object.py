@@ -5,8 +5,9 @@ QObject binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost, save
-#  '_matchesChild', '_checkFind', 'findChild', 'findChildren', written by
-#  hand on 2026-12-01 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_matchesChild', '_checkFind', 'findChild', 'findChildren',
+#  'moveToThread', written by hand on 2026-12-01 and kept by hand (the
+#  last on 2026-12-03); see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1432,16 +1433,16 @@ class QObject(CuteMixin, metaclass=MetaCute):
     #  bool QObject::blockSignals(bool b)
     return self._callAs('QObject', 'ritual_ZN7QObject12blockSignalsEb', b)
 
-  @overload(QThread, WAIT['Qt.Disambiguated_t'])
-  @overload(NoneType, WAIT['Qt.Disambiguated_t'])
-  def moveToThread(
-      self,
-      thread: Optional[QThread],
-      a1: Qt.Disambiguated_t,
-  ) -> bool:
+  @overload(QThread)
+  @overload(NoneType)
+  def moveToThread(self, thread: Optional[QThread]) -> bool:
     """
     Calls Qt's 'bool QObject::moveToThread(QThread *thread,
-    Qt::Disambiguated_t a1)'.
+    Qt::Disambiguated_t = Qt::Disambiguated)', written by hand on
+    2026-12-03: Qt 6.12 adds the tag 'Qt::Disambiguated_t' only to tell
+    this function apart from the one it replaces. The tag holds nothing
+    and has its default, so Python never gives it; the ritual is handed
+    the address of a byte, which it copies as the empty tag.
 
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#moveToThread
 
@@ -1450,17 +1451,20 @@ class QObject(CuteMixin, metaclass=MetaCute):
 
     thread : Optional[QThread]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object: the object then belongs to no thread, as in Qt.
 
-    a1 : Qt.Disambiguated_t
-      Passed on as a value: Qt reads the C++ Qt::Disambiguated_t, which stays
-      Python's own.
+    Returns
+    -------
+
+    bool
+      Whether Qt moved it, as Qt says.
     """
     #  bool QObject::moveToThread(QThread *thread, Qt::Disambiguated_t a1)
+    tag = ctypes.c_byte(0)
     return self._callAs(
         'QObject',
         'ritual_ZN7QObject12moveToThreadEP7QThreadN2Qt15Disambiguated_tE',
-        self._addressOf(thread), self._valueOf(a1),
+        self._addressOf(thread), ctypes.addressof(tag),
     )
 
   @overload(int)

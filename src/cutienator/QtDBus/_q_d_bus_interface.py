@@ -4,7 +4,10 @@ QDBusInterface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDBus/qdbusinterface.h, Qt 6.12.0. Changes made here are lost.
+#  QtDBus/qdbusinterface.h, Qt 6.12.0. Changes made here are lost,
+#  save '__getattr__', '__setattr__', written by hand on 2026-12-03 and
+#  kept by hand: the methods and properties of the other program, read
+#  and set as attributes; see QtDBus/_d_bus_remote.py.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +20,7 @@ from ..QtCore import QObject
 from . import QDBusAbstractInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QMetaObject
   from . import QDBusConnection, QDBusInterfacePrivate
@@ -140,6 +143,74 @@ class QDBusInterface(QDBusAbstractInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __getattr__(self, name: str) -> Any:
+    """
+    Written by hand: a method of the other program, as a 'DBusMethod',
+    or the value of one of its properties, by its name, as the other
+    program says it offers them:
+
+      player = QDBusInterface('org.mpris.MediaPlayer2.vlc',
+                              '/org/mpris/MediaPlayer2',
+                              'org.mpris.MediaPlayer2.Player')
+      player.PlayPause()
+      player.Seek.later(onSeeked, 10 ** 6)
+      print(player.PlaybackStatus)   # 'Playing'
+
+    Every method is there, whatever types it takes, structs and dicts
+    included, each argument written in exactly its type; see
+    'DBusRemote'. Called only for a name the cute QDBusInterface has
+    not, so its own methods, as 'call', come first.
+
+    Raises
+    ------
+
+    AttributeError
+      The other program offers no method or property of the name, or a
+      name beginning with '_' is asked for.
+    """
+    if name.startswith('_'):
+      raise AttributeError(name)
+    from ._d_bus_method import DBusMethod
+    from ._d_bus_remote import DBusRemote
+    remote = DBusRemote.of(self)
+    if remote.hasMethod(name):
+      return DBusMethod(remote, name)
+    if remote.hasProperty(name):
+      return remote.getProperty(name)
+    infoSpec = """The interface '%s' of '%s' at '%s' offers no method or
+    property '%s'."""
+    info = infoSpec % (self.interface(), self.service(), self.path(), name)
+    raise AttributeError(' '.join(info.split()))
+
+  def __setattr__(self, name: str, value: Any) -> None:
+    """
+    Written by hand: sets a property of the other program, by its name,
+    the value written in exactly its type, when the other program offers
+    one of the name; any other name is set on this object, as Python
+    sets it:
+
+      player.Volume = 0.5
+
+    Raises
+    ------
+
+    AttributeError
+      The other program offers the property read only.
+
+    TypeError
+      The value is not of the type of the property.
+
+    RuntimeError
+      The other program answered with an error, which is named.
+    """
+    if not name.startswith('_') and name not in vars(type(self)):
+      from ._d_bus_remote import DBusRemote
+      remote = DBusRemote.of(self)
+      if remote.hasProperty(name):
+        remote.setProperty(name, value)
+        return
+    super().__setattr__(name, value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

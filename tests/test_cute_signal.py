@@ -276,7 +276,7 @@ class TestCuteSignal(BaseTest):
     with self.assertRaises(TypeError):
 
       class Odd(self.QObject):
-        odd = Signal(list)
+        odd = Signal(set)
 
   def test_object_gone(self) -> None:
     """A tied signal of an object Python let go of refuses."""
@@ -418,7 +418,7 @@ class TestCuteSignal(BaseTest):
     with self.assertRaises(TypeError):
       Signal._makeReader(int, 19)
     with self.assertRaises(TypeError):
-      Signal._makeReader(list, 2)
+      Signal._makeReader(set, 2)
 
   def test_enums_and_variants_of_qt(self) -> None:
     """A signal of Qt handing over enums and a QVariant."""

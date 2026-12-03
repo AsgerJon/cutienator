@@ -17,6 +17,9 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import Dispatcher
 
 from ..occult import Rituals
+from ._slot import Slot
+from ._cute_value import CuteValue
+from ._cute_number import CuteNumber
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -41,6 +44,17 @@ NUMBERS = {
     37: ctypes.c_ubyte,
     38: ctypes.c_float,
     40: ctypes.c_byte,
+}
+#  The type of C a sized whole number is handed over as, by the name
+#  Qt's meta-types give it; see 'CuteNumber'.
+SIZED = {
+    'uchar': ctypes.c_ubyte,
+    'short': ctypes.c_short,
+    'ushort': ctypes.c_ushort,
+    'int': ctypes.c_int,
+    'uint': ctypes.c_uint,
+    'qlonglong': ctypes.c_longlong,
+    'qulonglong': ctypes.c_ulonglong,
 }
 #  The type of C an enum of each size is read as.
 ENUMS = {
@@ -251,6 +265,12 @@ class Signal(Object):
   #  The two functions of C every connection calls, made at the first.
   __call_function__ = None
   __drop_function__ = None
+  #  The function of C Qt's call of a slot of a program comes to, made
+  #  with the first extra method list holding one, and each such slot,
+  #  by its list and place there: its name, form, and the readers of its
+  #  arguments, made at its first call.
+  __slot_call_function__ = None
+  __slot_entries__ = dict()  # type: Dict[Tuple[int, int], list]
   #  The extra method list of each class of a program whose objects
   #  have signals of a program, made with the class, as its address,
   #  with the method index of each of those signals, by name and form;
@@ -468,7 +488,7 @@ class Signal(Object):
     """
     super().__init__(*types)
     for given in types:
-      if not isinstance(given, type):
+      if not isinstance(given, type) and CuteValue.findKind(given) is None:
         infoSpec = """A signal is declared with the types it hands over,
         as 'Signal(int, str)', not with '%r'."""
         raise TypeError(' '.join((infoSpec % (given,)).split()))
@@ -601,6 +621,17 @@ class Signal(Object):
     from ._cute_num import CuteNum
     from ._cute_flags import CuteFlags
     at = Signal._argumentAt
+    kind = CuteValue.findKind(given)
+    if kind is not None:
+      #  A value Python takes as its own, as bytes or a list: read as its
+      #  cute class, then turned.
+      cuteClass, toPython = kind[1], kind[2]
+
+      def readKind(args: int, i: int) -> Any:
+        address = Rituals.call('ritual_cute_slot_copy', args, i, typeId)
+        return toPython(cuteClass._cuteOwning(address))
+
+      return readKind
     if given is type(None):
       #  A form taking 'None' in the place of no object: the type the
       #  meta-type says.
@@ -609,7 +640,8 @@ class Signal(Object):
       return lambda args, i: ctypes.c_bool.from_address(at(args, i)).value
     if given is str and typeId == QSTRING:
       return lambda args, i: Rituals.call('ritual_cute_slot_text', args, i)
-    if given in (int, float) or issubclass(given, (CuteNum, CuteFlags)):
+    if given in (int, float) or issubclass(
+        given, (CuteNum, CuteFlags, CuteNumber)):
       number = NUMBERS.get(typeId, None)
       if number is None:
         number = ENUMS.get(QMetaType(typeId).sizeOf(), None)
@@ -617,7 +649,7 @@ class Signal(Object):
         infoSpec = """A signal hands over a number of QMetaType %d, of a
         size Python does not read."""
         raise TypeError(' '.join((infoSpec % typeId).split()))
-      if given in (int, float):
+      if given in (int, float) or issubclass(given, CuteNumber):
         return lambda args, i: number.from_address(at(args, i)).value
       return lambda args, i: given(number.from_address(at(args, i)).value)
     if isinstance(given, type) and issubclass(given, QObject):
@@ -826,15 +858,14 @@ class Signal(Object):
     for number, form in enumerate(forms):
       if len(form) != len(args):
         continue
-      if all(isinstance(arg, given) or (given is float and isinstance(
-          arg, int) and not isinstance(arg, bool))
+      if all(CuteValue.fits(arg, given)
              for arg, given in zip(args, form)):
         break
     else:
       infoSpec = """No form of the signal '%s' takes %s. Its forms: %s."""
       shown = ', '.join(type(arg).__name__ for arg in args) or 'nothing'
-      known = '; '.join('(%s)' % ', '.join(t.__name__ for t in form)
-                        for form in forms)
+      known = '; '.join('(%s)' % ', '.join(
+          getattr(t, '__name__', str(t)) for t in form) for form in forms)
       info = infoSpec % (self.getFieldName(), shown, known)
       raise TypeError(' '.join(info.split()))
     index = Signal._indexesOf(sender)[(self.getFieldName(), number)]
@@ -844,8 +875,7 @@ class Signal(Object):
       for place, (arg, given) in enumerate(zip(args, form), 1):
         value = self._makeArgument(arg, given, texts)
         held.append(value)
-        argv[place] = value if isinstance(value, int) else (
-            ctypes.addressof(value))
+        argv[place] = self._addressOfArgument(value)
       Rituals.call('ritual_cute_emit', sender._addressAs('QObject'),
                    index, ctypes.addressof(argv))
     finally:
@@ -853,14 +883,32 @@ class Signal(Object):
         Rituals.call('ritual_cute_value_free', text, QSTRING)
 
   @staticmethod
+  def _addressOfArgument(value: Any) -> int:
+    """Gives the address Qt is handed for what '_makeArgument' gave:
+    the address itself, that of a value of C, or that of the C++ object
+    of a cute object, which the caller holds until Qt is done."""
+    if isinstance(value, int):
+      return value
+    qtClass = getattr(type(value), '__qt_class__', None)
+    if isinstance(qtClass, str):
+      return value._addressAs(qtClass)
+    return ctypes.addressof(value)
+
+  @staticmethod
   def _makeArgument(arg: Any, given: type, texts: List[int]) -> Any:
     """Gives what stands for one argument of a signal of a program: a
-    value of C to take the address of, or the address itself of a value
-    in C++. A QString made for text is noted in 'texts', to be freed
-    after the emission."""
+    value of C to take the address of, the address itself of a value in
+    C++, or a cute object made of a value Python takes as its own, as a
+    list; see '_addressOfArgument'. A QString made for text is noted in
+    'texts', to be freed after the emission."""
     from ..QtCore import QObject
     from ._cute_num import CuteNum
     from ._cute_flags import CuteFlags
+    kind = CuteValue.findKind(given)
+    if kind is not None:
+      return kind[3](arg)
+    if isinstance(given, type) and issubclass(given, CuteNumber):
+      return SIZED[given.__qt_type__](arg)
     if given is bool:
       return ctypes.c_bool(arg)
     if given is int:
@@ -892,10 +940,19 @@ class Signal(Object):
     from ..QtCore import QObject
     from ._cute_num import CuteNum
     from ._cute_flags import CuteFlags
+    kind = CuteValue.findKind(given)
+    if kind is not None:
+      return kind[0]
     names = {bool: 'bool', int: 'qlonglong', float: 'double',
              str: 'QString'}
     if given in names:
       return names[given]
+    if isinstance(given, type) and issubclass(given, CuteNumber):
+      return given.__qt_type__
+    if not isinstance(given, type):
+      infoSpec = """A signal or slot of a program cannot hand over a
+      '%s'."""
+      raise TypeError(' '.join((infoSpec % (given,)).split()))
     if issubclass(given, (CuteNum, CuteFlags)):
       return 'int'
     if issubclass(given, QObject):
@@ -904,8 +961,8 @@ class Signal(Object):
     if isinstance(qtClass, str):
       return qtClass
     infoSpec = """A signal of a program cannot hand over a '%s' yet. It
-    takes bool, int, float, str, an enum or flags of Qt, a QObject of any
-    cute class and a value class of Qt."""
+    takes bool, int, float, str, bytes, a list, a dict, an enum or flags
+    of Qt, a QObject of any cute class and a value class of Qt."""
     raise TypeError(' '.join((infoSpec % given.__name__).split()))
 
   @classmethod
@@ -923,8 +980,8 @@ class Signal(Object):
       The C++ object is no Cute++ object, and cannot hold the list.
     """
     declared, connected = cls._findPlan(type(cuteObject))
-    if declared:
-      held = cls.__class_lists__.get(type(cuteObject), None)
+    held = cls.__class_lists__.get(type(cuteObject), None)
+    if declared or held is not None:
       if isinstance(held, BaseException):
         #  Qt's library offers no method list of the class of Qt: the
         #  list is built on that of this object, its first.
@@ -938,8 +995,8 @@ class Signal(Object):
         raise RuntimeError(' '.join(info.split()))
       address = cuteObject._addressAs('QObject')
       if not Rituals.call('ritual_cute_set_class_meta', address, held[0]):
-        infoSpec = """The signals of '%s' cannot be given to its C++
-        object: it is no Cute++ object."""
+        infoSpec = """The signals and slots of '%s' cannot be given to its
+        C++ object: it is no Cute++ object."""
         info = infoSpec % type(cuteObject).__name__
         raise RuntimeError(' '.join(info.split()))
     for name, slotName in connected:
@@ -957,23 +1014,133 @@ class Signal(Object):
   def settleClass(cls, newClass: type) -> None:
     """
     Makes the extra method list of a class of a program as MetaCute
-    makes the class, when its objects have signals of a program: a
-    QObject of a class Qt does not declare. Where Qt's library does not
-    offer the method list it is built on, as for many private classes,
-    the error is kept, and the list is built when the first object of
-    the class is made, on the list that object tells Qt of; see
-    'settleObject'.
+    makes the class, when its objects have signals or slots of a
+    program: a QObject of a class Qt does not declare. Where Qt's
+    library does not offer the method list it is built on, as for many
+    private classes, the error is kept, and the list is built when the
+    first object of the class is made, on the list that object tells Qt
+    of; see 'settleObject'.
+
+    Raises
+    ------
+
+    TypeError
+      A slot has a parameter with no type, or one Qt cannot be told of.
     """
     if '__qt_class__' in vars(newClass):
       return
     if not cls._isQObjectClass(newClass):
       return
-    if not cls._findDeclared(newClass):
+    if not cls._hasEntries(newClass):
       return
+    #  A slot of a type Qt cannot be told of is refused with the class,
+    #  even where the list waits for the first object.
+    for entries in Slot.findSlots(newClass).values():
+      for form, giving in entries:
+        for given in (*form, *(() if giving is None else (giving,))):
+          cls._typeNameOf(given)
     try:
       cls._findClassList(newClass)
     except NotImplementedError as error:
       cls.__class_lists__[newClass] = error
+
+  @classmethod
+  def _hasEntries(cls, objectClass: type) -> bool:
+    """Says whether the objects of a class have signals, slots or class
+    infos of a program, which its extra method list holds; see 'Slot'
+    and 'ClassInfo'."""
+    return bool(cls._findDeclared(objectClass)
+                or Slot.findForms(objectClass)
+                or any(vars(holder).get('__class_info__', None)
+                       for holder in objectClass.__mro__))
+
+  @classmethod
+  def _getSlotCallFunction(cls) -> Any:
+    """Gives the function of C Qt's call of a slot of a program comes
+    to, made and handed to the hand ritual file 'cute_slot_object' once,
+    and held here, as C++ keeps only its address."""
+    if cls.__slot_call_function__ is None:
+      callType = ctypes.CFUNCTYPE(
+          ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int,
+          ctypes.c_void_p)
+      function = callType(cls._callClassSlot)
+      type.__setattr__(cls, '__slot_call_function__', function)
+      Rituals.call('ritual_cute_set_slot_call',
+                   ctypes.cast(function, ctypes.c_void_p).value)
+    return cls.__slot_call_function__
+
+  @classmethod
+  def _callClassSlot(cls, address: int, meta: int, place: int,
+                     args: int) -> int:
+    """
+    Calls a slot of a program Qt calls: the method of that name of the
+    object, with the arguments Qt hands over, read by the types of the
+    slot, and puts what it gives where Qt asked for it, as another
+    program calling the slot over D-Bus does. Gives 0, or 1 when the
+    slot raised, or gave a value of another type than its return hint:
+    what was raised is then kept by 'Rituals.keepException', which
+    raises it where Python was, and the caller sees the call failed.
+    """
+    try:
+      entry = cls.__slot_entries__.get((meta, place), None)
+      if entry is None:
+        infoSpec = """Qt called method %d of an extra method list that
+        holds no slot of a program there."""
+        raise RuntimeError(' '.join((infoSpec % place).split()))
+      name, form, giving, readers = entry
+      if readers is None:
+        from ..QtCore import QMetaObject
+        offset = Rituals.call('ritual_cute_method_offset', meta)
+        method = QMetaObject._cuteAt(meta).method(offset + place)
+        readers = [cls._makeReader(given, method.parameterType(index))
+                   for index, given in enumerate(form)]
+        returnId = method.returnType()
+        entry[3] = readers = (readers, returnId)
+      readers, returnId = readers
+      from ..QtCore import QObject
+      cuteObject = QObject._cuteAt(address)
+      function = getattr(cuteObject, name, None)
+      if not callable(function):
+        infoSpec = """Qt called the slot '%s' of %r, which has no method
+        of that name."""
+        raise RuntimeError(' '.join((infoSpec % (name, cuteObject)).split()))
+      given = function(*(read(args, index + 1)
+                         for index, read in enumerate(readers)))
+      if giving is not None:
+        cls._giveBack(args, returnId, given, giving, name)
+      return 0
+    except BaseException as exception:
+      Rituals.keepException(exception)
+      return 1
+
+  @classmethod
+  def _giveBack(cls, args: int, returnId: int, given: Any, giving: Any,
+                name: str) -> None:
+    """
+    Puts what a slot gave where Qt asked for it, 'args[0]'; nothing
+    when Qt asked for nothing, as a signal calling the slot does.
+
+    Raises
+    ------
+
+    TypeError
+      The slot gave a value of another type than its return hint.
+    """
+    if not ctypes.c_void_p.from_address(args).value:
+      return
+    if not CuteValue.fits(given, giving):
+      infoSpec = """The slot '%s' gave %r, and its return hint says
+      '%s'."""
+      info = infoSpec % (name, given, getattr(giving, '__name__', giving))
+      raise TypeError(' '.join(info.split()))
+    texts = []  # type: List[int]
+    try:
+      value = cls._makeArgument(given, giving, texts)
+      Rituals.call('ritual_cute_slot_give', args, returnId,
+                   cls._addressOfArgument(value))
+    finally:
+      for text in texts:
+        Rituals.call('ritual_cute_value_free', text, QSTRING)
 
   @staticmethod
   def _isQObjectClass(objectClass: type) -> bool:
@@ -1025,14 +1192,14 @@ class Signal(Object):
     """Gives the class whose extra method list the list of a class is
     built on, as moc builds the method list of a class on that of the
     class it is built on: the nearest class of the program after it, a
-    QObject with signals of a program, or None, when the list is built
-    on the method list of its class of Qt."""
+    QObject with signals or slots of a program, or None, when the list
+    is built on the method list of its class of Qt."""
     for holder in objectClass.__mro__[1:]:
       if '__qt_class__' in vars(holder):
         continue
       if not cls._isQObjectClass(holder):
         continue
-      if cls._findDeclared(holder):
+      if cls._hasEntries(holder):
         return holder
     return None
 
@@ -1071,7 +1238,14 @@ class Signal(Object):
     class is made, as its address, with the method index of each signal
     of a program its objects have, by name and form. The list holds the
     signals its parent's list does not, as their own; a signal a class
-    declares again at a name of its parent's hides the parent's.
+    declares again at a name of its parent's hides the parent's. After
+    them it holds the slots its parent's list does not; see 'Slot'.
+
+    Raises
+    ------
+
+    TypeError
+      A signal or slot takes a type Qt cannot be told of.
     """
     held = cls.__class_lists__.get(objectClass, None)
     if isinstance(held, BaseException):
@@ -1081,25 +1255,48 @@ class Signal(Object):
     elif held is not None:
       return held
     declared = cls._findDeclared(objectClass)
+    slots = Slot.findSlots(objectClass)
     parent = cls._findListParent(objectClass)
     if parent is None:
       superMeta = cls._findQtMethodList(objectClass, address)
       indexes, inherited = {}, {}  # type: Dict, Dict
+      inheritedSlots = {}  # type: Dict[str, List[Form]]
     else:
       superMeta, indexes = cls._findClassList(parent, address)
       inherited = cls._findDeclared(parent)
+      inheritedSlots = Slot.findForms(parent)
     lines, keys = [], []
     for name, signal in declared.items():
       if inherited.get(name, None) is signal:
         continue
       for number, form in enumerate(signal.getForms()):
-        lines.append('%s(%s)' % (name, ','.join(
+        lines.append('2%s(%s)' % (name, ','.join(
             cls._typeNameOf(given) for given in form)))
         keys.append((name, number))
+    #  The slots after the signals, as moc orders them, each with the
+    #  type it gives back after a tab.
+    slotKeys = []  # type: List[Tuple[str, Form, Any]]
+    for name, entries in slots.items():
+      for form, giving in entries:
+        if form in inheritedSlots.get(name, ()):
+          continue
+        line = '1%s(%s)' % (name, ','.join(
+            cls._typeNameOf(given) for given in form))
+        if giving is not None:
+          line = '%s\t%s' % (line, cls._typeNameOf(giving))
+        lines.append(line)
+        slotKeys.append((name, form, giving))
+    for key, value in (vars(objectClass).get('__class_info__', None)
+                       or {}).items():
+      lines.append('c%s\t%s' % (key, value))
     meta = Rituals.call(
         'ritual_cute_class_meta', superMeta,
         objectClass.__name__.encode(), '\n'.join(lines).encode(),
     )
+    if slotKeys:
+      cls._getSlotCallFunction()
+    for place, (name, form, giving) in enumerate(slotKeys, len(keys)):
+      cls.__slot_entries__[(meta, place)] = [name, form, giving, None]
     first = Rituals.call('ritual_cute_method_offset', meta)
     own = {name for name, _ in keys}
     indexes = {key: index for key, index in indexes.items()

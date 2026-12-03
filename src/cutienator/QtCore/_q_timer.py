@@ -4,10 +4,12 @@ QTimer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qtimer.h,
-#  Qt 6.12.0. Changes made here are lost, save 'callOnTimeout', written by
-#  hand on 2026-12-01 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  Qt 6.12.0. Changes made here are lost, save 'callOnTimeout', 'singleShot',
+#  written by hand on 2026-12-03 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +19,7 @@ from ..occult import Rituals
 from . import Qt, QObject, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from . import QMetaObject, QTimerEvent, QTimerPrivate
 else:
@@ -239,6 +241,67 @@ class QTimer(QObject):
         msec, timerType.value, CuteMixin._addressOf(receiver, 'QObject'),
         CuteMixin._bytesOf(member),
     )
+
+  @staticmethod
+  @overload(int, Callable)
+  @overload(int, Qt.TimerType, Callable)
+  @overload(int, QObject, Callable)
+  @overload(int, Qt.TimerType, QObject, Callable)
+  def singleShot(msec: int, *args: Any) -> None:
+    """
+    Calls a function once, 'msec' milliseconds from now, as Qt's
+    templates 'void QTimer::singleShot(Duration interval, [Qt::TimerType
+    timerType,] [const QObject *context,] Functor &&functor)' call a
+    functor. Written by hand: a template is no single function the
+    generator can call. This is a QTimer of its own, single shot, its
+    'timeout' connected to the function, started; it is let go after it
+    fires. Given a QObject, the timer is its child: when Qt removes the
+    object first, the function is never called, as in Qt. The timer runs
+    in the thread of the call, so the QObject is to live there too.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#singleShot-2
+
+    Parameters
+    ----------
+
+    msec : int
+      The time to wait, in milliseconds.
+
+    timerType : Qt.TimerType
+      How exact the time is; when left out, 'defaultTypeFor(msec)', as Qt
+      chooses.
+
+    context : QObject
+      The object the call goes with.
+
+    functor : Callable
+      The function, called with no arguments.
+    """
+    function = args[-1]
+    timerType = args[0] if isinstance(args[0], Qt.TimerType) else None
+    context = args[-2] if len(args) > 1 and isinstance(
+        args[-2], QObject) else None
+    if timerType is None:
+      timerType = QTimer.defaultTypeFor(msec)
+    timer = QTimer(context)
+    timer.setSingleShot(True)
+    timer.setTimerType(timerType)
+    #  The timers waiting to fire, kept alive here by number.
+    shots = vars(QTimer).get('__single_shots__', None)
+    if shots is None:
+      shots = {}
+      type.__setattr__(QTimer, '__single_shots__', shots)
+    key = id(timer)
+
+    def fire() -> None:
+      shots.pop(key, None)
+      timer.deleteLater()
+      function()
+
+    timer.timeout.connect(fire)
+    timer.destroyed.connect(lambda: shots.pop(key, None))
+    shots[key] = timer
+    timer.start(msec)
 
   @staticmethod
   @overload(int)
