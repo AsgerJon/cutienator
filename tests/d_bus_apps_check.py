@@ -215,6 +215,10 @@ class Recording:
     out = self.process.communicate(timeout=5)[0]
     if all(results):
       return
+    if 'An AppArmor policy prevents' in out:
+      print('AppArmor refused messages between the programs: the system',
+            'confines notify-send; take its profile off to test here',
+            flush=True)
     print('---- what the bus carried ----', flush=True)
     print(out[-12000:], flush=True)
     print('---- end ----', flush=True)

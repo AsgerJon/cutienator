@@ -232,6 +232,16 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
               dbus libnotify-bin playerctl \
             || echo "::warning title=${{ matrix.name }}::dbus, notify-send or playerctl could not be installed"
+          # Ubuntu confines 'notify-send' with an AppArmor profile that
+          # lets it talk only to a notification server of the desktop's
+          # own: it refuses 'GetCapabilities' and the signals of the
+          # service of the test. The profile is taken off for the step.
+          for profile in /etc/apparmor.d/*notify-send*; do
+            if [ -f "$profile" ]; then
+              sudo apparmor_parser -R "$profile" \
+                || echo "::warning title=${{ matrix.name }}::the AppArmor profile $profile could not be taken off"
+            fi
+          done
           dbus-run-session -- python -u -B tests/d_bus_apps_check.py \
             2>&1 | tee horsemen/apps.txt
           exit ${PIPESTATUS[0]}
