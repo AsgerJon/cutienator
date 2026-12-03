@@ -152,6 +152,49 @@ check('1. the notification service name is taken',
 check('1. the service is on the bus', bus.registerObject(
     '/org/freedesktop/Notifications', notifications, ALL))
 
+#  What the service sends, as programs of the bus itself see it: the
+#  types of the answer of 'GetCapabilities' and of the signals.
+out, code = runOther(
+    'gdbus', 'call', '--session', '--dest', NOTIFICATIONS,
+    '--object-path', '/org/freedesktop/Notifications', '--method',
+    '%s.GetCapabilities' % NOTIFICATIONS)
+check("1. GetCapabilities answers 'as', as gdbus sees it",
+      code == 0 and out.strip() == "(['actions', 'body', 'body-markup'],)",
+      out.strip()[:300])
+
+
+def watchSignals(member: str, action: Any) -> str:
+  """Runs an action while 'dbus-monitor' watches for the signal; gives
+  what it saw."""
+  seen = {}
+
+  def monitor() -> None:
+    result = subprocess.run(
+        ('timeout', '3', 'dbus-monitor', '--session',
+         "type='signal',member='%s'" % member),
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        universal_newlines=True)
+    seen['out'] = result.stdout
+
+  watcher = threading.Thread(target=monitor)
+  watcher.start()
+  began = time.time()
+  while time.time() - began < 1:
+    pump()
+    time.sleep(0.01)
+  action()
+  while watcher.is_alive():
+    pump()
+    time.sleep(0.01)
+  return seen.get('out', '')
+
+
+out = watchSignals('NotificationClosed',
+                   lambda: notifications.CloseNotification(quint32(99)))
+check('1. NotificationClosed goes out as two uint32',
+      'member=NotificationClosed' in out and 'uint32 99' in out
+      and 'uint32 3' in out, out[-500:])
+
 SEND = shutil.which('notify-send')
 if SEND is None:
   check('1. notify-send is installed', False, 'skipping part 1')
@@ -384,7 +427,9 @@ else:
   check('2. an int64 inside the dict', out.strip() == '180000000',
         out.strip()[:200])
   out, code = runOther(*ctl, 'metadata', 'mpris:trackid')
-  check('2. an object path inside the dict', out.strip() == TRACK,
+  #  playerctl prints a value that is no string as GLib writes it: an
+  #  object path in quotes.
+  check('2. an object path inside the dict', out.strip() == "'%s'" % TRACK,
         out.strip()[:200])
   out, code = runOther(*ctl, 'play-pause')
   check('2. it calls PlayPause', player.called[-1:] == ['PlayPause'],
