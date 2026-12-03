@@ -273,6 +273,18 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-03, first short four-horsemen run of 32dffb470: macOS and
+  Intel Mac pass every step. Windows: QtCore's target file was not
+  linked: the regeneration of 2d927b7ef had put back copied code the
+  hand had taken out of the three ritual files of the Windows file
+  watcher (by_hand.txt 1110-1112), and lld-link refused the inline
+  copies beside the one definition (ELF lets it pass, so Linux and
+  macOS did not show it). Taken out again, checked with the Windows
+  headers here. The regeneration does not keep code taken out by
+  hand: open in the tooling. Linux: playerctl 15 of 15; notify-send
+  0.8.8 there takes the service for one without actions though gdbus
+  and dbus-monitor show it right; a recording of the bus is added.
+
 - 2026-12-03, his wish (real programs in the tests): tests/
   d_bus_apps_check.py, run by tests.test_d_bus_apps and on Linux by a
   new step of both four-horsemen workflows (apt: dbus, libnotify-bin,

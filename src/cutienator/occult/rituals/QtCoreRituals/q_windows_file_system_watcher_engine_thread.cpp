@@ -69,54 +69,6 @@
 #  include <vector>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
-//      GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-using namespace Qt::StringLiterals;
-
-//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 567, as _ZN37QWindowsFileSystemWatcherEngineThreadC1Ev
-inline QWindowsFileSystemWatcherEngineThread::QWindowsFileSystemWatcherEngineThread()
-        : msg(0)
-{
-    if (HANDLE h = CreateEvent(0, false, false, 0)) {
-        handles.reserve(MAXIMUM_WAIT_OBJECTS);
-        handles.append(h);
-    }
-}
-
-//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 577, as _ZN37QWindowsFileSystemWatcherEngineThreadD1Ev
-inline QWindowsFileSystemWatcherEngineThread::~QWindowsFileSystemWatcherEngineThread()
-{
-    CloseHandle(handles.at(0));
-    handles[0] = INVALID_HANDLE_VALUE;
-
-    for (HANDLE h : std::as_const(handles)) {
-        if (h == INVALID_HANDLE_VALUE)
-            continue;
-        FindCloseChangeNotification(h);
-    }
-}
-
-//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 697, as _ZN37QWindowsFileSystemWatcherEngineThread4stopEv
-inline void QWindowsFileSystemWatcherEngineThread::stop()
-{
-    msg = 'q';
-    SetEvent(handles.at(0));
-}
-
-//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 703, as _ZN37QWindowsFileSystemWatcherEngineThread6wakeupEv
-inline void QWindowsFileSystemWatcherEngineThread::wakeup()
-{
-    msg = '@';
-    SetEvent(handles.at(0));
-}
-//  -----------------------------------------------------------------------
 
 
 //  A QWindowsFileSystemWatcherEngineThread that Python can take functions over in. Every QWindowsFileSystemWatcherEngineThread

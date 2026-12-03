@@ -1220,37 +1220,6 @@ void QWindowsFileSystemWatcherEngineThread::directoryChanged(const QString & _t1
 QT_WARNING_POP
 #undef DEBUG
 
-//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 298, as _ZN31QWindowsFileSystemWatcherEngineC1EP7QObject
-inline QWindowsFileSystemWatcherEngine::QWindowsFileSystemWatcherEngine(QObject *parent)
-    : QFileSystemWatcherEngine(parent)
-{
-    if (QAbstractEventDispatcher *eventDispatcher = QAbstractEventDispatcher::instance()) {
-        m_driveListener = new QWindowsRemovableDriveListener(this);
-        eventDispatcher->installNativeEventFilter(m_driveListener);
-        parent->setProperty("_q_driveListener",
-                            QVariant::fromValue(static_cast<QObject *>(m_driveListener)));
-        QObject::connect(m_driveListener, &QWindowsRemovableDriveListener::driveLockForRemoval,
-                         this, &QWindowsFileSystemWatcherEngine::driveLockForRemoval);
-        QObject::connect(m_driveListener, &QWindowsRemovableDriveListener::driveLockForRemovalFailed,
-                         this, &QWindowsFileSystemWatcherEngine::driveLockForRemovalFailed);
-        QObject::connect(m_driveListener,
-                         QOverload<const QString &>::of(&QWindowsRemovableDriveListener::driveRemoved),
-                         this, &QWindowsFileSystemWatcherEngine::driveRemoved);
-    } else {
-        qWarning("QFileSystemWatcher: Removable drive notification will not work"
-                 " if there is no QCoreApplication instance.");
-    }
-}
-
-//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 319, as _ZN31QWindowsFileSystemWatcherEngineD1Ev
-inline QWindowsFileSystemWatcherEngine::~QWindowsFileSystemWatcherEngine()
-{
-    for (auto *thread : std::as_const(threads))
-        thread->stop();
-    for (auto *thread : std::as_const(threads))
-        thread->wait();
-    qDeleteAll(threads);
-}
 //  -----------------------------------------------------------------------
 
 //  A QWindowsFileSystemWatcherEngine that Python can take functions over in. Every QWindowsFileSystemWatcherEngine

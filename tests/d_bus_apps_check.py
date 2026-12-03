@@ -195,6 +195,31 @@ check('1. NotificationClosed goes out as two uint32',
       'member=NotificationClosed' in out and 'uint32 99' in out
       and 'uint32 3' in out, out[-500:])
 
+class Recording:
+  """Records all the bus carries, as 'dbus-monitor' sees it, from now
+  until 'showIf', which prints it where a check failed; so a run of the
+  four horsemen shows what went between the programs."""
+
+  def __init__(self) -> None:
+    self.process = subprocess.Popen(
+        ('dbus-monitor', '--session'), stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT, universal_newlines=True)
+    began = time.time()
+    while time.time() - began < 1:
+      pump()
+      time.sleep(0.01)
+
+  def showIf(self, results: List[bool]) -> None:
+    """Ends the recording; prints it when one of the results failed."""
+    self.process.terminate()
+    out = self.process.communicate(timeout=5)[0]
+    if all(results):
+      return
+    print('---- what the bus carried ----', flush=True)
+    print(out[-12000:], flush=True)
+    print('---- end ----', flush=True)
+
+
 SEND = shutil.which('notify-send')
 if SEND is None:
   check('1. notify-send is installed', False, 'skipping part 1')
@@ -229,6 +254,7 @@ else:
         (shown['replaces'], out.strip()))
 
   notifications.answer = ('action', 'yes')
+  traffic = Recording()
   out, code = runOther(SEND, '--action=yes=Yes', '--action=no=No',
                        'Pick one', 'Yes or no?')
   shown = notifications.shown[-1]
@@ -236,12 +262,15 @@ else:
         shown['actions'] == ['yes', 'Yes', 'no', 'No'], shown['actions'])
   check('1. notify-send took ActionInvoked from Python',
         code == 0 and out.strip() == 'yes', (code, out.strip()[:200]))
+  traffic.showIf(checks[-2:])
 
   notifications.answer = ('closed', 1)
+  traffic = Recording()
   began = time.time()
   out, code = runOther(SEND, '--wait', 'Wait for me', '')
   check('1. notify-send waited for NotificationClosed from Python',
         code == 0 and time.time() - began < 8, (code, out.strip()[:200]))
+  traffic.showIf(checks[-1:])
 check('1. nothing raised in the service', not raisedHere, raisedHere)
 
 #  2. 'playerctl' and a media player of Python (MPRIS).
