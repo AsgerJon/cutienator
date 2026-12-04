@@ -307,6 +307,17 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-04, the short run of a5c61cc43: Linux and macOS green.
+  Intel Mac: registering 'org.mpris.MediaPlayer2.cute<pid>' on the
+  carrier failed: the path of a local socket is at most 104 bytes on
+  macOS, and Qt puts it in the long $TMPDIR. The carrier's servers are
+  now files of '/tmp/cutienator-dbus-USER' (0700), a name too long
+  hashed with its name in 'HASH.service' beside it
+  (DBusCarrier.serverFolder/serverNameOf); named pipes on Windows as
+  before. Windows: all new tests green; test_occult_rituals compiled its
+  made-up library with '-fPIC', which the target of Windows refuses, and
+  exported nothing: fixed in the test.
+
 - 2026-12-04, his "1 through 4" of what was left of D-Bus: (1) Property
   takes 'notify', as Qt's NOTIFY: a property changing with no setter
   called sends PropertiesChanged as its signal is emitted. (2) Where no

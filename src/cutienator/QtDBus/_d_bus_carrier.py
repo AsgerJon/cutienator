@@ -29,6 +29,11 @@ REPLY_TIMEOUT = 25000
 #  How long a program is given to answer that it is there, in
 #  milliseconds.
 CONNECT_TIMEOUT = 3000
+#  The longest path of a local socket, in bytes, under the 104 of macOS
+#  and the 108 of Linux; and the end of the name of the file holding the
+#  name of a service whose server is named by its hash.
+SOCKET_PATH_LIMIT = 100
+NAME_SUFFIX = '.service'
 
 
 class DBusCarrier:
@@ -124,47 +129,99 @@ class DBusCarrier:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def serverNameOf(service: str) -> str:
-    """Gives the name of the local server of a service, as the carrier
-    names it: of the user and the service, so users do not meet."""
-    user = re.sub(r'[^A-Za-z0-9_.-]', '_', getpass.getuser())
-    return 'cutienator-dbus-%s-%s' % (user, service)
+  def _userName() -> str:
+    """Gives the name of the user, as a name of a file takes it."""
+    return re.sub(r'[^A-Za-z0-9_.-]', '_', getpass.getuser())
+
+  @classmethod
+  def serverFolder(cls) -> str:
+    """
+    Gives the folder of the local servers of this user, made at the
+    first ask, readable by this user alone: '/tmp/cutienator-dbus-USER'
+    on Linux and macOS, as the path of a local socket there is at most
+    about a hundred bytes long, and the folder of temporary files of
+    macOS is long; none on Windows, whose servers are named pipes.
+
+    Raises
+    ------
+
+    OSError
+      The folder cannot be made, or another user owns it.
+    """
+    import os
+    import sys
+    if sys.platform == 'win32':
+      return ''
+    folder = '/tmp/cutienator-dbus-%s' % cls._userName()
+    os.makedirs(folder, mode=0o700, exist_ok=True)
+    if os.stat(folder).st_uid != os.getuid():
+      raise OSError('The folder %r of the carrier is not this user\'s.'
+                    % (folder,))
+    return folder
+
+  @classmethod
+  def serverNameOf(cls, service: str) -> str:
+    """
+    Gives the name of the local server of a service, as the carrier
+    names it, of the user and the service, so users do not meet: on
+    Windows the named pipe 'cutienator-dbus-USER-SERVICE'; elsewhere the
+    path of a file in 'serverFolder', named as the service, or, for a
+    name too long for the path of a local socket, as its hash, with the
+    name of the service in a file beside it ('HASH.service'); see
+    'servicesRunning'.
+    """
+    import hashlib
+    import os
+    import sys
+    if sys.platform == 'win32':
+      return 'cutienator-dbus-%s-%s' % (cls._userName(), service)
+    folder = cls.serverFolder()
+    path = os.path.join(folder, service)
+    if len(path.encode('utf-8')) <= SOCKET_PATH_LIMIT:
+      return path
+    hashed = hashlib.sha1(service.encode('utf-8')).hexdigest()
+    return os.path.join(folder, hashed)
 
   @classmethod
   def servicesRunning(cls) -> List[str]:
     """
     Gives the services the programs of cutienator of this user run on
     the carrier, this one's too, each once, sorted: found as their local
-    servers, named pipes on Windows, files of the folder of temporary
-    files of Qt elsewhere, each that answers.
+    servers, named pipes on Windows, files of 'serverFolder' elsewhere,
+    each that answers.
     """
     import os
     import sys
-    from ..QtCore import QDir
     from ..QtNetwork import QLocalSocket
-    prefix = cls.serverNameOf('')
     own = set()
     for carrier in cls.__bus_carriers__.values():
       own.update(carrier.__service_servers__)
-    if sys.platform == 'win32':
-      folder, probe = '\\\\.\\pipe\\', False
-    else:
-      folder, probe = QDir.tempPath(), True
-    try:
-      entries = os.listdir(folder)
-    except OSError:
-      entries = []
     found = set(own)
-    for entry in entries:
-      if not entry.startswith(prefix) or entry[len(prefix):] in own:
+    if sys.platform == 'win32':
+      prefix = cls.serverNameOf('')
+      try:
+        entries = os.listdir('\\\\.\\pipe\\')
+      except OSError:
+        entries = []
+      found.update(entry[len(prefix):] for entry in entries
+                   if entry.startswith(prefix))
+      return sorted(found)
+    folder = cls.serverFolder()
+    for entry in os.listdir(folder):
+      if entry.endswith(NAME_SUFFIX):
         continue
-      service = entry[len(prefix):]
-      if probe:
-        socket = QLocalSocket()
-        socket.connectToServer(entry)
-        if not socket.waitForConnected(100):
-          continue
-        socket.disconnectFromServer()
+      service = entry
+      named = os.path.join(folder, entry + NAME_SUFFIX)
+      if os.path.isfile(named):
+        with open(named, encoding='utf-8') as file:
+          service = file.read().strip()
+      if service in found:
+        continue
+      socket = QLocalSocket()
+      socket.connectToServer(os.path.join(folder, entry))
+      if not socket.waitForConnected(100):
+        continue
+      socket.disconnectFromServer()
       found.add(service)
     return sorted(found)
 
@@ -191,16 +248,31 @@ class DBusCarrier:
       return False
     server.newConnection.connect(lambda: self._takeConnections(server))
     self.__service_servers__[service] = server
+    self._noteLongName(name, service)
     self._namesChanged()
     return True
+
+  @staticmethod
+  def _noteLongName(name: str, service: str) -> None:
+    """Writes the name of a service whose server is named by a hash
+    beside it, so 'servicesRunning' finds the name."""
+    import os
+    if os.path.basename(name) == service or os.sep not in name:
+      return
+    with open(name + NAME_SUFFIX, 'w', encoding='utf-8') as file:
+      file.write(service)
 
   def unregisterService(self, service: str) -> bool:
     """Stops running a service; False when this program does not run
     it."""
+    import os
     server = self.__service_servers__.pop(service, None)
     if server is None:
       return False
     server.close()
+    named = self.serverNameOf(service) + NAME_SUFFIX
+    if os.sep in named and os.path.isfile(named):
+      os.remove(named)
     self._namesChanged()
     return True
 

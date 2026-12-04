@@ -12,6 +12,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -42,11 +43,17 @@ _TEXT = (
   'ritual_ZNK7QString9constDataEv', 'ritual_ZN7QStringD1Ev',
 )
 _STOP = 'ritual_ZN16QCoreApplication4exitEi'
-#  A small library of rituals, compiled by the tests that open one.
+#  A small library of rituals, compiled by the tests that open one. On
+#  Windows a library offers only what is marked to be exported.
 _LIBRARY = """
-extern "C" int ritual_cutie_plus(int x) { return x + 1; }
-extern "C" double ritual_cutie_half(double x) { return x / 2; }
-extern "C" const char *ritual_cutie_same(const char *x) { return x; }
+#ifdef _WIN32
+#  define RITUAL extern "C" __declspec(dllexport)
+#else
+#  define RITUAL extern "C"
+#endif
+RITUAL int ritual_cutie_plus(int x) { return x + 1; }
+RITUAL double ritual_cutie_half(double x) { return x / 2; }
+RITUAL const char *ritual_cutie_same(const char *x) { return x; }
 """
 
 
@@ -159,8 +166,10 @@ class TestOccultRituals(BaseTest):
     with open(source, 'w') as file:
       file.write(_LIBRARY)
     target = Rituals.getTargetFile(part)
-    subprocess.run(
-        ('clang++', '-shared', '-fPIC', '-o', target, source), check=True)
+    #  '-fPIC' is for Linux and macOS; the target of Windows refuses it.
+    position = () if sys.platform == 'win32' else ('-fPIC',)
+    subprocess.run(('clang++', '-shared', *position, '-o', target, source),
+                   check=True)
     return target
 
   def _openable(self) -> None:
